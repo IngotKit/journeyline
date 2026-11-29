@@ -4,7 +4,7 @@ Tags: travel, tours, trips, departures, itinerary
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.6.0
+Stable tag: 0.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -35,7 +35,17 @@ Yes, with shortcodes. Add a Shortcode widget or module and type, for example, [j
 
 Your theme's page is used. Journeyline's own trip page only appears when the theme has none. To stop trip details being added on a classic theme, use the journeyline_add_trip_details filter.
 
+== External service ==
+
+Only when you change your currency with "Convert my prices" ticked, Journeyline asks the free ExchangeRate-API service (https://www.exchangerate-api.com) for today's rates against the US dollar, from your site's server. Nothing about your site, your team or your guests is sent. Terms: https://www.exchangerate-api.com/terms.
+
 == Changelog ==
+
+= 0.7.0 =
+* Changing your currency can convert every trip and departure price at today's rate ("Convert my prices", ticked by default). Add-ons convert their own amounts too.
+* Trip details box: fields have visible borders in WordPress 7.1's editor.
+* Trip styles are a tick list in the editor, like Destinations.
+* Email: each enquiry shows whether its email was sent; a warning on the Enquiries screen when emails fail; a "Send a test email" button in Settings.
 
 = 0.6.0 =
 * Guests get a copy of their enquiry, starting with your own message (Settings: "Email guests a copy"). Replies come to you. Each address gets at most two copies a day.

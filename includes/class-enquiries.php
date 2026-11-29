@@ -30,6 +30,111 @@ final class Enquiries {
 		add_action( 'add_meta_boxes_' . self::TYPE, array( __CLASS__, 'box' ) );
 		add_filter( 'manage_' . self::TYPE . '_posts_columns', array( __CLASS__, 'columns' ) );
 		add_action( 'manage_' . self::TYPE . '_posts_custom_column', array( __CLASS__, 'column' ), 10, 2 );
+		add_action( 'wp_mail_failed', array( __CLASS__, 'mail_failed' ) );
+		add_action( 'admin_notices', array( __CLASS__, 'mail_notice' ) );
+		add_action( 'admin_post_journeyline_test_email', array( __CLASS__, 'test_email' ) );
+	}
+
+	/**
+	 * Why the last email failed, as WordPress reported it.
+	 *
+	 * @var string
+	 */
+	private static $mail_error = '';
+
+	/**
+	 * Remember why WordPress couldn't send an email.
+	 *
+	 * @param \WP_Error $error Error.
+	 */
+	public static function mail_failed( $error ) {
+		self::$mail_error = is_wp_error( $error ) ? sanitize_text_field( $error->get_error_message() ) : '';
+	}
+
+	/**
+	 * Send one email and say whether WordPress could hand it over for delivery.
+	 *
+	 * @param string $to      Address.
+	 * @param string $subject Subject.
+	 * @param string $body    Text.
+	 * @param array  $headers Headers.
+	 * @return true|string True, or the reason it failed.
+	 */
+	private static function send( $to, $subject, $body, $headers = array() ) {
+		self::$mail_error = '';
+		$ok = wp_mail( $to, $subject, $body, $headers );
+		if ( $ok ) {
+			return true;
+		}
+		return '' !== self::$mail_error ? self::$mail_error : __( 'WordPress couldn\'t send it. Your host may not send email from websites.', 'journeyline' );
+	}
+
+	/**
+	 * On the Enquiries screens: warn when the latest enquiry's email couldn't be sent.
+	 */
+	public static function mail_notice() {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $screen || self::TYPE !== $screen->post_type || ! current_user_can( 'edit_posts' ) ) {
+			return;
+		}
+		$last = get_option( 'journeyline_mail_failed' );
+		if ( ! is_array( $last ) ) {
+			return;
+		}
+		printf(
+			'<div class="notice notice-warning"><p><strong>%1$s</strong> %2$s</p><p>%3$s <a href="%4$s">%5$s</a></p></div>',
+			esc_html__( 'Enquiry emails aren\'t being sent.', 'journeyline' ),
+			/* translators: %s: the reason WordPress gave */
+			esc_html( sprintf( __( 'Every enquiry is still saved here. The last email failed: %s', 'journeyline' ), (string) $last['error'] ) ),
+			esc_html__( 'Your website needs a way to send email, usually an email-sending (SMTP) plugin set up with your email provider.', 'journeyline' ),
+			esc_url( admin_url( 'edit.php?post_type=' . Content_Types::TRIP . '&page=' . Settings::PAGE . '#journeyline-email' ) ),
+			esc_html__( 'Send a test email', 'journeyline' )
+		);
+	}
+
+	/**
+	 * Settings: "Send a test email" to the enquiry address.
+	 */
+	public static function test_email() {
+		if ( ! current_user_can( 'manage_options' ) || ! check_admin_referer( 'journeyline_test_email' ) ) {
+			wp_die( esc_html__( 'Sorry, you can\'t do that.', 'journeyline' ) );
+		}
+		$to   = self::company_email();
+		$site = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+		/* translators: %s: site name */
+		$res = self::send( $to, sprintf( __( '[%s] Test email from Journeyline', 'journeyline' ), $site ), __( 'This is a test. If you can read it, your website can send enquiry emails.', 'journeyline' ) );
+		if ( true === $res ) {
+			delete_option( 'journeyline_mail_failed' );
+		} else {
+			update_option( 'journeyline_mail_failed', array( 'error' => $res, 'at' => time() ), false );
+		}
+		set_transient( 'journeyline_test_email_' . get_current_user_id(), array( 'to' => $to, 'result' => $res ), 300 );
+		wp_safe_redirect( admin_url( 'edit.php?post_type=' . Content_Types::TRIP . '&page=' . Settings::PAGE . '#journeyline-email' ) );
+		exit;
+	}
+
+	/**
+	 * The test email part of the settings screen.
+	 */
+	public static function test_email_box() {
+		$to = self::company_email();
+		echo '<h2 id="journeyline-email">' . esc_html__( 'Email', 'journeyline' ) . '</h2>';
+		$done = get_transient( 'journeyline_test_email_' . get_current_user_id() );
+		if ( is_array( $done ) ) {
+			delete_transient( 'journeyline_test_email_' . get_current_user_id() );
+			if ( true === $done['result'] ) {
+				/* translators: %s: email address */
+				echo '<div class="notice notice-info inline"><p>' . esc_html( sprintf( __( 'WordPress handed a test email to your host for %s. If it hasn\'t arrived within five minutes, and isn\'t in spam, your host isn\'t delivering your website\'s email: set up an email-sending (SMTP) plugin with your email provider.', 'journeyline' ), (string) $done['to'] ) ) . '</p></div>';
+			} else {
+				/* translators: %s: the reason WordPress gave */
+				echo '<div class="notice notice-error inline"><p>' . esc_html( sprintf( __( 'The test email couldn\'t be sent: %s', 'journeyline' ), (string) $done['result'] ) ) . '</p></div>';
+			}
+		}
+		/* translators: %s: email address */
+		echo '<p>' . esc_html( sprintf( __( 'Check that your website can send email. A test goes to %s.', 'journeyline' ), $to ) ) . '</p>';
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="journeyline_test_email">';
+		wp_nonce_field( 'journeyline_test_email' );
+		echo '<p><button type="submit" class="button">' . esc_html__( 'Send a test email', 'journeyline' ) . '</button></p></form>';
 	}
 
 	/**
@@ -208,7 +313,13 @@ final class Enquiries {
 		/* translators: 1: site name, 2: enquiry title */
 		$subject = sprintf( __( '[%1$s] New enquiry: %2$s', 'journeyline' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), html_entity_decode( (string) get_post_field( 'post_title', $id ), ENT_QUOTES, 'UTF-8' ) ); // Not get_the_title(): it adds "Private:".
 		$headers = array( 'Reply-To: ' . sanitize_text_field( $data['name'] ) . ' <' . $data['email'] . '>' );
-		wp_mail( $to, $subject, implode( "\n", $lines ), $headers );
+		$res = self::send( $to, $subject, implode( "\n", $lines ), $headers );
+		update_post_meta( $id, 'jrnl_mail', true === $res ? 'sent' : $res );
+		if ( true === $res ) {
+			delete_option( 'journeyline_mail_failed' );
+		} else {
+			update_option( 'journeyline_mail_failed', array( 'error' => $res, 'at' => time() ), false );
+		}
 	}
 
 	/**
@@ -291,7 +402,7 @@ final class Enquiries {
 		 * @param int   $id   Enquiry ID.
 		 */
 		$mail = (array) apply_filters( 'journeyline_guest_copy_mail', compact( 'subject', 'lines', 'headers' ), $id );
-		return (bool) wp_mail( (string) $data['email'], (string) $mail['subject'], implode( "\n", (array) $mail['lines'] ), (array) $mail['headers'] );
+		return true === self::send( (string) $data['email'], (string) $mail['subject'], implode( "\n", (array) $mail['lines'] ), (array) $mail['headers'] );
 	}
 
 	/**
@@ -322,6 +433,10 @@ final class Enquiries {
 		$page = (string) get_post_meta( $post->ID, 'jrnl_page', true );
 		if ( $page ) {
 			echo '<tr><th scope="row">' . esc_html__( 'Sent from', 'journeyline' ) . '</th><td><a href="' . esc_url( $page ) . '">' . esc_html( $page ) . '</a></td></tr>';
+		}
+		$mail = (string) get_post_meta( $post->ID, 'jrnl_mail', true );
+		if ( '' !== $mail ) {
+			echo '<tr><th scope="row">' . esc_html__( 'Email to you', 'journeyline' ) . '</th><td>' . ( 'sent' === $mail ? esc_html__( 'Sent', 'journeyline' ) : esc_html( __( 'Couldn\'t be sent:', 'journeyline' ) . ' ' . $mail ) ) . '</td></tr>';
 		}
 		if ( get_post_meta( $post->ID, 'jrnl_copy_sent', true ) ) {
 			echo '<tr><th scope="row">' . esc_html__( 'Copy to guest', 'journeyline' ) . '</th><td>' . esc_html__( 'Sent', 'journeyline' ) . '</td></tr>';

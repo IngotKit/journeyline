@@ -61,6 +61,59 @@ final class Settings {
 	}
 
 	/**
+	 * A price conversion waiting for the new currency to be saved: from, to, rate.
+	 *
+	 * @var array
+	 */
+	private static $convert = array();
+
+	/**
+	 * After the settings are saved: convert prices if that was asked for.
+	 */
+	public static function after_save() {
+		if ( ! self::$convert || ! empty( self::$convert[3] ) ) {
+			return;
+		}
+		self::$convert[3] = true; // Once only, even if WordPress saves twice.
+		list( $from, $to, $rate ) = self::$convert;
+		$counts = array( 'trips' => 0, 'departures' => 0 );
+		$all    = array_keys( get_post_stati() );
+		foreach ( array( 'trips' => array( Content_Types::TRIP, 'jrnl_from_price' ), 'departures' => array( Content_Types::DEPARTURE, 'jrnl_price' ) ) as $what => $def ) {
+			$ids = get_posts( array( 'post_type' => $def[0], 'post_status' => $all, 'posts_per_page' => -1, 'fields' => 'ids', 'no_found_rows' => true, 'meta_key' => $def[1] ) ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- runs once, when the currency changes.
+			foreach ( $ids as $id ) {
+				$p = (float) get_post_meta( $id, $def[1], true );
+				if ( $p > 0 ) {
+					update_post_meta( $id, $def[1], Rates::convert( $p, $rate ) );
+					++$counts[ $what ];
+				}
+			}
+		}
+		/**
+		 * Prices were converted to a new currency. Add-ons convert their own amounts here.
+		 *
+		 * @param string $from Old currency code.
+		 * @param string $to   New currency code.
+		 * @param float  $rate How many of the new currency make one of the old.
+		 */
+		do_action( 'journeyline_currency_converted', $from, $to, $rate );
+		update_option( 'journeyline_last_conversion', array( 'from' => $from, 'to' => $to, 'rate' => $rate, 'at' => time(), 'counts' => $counts ), false );
+		add_settings_error(
+			self::PAGE,
+			'journeyline_converted',
+			sprintf(
+				/* translators: 1: old currency, 2: new currency, 3: rate, 4: number of trips, 5: number of departures */
+				__( 'Prices converted from %1$s to %2$s at today\'s rate (1 %1$s = %3$s %2$s): %4$d trip "from" prices and %5$d departure prices, rounded to whole numbers. Check them, and any prices written in your trips\' text, which aren\'t changed.', 'journeyline' ),
+				$from,
+				$to,
+				number_format_i18n( $rate, $rate < 10 ? 4 : 2 ),
+				$counts['trips'],
+				$counts['departures']
+			),
+			'success'
+		);
+	}
+
+	/**
 	 * Admin menu entry under the trips menu.
 	 */
 	public static function menu() {
@@ -88,6 +141,8 @@ final class Settings {
 				'show_in_rest'      => false,
 			)
 		);
+		add_action( 'update_option_' . self::OPTION, array( __CLASS__, 'after_save' ), 10, 0 );
+		add_action( 'add_option_' . self::OPTION, array( __CLASS__, 'after_save' ), 10, 0 );
 		register_setting(
 			self::PAGE,
 			self::OPTION,
@@ -116,6 +171,23 @@ final class Settings {
 		// A new currency brings its own symbol, unless the label was set by hand for this one.
 		if ( '' === $out['currency_label'] || ( $out['currency'] !== $was['currency'] && $out['currency_label'] === (string) $was['currency_label'] ) ) {
 			$out['currency_label'] = Currencies::symbol( $out['currency'] );
+		}
+		// A new currency, with "Convert my prices" ticked: get today's rate now; prices change once the setting is saved.
+		if ( $out['currency'] !== $was['currency'] && ! empty( $input['convert_prices'] ) && ! self::$convert ) {
+			$rate = Rates::rate( (string) $was['currency'], $out['currency'] );
+			if ( is_wp_error( $rate ) ) {
+				add_settings_error(
+					self::PAGE,
+					'journeyline_rate',
+					/* translators: %s: why the rate couldn't be fetched */
+					sprintf( __( 'Your currency wasn\'t changed. %s Try again in a minute, or untick "Convert my prices" to change the currency without converting.', 'journeyline' ), $rate->get_error_message() ),
+					'error'
+				);
+				$out['currency']       = $was['currency'];
+				$out['currency_label'] = $was['currency_label'];
+			} else {
+				self::$convert = array( (string) $was['currency'], $out['currency'], (float) $rate );
+			}
 		}
 		$out['trip_slug']      = sanitize_title( (string) ( $input['trip_slug'] ?? $d['trip_slug'] ) ) ?: $d['trip_slug'];
 		$out['min_group']      = max( 1, absint( $input['min_group'] ?? $d['min_group'] ) );
@@ -162,7 +234,7 @@ final class Settings {
 			'trip_label'     => array( __( 'Name for one trip', 'journeyline' ), 'text', __( 'For example Trip, Tour or Journey. Used in menus and labels.', 'journeyline' ) ),
 			'trips_label'    => array( __( 'Name for several trips', 'journeyline' ), 'text', '' ),
 			'trip_slug'      => array( __( 'Web address for trips', 'journeyline' ), 'text', __( 'The part of the address before each trip, for example trips or tours.', 'journeyline' ) ),
-			'currency'       => array( __( 'Currency for prices', 'journeyline' ), 'currency', __( 'The currency your prices are shown in. Prices already entered keep their numbers, so update them if you change it.', 'journeyline' ) ),
+			'currency'       => array( __( 'Currency for prices', 'journeyline' ), 'currency', __( 'The currency your prices are entered and shown in.', 'journeyline' ) ),
 			'currency_label' => array( __( 'Currency shown on prices', 'journeyline' ), 'text', __( 'Filled in for you when you change the currency, for example US$ or £. Change it if you prefer another way.', 'journeyline' ) ),
 			'min_group'      => array( __( 'Smallest group on a departure', 'journeyline' ), 'number', '' ),
 			'max_group'      => array( __( 'Largest group on a departure', 'journeyline' ), 'number', '' ),
@@ -171,7 +243,9 @@ final class Settings {
 			'guest_copy'     => array( __( 'Email guests a copy', 'journeyline' ), 'checkbox', __( 'Send each guest a copy of their enquiry with the message below. When they reply, it comes to the address above. Each email address gets at most two copies a day, so the form can\'t be used to flood someone\'s inbox.', 'journeyline' ) ),
 			'guest_message'  => array( __( 'Message to guests', 'journeyline' ), 'textarea', __( 'The start of the copy, after "Hello" and their name.', 'journeyline' ) ),
 		);
-		echo '<div class="wrap"><h1>' . esc_html__( 'Journeyline settings', 'journeyline' ) . '</h1><form method="post" action="options.php">';
+		echo '<div class="wrap"><h1>' . esc_html__( 'Journeyline settings', 'journeyline' ) . '</h1>';
+		settings_errors();
+		echo '<form method="post" action="options.php">';
 		settings_fields( self::PAGE );
 		echo '<table class="form-table" role="presentation">';
 		foreach ( $rows as $key => $row ) {
@@ -181,7 +255,13 @@ final class Settings {
 				foreach ( Currencies::all() as $code => $cur ) {
 					printf( '<option value="%1$s"%2$s>%1$s · %3$s</option>', esc_attr( $code ), selected( $s[ $key ], $code, false ), esc_html( $cur[0] ) );
 				}
-				echo '</select><p class="description">' . esc_html( $row[2] ) . '</p></td></tr>';
+				echo '</select><p class="description">' . esc_html( $row[2] ) . '</p>';
+				printf(
+					'<p><label for="journeyline-convert"><input type="checkbox" id="journeyline-convert" name="%1$s[convert_prices]" value="1" checked> %2$s</label></p><p class="description">%3$s</p></td></tr>',
+					esc_attr( $name ),
+					esc_html__( 'Convert my prices at today\'s rate when I change the currency', 'journeyline' ),
+					esc_html__( 'Every trip\'s "from" price and every departure\'s price are converted and rounded to whole numbers, using today\'s rate from the free ExchangeRate-API service. Untick to keep the numbers as they are.', 'journeyline' )
+				);
 				continue;
 			}
 			if ( 'checkbox' === $row[1] ) {
@@ -229,6 +309,8 @@ final class Settings {
 			$has ? esc_html__( 'A key is saved. Leave this empty to keep it, paste a new one to replace it, or type remove to delete it.', 'journeyline' ) : esc_html__( 'No key saved yet.', 'journeyline' )
 		);
 		submit_button();
-		echo '</form></div>';
+		echo '</form>';
+		Enquiries::test_email_box(); // Its own form, after the settings form.
+		echo '</div>';
 	}
 }
