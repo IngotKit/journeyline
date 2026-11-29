@@ -41,6 +41,8 @@ final class Settings {
 			'enquiry_email'   => '',
 			'trip_label'      => __( 'Trip', 'journeyline' ),
 			'trips_label'     => __( 'Trips', 'journeyline' ),
+			'guest_copy'      => 1,
+			'guest_message'   => __( 'Thank you for getting in touch. We have your message and will reply as soon as we can. Here is a copy of what you sent.', 'journeyline' ),
 		);
 	}
 
@@ -122,6 +124,8 @@ final class Settings {
 		$out['enquiry_email']  = sanitize_email( (string) ( $input['enquiry_email'] ?? '' ) );
 		$out['trip_label']     = sanitize_text_field( (string) ( $input['trip_label'] ?? $d['trip_label'] ) ) ?: $d['trip_label'];
 		$out['trips_label']    = sanitize_text_field( (string) ( $input['trips_label'] ?? $d['trips_label'] ) ) ?: $d['trips_label'];
+		$out['guest_copy']     = empty( $input['guest_copy'] ) ? 0 : 1; // An unticked box sends nothing.
+		$out['guest_message']  = sanitize_textarea_field( (string) ( $input['guest_message'] ?? '' ) ) ?: $d['guest_message'];
 		if ( self::get( 'trip_slug' ) !== $out['trip_slug'] ) {
 			update_option( 'journeyline_flush_rewrite', 1 );
 		}
@@ -164,6 +168,8 @@ final class Settings {
 			'max_group'      => array( __( 'Largest group on a departure', 'journeyline' ), 'number', '' ),
 			'guarantee_at'   => array( __( 'Departure guaranteed once this many have booked', 'journeyline' ), 'number', '' ),
 			'enquiry_email'  => array( __( 'Send enquiries to', 'journeyline' ), 'email', __( 'Leave empty to use the site\'s admin email.', 'journeyline' ) ),
+			'guest_copy'     => array( __( 'Email guests a copy', 'journeyline' ), 'checkbox', __( 'Send each guest a copy of their enquiry with the message below. When they reply, it comes to the address above. Each email address gets at most two copies a day, so the form can\'t be used to flood someone\'s inbox.', 'journeyline' ) ),
+			'guest_message'  => array( __( 'Message to guests', 'journeyline' ), 'textarea', __( 'The start of the copy, after "Hello" and their name.', 'journeyline' ) ),
 		);
 		echo '<div class="wrap"><h1>' . esc_html__( 'Journeyline settings', 'journeyline' ) . '</h1><form method="post" action="options.php">';
 		settings_fields( self::PAGE );
@@ -176,6 +182,30 @@ final class Settings {
 					printf( '<option value="%1$s"%2$s>%1$s · %3$s</option>', esc_attr( $code ), selected( $s[ $key ], $code, false ), esc_html( $cur[0] ) );
 				}
 				echo '</select><p class="description">' . esc_html( $row[2] ) . '</p></td></tr>';
+				continue;
+			}
+			if ( 'checkbox' === $row[1] ) {
+				printf(
+					'<tr><th scope="row">%2$s</th><td><input type="hidden" name="%3$s[%4$s]" value="0"><label for="%1$s"><input type="checkbox" id="%1$s" name="%3$s[%4$s]" value="1"%5$s> %6$s</label></td></tr>',
+					esc_attr( $id ),
+					esc_html( $row[0] ),
+					esc_attr( $name ),
+					esc_attr( $key ),
+					checked( ! empty( $s[ $key ] ), true, false ),
+					esc_html( $row[2] )
+				);
+				continue;
+			}
+			if ( 'textarea' === $row[1] ) {
+				printf(
+					'<tr><th scope="row"><label for="%1$s">%2$s</label></th><td><textarea id="%1$s" name="%3$s[%4$s]" rows="4" class="large-text">%5$s</textarea><p class="description">%6$s</p></td></tr>',
+					esc_attr( $id ),
+					esc_html( $row[0] ),
+					esc_attr( $name ),
+					esc_attr( $key ),
+					esc_textarea( (string) $s[ $key ] ),
+					esc_html( $row[2] )
+				);
 				continue;
 			}
 			printf(

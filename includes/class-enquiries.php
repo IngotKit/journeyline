@@ -162,6 +162,9 @@ final class Enquiries {
 		set_transient( $key, $n + 1, HOUR_IN_SECONDS );
 
 		self::notify( $id, $data, $extra, $form );
+		if ( self::guest_copy( $id, $data, $extra, $form ) ) {
+			update_post_meta( $id, 'jrnl_copy_sent', 1 );
+		}
 		do_action( 'journeyline_enquiry_received', $id, $data, $extra, $form );
 
 		return new \WP_REST_Response( array( 'ok' => true, 'id' => $id ), 201 );
@@ -198,24 +201,97 @@ final class Enquiries {
 	 * @param string $form  Form name.
 	 */
 	private static function notify( $id, $data, $extra, $form ) {
-		$to    = (string) Settings::get( 'enquiry_email' );
-		$to    = is_email( $to ) ? $to : (string) get_option( 'admin_email' );
+		$to      = self::company_email();
+		$lines   = self::summary( $data, $extra );
+		$lines[] = '';
+		$lines[] = __( 'Open in WordPress:', 'journeyline' ) . ' ' . admin_url( 'post.php?post=' . (int) $id . '&action=edit' );
+		/* translators: 1: site name, 2: enquiry title */
+		$subject = sprintf( __( '[%1$s] New enquiry: %2$s', 'journeyline' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), html_entity_decode( (string) get_post_field( 'post_title', $id ), ENT_QUOTES, 'UTF-8' ) ); // Not get_the_title(): it adds "Private:".
+		$headers = array( 'Reply-To: ' . sanitize_text_field( $data['name'] ) . ' <' . $data['email'] . '>' );
+		wp_mail( $to, $subject, implode( "\n", $lines ), $headers );
+	}
+
+	/**
+	 * Where enquiries go: the address in settings, or the site's admin email.
+	 *
+	 * @return string
+	 */
+	private static function company_email() {
+		$to = (string) Settings::get( 'enquiry_email' );
+		return is_email( $to ) ? $to : (string) get_option( 'admin_email' );
+	}
+
+	/**
+	 * What the guest sent, one "Label: value" line each.
+	 *
+	 * @param array $data  Main fields.
+	 * @param array $extra Extra details.
+	 * @return array
+	 */
+	private static function summary( $data, $extra ) {
 		$lines = array();
 		foreach ( self::fields() as $k => $f ) {
 			if ( isset( $data[ $k ] ) && '' !== (string) $data[ $k ] ) {
 				$v       = in_array( $k, array( 'trip', 'departure' ), true ) ? get_the_title( (int) $data[ $k ] ) : $data[ $k ];
-				$lines[] = $f[0] . ': ' . $v;
+				$lines[] = $f[0] . ': ' . html_entity_decode( (string) $v, ENT_QUOTES, 'UTF-8' );
 			}
 		}
 		foreach ( $extra as $label => $value ) {
 			$lines[] = $label . ': ' . $value;
 		}
+		return $lines;
+	}
+
+	/**
+	 * Email the guest a copy of what they sent. Replies go to the company.
+	 * Each address gets at most two copies a day, so the form can't be used to flood someone's inbox.
+	 *
+	 * @param int    $id    Enquiry ID.
+	 * @param array  $data  Main fields.
+	 * @param array  $extra Extra details.
+	 * @param string $form  Form name.
+	 * @return bool Whether a copy was sent.
+	 */
+	private static function guest_copy( $id, $data, $extra, $form ) {
+		/**
+		 * Whether to email the guest a copy of this enquiry.
+		 *
+		 * @param bool   $send Setting "Email guests a copy".
+		 * @param int    $id   Enquiry ID.
+		 * @param string $form Form name.
+		 */
+		if ( ! apply_filters( 'journeyline_guest_copy', (bool) Settings::get( 'guest_copy' ), $id, $form ) || empty( $data['email'] ) ) {
+			return false;
+		}
+		$key = 'jl_copy_' . md5( strtolower( (string) $data['email'] ) );
+		$n   = (int) get_transient( $key );
+		if ( $n >= 2 ) {
+			return false;
+		}
+		set_transient( $key, $n + 1, DAY_IN_SECONDS );
+		$site  = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
+		$lines = array(
+			/* translators: %s: guest's name */
+			sprintf( __( 'Hello %s,', 'journeyline' ), $data['name'] ),
+			'',
+			(string) Settings::get( 'guest_message' ),
+			'',
+		);
+		$lines   = array_merge( $lines, self::summary( $data, $extra ) );
 		$lines[] = '';
-		$lines[] = __( 'Open in WordPress:', 'journeyline' ) . ' ' . admin_url( 'post.php?post=' . (int) $id . '&action=edit' );
-		/* translators: 1: site name, 2: enquiry title */
-		$subject = sprintf( __( '[%1$s] New enquiry: %2$s', 'journeyline' ), wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ), get_the_title( $id ) );
-		$headers = array( 'Reply-To: ' . sanitize_text_field( $data['name'] ) . ' <' . $data['email'] . '>' );
-		wp_mail( $to, $subject, implode( "\n", $lines ), $headers );
+		$lines[] = $site;
+		$lines[] = home_url( '/' );
+		/* translators: %s: site name */
+		$subject = sprintf( __( 'Your message to %s', 'journeyline' ), $site );
+		$headers = array( 'Reply-To: ' . $site . ' <' . self::company_email() . '>' );
+		/**
+		 * Change the guest's copy before it is sent.
+		 *
+		 * @param array $mail Keys: subject, lines, headers.
+		 * @param int   $id   Enquiry ID.
+		 */
+		$mail = (array) apply_filters( 'journeyline_guest_copy_mail', compact( 'subject', 'lines', 'headers' ), $id );
+		return (bool) wp_mail( (string) $data['email'], (string) $mail['subject'], implode( "\n", (array) $mail['lines'] ), (array) $mail['headers'] );
 	}
 
 	/**
@@ -246,6 +322,9 @@ final class Enquiries {
 		$page = (string) get_post_meta( $post->ID, 'jrnl_page', true );
 		if ( $page ) {
 			echo '<tr><th scope="row">' . esc_html__( 'Sent from', 'journeyline' ) . '</th><td><a href="' . esc_url( $page ) . '">' . esc_html( $page ) . '</a></td></tr>';
+		}
+		if ( get_post_meta( $post->ID, 'jrnl_copy_sent', true ) ) {
+			echo '<tr><th scope="row">' . esc_html__( 'Copy to guest', 'journeyline' ) . '</th><td>' . esc_html__( 'Sent', 'journeyline' ) . '</td></tr>';
 		}
 		echo '</tbody></table>';
 		if ( ! empty( $data['email'] ) ) {

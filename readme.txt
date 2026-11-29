@@ -4,7 +4,7 @@ Tags: travel, tours, trips, departures, itinerary
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.5.0
+Stable tag: 0.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,7 +21,7 @@ Journeyline gives small travel companies everything they need to show their trip
 * Blocks for trips, departures, itineraries, trip facts and an enquiry form, in any block theme.
 * A ready-made trip page: on a block theme without its own, Journeyline supplies one you can change in the Site Editor; on a classic theme, the trip's details follow its story.
 * Shortcodes for every block, for page builders such as Elementor, Divi, Bricks and Beaver Builder, and for classic themes.
-* Enquiries saved in WordPress and emailed to you.
+* Enquiries saved in WordPress and emailed to you, with a copy and your own message for the guest.
 
 Journeyline is accessible, translation-ready and collects no data about your visitors.
 
@@ -36,6 +36,10 @@ Yes, with shortcodes. Add a Shortcode widget or module and type, for example, [j
 Your theme's page is used. Journeyline's own trip page only appears when the theme has none. To stop trip details being added on a classic theme, use the journeyline_add_trip_details filter.
 
 == Changelog ==
+
+= 0.6.0 =
+* Guests get a copy of their enquiry, starting with your own message (Settings: "Email guests a copy"). Replies come to you. Each address gets at most two copies a day.
+* The enquiry email's subject no longer starts the guest's name with "Private:".
 
 = 0.5.0 =
 * Trip details block: facts, highlights, day by day, included and not, dates and prices, and an enquiry form, each with its heading. Empty parts are left out.
