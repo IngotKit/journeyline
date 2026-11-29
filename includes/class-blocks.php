@@ -60,6 +60,12 @@ final class Blocks {
 				'icon'  => 'email-alt',
 				'attrs' => array( 'showTopic' => array( 'boolean', false ), 'showTravellers' => array( 'boolean', true ), 'button' => array( 'string', '' ) ),
 			),
+			'trip-details' => array(
+				'title' => __( 'Trip details', 'journeyline' ),
+				'desc'  => __( 'Everything about the current trip, each part with its heading: facts, highlights, day by day, included and not, dates and prices, and an enquiry form. Empty parts are left out.', 'journeyline' ),
+				'icon'  => 'excerpt-view',
+				'attrs' => array( 'showFacts' => array( 'boolean', true ), 'showForm' => array( 'boolean', true ) ),
+			),
 		);
 	}
 
@@ -68,7 +74,100 @@ final class Blocks {
 	 */
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'register' ) );
+		add_action( 'init', array( __CLASS__, 'shortcodes' ) );
+		add_action( 'init', array( __CLASS__, 'trip_page_template' ), 20 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'front_assets' ) );
+		add_filter( 'the_content', array( __CLASS__, 'classic_trip_details' ), 12 );
+	}
+
+	/**
+	 * A shortcode for every block, for page builders and classic themes: [journeyline_trips], [journeyline_trip_details] and so on.
+	 * Settings use the block's names in any case, or with underscores: show_filters="yes" or showFilters="1".
+	 */
+	public static function shortcodes() {
+		foreach ( self::blocks() as $slug => $b ) {
+			add_shortcode(
+				'journeyline_' . str_replace( '-', '_', $slug ),
+				function ( $atts ) use ( $slug, $b ) {
+					$atts  = (array) $atts;
+					$attrs = array();
+					foreach ( $b['attrs'] as $k => $a ) {
+						$snake = strtolower( (string) preg_replace( '/([a-z])([A-Z])/', '$1_$2', $k ) );
+						foreach ( array( strtolower( $k ), $snake ) as $try ) {
+							if ( array_key_exists( $try, $atts ) ) {
+								$v = (string) $atts[ $try ];
+								if ( 'boolean' === $a[0] ) {
+									$attrs[ $k ] = in_array( strtolower( $v ), array( '1', 'true', 'yes', 'on' ), true );
+								} elseif ( 'number' === $a[0] ) {
+									$attrs[ $k ] = (int) $v;
+								} else {
+									$attrs[ $k ] = sanitize_text_field( $v );
+								}
+								break;
+							}
+						}
+					}
+					wp_enqueue_style( 'journeyline' );
+					wp_enqueue_script( 'journeyline' );
+					return self::render( $slug, $attrs, true );
+				}
+			);
+		}
+	}
+
+	/**
+	 * Block themes without their own trip page get Journeyline's, which the Site Editor can change.
+	 * A theme's single-jrnl_trip.html always comes first.
+	 */
+	public static function trip_page_template() {
+		if ( ! function_exists( 'register_block_template' ) || ! wp_is_block_theme() || ! apply_filters( 'journeyline_trip_page_template', true ) ) {
+			return;
+		}
+		$content = '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->'
+			. '<!-- wp:group {"tagName":"main","layout":{"type":"constrained"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}}} --><main class="wp-block-group" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">'
+			. '<!-- wp:post-title {"level":1} /-->'
+			. '<!-- wp:post-featured-image {"aspectRatio":"16/9","align":"wide"} /-->'
+			. '<!-- wp:post-content {"layout":{"type":"constrained"}} /-->'
+			. '<!-- wp:journeyline/trip-details /-->'
+			. '</main><!-- /wp:group -->'
+			. '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->';
+		register_block_template(
+			'journeyline//single-' . Content_Types::TRIP,
+			array(
+				/* translators: %s: the site's word for a trip, such as "Trip" or "Tour". */
+				'title'       => sprintf( __( 'Single %s', 'journeyline' ), (string) Settings::get( 'trip_label' ) ),
+				'description' => __( 'Journeyline\'s page for one trip: title, photo, story and the Trip details block.', 'journeyline' ),
+				'post_types'  => array( Content_Types::TRIP ),
+				'content'     => $content,
+			)
+		);
+	}
+
+	/**
+	 * Classic themes: the trip's details follow its story, unless the theme has its own trip page
+	 * or the story already places Journeyline blocks or shortcodes.
+	 *
+	 * @param string $content Post content.
+	 * @return string
+	 */
+	public static function classic_trip_details( $content ) {
+		if ( wp_is_block_theme() || ! is_singular( Content_Types::TRIP ) || ! in_the_loop() || ! is_main_query() || get_the_ID() !== get_queried_object_id() ) {
+			return $content;
+		}
+		$raw = (string) get_post_field( 'post_content', get_the_ID() );
+		if ( locate_template( 'single-' . Content_Types::TRIP . '.php' ) || false !== strpos( $raw, '<!-- wp:journeyline/' ) || false !== strpos( $raw, '[journeyline_' ) ) {
+			return $content;
+		}
+		/**
+		 * Whether to add the Trip details below a trip's story on a classic theme.
+		 *
+		 * @param bool $add  True to add them.
+		 * @param int  $trip Trip ID.
+		 */
+		if ( ! apply_filters( 'journeyline_add_trip_details', true, get_the_ID() ) ) {
+			return $content;
+		}
+		return $content . self::render( 'trip-details', array(), true );
 	}
 
 	/**
@@ -146,9 +245,18 @@ final class Blocks {
 	 *
 	 * @param string $slug  Block name.
 	 * @param array  $attrs Attributes.
+	 * @param bool   $plain True outside a block (shortcodes, parts of Trip details): no block wrapper attributes.
 	 * @return string
 	 */
-	public static function render( $slug, $attrs ) {
+	public static function render( $slug, $attrs, $plain = false ) {
+		$blocks = self::blocks();
+		if ( isset( $blocks[ $slug ] ) ) {
+			foreach ( $blocks[ $slug ]['attrs'] as $k => $a ) {
+				if ( ! array_key_exists( $k, $attrs ) ) {
+					$attrs[ $k ] = $a[1];
+				}
+			}
+		}
 		$file = locate_template( 'journeyline/' . $slug . '.php' );
 		if ( ! $file ) {
 			$file = DIR . 'templates/' . $slug . '.php';
@@ -157,7 +265,7 @@ final class Blocks {
 			return '';
 		}
 		$trip    = self::current_trip();
-		$wrapper = function_exists( 'get_block_wrapper_attributes' ) ? get_block_wrapper_attributes( array( 'class' => 'jl jl-' . $slug ) ) : 'class="jl jl-' . esc_attr( $slug ) . '"';
+		$wrapper = ( ! $plain && function_exists( 'get_block_wrapper_attributes' ) ) ? get_block_wrapper_attributes( array( 'class' => 'jl jl-' . $slug ) ) : 'class="jl jl-' . esc_attr( $slug ) . '"';
 		ob_start();
 		include $file;
 		return (string) ob_get_clean();

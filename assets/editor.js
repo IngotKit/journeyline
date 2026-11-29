@@ -22,6 +22,8 @@
 		showTopic: __( 'Ask what it is about', 'journeyline' ),
 		showTravellers: __( 'Ask how many are travelling', 'journeyline' ),
 		button: __( 'Button text', 'journeyline' ),
+		showFacts: __( 'Show the trip facts at the top', 'journeyline' ),
+		showForm: __( 'Show the enquiry form at the end', 'journeyline' ),
 	};
 	var choices = {
 		scope: [ { label: __( 'This trip on trip pages, otherwise all', 'journeyline' ), value: 'auto' }, { label: __( 'All trips', 'journeyline' ), value: 'all' } ],

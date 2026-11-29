@@ -4,7 +4,7 @@ Tags: travel, tours, trips, departures, itinerary
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,11 +19,28 @@ Journeyline gives small travel companies everything they need to show their trip
 * Destinations (countries and regions) and trip styles (the kinds of journey you offer).
 * Settings for your own words: Trip, Tour or Journey; your currency, chosen from 158; your group sizes.
 * Blocks for trips, departures, itineraries, trip facts and an enquiry form, in any block theme.
+* A ready-made trip page: on a block theme without its own, Journeyline supplies one you can change in the Site Editor; on a classic theme, the trip's details follow its story.
+* Shortcodes for every block, for page builders such as Elementor, Divi, Bricks and Beaver Builder, and for classic themes.
 * Enquiries saved in WordPress and emailed to you.
 
 Journeyline is accessible, translation-ready and collects no data about your visitors.
 
+== Frequently Asked Questions ==
+
+= Does it work with Elementor, Divi or another page builder? =
+
+Yes, with shortcodes. Add a Shortcode widget or module and type, for example, [journeyline_trips limit="6" show_filters="yes"] or [journeyline_departures scope="all"]. Each shortcode takes the same settings as its block.
+
+= My theme already has its own trip page. =
+
+Your theme's page is used. Journeyline's own trip page only appears when the theme has none. To stop trip details being added on a classic theme, use the journeyline_add_trip_details filter.
+
 == Changelog ==
+
+= 0.5.0 =
+* Trip details block: facts, highlights, day by day, included and not, dates and prices, and an enquiry form, each with its heading. Empty parts are left out.
+* A ready-made trip page for block themes that have none, and trip details on classic themes.
+* Shortcodes: [journeyline_trips], [journeyline_departures], [journeyline_itinerary], [journeyline_trip_facts], [journeyline_trip_list], [journeyline_enquiry_form] and [journeyline_trip_details]. Settings as on the blocks, for example [journeyline_trips limit="6" show_filters="yes"].
 
 = 0.4.0 =
 * Choose your site's currency from a list of 158, with its usual symbol filled in for you.

@@ -1,0 +1,56 @@
+<?php
+/**
+ * Trip details block: everything about the current trip in one place, each part with its heading.
+ * Parts with nothing in them are left out. Used by the ready-made trip page and on classic themes.
+ * Variables: $attrs, $trip, $wrapper. Copy to yourtheme/journeyline/trip-details.php to change it.
+ *
+ * @package Journeyline
+ */
+
+use Journeyline\Blocks;
+use Journeyline\Settings;
+
+defined( 'ABSPATH' ) || exit;
+
+if ( ! $trip ) {
+	return;
+}
+
+$word  = function_exists( 'mb_strtolower' ) ? mb_strtolower( (string) Settings::get( 'trip_label' ) ) : strtolower( (string) Settings::get( 'trip_label' ) );
+$parts = array();
+if ( ! empty( $attrs['showFacts'] ) ) {
+	$parts[] = array( '', 'trip-facts', array() );
+}
+$parts[] = array( __( 'Highlights', 'journeyline' ), 'trip-list', array( 'which' => 'highlights' ) );
+$parts[] = array( __( 'Day by day', 'journeyline' ), 'itinerary', array() );
+$parts[] = array( __( 'What\'s included', 'journeyline' ), 'trip-list', array( 'which' => 'included' ) );
+$parts[] = array( __( 'Not included', 'journeyline' ), 'trip-list', array( 'which' => 'excluded' ) );
+$parts[] = array( __( 'Dates and prices', 'journeyline' ), 'departures', array( 'scope' => 'trip' ) );
+if ( ! empty( $attrs['showForm'] ) ) {
+	/* translators: %s: the site's word for a trip, in lower case, such as "trip" or "tour". */
+	$parts[] = array( sprintf( __( 'Ask about this %s', 'journeyline' ), $word ), 'enquiry-form', array() );
+}
+
+/**
+ * Change the parts of the Trip details block: each is array( heading, block name, attributes ).
+ *
+ * @param array $parts Parts in order.
+ * @param int   $trip  Trip ID.
+ */
+$parts = (array) apply_filters( 'journeyline_trip_details_parts', $parts, $trip );
+
+$out = '';
+foreach ( $parts as $i => $p ) {
+	$html = Blocks::render( (string) $p[1], (array) $p[2], true );
+	if ( '' === trim( $html ) ) {
+		continue;
+	}
+	$hid  = 'jl-td-' . $trip . '-' . $i;
+	$out .= '' !== (string) $p[0]
+		? '<section class="jl-td-part" aria-labelledby="' . esc_attr( $hid ) . '"><h2 class="jl-td-title" id="' . esc_attr( $hid ) . '">' . esc_html( (string) $p[0] ) . '</h2>' . $html . '</section>'
+		: '<div class="jl-td-part">' . $html . '</div>';
+}
+if ( '' === $out ) {
+	return;
+}
+echo '<div ' . $wrapper . '>' . $out . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-escaped wrapper; parts come from Journeyline's own escaped templates.

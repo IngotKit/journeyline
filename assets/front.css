@@ -111,3 +111,8 @@
 .jl-status { font-size: .92rem; }
 .jl-sent { padding: 1rem 0; }
 .jl-sent-title { font-size: 1.3rem; font-weight: 600; }
+
+/* Trip details: every part of a trip, each with its heading. */
+.jl-trip-details { display: grid; gap: clamp(2rem, 5vw, 3rem); }
+.jl-td-part { display: grid; gap: 1rem; min-width: 0; }
+.jl-td-title { margin: 0; }
