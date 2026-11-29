@@ -133,7 +133,9 @@ final class Departures {
 	 * @return string
 	 */
 	public static function price( $amount ) {
-		return (string) Settings::get( 'currency_label' ) . number_format_i18n( (float) $amount );
+		$label = (string) Settings::get( 'currency_label' );
+		// Letters run into the number ("PKR1,000"), so they get a space; symbols such as US$ or £ don't.
+		return $label . ( preg_match( '/[A-Za-z]$/', $label ) ? ' ' : '' ) . number_format_i18n( (float) $amount );
 	}
 
 	/**

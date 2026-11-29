@@ -4,7 +4,7 @@ Tags: travel, tours, trips, departures, itinerary
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.3.1
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,13 +17,18 @@ Journeyline gives small travel companies everything they need to show their trip
 * Trips with a story, highlights, a day-by-day itinerary, what's included and what isn't.
 * Departures with dates, price per person, seats and book-by dates. Statuses update on their own: Booking open, Guaranteed, Sold out and Booking closed.
 * Destinations (countries and regions) and trip styles (the kinds of journey you offer).
-* Settings for your own words: Trip, Tour or Journey; your currency; your group sizes.
+* Settings for your own words: Trip, Tour or Journey; your currency, chosen from 158; your group sizes.
 * Blocks for trips, departures, itineraries, trip facts and an enquiry form, in any block theme.
 * Enquiries saved in WordPress and emailed to you.
 
 Journeyline is accessible, translation-ready and collects no data about your visitors.
 
 == Changelog ==
+
+= 0.4.0 =
+* Choose your site's currency from a list of 158, with its usual symbol filled in for you.
+* Prices shown with a currency code, such as PKR, get a space before the number.
+* A shared currency list for add-ons.
 
 = 0.3.1 =
 * Departures block: show only one destination (or let the theme choose it for a page).

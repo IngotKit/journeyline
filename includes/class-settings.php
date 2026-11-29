@@ -107,8 +107,14 @@ final class Settings {
 		$input = is_array( $input ) ? $input : array();
 		$d     = self::defaults();
 		$out   = array();
-		$out['currency']       = strtoupper( substr( preg_replace( '/[^A-Za-z]/', '', (string) ( $input['currency'] ?? $d['currency'] ) ), 0, 3 ) ) ?: $d['currency'];
-		$out['currency_label'] = sanitize_text_field( (string) ( $input['currency_label'] ?? $d['currency_label'] ) );
+		$was                   = self::get();
+		$code                  = strtoupper( substr( preg_replace( '/[^A-Za-z]/', '', (string) ( $input['currency'] ?? $was['currency'] ) ), 0, 3 ) );
+		$out['currency']       = Currencies::exists( $code ) ? $code : $was['currency'];
+		$out['currency_label'] = sanitize_text_field( (string) ( $input['currency_label'] ?? $was['currency_label'] ) );
+		// A new currency brings its own symbol, unless the label was set by hand for this one.
+		if ( '' === $out['currency_label'] || ( $out['currency'] !== $was['currency'] && $out['currency_label'] === (string) $was['currency_label'] ) ) {
+			$out['currency_label'] = Currencies::symbol( $out['currency'] );
+		}
 		$out['trip_slug']      = sanitize_title( (string) ( $input['trip_slug'] ?? $d['trip_slug'] ) ) ?: $d['trip_slug'];
 		$out['min_group']      = max( 1, absint( $input['min_group'] ?? $d['min_group'] ) );
 		$out['max_group']      = max( $out['min_group'], absint( $input['max_group'] ?? $d['max_group'] ) );
@@ -152,8 +158,8 @@ final class Settings {
 			'trip_label'     => array( __( 'Name for one trip', 'journeyline' ), 'text', __( 'For example Trip, Tour or Journey. Used in menus and labels.', 'journeyline' ) ),
 			'trips_label'    => array( __( 'Name for several trips', 'journeyline' ), 'text', '' ),
 			'trip_slug'      => array( __( 'Web address for trips', 'journeyline' ), 'text', __( 'The part of the address before each trip, for example trips or tours.', 'journeyline' ) ),
-			'currency'       => array( __( 'Currency code', 'journeyline' ), 'text', __( 'Three letters, for example USD.', 'journeyline' ) ),
-			'currency_label' => array( __( 'Currency shown on prices', 'journeyline' ), 'text', __( 'For example US$.', 'journeyline' ) ),
+			'currency'       => array( __( 'Currency for prices', 'journeyline' ), 'currency', __( 'The currency your prices are shown in. Prices already entered keep their numbers, so update them if you change it.', 'journeyline' ) ),
+			'currency_label' => array( __( 'Currency shown on prices', 'journeyline' ), 'text', __( 'Filled in for you when you change the currency, for example US$ or £. Change it if you prefer another way.', 'journeyline' ) ),
 			'min_group'      => array( __( 'Smallest group on a departure', 'journeyline' ), 'number', '' ),
 			'max_group'      => array( __( 'Largest group on a departure', 'journeyline' ), 'number', '' ),
 			'guarantee_at'   => array( __( 'Departure guaranteed once this many have booked', 'journeyline' ), 'number', '' ),
@@ -164,6 +170,14 @@ final class Settings {
 		echo '<table class="form-table" role="presentation">';
 		foreach ( $rows as $key => $row ) {
 			$id = 'journeyline-' . $key;
+			if ( 'currency' === $row[1] ) {
+				echo '<tr><th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $row[0] ) . '</label></th><td><select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name . '[' . $key . ']' ) . '">';
+				foreach ( Currencies::all() as $code => $cur ) {
+					printf( '<option value="%1$s"%2$s>%1$s · %3$s</option>', esc_attr( $code ), selected( $s[ $key ], $code, false ), esc_html( $cur[0] ) );
+				}
+				echo '</select><p class="description">' . esc_html( $row[2] ) . '</p></td></tr>';
+				continue;
+			}
 			printf(
 				'<tr><th scope="row"><label for="%1$s">%2$s</label></th><td><input type="%3$s" id="%1$s" name="%4$s[%5$s]" value="%6$s" class="regular-text"%7$s>%8$s</td></tr>',
 				esc_attr( $id ),
