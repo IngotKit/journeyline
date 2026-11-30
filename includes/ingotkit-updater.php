@@ -1,23 +1,27 @@
 <?php
 /**
- * Updates from GitHub releases.
+ * IngotKit updater: updates from GitHub releases, shared by IngotKit's paid add-ons (and by
+ * Journeyline's own GitHub copy; the WordPress.org copy leaves this file out and updates from there).
  *
- * Each plugin that uses this sets an "Update URI" header pointing at its GitHub repository and
+ * Each plugin that uses it sets an "Update URI" header pointing at its GitHub repository and
  * attaches a ready-made zip (named after the plugin folder) to every release. WordPress then shows
  * "Update available" like any other plugin, and its automatic updates work too.
  *
  * Private repositories (paid add-ons) need a read-only GitHub key. The site owner pastes it into
- * Settings; it is stored in the database, never in code, and only sent to api.github.com.
+ * Trips > Settings; it is stored in the database, never in code, and only sent to api.github.com.
+ * Every plugin carries the same file; whichever loads first defines the class.
  *
- * @package Journeyline
+ * @package IngotKit
  */
 
-namespace Journeyline;
+namespace IngotKit;
 
 defined( 'ABSPATH' ) || exit;
 
+if ( ! class_exists( __NAMESPACE__ . '\Updater' ) ) :
+
 /**
- * GitHub release updater. Journeyline and its add-ons each register once.
+ * GitHub release updater. Each plugin registers once.
  */
 final class Updater {
 
@@ -54,6 +58,8 @@ final class Updater {
 			add_filter( 'update_plugins_github.com', array( __CLASS__, 'check' ), 10, 4 );
 			add_filter( 'plugins_api', array( __CLASS__, 'info' ), 20, 3 );
 			add_filter( 'http_request_args', array( __CLASS__, 'auth' ), 10, 2 );
+			add_action( 'admin_init', array( __CLASS__, 'register_key' ) );
+			add_action( 'journeyline_settings_form', array( __CLASS__, 'key_box' ) );
 		}
 	}
 
@@ -198,4 +204,57 @@ final class Updater {
 		}
 		return $args;
 	}
+
+	/**
+	 * The read-only GitHub key is saved with Journeyline's settings.
+	 */
+	public static function register_key() {
+		register_setting(
+			'journeyline-settings',
+			'journeyline_github_token',
+			array(
+				'type'              => 'string',
+				'sanitize_callback' => array( __CLASS__, 'sanitize_key' ),
+				'default'           => '',
+				'show_in_rest'      => false,
+			)
+		);
+	}
+
+	/**
+	 * Keep the saved key when the box is left empty; "remove" clears it.
+	 *
+	 * @param mixed $value Raw value.
+	 * @return string
+	 */
+	public static function sanitize_key( $value ) {
+		$value = trim( (string) $value );
+		if ( '' === $value ) {
+			return (string) get_option( 'journeyline_github_token', '' );
+		}
+		if ( 'remove' === strtolower( $value ) ) {
+			return '';
+		}
+		return (string) preg_replace( '/[^A-Za-z0-9_]/', '', $value );
+	}
+
+	/**
+	 * The key box, inside the Journeyline settings form.
+	 */
+	public static function key_box() {
+		static $shown = false;
+		if ( $shown ) {
+			return;
+		}
+		$shown = true;
+		$has   = '' !== (string) get_option( 'journeyline_github_token', '' );
+		echo '<h2>' . esc_html__( 'Updates for add-ons', 'journeyline' ) . '</h2><p>' . esc_html__( 'Paid add-ons update from private GitHub repositories. Paste a read-only GitHub key here so this site can fetch them. It is stored privately in your database and only ever sent to GitHub.', 'journeyline' ) . '</p>';
+		printf(
+			'<table class="form-table" role="presentation"><tr><th scope="row"><label for="journeyline-token">%1$s</label></th><td><input type="password" id="journeyline-token" name="journeyline_github_token" value="" class="regular-text" autocomplete="off" spellcheck="false"><p class="description">%2$s</p></td></tr></table>',
+			esc_html__( 'Read-only GitHub key', 'journeyline' ),
+			$has ? esc_html__( 'A key is saved. Leave this empty to keep it, paste a new one to replace it, or type remove to delete it.', 'journeyline' ) : esc_html__( 'No key saved yet.', 'journeyline' )
+		);
+	}
 }
+
+endif;

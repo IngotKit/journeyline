@@ -4,7 +4,7 @@ Tags: travel, tours, trips, departures, itinerary
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.9.0
+Stable tag: 0.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -43,6 +43,10 @@ Interactive maps: if you add a map link to a trip, the map service you chose (Go
 Exchange rates: only when you change your currency with "Convert my prices" ticked, Journeyline asks the free ExchangeRate-API service (https://www.exchangerate-api.com) for today's rates against the US dollar, from your site's server. Nothing about your site, your team or your guests is sent. Terms: https://www.exchangerate-api.com/terms.
 
 == Changelog ==
+
+= 0.10.0 =
+* Settings: the web address for trip style pages is yours to choose (new sites: trip-styles). Sites that already had Journeyline keep their addresses.
+* The GitHub updater and its key box move into a shared file that IngotKit's paid add-ons carry, so this plugin can also be published without it.
 
 = 0.9.0 =
 * Questions and answers for each trip, and a Trip questions block.

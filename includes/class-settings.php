@@ -132,16 +132,6 @@ final class Settings {
 	 * Register the option with a sanitising callback.
 	 */
 	public static function register() {
-		register_setting(
-			self::PAGE,
-			'journeyline_github_token',
-			array(
-				'type'              => 'string',
-				'sanitize_callback' => array( __CLASS__, 'sanitize_token' ),
-				'default'           => '',
-				'show_in_rest'      => false,
-			)
-		);
 		add_action( 'update_option_' . self::OPTION, array( __CLASS__, 'after_save' ), 10, 0 );
 		add_action( 'add_option_' . self::OPTION, array( __CLASS__, 'after_save' ), 10, 0 );
 		register_setting(
@@ -207,23 +197,6 @@ final class Settings {
 			update_option( 'journeyline_flush_rewrite', 1 );
 		}
 		return $out;
-	}
-
-	/**
-	 * Keep the saved key when the box is left empty; "remove" clears it.
-	 *
-	 * @param mixed $value Raw value.
-	 * @return string
-	 */
-	public static function sanitize_token( $value ) {
-		$value = trim( (string) $value );
-		if ( '' === $value ) {
-			return (string) get_option( 'journeyline_github_token', '' );
-		}
-		if ( 'remove' === strtolower( $value ) ) {
-			return '';
-		}
-		return preg_replace( '/[^A-Za-z0-9_]/', '', $value );
 	}
 
 	/**
@@ -307,13 +280,10 @@ final class Settings {
 			);
 		}
 		echo '</table>';
-		$has = '' !== (string) get_option( 'journeyline_github_token', '' );
-		echo '<h2>' . esc_html__( 'Updates for add-ons', 'journeyline' ) . '</h2><p>' . esc_html__( 'Paid add-ons update from private GitHub repositories. Paste a read-only GitHub key here so this site can fetch them. It is stored privately in your database and only ever sent to GitHub.', 'journeyline' ) . '</p>';
-		printf(
-			'<table class="form-table" role="presentation"><tr><th scope="row"><label for="journeyline-token">%1$s</label></th><td><input type="password" id="journeyline-token" name="journeyline_github_token" value="" class="regular-text" autocomplete="off" spellcheck="false"><p class="description">%2$s</p></td></tr></table>',
-			esc_html__( 'Read-only GitHub key', 'journeyline' ),
-			$has ? esc_html__( 'A key is saved. Leave this empty to keep it, paste a new one to replace it, or type remove to delete it.', 'journeyline' ) : esc_html__( 'No key saved yet.', 'journeyline' )
-		);
+		/**
+		 * Add-ons add their own settings here, inside the form, before the Save button.
+		 */
+		do_action( 'journeyline_settings_form' );
 		submit_button();
 		echo '</form>';
 		Enquiries::test_email_box(); // Its own form, after the settings form.
