@@ -52,6 +52,7 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 = 0.15.0 =
 * Seats held by an add-on (such as guests paying for a booking) count as taken.
 * The Booking form (Journeyline Bookings) is a page-builder widget too.
+* Safer forms: length limits on every field, enquiries only name published trips and dates, and hourly limits that work behind Cloudflare.
 
 = 0.14.0 =
 * Works with WPML and Polylang: trips, destinations and trip styles are translated (wpml-config.xml says which fields are translated and which copied); departures, enquiries and reviews stay with the trip in your main language, so every translation shows the same dates and prices. Trip lists and search keep to the visitor's language, and your labels and guest message can be translated.
