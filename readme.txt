@@ -123,11 +123,11 @@ The [Journeyline documentation](https://ingotkit.com/journeyline/docs/) covers e
 
 == External services ==
 
-Interactive maps: if you add a map link to a trip, the map service you chose (Google Maps or OpenStreetMap) receives the visit only when a visitor presses "Show the map". Before that, nothing is sent. Google's terms: https://policies.google.com/terms. OpenStreetMap's: https://wiki.osmfoundation.org/wiki/Terms_of_Use.
+Interactive maps: if you add a map link to a trip, the map service you chose (Google Maps at google.com, OpenStreetMap at openstreetmap.org, or uMap at umap.openstreetmap.fr) is loaded in the visitor's browser only when they press "Show the map". The service then receives the visit, as with any embedded map. Before that, nothing is sent. Google's terms: https://policies.google.com/terms, privacy: https://policies.google.com/privacy. OpenStreetMap's terms: https://wiki.osmfoundation.org/wiki/Terms_of_Use, privacy: https://osmfoundation.org/wiki/Privacy_Policy. uMap: https://umap.openstreetmap.fr/en/about/.
 
 WhatsApp: if you add your WhatsApp number in Trips, then Messaging, the WhatsApp buttons and links open WhatsApp's click-to-chat address (https://wa.me) with your number and a ready-written message, only when a visitor presses one. Nothing is loaded from WhatsApp before that. WhatsApp's terms: https://www.whatsapp.com/legal/terms-of-service. Privacy: https://www.whatsapp.com/legal/privacy-policy.
 
-Exchange rates: only when you change your currency with "Convert my prices" ticked, Journeyline asks the free ExchangeRate-API service (https://www.exchangerate-api.com) for today's rates against the US dollar, from your site's server. Nothing about your site, your team or your guests is sent. Terms: https://www.exchangerate-api.com/terms.
+Exchange rates: only when you change your currency with "Convert my prices" ticked, Journeyline asks the free ExchangeRate-API service for today's rates against the US dollar, from your site's server, at https://open.er-api.com/v6/latest/USD. Nothing about your site, your team or your guests is sent, beyond the request itself. Terms: https://www.exchangerate-api.com/terms. Privacy: https://www.exchangerate-api.com/privacy.
 
 == Upgrade Notice ==
 
