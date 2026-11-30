@@ -4,7 +4,7 @@ Tags: travel, tours, trips, departures, itinerary
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.10.0
+Stable tag: 0.11.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,6 +23,7 @@ Journeyline gives small travel companies everything they need to show their trip
 * Widgets for Elementor and Beaver Builder, and classic WordPress widgets: every Journeyline block, add-ons' blocks included, in a Journeyline group with its settings.
 * Shortcodes for every block, for other page builders such as Divi and Bricks.
 * Enquiries saved in WordPress and emailed to you, with a copy and your own message for the guest.
+* Privacy built in: guests' details work with WordPress's export and erase tools, and you get suggested privacy policy text.
 
 Journeyline is accessible, translation-ready and collects no data about your visitors.
 
@@ -43,6 +44,10 @@ Interactive maps: if you add a map link to a trip, the map service you chose (Go
 Exchange rates: only when you change your currency with "Convert my prices" ticked, Journeyline asks the free ExchangeRate-API service (https://www.exchangerate-api.com) for today's rates against the US dollar, from your site's server. Nothing about your site, your team or your guests is sent. Terms: https://www.exchangerate-api.com/terms.
 
 == Changelog ==
+
+= 0.11.0 =
+* Privacy: guests' enquiries are included in WordPress's "Export personal data" and "Erase personal data" tools (Tools menu), and Settings > Privacy suggests text for your privacy policy.
+* Settings: "When the plugin is deleted" can remove all Journeyline data. It's off by default, so deleting the plugin keeps your trips; switching it off never deletes anything.
 
 = 0.10.0 =
 * Settings: the web address for trip style pages is yours to choose (new sites: trip-styles). Sites that already had Journeyline keep their addresses.

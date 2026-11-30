@@ -262,6 +262,7 @@ final class Enquiries {
 		}
 		update_post_meta( $id, 'jrnl_form', $form );
 		update_post_meta( $id, 'jrnl_data', $data );
+		update_post_meta( $id, 'jrnl_email', strtolower( (string) $data['email'] ) ); // On its own, for the privacy tools.
 		update_post_meta( $id, 'jrnl_details', $extra );
 		update_post_meta( $id, 'jrnl_page', isset( $p['page'] ) ? esc_url_raw( (string) $p['page'] ) : '' );
 		set_transient( $key, $n + 1, HOUR_IN_SECONDS );

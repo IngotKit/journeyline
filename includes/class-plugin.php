@@ -18,7 +18,7 @@ final class Plugin {
 	 * Load every part and hook it up. Runs once, when the plugin file loads.
 	 */
 	public static function boot() {
-		foreach ( array( 'currencies', 'rates', 'settings', 'content-types', 'fields', 'departures', 'trip-editor', 'enquiries', 'blocks', 'builders', 'schema', 'term-images' ) as $part ) {
+		foreach ( array( 'currencies', 'rates', 'settings', 'content-types', 'fields', 'departures', 'trip-editor', 'enquiries', 'privacy', 'blocks', 'builders', 'schema', 'term-images' ) as $part ) {
 			require_once DIR . 'includes/class-' . $part . '.php';
 		}
 		add_action( 'init', array( __CLASS__, 'load_textdomain' ), 1 );
@@ -29,6 +29,7 @@ final class Plugin {
 		Departures::init();
 		Trip_Editor::init();
 		Enquiries::init();
+		Privacy::init();
 		Blocks::init();
 		Builders::init();
 		Schema::init();
