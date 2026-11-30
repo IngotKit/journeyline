@@ -237,7 +237,7 @@ final class Enquiries {
 		if ( ! empty( $p['_hp'] ) || ( $started && ( time() - $started ) < 3 ) ) {
 			return new \WP_REST_Response( array( 'ok' => true ), 200 );
 		}
-		$key = 'jl_enq_' . self::visitor_key();
+		$key = 'journeyline_enq_' . self::visitor_key();
 		$n   = (int) get_transient( $key );
 		if ( $n >= 5 ) {
 			return new \WP_Error( 'journeyline_busy', __( 'We have had several messages from you in the last hour. Please try again a little later, or message us on WhatsApp.', 'journeyline' ), array( 'status' => 429 ) );
@@ -403,7 +403,7 @@ final class Enquiries {
 		if ( ! apply_filters( 'journeyline_guest_copy', (bool) Settings::get( 'guest_copy' ), $id, $form ) || empty( $data['email'] ) ) {
 			return false;
 		}
-		$key = 'jl_copy_' . md5( strtolower( (string) $data['email'] ) );
+		$key = 'journeyline_copy_' . md5( strtolower( (string) $data['email'] ) );
 		$n   = (int) get_transient( $key );
 		if ( $n >= 2 ) {
 			return false;

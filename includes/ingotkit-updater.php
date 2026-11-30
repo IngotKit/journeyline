@@ -79,7 +79,7 @@ final class Updater {
 	 * @return array|null
 	 */
 	private static function latest( $repo ) {
-		$key    = 'jl_rel_' . md5( $repo );
+		$key    = 'journeyline_rel_' . md5( $repo );
 		$cached = get_site_transient( $key );
 		if ( is_array( $cached ) ) {
 			return $cached ? $cached : null;

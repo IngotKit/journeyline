@@ -227,7 +227,7 @@ final class Messaging {
 		}
 		wp_localize_script(
 			'journeyline-messaging',
-			'JL_MESSAGING',
+			'JOURNEYLINE_MESSAGING',
 			array(
 				'base'    => self::link(),
 				'default' => self::message( $which, $trip ),

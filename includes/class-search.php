@@ -3,7 +3,7 @@
  * Trip search: the choices offered (built from the trips and departures that exist), and the
  * trips that match what a visitor picked. The Trip search block shows the form and the results.
  *
- * The form sends its choices in the address (jl_where, jl_when, jl_budget, jl_length), so a search
+ * The form sends its choices in the address (journeyline_where, journeyline_when, journeyline_budget, journeyline_length), so a search
  * can be shared or bookmarked, and works without JavaScript.
  *
  * @package Journeyline
@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Search {
 
-	const PARAMS = array( 'jl_where', 'jl_when', 'jl_budget', 'jl_length' );
+	const PARAMS = array( 'journeyline_where', 'journeyline_when', 'journeyline_budget', 'journeyline_length' );
 
 	/**
 	 * Every published trip with what search needs: id, destination ids, days, prices by month.
@@ -195,7 +195,7 @@ final class Search {
 		$choices = self::choices();
 		$out     = array();
 		foreach ( array( 'where', 'when', 'budget', 'length' ) as $k ) {
-			$v         = isset( $_GET[ 'jl_' . $k ] ) ? sanitize_text_field( wp_unslash( $_GET[ 'jl_' . $k ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a public search.
+			$v         = isset( $_GET[ 'journeyline_' . $k ] ) ? sanitize_text_field( wp_unslash( $_GET[ 'journeyline_' . $k ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a public search.
 			$out[ $k ] = isset( $choices[ $k ][ $v ] ) ? $v : '';
 		}
 		return $out;

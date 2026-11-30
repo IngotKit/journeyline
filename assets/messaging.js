@@ -1,7 +1,7 @@
 /* Journeyline messaging (the WhatsApp button): keeps the WhatsApp message in step with the date a visitor picks. No libraries. */
 (function () {
 	'use strict';
-	var C = window.JL_MESSAGING;
+	var C = window.JOURNEYLINE_MESSAGING;
 	if (!C || !C.base) return;
 	function url(text) { return C.base + (text ? '?text=' + encodeURIComponent(text) : ''); }
 	function follow(text) {

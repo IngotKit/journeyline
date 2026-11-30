@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.16.2
+Stable tag: 0.16.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -131,6 +131,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.16.3 =
+Printed itinerary and trip search links use new address settings (journeyline_print, journeyline_where and so on).
+
 = 0.16.2 =
 Links to the new Journeyline website and documentation.
 
@@ -144,6 +147,10 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.16.3 =
+* Every name Journeyline stores or shares now starts with "journeyline": short-lived records, script settings and web address settings. The printable itinerary's address ends in ?journeyline_print=1 and trip search uses journeyline_where, journeyline_when, journeyline_budget and journeyline_length.
+* Sample trips' photos no longer load WordPress's image tools themselves.
 
 = 0.16.2 =
 * Links to the Journeyline website, documentation and add-ons.

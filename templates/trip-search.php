@@ -52,7 +52,7 @@ foreach ( $fields as $key => $label ) {
 	if ( ! $choices[ $key ] ) {
 		continue;
 	}
-	printf( '<p class="jl-field"><label for="%1$s">%2$s</label><select id="%1$s" name="jl_%3$s"><option value="">%4$s</option>', esc_attr( $uid . '-' . $key ), esc_html( $label ), esc_attr( $key ), esc_html( $any[ $key ] ) );
+	printf( '<p class="jl-field"><label for="%1$s">%2$s</label><select id="%1$s" name="journeyline_%3$s"><option value="">%4$s</option>', esc_attr( $uid . '-' . $key ), esc_html( $label ), esc_attr( $key ), esc_html( $any[ $key ] ) );
 	foreach ( $choices[ $key ] as $value => $text ) {
 		printf( '<option value="%1$s"%2$s>%3$s</option>', esc_attr( (string) $value ), selected( $picked[ $key ], (string) $value, false ), esc_html( $text ) );
 	}

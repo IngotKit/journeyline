@@ -370,23 +370,23 @@ final class Blocks {
 	}
 
 	/**
-	 * The printable itinerary's address: the trip's own, with ?jl_print=1.
+	 * The printable itinerary's address: the trip's own, with ?journeyline_print=1.
 	 *
 	 * @param int $trip Trip ID.
 	 * @return string
 	 */
 	public static function print_url( $trip ) {
-		return add_query_arg( 'jl_print', '1', get_permalink( $trip ) );
+		return add_query_arg( 'journeyline_print', '1', get_permalink( $trip ) );
 	}
 
 	/**
-	 * Let WordPress read jl_print from the address.
+	 * Let WordPress read journeyline_print from the address.
 	 *
 	 * @param array $vars Query variables.
 	 * @return array
 	 */
 	public static function query_vars( $vars ) {
-		$vars[] = 'jl_print';
+		$vars[] = 'journeyline_print';
 		return $vars;
 	}
 
@@ -396,7 +396,7 @@ final class Blocks {
 	 * @return bool
 	 */
 	public static function is_print() {
-		return is_singular( Content_Types::TRIP ) && '1' === (string) get_query_var( 'jl_print' );
+		return is_singular( Content_Types::TRIP ) && '1' === (string) get_query_var( 'journeyline_print' );
 	}
 
 	/**

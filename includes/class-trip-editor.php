@@ -40,7 +40,7 @@ final class Trip_Editor {
 		wp_enqueue_script( 'journeyline-admin', URL . 'assets/admin.js', array(), VERSION, true );
 		wp_localize_script(
 			'journeyline-admin',
-			'JL_ADMIN',
+			'JOURNEYLINE_ADMIN',
 			array(
 				'photos'    => __( 'Choose photos for this trip', 'journeyline' ),
 				'addPhotos' => __( 'Add to the gallery', 'journeyline' ),

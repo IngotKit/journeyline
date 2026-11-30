@@ -14,7 +14,7 @@
 		} );
 	}
 
-	var L = window.JL_ADMIN || {};
+	var L = window.JOURNEYLINE_ADMIN || {};
 
 	/* Photos and the map image come from the media library. */
 	function photoRow( att ) {

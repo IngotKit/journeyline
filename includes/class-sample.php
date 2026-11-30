@@ -260,8 +260,10 @@ final class Sample {
 		if ( is_wp_error( $id ) || ! $id ) {
 			return 0;
 		}
-		require_once ABSPATH . 'wp-admin/includes/image.php';
-		wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $file ) );
+		// Image sizes are made when WordPress's image tools are loaded, as they are in the dashboard.
+		if ( function_exists( 'wp_generate_attachment_metadata' ) ) {
+			wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $file ) );
+		}
 		update_post_meta( $id, '_wp_attachment_image_alt', __( 'Placeholder image for a sample trip', 'journeyline' ) );
 		update_post_meta( $id, self::MARK, 1 );
 		return (int) $id;
@@ -300,7 +302,7 @@ final class Sample {
 			wp_die( esc_html__( 'Sorry, you can\'t do that.', 'journeyline' ) );
 		}
 		$n = self::add();
-		wp_safe_redirect( add_query_arg( 'jl_sample', $n ? 'added' : 'already', admin_url( 'edit.php?post_type=' . Content_Types::TRIP . '&page=' . Settings::PAGE ) ) . '#journeyline-sample' );
+		wp_safe_redirect( add_query_arg( 'journeyline_sample', $n ? 'added' : 'already', admin_url( 'edit.php?post_type=' . Content_Types::TRIP . '&page=' . Settings::PAGE ) ) . '#journeyline-sample' );
 		exit;
 	}
 
@@ -312,7 +314,7 @@ final class Sample {
 			wp_die( esc_html__( 'Sorry, you can\'t do that.', 'journeyline' ) );
 		}
 		self::remove();
-		wp_safe_redirect( add_query_arg( 'jl_sample', 'removed', admin_url( 'edit.php?post_type=' . Content_Types::TRIP . '&page=' . Settings::PAGE ) ) . '#journeyline-sample' );
+		wp_safe_redirect( add_query_arg( 'journeyline_sample', 'removed', admin_url( 'edit.php?post_type=' . Content_Types::TRIP . '&page=' . Settings::PAGE ) ) . '#journeyline-sample' );
 		exit;
 	}
 
@@ -321,7 +323,7 @@ final class Sample {
 	 */
 	public static function box() {
 		$n    = self::count();
-		$done = isset( $_GET['jl_sample'] ) ? sanitize_key( wp_unslash( $_GET['jl_sample'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows a message.
+		$done = isset( $_GET['journeyline_sample'] ) ? sanitize_key( wp_unslash( $_GET['journeyline_sample'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows a message.
 		echo '<h2 id="journeyline-sample">' . esc_html__( 'Sample content', 'journeyline' ) . '</h2>';
 		$messages = array(
 			'added'   => __( 'Sample trips added. Have a look at them on your site; they are marked "Sample".', 'journeyline' ),

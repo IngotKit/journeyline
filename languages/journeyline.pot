@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Journeyline 0.16.1\n"
+"Project-Id-Version: Journeyline 0.16.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/journeyline\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T10:15:50+00:00\n"
+"POT-Creation-Date: 2026-11-30T14:34:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: journeyline\n"
@@ -24,7 +24,7 @@ msgstr ""
 
 #. Plugin URI of the plugin
 #: journeyline.php
-msgid "https://github.com/cosmicmarkhor/journeyline"
+msgid "https://ingotkit.com/journeyline/"
 msgstr ""
 
 #. Description of the plugin
@@ -35,6 +35,11 @@ msgstr ""
 #. Author of the plugin
 #: journeyline.php
 msgid "IngotKit"
+msgstr ""
+
+#. Author URI of the plugin
+#: journeyline.php
+msgid "https://ingotkit.com/"
 msgstr ""
 
 #: includes/class-blocks.php:28
@@ -1236,8 +1241,8 @@ msgid "Send a test email"
 msgstr ""
 
 #: includes/class-enquiries.php:120
-#: includes/class-sample.php:300
-#: includes/class-sample.php:312
+#: includes/class-sample.php:302
+#: includes/class-sample.php:314
 msgid "Sorry, you can't do that."
 msgstr ""
 
@@ -1877,43 +1882,43 @@ msgstr ""
 msgid "Yes. Questions like this are added in the Trip details box, under \"Questions guests ask\"."
 msgstr ""
 
-#: includes/class-sample.php:265
+#: includes/class-sample.php:267
 msgid "Placeholder image for a sample trip"
 msgstr ""
 
-#: includes/class-sample.php:325
+#: includes/class-sample.php:327
 msgid "Sample content"
 msgstr ""
 
-#: includes/class-sample.php:327
+#: includes/class-sample.php:329
 msgid "Sample trips added. Have a look at them on your site; they are marked \"Sample\"."
 msgstr ""
 
-#: includes/class-sample.php:328
+#: includes/class-sample.php:330
 msgid "The sample trips are already here."
 msgstr ""
 
-#: includes/class-sample.php:329
+#: includes/class-sample.php:331
 msgid "Sample content removed."
 msgstr ""
 
 #. translators: %d: number of sample trips
-#: includes/class-sample.php:336
+#: includes/class-sample.php:338
 #, php-format
 msgid "%d sample trip is on your site, with its departures, destinations, trip styles and placeholder images."
 msgid_plural "%d sample trips are on your site, with their departures, destinations, trip styles and placeholder images."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-sample.php:339
+#: includes/class-sample.php:341
 msgid "Remove sample content"
 msgstr ""
 
-#: includes/class-sample.php:341
+#: includes/class-sample.php:343
 msgid "See Journeyline working before your own trips are in: add three example trips, each with departures, questions and a placeholder image. You can remove them all with one click."
 msgstr ""
 
-#: includes/class-sample.php:344
+#: includes/class-sample.php:346
 msgid "Add sample trips"
 msgstr ""
 
