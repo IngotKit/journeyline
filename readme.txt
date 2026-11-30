@@ -1,53 +1,135 @@
 === Journeyline ===
 Contributors: ingotkit
-Tags: travel, tours, trips, departures, itinerary
+Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.15.0
+Stable tag: 0.15.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Trips, departures, destinations and trip styles for small travel companies. Works with any modern WordPress theme.
+Trips, departures and enquiries for small travel companies and tour operators. Itineraries, dates and prices, search, and a ready-made trip page.
 
 == Description ==
 
-Journeyline gives small travel companies everything they need to show their trips:
+Journeyline is made for small travel companies, tour operators and local experts who sell trips with set dates. Add your trips once and Journeyline shows them well: the day-by-day plan, what's included, the dates still open, and an easy way to ask.
 
-* Trips with a story, highlights, a day-by-day itinerary, what's included and what isn't, questions and answers, a photo gallery and a map.
-* Departures with dates, price per person, seats and book-by dates. Statuses update on their own: Booking open, Guaranteed, Sold out and Booking closed.
-* Destinations (countries and regions) and trip styles (the kinds of journey you offer).
-* Settings for your own words: Trip, Tour or Journey; your currency, chosen from 158; your group sizes.
-* Blocks for trips, departures, itineraries, trip facts and an enquiry form, in any block theme.
-* Trip search: where, when, budget and length, with choices built from your own trips and departures.
+It works with any modern WordPress theme, in the block editor, Elementor and Beaver Builder, and with shortcodes everywhere else.
+
+= Your trips =
+
+* A story, a one-line hook, highlights, a day-by-day itinerary (meals and overnights included), what's included and what isn't.
+* Facts guests look for: length, price from, activity level, group size, minimum age, best season, where you stay.
+* Questions and answers for each trip.
+* A photo gallery that opens full screen, with captions for photo credits.
+* A route map image, an interactive map from Google Maps or OpenStreetMap, or both. The interactive map only loads when a visitor asks for it.
 * A printable itinerary for every trip, which guests can save as a PDF.
-* Sample trips at the press of a button, to see everything working before your own trips are in, and removed with another.
-* A ready-made trip page: on a block theme without its own, Journeyline supplies one you can change in the Site Editor; on a classic theme, the trip's details follow its story.
-* Widgets for Elementor and Beaver Builder, and classic WordPress widgets: every Journeyline block, add-ons' blocks included, in a Journeyline group with its settings.
-* Shortcodes for every block, for other page builders such as Divi and Bricks.
-* Multilingual with WPML or Polylang: translate trips, destinations and trip styles; dates and prices are entered once.
-* Enquiries saved in WordPress and emailed to you, with a copy and your own message for the guest.
-* Privacy built in: guests' details work with WordPress's export and erase tools, and you get suggested privacy policy text.
 
-Journeyline is accessible, translation-ready and collects no data about your visitors.
+= Dates and prices =
+
+* Departures with a price per person, seats and a book-by date.
+* Statuses that keep themselves up to date: Booking open, Guaranteed (once enough people have booked), Sold out and Booking closed.
+* A list of upcoming dates for one trip or all of them, grouped by month and filterable.
+* Prices in your own currency, chosen from 158, and converted at today's rate if you ever change it.
+
+= Helping guests find the right trip =
+
+* Trip search: where, when, budget and length. Guests only see choices that exist on your site: your destinations, the months you have dates in, and budget bands set from your own prices.
+* Destinations (countries and regions) and trip styles (the kinds of journey you offer), each with its own page and photo.
+* A trip grid with filters.
+
+= Enquiries =
+
+* An enquiry form on every trip page, and anywhere else you place it.
+* Enquiries are saved in WordPress and emailed to you. Guests get a copy, starting with your own message.
+* Spam protection without puzzles or paid services.
+* A "Send a test email" button, and a warning if your site can't send email.
+
+= Works with your site =
+
+* A ready-made trip page: on a block theme without its own, Journeyline supplies one you can change in the Site Editor; on a classic theme, the trip's details follow its story.
+* Blocks for everything, widgets for Elementor and Beaver Builder, classic WordPress widgets, and shortcodes for Divi, Bricks and other builders.
+* Multilingual with WPML or Polylang: translate trips, destinations and trip styles; dates and prices are entered once.
+* Your own words: Trip, Tour or Journey; your own web addresses for trips and trip styles.
+* Search engine data (schema.org TouristTrip) on every trip page.
+
+= Built carefully =
+
+* Accessible: keyboard friendly, screen reader labels, and respects reduced motion.
+* Private: no tracking and no data about your visitors is collected. Guests' details work with WordPress's export and erase tools, and you get suggested privacy policy text.
+* Sample trips at the press of a button, so you can see everything working before your own trips are in. One more press removes them.
+* Clean removal: an option to delete all of Journeyline's data when you delete the plugin. Off unless you choose it.
+* Translation ready.
+
+= Add-ons =
+
+Journeyline is complete on its own. IngotKit also makes paid add-ons for companies that want more: online bookings and deposits, a step-by-step trip designer for private journeys, guest reviews, WhatsApp messaging, and a trip costing calculator.
+
+== Installation ==
+
+1. In your dashboard, go to Plugins, then Add New Plugin, search for Journeyline, then Install Now and Activate.
+2. A Trips menu appears. To see Journeyline working straight away, go to Trips, then Settings, and press "Add sample trips".
+3. In Trips, then Settings, choose your word for a trip, your currency and where enquiries go. Press "Send a test email" to check your site can send email.
+4. Add your trips under Trips, then Add new Trip, and their dates under Trips, then Departures.
+5. Put the Trips, Departures or Trip search block on any page. Trip pages are ready-made.
+
+When your own trips are in, remove the samples in Trips, then Settings.
 
 == Frequently Asked Questions ==
+
+= Does it work with my theme? =
+
+Yes. On block themes (such as Twenty Twenty-Five), Journeyline adds a ready-made trip page if your theme has none, and you can change it in the Site Editor. On classic themes, each trip's details follow its story. If your theme has its own trip page, that is used.
 
 = Does it work with Elementor, Divi or another page builder? =
 
 Elementor and Beaver Builder: yes, with widgets in a Journeyline group. Other builders, such as Divi and Bricks: with shortcodes. Add a Shortcode widget or module and type, for example, [journeyline_trips limit="6" show_filters="yes"] or [journeyline_departures scope="all"]. Each shortcode takes the same settings as its block.
 
-= My theme already has its own trip page. =
+= Can guests book and pay online? =
 
-Your theme's page is used. Journeyline's own trip page only appears when the theme has none. To stop trip details being added on a classic theme, use the journeyline_add_trip_details filter.
+Not with Journeyline on its own: guests send an enquiry, and you reply. Online bookings with deposits are a paid add-on.
 
-== External service ==
+= Can I sell private, tailor-made trips too? =
 
-Interactive maps: if you add a map link to a trip, the map service you chose (Google Maps or OpenStreetMap) receives the visit only when a visitor presses "Show the map". Before that, nothing is sent.
+Yes. Add the trip without departures, and guests will ask about dates that suit them. The enquiry form works on every trip.
+
+= What happens to my prices if I change currency? =
+
+You choose. With "Convert my prices" ticked, every trip and departure price is converted at today's rate and rounded to whole numbers. Untick it to keep the numbers as they are.
+
+= Is my visitors' data sent anywhere? =
+
+No. Journeyline collects nothing about visitors. An interactive map, if you add one, loads from Google Maps or OpenStreetMap only when a visitor presses "Show the map".
+
+= Can I change how a block looks? =
+
+Yes. Copy any file from the plugin's templates folder into a folder named journeyline in your theme, and change it there. Your copy is used instead.
+
+== Screenshots ==
+
+1. A trip page in Twenty Twenty-Five: facts, highlights and the day-by-day plan, made ready by Journeyline.
+2. Dates and prices, with statuses that keep themselves up to date.
+3. Trip search: where, when and how long, with the matching trips below.
+4. The printable itinerary, ready to save as a PDF.
+5. Adding a trip: facts, lists, days, questions, photos and the map in one box.
+6. Settings: your words, your currency, enquiries, and sample trips.
+
+== External services ==
+
+Interactive maps: if you add a map link to a trip, the map service you chose (Google Maps or OpenStreetMap) receives the visit only when a visitor presses "Show the map". Before that, nothing is sent. Google's terms: https://policies.google.com/terms. OpenStreetMap's: https://wiki.osmfoundation.org/wiki/Terms_of_Use.
 
 Exchange rates: only when you change your currency with "Convert my prices" ticked, Journeyline asks the free ExchangeRate-API service (https://www.exchangerate-api.com) for today's rates against the US dollar, from your site's server. Nothing about your site, your team or your guests is sent. Terms: https://www.exchangerate-api.com/terms.
 
+== Upgrade Notice ==
+
+= 0.15.1 =
+Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
+
 == Changelog ==
+
+= 0.15.1 =
+* With the Reviews add-on, the ready-made trip page shows the trip's reviews, before the dates and prices.
+* Add-ons can add their own blocks to the Trip details block.
 
 = 0.15.0 =
 * Seats held by an add-on (such as guests paying for a booking) count as taken.

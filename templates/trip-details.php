@@ -40,6 +40,7 @@ if ( ! empty( $attrs['showForm'] ) ) {
 
 /**
  * Change the parts of the Trip details block: each is array( heading, block name, attributes ).
+ * A block name with a slash (an add-on's block, such as journeyline/reviews) is drawn as that block.
  *
  * @param array $parts Parts in order.
  * @param int   $trip  Trip ID.
@@ -48,7 +49,10 @@ $parts = (array) apply_filters( 'journeyline_trip_details_parts', $parts, $trip 
 
 $out = '';
 foreach ( $parts as $i => $p ) {
-	$html = Blocks::render( (string) $p[1], (array) $p[2], true );
+	// Journeyline's own parts by short name; add-ons' parts by full block name, such as journeyline/reviews.
+	$html = false !== strpos( (string) $p[1], '/' )
+		? render_block( array( 'blockName' => (string) $p[1], 'attrs' => (array) $p[2], 'innerBlocks' => array(), 'innerHTML' => '', 'innerContent' => array() ) )
+		: Blocks::render( (string) $p[1], (array) $p[2], true );
 	if ( '' === trim( $html ) ) {
 		continue;
 	}
