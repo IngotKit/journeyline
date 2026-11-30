@@ -244,12 +244,10 @@ final class Sample {
 		}
 		$uploads = wp_upload_dir();
 		if ( ! empty( $uploads['error'] ) ) {
-			imagedestroy( $img );
 			return 0;
 		}
 		$file = trailingslashit( $uploads['path'] ) . wp_unique_filename( $uploads['path'], sanitize_title( $title ) . '.jpg' );
-		imagejpeg( $img, $file, 82 );
-		imagedestroy( $img );
+		imagejpeg( $img, $file, 82 ); // No imagedestroy(): it has done nothing since PHP 8.0, and PHP 8.5 warns about it.
 		$id = wp_insert_attachment(
 			array(
 				'post_mime_type' => 'image/jpeg',
