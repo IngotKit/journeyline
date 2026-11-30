@@ -22,6 +22,7 @@ final class Plugin {
 			require_once DIR . 'includes/class-' . $part . '.php';
 		}
 		add_action( 'init', array( __CLASS__, 'load_textdomain' ), 1 );
+		add_action( 'init', array( __CLASS__, 'upgrade' ), 0 );
 		Settings::init();
 		Content_Types::init();
 		Fields::init();
@@ -33,6 +34,30 @@ final class Plugin {
 		Schema::init();
 		Term_Images::init();
 		Updater::register( FILE, 'cosmicmarkhor/journeyline', VERSION );
+	}
+
+	/**
+	 * Once per new version: keep existing sites working as they did.
+	 */
+	public static function upgrade() {
+		$was = (string) get_option( 'journeyline_version', '' );
+		if ( VERSION === $was ) {
+			return;
+		}
+		if ( '' === $was ) {
+			// Before 0.10.0 trip styles always lived at /ways-to-travel/. Sites that already have
+			// Journeyline keep that address; brand-new sites get /trip-styles/.
+			global $wpdb;
+			$settings = get_option( Settings::OPTION );
+			$has_trip = (bool) $wpdb->get_var( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s LIMIT 1", Content_Types::TRIP ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- runs once.
+			if ( ( is_array( $settings ) || $has_trip ) && ( ! is_array( $settings ) || empty( $settings['style_slug'] ) ) ) {
+				$settings               = is_array( $settings ) ? $settings : array();
+				$settings['style_slug'] = 'ways-to-travel';
+				update_option( Settings::OPTION, $settings );
+			}
+		}
+		update_option( 'journeyline_version', VERSION );
+		update_option( 'journeyline_flush_rewrite', 1 );
 	}
 
 	/**

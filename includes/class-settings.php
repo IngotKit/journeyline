@@ -35,6 +35,7 @@ final class Settings {
 			'currency'        => 'USD',
 			'currency_label'  => 'US$',
 			'trip_slug'       => 'trips',
+			'style_slug'      => 'trip-styles',
 			'min_group'       => 8,
 			'max_group'       => 12,
 			'guarantee_at'    => 8,
@@ -198,7 +199,11 @@ final class Settings {
 		$out['trips_label']    = sanitize_text_field( (string) ( $input['trips_label'] ?? $d['trips_label'] ) ) ?: $d['trips_label'];
 		$out['guest_copy']     = empty( $input['guest_copy'] ) ? 0 : 1; // An unticked box sends nothing.
 		$out['guest_message']  = sanitize_textarea_field( (string) ( $input['guest_message'] ?? '' ) ) ?: $d['guest_message'];
-		if ( self::get( 'trip_slug' ) !== $out['trip_slug'] ) {
+		$out['style_slug']     = sanitize_title( (string) ( $input['style_slug'] ?? $was['style_slug'] ) ) ?: $d['style_slug'];
+		if ( $out['style_slug'] === $out['trip_slug'] ) { // Trips and styles can't share an address.
+			$out['style_slug'] = $was['style_slug'] !== $out['trip_slug'] ? $was['style_slug'] : $d['style_slug'];
+		}
+		if ( self::get( 'trip_slug' ) !== $out['trip_slug'] || self::get( 'style_slug' ) !== $out['style_slug'] ) {
 			update_option( 'journeyline_flush_rewrite', 1 );
 		}
 		return $out;
@@ -234,6 +239,7 @@ final class Settings {
 			'trip_label'     => array( __( 'Name for one trip', 'journeyline' ), 'text', __( 'For example Trip, Tour or Journey. Used in menus and labels.', 'journeyline' ) ),
 			'trips_label'    => array( __( 'Name for several trips', 'journeyline' ), 'text', '' ),
 			'trip_slug'      => array( __( 'Web address for trips', 'journeyline' ), 'text', __( 'The part of the address before each trip, for example trips or tours.', 'journeyline' ) ),
+			'style_slug'     => array( __( 'Web address for trip styles', 'journeyline' ), 'text', __( 'The part of the address before each trip style\'s page, for example trip-styles or ways-to-travel.', 'journeyline' ) ),
 			'currency'       => array( __( 'Currency for prices', 'journeyline' ), 'currency', __( 'The currency your prices are entered and shown in.', 'journeyline' ) ),
 			'currency_label' => array( __( 'Currency shown on prices', 'journeyline' ), 'text', __( 'Filled in for you when you change the currency, for example US$ or £. Change it if you prefer another way.', 'journeyline' ) ),
 			'min_group'      => array( __( 'Smallest group on a departure', 'journeyline' ), 'number', '' ),

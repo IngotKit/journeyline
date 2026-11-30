@@ -141,7 +141,7 @@ final class Content_Types {
 				'show_in_rest'      => true,
 				'show_admin_column' => true,
 				'rewrite'           => array(
-					'slug'       => 'ways-to-travel',
+					'slug'       => (string) Settings::get( 'style_slug' ),
 					'with_front' => false,
 				),
 			)
