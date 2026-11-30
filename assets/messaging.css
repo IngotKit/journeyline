@@ -1,0 +1,25 @@
+/* Journeyline messaging (the WhatsApp button). Themes restyle through the --jlm-* variables. */
+:root {
+	--jlm-bg: #1f7a4d;
+	--jlm-ink: #fff;
+	--jlm-offset: 16px;
+	--jlm-z: 40;
+}
+.jlm-icon { width: 22px; height: 22px; fill: currentColor; flex: none; }
+.jlm-float, .jlm-button { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 20px 0 16px; border-radius: 999px; background: var(--jlm-bg); color: var(--jlm-ink); font-weight: 600; text-decoration: none; line-height: 1; transition: transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s; }
+.jlm-float:hover, .jlm-button:hover { transform: translateY(-2px); color: var(--jlm-ink); }
+.jlm-float:focus-visible, .jlm-button:focus-visible, .jlm-dep:focus-visible { outline: 3px solid var(--jlm-bg); outline-offset: 3px; }
+.jlm-float { position: fixed; bottom: calc(var(--jlm-offset) + env(safe-area-inset-bottom, 0px)); z-index: var(--jlm-z); box-shadow: 0 8px 24px rgba(0, 0, 0, .18); }
+.jlm-float.jlm-right { right: var(--jlm-offset); }
+.jlm-float.jlm-left { left: var(--jlm-offset); }
+@media (max-width: 639px) {
+	.jlm-float { width: 56px; height: 56px; padding: 0; justify-content: center; }
+	.jlm-float .jlm-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+	.jlm-float .jlm-icon { width: 28px; height: 28px; }
+}
+/* Make room when another floating control sits in the same corner, such as the Trip Designer summary. */
+body:has(.jld-sum-toggle:not([hidden])) .jlm-float.jlm-right { bottom: calc(var(--jlm-offset) + 64px + env(safe-area-inset-bottom, 0px)); }
+.jlm-dep { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: inherit; font-size: .9em; text-underline-offset: 3px; }
+.jlm-dep .jlm-icon { width: 18px; height: 18px; }
+@media print { .jlm-float { display: none; } }
+@media (prefers-reduced-motion: reduce) { .jlm-float, .jlm-button { transition: none; } }

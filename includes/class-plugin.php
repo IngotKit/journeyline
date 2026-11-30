@@ -18,7 +18,7 @@ final class Plugin {
 	 * Load every part and hook it up. Runs once, when the plugin file loads.
 	 */
 	public static function boot() {
-		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'content-types', 'fields', 'departures', 'trip-editor', 'enquiries', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images' ) as $part ) {
+		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'content-types', 'fields', 'departures', 'trip-editor', 'enquiries', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images', 'messaging' ) as $part ) {
 			require_once DIR . 'includes/class-' . $part . '.php';
 		}
 		add_action( 'init', array( __CLASS__, 'upgrade' ), 0 );
@@ -34,6 +34,7 @@ final class Plugin {
 		Builders::init();
 		Schema::init();
 		Term_Images::init();
+		Messaging::init();
 		// The GitHub copy updates from GitHub releases; the WordPress.org copy leaves this file out.
 		if ( is_readable( DIR . 'includes/ingotkit-updater.php' ) ) {
 			require_once DIR . 'includes/ingotkit-updater.php';

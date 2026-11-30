@@ -44,5 +44,11 @@
 			<key name="trips_label" />
 			<key name="guest_message" />
 		</key>
+		<key name="journeyline_messaging">
+			<key name="label" />
+			<key name="msg_general" />
+			<key name="msg_trip" />
+			<key name="msg_departure" />
+		</key>
 	</admin-texts>
 </wpml-config>

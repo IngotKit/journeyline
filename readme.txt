@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.15.1
+Stable tag: 0.16.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,7 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 * Enquiries are saved in WordPress and emailed to you. Guests get a copy, starting with your own message.
 * Spam protection without puzzles or paid services.
 * A "Send a test email" button, and a warning if your site can't send email.
+* A WhatsApp button that opens with the trip already written, and the date once a guest picks one. Also a WhatsApp link beside every departure, and a WhatsApp button block for any page. Nothing shows until you add your number.
 
 = Works with your site =
 
@@ -63,7 +64,7 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 
 = Add-ons =
 
-Journeyline is complete on its own. IngotKit also makes paid add-ons for companies that want more: online bookings and deposits, a step-by-step trip designer for private journeys, guest reviews, WhatsApp messaging, and a trip costing calculator.
+Journeyline is complete on its own. IngotKit also makes paid add-ons for companies that want more: online bookings and deposits, a step-by-step trip designer for private journeys, guest reviews, and a trip costing calculator.
 
 == Installation ==
 
@@ -99,7 +100,7 @@ You choose. With "Convert my prices" ticked, every trip and departure price is c
 
 = Is my visitors' data sent anywhere? =
 
-No. Journeyline collects nothing about visitors. An interactive map, if you add one, loads from Google Maps or OpenStreetMap only when a visitor presses "Show the map".
+No. Journeyline collects nothing about visitors. The WhatsApp button is a plain link: nothing loads from WhatsApp until a visitor presses it. An interactive map, if you add one, loads from Google Maps or OpenStreetMap only when a visitor presses "Show the map".
 
 = Can I change how a block looks? =
 
@@ -118,14 +119,22 @@ Yes. Copy any file from the plugin's templates folder into a folder named journe
 
 Interactive maps: if you add a map link to a trip, the map service you chose (Google Maps or OpenStreetMap) receives the visit only when a visitor presses "Show the map". Before that, nothing is sent. Google's terms: https://policies.google.com/terms. OpenStreetMap's: https://wiki.osmfoundation.org/wiki/Terms_of_Use.
 
+WhatsApp: if you add your WhatsApp number in Trips, then Messaging, the WhatsApp buttons and links open WhatsApp's click-to-chat address (https://wa.me) with your number and a ready-written message, only when a visitor presses one. Nothing is loaded from WhatsApp before that. WhatsApp's terms: https://www.whatsapp.com/legal/terms-of-service. Privacy: https://www.whatsapp.com/legal/privacy-policy.
+
 Exchange rates: only when you change your currency with "Convert my prices" ticked, Journeyline asks the free ExchangeRate-API service (https://www.exchangerate-api.com) for today's rates against the US dollar, from your site's server. Nothing about your site, your team or your guests is sent. Terms: https://www.exchangerate-api.com/terms.
 
 == Upgrade Notice ==
+
+= 0.16.0 =
+The WhatsApp button is now part of Journeyline, free. If you have the Journeyline Messaging add-on, you can delete it: your settings stay.
 
 = 0.15.1 =
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.16.0 =
+* The WhatsApp button, the WhatsApp link beside each departure and the WhatsApp button block are now part of Journeyline (they were the Journeyline Messaging add-on). Settings are under Trips, then Messaging. Sites with the add-on keep their settings; while the add-on is still switched on, it carries on as before, and a notice says it can be deleted.
 
 = 0.15.1 =
 * Dates fit narrow columns (a theme's reading width, a sidebar): they switch to the compact layout by the space they have, not the screen size.
