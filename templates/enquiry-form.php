@@ -11,6 +11,8 @@ use Journeyline\Enquiries;
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included inside Blocks::render(), so these variables are local to that function.
+
 $uid      = wp_unique_id( 'jl-enq-' );
 $deps     = $trip ? Departures::upcoming( array( 'trip' => $trip ) ) : array();
 $pre      = isset( $_GET['departure'] ) ? absint( $_GET['departure'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only preselects an option.

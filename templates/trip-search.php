@@ -14,6 +14,8 @@ use Journeyline\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included inside Blocks::render(), so these variables are local to that function.
+
 $choices  = Search::choices();
 $picked   = Search::picked();
 $searched = Search::searched();

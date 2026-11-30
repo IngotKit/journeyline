@@ -8,6 +8,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included inside Blocks::render(), so these variables are local to that function.
+
 $days = $trip ? (array) get_post_meta( $trip, 'jrnl_itinerary', true ) : array();
 if ( ! $days ) {
 	return;

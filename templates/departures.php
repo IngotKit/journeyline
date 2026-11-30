@@ -11,6 +11,8 @@ use Journeyline\Departures;
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included inside Blocks::render(), so these variables are local to that function.
+
 $only  = ( 'all' !== $attrs['scope'] && $trip ) ? $trip : 0;
 $ids   = Departures::upcoming( array( 'trip' => $only, 'limit' => (int) $attrs['limit'], 'destination' => (string) apply_filters( 'journeyline_departures_destination', $attrs['destination'] ?? '', $attrs ) ) );
 $group = ! empty( $attrs['groupByMonth'] );

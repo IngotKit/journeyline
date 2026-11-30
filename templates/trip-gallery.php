@@ -9,6 +9,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included inside Blocks::render(), so these variables are local to that function.
+
 $ids = $trip ? array_values( array_filter( array_map( 'absint', (array) get_post_meta( $trip, 'jrnl_gallery', true ) ), 'wp_attachment_is_image' ) ) : array();
 if ( ! $ids ) {
 	return;

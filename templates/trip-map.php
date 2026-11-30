@@ -11,6 +11,8 @@ use Journeyline\Blocks;
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included inside Blocks::render(), so these variables are local to that function.
+
 $img = $trip ? absint( get_post_meta( $trip, 'jrnl_map_image', true ) ) : 0;
 $src = $trip ? Blocks::map_src( (string) get_post_meta( $trip, 'jrnl_map_url', true ) ) : '';
 if ( ( ! $img || ! wp_attachment_is_image( $img ) ) && '' === $src ) {

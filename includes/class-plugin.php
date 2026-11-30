@@ -21,7 +21,6 @@ final class Plugin {
 		foreach ( array( 'currencies', 'rates', 'settings', 'content-types', 'fields', 'departures', 'trip-editor', 'enquiries', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images' ) as $part ) {
 			require_once DIR . 'includes/class-' . $part . '.php';
 		}
-		add_action( 'init', array( __CLASS__, 'load_textdomain' ), 1 );
 		add_action( 'init', array( __CLASS__, 'upgrade' ), 0 );
 		Settings::init();
 		Content_Types::init();
@@ -67,13 +66,6 @@ final class Plugin {
 		}
 		update_option( 'journeyline_version', VERSION );
 		update_option( 'journeyline_flush_rewrite', 1 );
-	}
-
-	/**
-	 * Translations.
-	 */
-	public static function load_textdomain() {
-		load_plugin_textdomain( 'journeyline', false, dirname( plugin_basename( FILE ) ) . '/languages' );
 	}
 
 	/**

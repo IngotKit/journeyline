@@ -11,6 +11,8 @@ use Journeyline\Departures;
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included inside Blocks::render(), so these variables are local to that function.
+
 $tax = array();
 foreach ( array( 'destination' => Content_Types::DESTINATION, 'style' => Content_Types::STYLE ) as $key => $taxonomy ) {
 	if ( ! empty( $attrs[ $key ] ) ) {

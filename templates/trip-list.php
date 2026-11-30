@@ -10,6 +10,8 @@ use Journeyline\Blocks;
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included inside Blocks::render(), so these variables are local to that function.
+
 $which = in_array( $attrs['which'], array( 'highlights', 'included', 'excluded' ), true ) ? $attrs['which'] : 'highlights';
 $items = $trip ? (array) get_post_meta( $trip, 'jrnl_' . $which, true ) : array();
 if ( ! $items ) {

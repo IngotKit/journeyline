@@ -9,6 +9,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included inside Blocks::render(), so these variables are local to that function.
+
 $faqs = $trip ? array_filter( (array) get_post_meta( $trip, 'jrnl_faqs', true ), function ( $q ) {
 	return is_array( $q ) && '' !== (string) ( $q['q'] ?? '' ) && '' !== (string) ( $q['a'] ?? '' );
 } ) : array();

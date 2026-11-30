@@ -14,6 +14,9 @@ use Journeyline\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
+// Everything below runs inside this function, so its variables stay out of the global space.
+( static function () {
+
 $trip  = get_queried_object_id();
 $title = get_the_title( $trip );
 $site  = get_bloginfo( 'name' );
@@ -242,3 +245,5 @@ $back      = get_permalink( $trip );
 </main>
 </body>
 </html>
+<?php
+} )();
