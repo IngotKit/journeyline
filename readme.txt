@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.16.3
+Stable tag: 0.16.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -131,6 +131,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.16.4 =
+Small tidy-up of dashboard notices.
+
 = 0.16.3 =
 Printed itinerary and trip search links use new address settings (journeyline_print, journeyline_where and so on).
 
@@ -148,6 +151,9 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 
 == Changelog ==
 
+= 0.16.4 =
+* No dashboard notice about the retired Journeyline Messaging add-on.
+
 = 0.16.3 =
 * Every name Journeyline stores or shares now starts with "journeyline": short-lived records, script settings and web address settings. The printable itinerary's address ends in ?journeyline_print=1 and trip search uses journeyline_where, journeyline_when, journeyline_budget and journeyline_length.
 * Sample trips' photos no longer load WordPress's image tools themselves.
@@ -159,7 +165,7 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 * Shortcodes for the WhatsApp button and for the add-ons' blocks: [journeyline_whatsapp], [journeyline_trip_designer], [journeyline_reviews], [journeyline_review_form] and [journeyline_booking_form], with the same settings as the blocks.
 
 = 0.16.0 =
-* The WhatsApp button, the WhatsApp link beside each departure and the WhatsApp button block are now part of Journeyline (they were the Journeyline Messaging add-on). Settings are under Trips, then Messaging. Sites with the add-on keep their settings; while the add-on is still switched on, it carries on as before, and a notice says it can be deleted.
+* The WhatsApp button, the WhatsApp link beside each departure and the WhatsApp button block are now part of Journeyline (they were the Journeyline Messaging add-on). Settings are under Trips, then Messaging. Sites with the add-on keep their settings; while the add-on is still switched on, it carries on as before.
 
 = 0.15.1 =
 * Dates fit narrow columns (a theme's reading width, a sidebar): they switch to the compact layout by the space they have, not the screen size.

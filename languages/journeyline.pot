@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Journeyline 0.16.3\n"
+"Project-Id-Version: Journeyline 0.16.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/journeyline\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T14:34:02+00:00\n"
+"POT-Creation-Date: 2026-11-30T14:45:47+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: journeyline\n"
@@ -277,7 +277,7 @@ msgid "Ask how many are travelling"
 msgstr ""
 
 #: includes/class-builders.php:119
-#: includes/class-messaging.php:376
+#: includes/class-messaging.php:366
 #: assets/editor.js:24
 msgid "Button text"
 msgstr ""
@@ -310,7 +310,7 @@ msgid "Link text (optional)"
 msgstr ""
 
 #: includes/class-builders.php:125
-#: includes/class-messaging.php:185
+#: includes/class-messaging.php:175
 msgid "Button text (empty uses the one in Settings)"
 msgstr ""
 
@@ -1473,138 +1473,134 @@ msgstr ""
 msgid "Shows on the site as: %s"
 msgstr ""
 
-#: includes/class-messaging.php:56
-msgid "The WhatsApp button is now part of Journeyline. You can deactivate and delete the Journeyline Messaging add-on: your settings stay as they are."
-msgstr ""
-
-#: includes/class-messaging.php:68
+#: includes/class-messaging.php:58
 msgid "Chat on WhatsApp"
 msgstr ""
 
-#: includes/class-messaging.php:69
+#: includes/class-messaging.php:59
 msgid "Hello! I’d like to ask about a trip."
 msgstr ""
 
-#: includes/class-messaging.php:70
+#: includes/class-messaging.php:60
 msgid "Hello! I’m interested in {trip}."
 msgstr ""
 
-#: includes/class-messaging.php:71
+#: includes/class-messaging.php:61
 msgid "Hello! I’m interested in {trip}, departing {date}."
 msgstr ""
 
-#: includes/class-messaging.php:166
-#: includes/class-messaging.php:182
+#: includes/class-messaging.php:156
+#: includes/class-messaging.php:172
 msgid "WhatsApp button"
 msgstr ""
 
-#: includes/class-messaging.php:186
+#: includes/class-messaging.php:176
 msgid "Message (empty fills in the trip on trip pages)"
 msgstr ""
 
 #. translators: %s: button text
-#: includes/class-messaging.php:253
-#: includes/class-messaging.php:281
+#: includes/class-messaging.php:243
+#: includes/class-messaging.php:271
 #, php-format
 msgid "%s (opens WhatsApp)"
 msgstr ""
 
-#: includes/class-messaging.php:267
+#: includes/class-messaging.php:257
 msgid "Add your WhatsApp number under Trips > Messaging to show this button."
 msgstr ""
 
 #. translators: 1: trip, 2: date
-#: includes/class-messaging.php:303
+#: includes/class-messaging.php:293
 #, php-format
 msgid "WhatsApp us about %1$s, %2$s (opens WhatsApp)"
 msgstr ""
 
-#: includes/class-messaging.php:305
+#: includes/class-messaging.php:295
 msgid "WhatsApp"
 msgstr ""
 
-#: includes/class-messaging.php:313
-#: includes/class-messaging.php:369
+#: includes/class-messaging.php:303
+#: includes/class-messaging.php:359
 msgid "Messaging"
 msgstr ""
 
-#: includes/class-messaging.php:337
+#: includes/class-messaging.php:327
 msgid "That WhatsApp number does not look complete. Use the full international number, starting with the country code, for example +92 300 1234567."
 msgstr ""
 
-#: includes/class-messaging.php:371
+#: includes/class-messaging.php:361
 msgid "Visitors tap the button and WhatsApp opens with a message already written, naming the trip and date they were looking at. They can change it before sending."
 msgstr ""
 
-#: includes/class-messaging.php:375
+#: includes/class-messaging.php:365
 msgid "WhatsApp number"
 msgstr ""
 
-#: includes/class-messaging.php:375
+#: includes/class-messaging.php:365
 msgid "Your full international number, starting with the country code, for example +92 300 1234567. Nothing shows on the site until this is filled in."
 msgstr ""
 
-#: includes/class-messaging.php:377
+#: includes/class-messaging.php:367
 msgid "Message on other pages"
 msgstr ""
 
-#: includes/class-messaging.php:377
+#: includes/class-messaging.php:367
 msgid "You can use {page} for the page name and {site} for your site name."
 msgstr ""
 
-#: includes/class-messaging.php:378
+#: includes/class-messaging.php:368
 msgid "Message on trip pages"
 msgstr ""
 
-#: includes/class-messaging.php:378
+#: includes/class-messaging.php:368
 msgid "{trip} becomes the trip name."
 msgstr ""
 
-#: includes/class-messaging.php:379
+#: includes/class-messaging.php:369
 msgid "Message about a date"
 msgstr ""
 
-#: includes/class-messaging.php:379
+#: includes/class-messaging.php:369
 msgid "{trip} becomes the trip name and {date} the start date. Used beside each departure, and on trip pages once a date is chosen in the enquiry form."
 msgstr ""
 
-#: includes/class-messaging.php:380
+#: includes/class-messaging.php:370
 msgid "Where it shows"
 msgstr ""
 
-#: includes/class-messaging.php:381
+#: includes/class-messaging.php:371
 msgid "A floating button in the corner of every page"
 msgstr ""
 
-#: includes/class-messaging.php:382
+#: includes/class-messaging.php:372
 msgid "A WhatsApp link beside every departure"
 msgstr ""
 
-#: includes/class-messaging.php:383
+#: includes/class-messaging.php:373
 msgid "Floating button side"
 msgstr ""
 
-#: includes/class-messaging.php:383
+#: includes/class-messaging.php:373
 msgid "Right"
 msgstr ""
 
-#: includes/class-messaging.php:383
+#: includes/class-messaging.php:373
 msgid "Left"
 msgstr ""
 
-#: includes/class-messaging.php:384
+#: includes/class-messaging.php:374
 msgid "Hide the floating button on"
 msgstr ""
 
-#: includes/class-messaging.php:384
+#: includes/class-messaging.php:374
 msgid "Page web names or ID numbers, separated by commas, for example contact, design-your-journey."
 msgstr ""
 
-#: includes/class-messaging.php:390
+#: includes/class-messaging.php:380
 msgid "Try it:"
 msgstr ""
 
-#: includes/class-messaging.php:390
+#: includes/class-messaging.php:380
 msgid "open the chat link"
 msgstr ""
 

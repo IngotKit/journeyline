@@ -29,11 +29,10 @@ final class Messaging {
 
 	/**
 	 * Wire the hooks, unless the old Journeyline Messaging add-on is still switched on: then it
-	 * keeps working as before, and a notice explains it can go (settings carry over).
+	 * keeps working as before, so the button never appears twice (settings are shared).
 	 */
 	public static function start() {
 		if ( defined( 'Journeyline\\Messaging\\VERSION' ) ) {
-			add_action( 'admin_notices', array( __CLASS__, 'old_addon_notice' ) );
 			return;
 		}
 		// Themes and code written for the add-on call it by its old name.
@@ -46,15 +45,6 @@ final class Messaging {
 		add_action( 'journeyline_departure_after_action', array( __CLASS__, 'departure_link' ), 10, 3 );
 		add_action( 'admin_menu', array( __CLASS__, 'menu' ) );
 		add_action( 'admin_init', array( __CLASS__, 'register_setting' ) );
-	}
-
-	/**
-	 * The old add-on is still active.
-	 */
-	public static function old_addon_notice() {
-		if ( current_user_can( 'activate_plugins' ) ) {
-			echo '<div class="notice notice-info"><p>' . esc_html__( 'The WhatsApp button is now part of Journeyline. You can deactivate and delete the Journeyline Messaging add-on: your settings stay as they are.', 'journeyline' ) . '</p></div>';
-		}
 	}
 
 	/**
