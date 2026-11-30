@@ -4,7 +4,7 @@ Tags: travel, tours, trips, departures, itinerary
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.8.0
+Stable tag: 0.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,9 @@ Your theme's page is used. Journeyline's own trip page only appears when the the
 Only when you change your currency with "Convert my prices" ticked, Journeyline asks the free ExchangeRate-API service (https://www.exchangerate-api.com) for today's rates against the US dollar, from your site's server. Nothing about your site, your team or your guests is sent. Terms: https://www.exchangerate-api.com/terms.
 
 == Changelog ==
+
+= 0.8.1 =
+* Trip cards aren't underlined on themes that underline every link, such as Astra.
 
 = 0.8.0 =
 * Elementor widgets and Beaver Builder modules for every Journeyline block, add-ons' blocks included, with destinations and trip styles chosen from a list.
