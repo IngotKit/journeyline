@@ -43,6 +43,26 @@ final class Enquiries {
 	private static $mail_error = '';
 
 	/**
+	 * Who is sending, for the hourly limits on forms: their internet address, as a one-way code.
+	 * Behind Cloudflare every visitor arrives from Cloudflare's address, so its header naming the real
+	 * visitor is used when present. Someone faking that header can only dodge the limit, not reach
+	 * anything; the spam checks still apply.
+	 *
+	 * @return string
+	 */
+	public static function visitor_key() {
+		$ip = '';
+		foreach ( array( 'HTTP_CF_CONNECTING_IP', 'REMOTE_ADDR' ) as $h ) {
+			$v = isset( $_SERVER[ $h ] ) ? trim( sanitize_text_field( wp_unslash( $_SERVER[ $h ] ) ) ) : '';
+			if ( '' !== $v && false !== filter_var( $v, FILTER_VALIDATE_IP ) ) {
+				$ip = $v;
+				break;
+			}
+		}
+		return md5( $ip );
+	}
+
+	/**
 	 * Remember why WordPress couldn't send an email.
 	 *
 	 * @param \WP_Error $error Error.
@@ -217,8 +237,7 @@ final class Enquiries {
 		if ( ! empty( $p['_hp'] ) || ( $started && ( time() - $started ) < 3 ) ) {
 			return new \WP_REST_Response( array( 'ok' => true ), 200 );
 		}
-		$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		$key = 'jl_enq_' . md5( $ip );
+		$key = 'jl_enq_' . self::visitor_key();
 		$n   = (int) get_transient( $key );
 		if ( $n >= 5 ) {
 			return new \WP_Error( 'journeyline_busy', __( 'We have had several messages from you in the last hour. Please try again a little later, or message us on WhatsApp.', 'journeyline' ), array( 'status' => 429 ) );
@@ -227,7 +246,15 @@ final class Enquiries {
 		$data = array();
 		foreach ( self::fields() as $k => $f ) {
 			if ( isset( $p[ $k ] ) && '' !== $p[ $k ] ) {
-				$data[ $k ] = is_callable( $f[1] ) ? call_user_func( $f[1], is_array( $p[ $k ] ) ? implode( ', ', array_map( 'strval', $p[ $k ] ) ) : (string) $p[ $k ] ) : '';
+				$raw        = is_array( $p[ $k ] ) ? implode( ', ', array_map( 'strval', array_filter( $p[ $k ], 'is_scalar' ) ) ) : ( is_scalar( $p[ $k ] ) ? (string) $p[ $k ] : '' );
+				$raw        = mb_substr( $raw, 0, 'message' === $k ? 5000 : 200 ); // Long enough for anyone; stops floods of text.
+				$data[ $k ] = is_callable( $f[1] ) ? call_user_func( $f[1], $raw ) : '';
+			}
+		}
+		// A trip or date must be one that's on the site.
+		foreach ( array( 'trip' => Content_Types::TRIP, 'departure' => Content_Types::DEPARTURE ) as $k => $type ) {
+			if ( ! empty( $data[ $k ] ) && ( $type !== get_post_type( (int) $data[ $k ] ) || 'publish' !== get_post_status( (int) $data[ $k ] ) ) ) {
+				unset( $data[ $k ] );
 			}
 		}
 		$extra = isset( $p['details'] ) && is_array( $p['details'] ) ? self::clean_details( $p['details'] ) : array();
@@ -285,12 +312,13 @@ final class Enquiries {
 	private static function clean_details( $details ) {
 		$out = array();
 		foreach ( array_slice( $details, 0, 60, true ) as $label => $value ) {
-			$label = sanitize_text_field( (string) $label );
+			$label = mb_substr( sanitize_text_field( (string) $label ), 0, 120 );
 			if ( is_array( $value ) ) {
-				$value = implode( ', ', array_map( 'sanitize_text_field', array_map( 'strval', $value ) ) );
+				$value = implode( ', ', array_map( 'sanitize_text_field', array_map( 'strval', array_slice( $value, 0, 50 ) ) ) );
 			} else {
 				$value = sanitize_textarea_field( (string) $value );
 			}
+			$value = mb_substr( $value, 0, 2000 );
 			if ( '' !== $label && '' !== $value ) {
 				$out[ $label ] = $value;
 			}

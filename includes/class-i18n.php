@@ -16,6 +16,8 @@ namespace Journeyline;
 
 defined( 'ABSPATH' ) || exit;
 
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own documented filters, answered by WPML and Polylang; they can't carry Journeyline's prefix.
+
 /**
  * Translation helpers.
  */
