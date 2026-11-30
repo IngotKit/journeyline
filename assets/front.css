@@ -184,3 +184,18 @@
 @media (prefers-reduced-motion: reduce) {
 	.jl-photo-link img { transition: none; }
 }
+
+/* Trip search: the choices side by side where there's room, the button at the end. */
+.jl-trip-search { display: grid; gap: 2rem; }
+.jl-search-form { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); align-items: end; }
+.jl-search-go { margin: 0; display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+.jl-search-go .jl-submit { min-height: 48px; }
+.jl-search-clear { font-size: .95rem; }
+.jl-search-results { display: grid; gap: 1.25rem; }
+.jl-search-results:focus { outline: none; }
+.jl-search-count { margin: 0; font-weight: 600; }
+
+/* Itinerary download link. */
+.jl-trip-download { margin: 0; }
+.jl .jl-download-link { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; font-weight: 600; }
+.jl-download-note { font-weight: 400; color: var(--jl-soft); }

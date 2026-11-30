@@ -24,6 +24,7 @@ if ( ! empty( $attrs['showFacts'] ) ) {
 }
 $parts[] = array( __( 'Highlights', 'journeyline' ), 'trip-list', array( 'which' => 'highlights' ) );
 $parts[] = array( __( 'Day by day', 'journeyline' ), 'itinerary', array() );
+$parts[] = array( '', 'trip-download', array() );
 $parts[] = array( __( 'The route', 'journeyline' ), 'trip-map', array() );
 $parts[] = array( __( 'What\'s included', 'journeyline' ), 'trip-list', array( 'which' => 'included' ) );
 $parts[] = array( __( 'Not included', 'journeyline' ), 'trip-list', array( 'which' => 'excluded' ) );

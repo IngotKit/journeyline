@@ -61,10 +61,12 @@ abstract class Module extends \FLBuilderModule {
 // phpcs:disable Generic.Files.OneObjectStructurePerFile.MultipleFound, Squiz.Commenting.ClassComment.Missing
 final class Trips extends Module { const BLOCK = 'journeyline/trips'; }
 final class Departures extends Module { const BLOCK = 'journeyline/departures'; }
+final class Trip_Search extends Module { const BLOCK = 'journeyline/trip-search'; }
 final class Trip_Details extends Module { const BLOCK = 'journeyline/trip-details'; }
 final class Trip_Facts extends Module { const BLOCK = 'journeyline/trip-facts'; }
 final class Itinerary extends Module { const BLOCK = 'journeyline/itinerary'; }
 final class Trip_List extends Module { const BLOCK = 'journeyline/trip-list'; }
+final class Trip_Download extends Module { const BLOCK = 'journeyline/trip-download'; }
 final class Trip_Gallery extends Module { const BLOCK = 'journeyline/trip-gallery'; }
 final class Trip_Map extends Module { const BLOCK = 'journeyline/trip-map'; }
 final class Trip_Faqs extends Module { const BLOCK = 'journeyline/trip-faqs'; }

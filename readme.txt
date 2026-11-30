@@ -4,7 +4,7 @@ Tags: travel, tours, trips, departures, itinerary
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.12.0
+Stable tag: 0.13.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -19,6 +19,9 @@ Journeyline gives small travel companies everything they need to show their trip
 * Destinations (countries and regions) and trip styles (the kinds of journey you offer).
 * Settings for your own words: Trip, Tour or Journey; your currency, chosen from 158; your group sizes.
 * Blocks for trips, departures, itineraries, trip facts and an enquiry form, in any block theme.
+* Trip search: where, when, budget and length, with choices built from your own trips and departures.
+* A printable itinerary for every trip, which guests can save as a PDF.
+* Sample trips at the press of a button, to see everything working before your own trips are in, and removed with another.
 * A ready-made trip page: on a block theme without its own, Journeyline supplies one you can change in the Site Editor; on a classic theme, the trip's details follow its story.
 * Widgets for Elementor and Beaver Builder, and classic WordPress widgets: every Journeyline block, add-ons' blocks included, in a Journeyline group with its settings.
 * Shortcodes for every block, for other page builders such as Divi and Bricks.
@@ -44,6 +47,11 @@ Interactive maps: if you add a map link to a trip, the map service you chose (Go
 Exchange rates: only when you change your currency with "Convert my prices" ticked, Journeyline asks the free ExchangeRate-API service (https://www.exchangerate-api.com) for today's rates against the US dollar, from your site's server. Nothing about your site, your team or your guests is sent. Terms: https://www.exchangerate-api.com/terms.
 
 == Changelog ==
+
+= 0.13.0 =
+* Trip search block: where, when, budget per person and length. The choices come from your trips and departures, budget bands are set from your prices, and the search is in the address so it can be shared. Works without JavaScript.
+* Printable itinerary for every trip, with your logo, every day, the map, dates and prices, and questions. The Itinerary download block (also part of Trip details) links to it; guests choose "Save as PDF" to keep a copy. Search engines are asked not to list it.
+* Sample content: Trips > Settings > "Add sample trips" adds three clearly marked example trips with departures, destinations, trip styles, questions and placeholder images; "Remove sample content" removes exactly those.
 
 = 0.12.0 =
 * Ready for translation: a translation file with every phrase, currency names included, and translations for the block editor's settings.

@@ -24,6 +24,7 @@
 		button: __( 'Button text', 'journeyline' ),
 		showFacts: __( 'Show the trip facts at the top', 'journeyline' ),
 		showForm: __( 'Show the enquiry form at the end', 'journeyline' ),
+		showAll: __( 'Show every trip before a search', 'journeyline' ),
 	};
 	var choices = {
 		scope: [ { label: __( 'This trip on trip pages, otherwise all', 'journeyline' ), value: 'auto' }, { label: __( 'All trips', 'journeyline' ), value: 'all' } ],

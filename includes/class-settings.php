@@ -290,6 +290,10 @@ final class Settings {
 		submit_button();
 		echo '</form>';
 		Enquiries::test_email_box(); // Its own form, after the settings form.
+		/**
+		 * More parts of the settings screen, each with its own form, after the main settings.
+		 */
+		do_action( 'journeyline_settings_after' );
 		echo '</div>';
 	}
 }

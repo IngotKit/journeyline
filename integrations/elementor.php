@@ -124,10 +124,12 @@ abstract class Widget extends \Elementor\Widget_Base {
 // phpcs:disable Generic.Files.OneObjectStructurePerFile.MultipleFound, Squiz.Commenting.ClassComment.Missing
 final class Trips extends Widget { const BLOCK = 'journeyline/trips'; }
 final class Departures extends Widget { const BLOCK = 'journeyline/departures'; }
+final class Trip_Search extends Widget { const BLOCK = 'journeyline/trip-search'; }
 final class Trip_Details extends Widget { const BLOCK = 'journeyline/trip-details'; }
 final class Trip_Facts extends Widget { const BLOCK = 'journeyline/trip-facts'; }
 final class Itinerary extends Widget { const BLOCK = 'journeyline/itinerary'; }
 final class Trip_List extends Widget { const BLOCK = 'journeyline/trip-list'; }
+final class Trip_Download extends Widget { const BLOCK = 'journeyline/trip-download'; }
 final class Trip_Gallery extends Widget { const BLOCK = 'journeyline/trip-gallery'; }
 final class Trip_Map extends Widget { const BLOCK = 'journeyline/trip-map'; }
 final class Trip_Faqs extends Widget { const BLOCK = 'journeyline/trip-faqs'; }

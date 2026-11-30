@@ -38,44 +38,10 @@ echo '<ul class="jl-cards" role="list">';
 foreach ( $trips as $t ) {
 	$dest   = wp_get_post_terms( $t->ID, Content_Types::DESTINATION, array( 'parent' => 0 ) );
 	$styles = wp_get_post_terms( $t->ID, Content_Types::STYLE );
-	$keys   = array();
 	foreach ( array_merge( $dest, $styles ) as $term ) {
-		$keys[]                                   = $term->taxonomy . ':' . $term->slug;
 		$filters[ $term->taxonomy ][ $term->slug ] = $term->name;
 	}
-	$days  = (int) get_post_meta( $t->ID, 'jrnl_days', true );
-	$price = Blocks::from_price( $t->ID );
-	$next  = Departures::upcoming( array( 'trip' => $t->ID, 'limit' => 1 ) );
-	echo '<li class="jl-card" data-jl-keys="' . esc_attr( implode( ' ', $keys ) ) . '"><a class="jl-card-link" href="' . esc_url( get_permalink( $t ) ) . '">';
-	echo '<span class="jl-card-media">' . ( has_post_thumbnail( $t ) ? get_the_post_thumbnail( $t, 'large', array( 'loading' => 'lazy', 'sizes' => '(max-width: 700px) 100vw, 33vw' ) ) : '' );
-	if ( $styles ) {
-		echo '<span class="jl-chip">' . esc_html( $styles[0]->name ) . '</span>';
-	}
-	echo '</span><span class="jl-card-body">';
-	if ( $dest ) {
-		echo '<span class="jl-kicker">' . esc_html( $dest[0]->name ) . '</span>';
-	}
-	echo '<span class="jl-card-title">' . esc_html( get_the_title( $t ) ) . '</span>';
-	$hook = (string) get_post_meta( $t->ID, 'jrnl_hook', true );
-	if ( $hook ) {
-		echo '<span class="jl-card-hook">' . esc_html( $hook ) . '</span>';
-	}
-	echo '<span class="jl-card-meta">';
-	if ( $days ) {
-		/* translators: %d: number of days */
-		echo '<span>' . esc_html( sprintf( _n( '%d day', '%d days', $days, 'journeyline' ), $days ) ) . '</span>';
-	}
-	if ( $price ) {
-		/* translators: %s: price */
-		echo '<span class="jl-price">' . esc_html( sprintf( __( 'From %s', 'journeyline' ), Departures::price( $price ) ) ) . '</span>';
-	}
-	echo '</span>';
-	if ( $next ) {
-		$st = Departures::status( $next[0] );
-		/* translators: 1: date, 2: status note */
-		echo '<span class="jl-card-next">' . esc_html( sprintf( __( 'Next: %1$s · %2$s', 'journeyline' ), wp_date( 'j M Y', strtotime( (string) get_post_meta( $next[0], 'jrnl_start', true ) ) ), 'guaranteed' === $st['key'] ? $st['label'] : $st['note'] ) ) . '</span>';
-	}
-	echo '</span></a></li>';
+	echo Blocks::card( $t ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Blocks::card().
 }
 echo '</ul>';
 $cards = (string) ob_get_clean();

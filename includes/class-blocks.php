@@ -60,6 +60,18 @@ final class Blocks {
 				'icon'  => 'email-alt',
 				'attrs' => array( 'showTopic' => array( 'boolean', false ), 'showTravellers' => array( 'boolean', true ), 'button' => array( 'string', '' ) ),
 			),
+			'trip-search'  => array(
+				'title' => __( 'Trip search', 'journeyline' ),
+				'desc'  => __( 'Search by where, when, budget and length, with the matching trips below. The choices come from your trips and departures.', 'journeyline' ),
+				'icon'  => 'search',
+				'attrs' => array( 'showAll' => array( 'boolean', true ) ),
+			),
+			'trip-download' => array(
+				'title' => __( 'Itinerary download', 'journeyline' ),
+				'desc'  => __( 'A link to the current trip\'s printable itinerary, which guests can save as a PDF.', 'journeyline' ),
+				'icon'  => 'download',
+				'attrs' => array( 'label' => array( 'string', '' ) ),
+			),
 			'trip-gallery' => array(
 				'title' => __( 'Trip gallery', 'journeyline' ),
 				'desc'  => __( 'The current trip\'s photos, opening full size.', 'journeyline' ),
@@ -96,6 +108,9 @@ final class Blocks {
 		add_action( 'init', array( __CLASS__, 'trip_page_template' ), 20 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'front_assets' ) );
 		add_filter( 'the_content', array( __CLASS__, 'classic_trip_details' ), 12 );
+		add_filter( 'query_vars', array( __CLASS__, 'query_vars' ) );
+		add_filter( 'template_include', array( __CLASS__, 'print_template' ), 99 );
+		add_filter( 'wp_robots', array( __CLASS__, 'print_robots' ) );
 	}
 
 	/**
@@ -296,6 +311,120 @@ final class Blocks {
 		ob_start();
 		include $file;
 		return (string) ob_get_clean();
+	}
+
+	/**
+	 * The printable itinerary's address: the trip's own, with ?jl_print=1.
+	 *
+	 * @param int $trip Trip ID.
+	 * @return string
+	 */
+	public static function print_url( $trip ) {
+		return add_query_arg( 'jl_print', '1', get_permalink( $trip ) );
+	}
+
+	/**
+	 * Let WordPress read jl_print from the address.
+	 *
+	 * @param array $vars Query variables.
+	 * @return array
+	 */
+	public static function query_vars( $vars ) {
+		$vars[] = 'jl_print';
+		return $vars;
+	}
+
+	/**
+	 * Whether this request is a trip's printable itinerary.
+	 *
+	 * @return bool
+	 */
+	public static function is_print() {
+		return is_singular( Content_Types::TRIP ) && '1' === (string) get_query_var( 'jl_print' );
+	}
+
+	/**
+	 * Show the printable itinerary instead of the trip page when asked.
+	 *
+	 * @param string $template Template WordPress chose.
+	 * @return string
+	 */
+	public static function print_template( $template ) {
+		if ( ! self::is_print() ) {
+			return $template;
+		}
+		$file = locate_template( 'journeyline/print-itinerary.php' );
+		return $file ? $file : DIR . 'templates/print-itinerary.php';
+	}
+
+	/**
+	 * Search engines list the trip page, not its printable copy.
+	 *
+	 * @param array $robots Robots directives.
+	 * @return array
+	 */
+	public static function print_robots( $robots ) {
+		if ( self::is_print() ) {
+			$robots['noindex'] = true;
+			$robots['follow']  = true;
+		}
+		return $robots;
+	}
+
+	/**
+	 * One trip as a card: photo, style, destination, name, hook, length, price and next date.
+	 * Used by the Trips and Trip search blocks.
+	 *
+	 * @param \WP_Post|int $t Trip.
+	 * @return string
+	 */
+	public static function card( $t ) {
+		$t = get_post( $t );
+		if ( ! $t ) {
+			return '';
+		}
+		$o      = '';
+		$dest   = wp_get_post_terms( $t->ID, Content_Types::DESTINATION, array( 'parent' => 0 ) );
+		$styles = wp_get_post_terms( $t->ID, Content_Types::STYLE );
+		$keys   = array();
+		foreach ( array_merge( $dest, $styles ) as $term ) {
+			$keys[] = $term->taxonomy . ':' . $term->slug;
+		}
+		$days  = (int) get_post_meta( $t->ID, 'jrnl_days', true );
+		$price = Blocks::from_price( $t->ID );
+		$next  = Departures::upcoming( array( 'trip' => $t->ID, 'limit' => 1 ) );
+		$o .= '<li class="jl-card" data-jl-keys="' . esc_attr( implode( ' ', $keys ) ) . '"><a class="jl-card-link" href="' . esc_url( get_permalink( $t ) ) . '">';
+		$o .= '<span class="jl-card-media">' . ( has_post_thumbnail( $t ) ? get_the_post_thumbnail( $t, 'large', array( 'loading' => 'lazy', 'sizes' => '(max-width: 700px) 100vw, 33vw' ) ) : '' );
+		if ( $styles ) {
+			$o .= '<span class="jl-chip">' . esc_html( $styles[0]->name ) . '</span>';
+		}
+		$o .= '</span><span class="jl-card-body">';
+		if ( $dest ) {
+			$o .= '<span class="jl-kicker">' . esc_html( $dest[0]->name ) . '</span>';
+		}
+		$o .= '<span class="jl-card-title">' . esc_html( get_the_title( $t ) ) . '</span>';
+		$hook = (string) get_post_meta( $t->ID, 'jrnl_hook', true );
+		if ( $hook ) {
+			$o .= '<span class="jl-card-hook">' . esc_html( $hook ) . '</span>';
+		}
+		$o .= '<span class="jl-card-meta">';
+		if ( $days ) {
+			/* translators: %d: number of days */
+			$o .= '<span>' . esc_html( sprintf( _n( '%d day', '%d days', $days, 'journeyline' ), $days ) ) . '</span>';
+		}
+		if ( $price ) {
+			/* translators: %s: price */
+			$o .= '<span class="jl-price">' . esc_html( sprintf( __( 'From %s', 'journeyline' ), Departures::price( $price ) ) ) . '</span>';
+		}
+		$o .= '</span>';
+		if ( $next ) {
+			$st = Departures::status( $next[0] );
+			/* translators: 1: date, 2: status note */
+			$o .= '<span class="jl-card-next">' . esc_html( sprintf( __( 'Next: %1$s · %2$s', 'journeyline' ), wp_date( 'j M Y', strtotime( (string) get_post_meta( $next[0], 'jrnl_start', true ) ) ), 'guaranteed' === $st['key'] ? $st['label'] : $st['note'] ) ) . '</span>';
+		}
+		$o .= '</span></a></li>';
+
+		return $o;
 	}
 
 	/**

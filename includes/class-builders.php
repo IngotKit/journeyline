@@ -26,10 +26,12 @@ final class Builders {
 		return array(
 			'journeyline/trips'         => 'Trips',
 			'journeyline/departures'    => 'Departures',
+			'journeyline/trip-search'   => 'Trip_Search',
 			'journeyline/trip-details'  => 'Trip_Details',
 			'journeyline/trip-facts'    => 'Trip_Facts',
 			'journeyline/itinerary'     => 'Itinerary',
 			'journeyline/trip-list'     => 'Trip_List',
+			'journeyline/trip-download' => 'Trip_Download',
 			'journeyline/trip-gallery'  => 'Trip_Gallery',
 			'journeyline/trip-map'      => 'Trip_Map',
 			'journeyline/trip-faqs'     => 'Trip_Faqs',
@@ -116,9 +118,10 @@ final class Builders {
 			'button'         => __( 'Button text', 'journeyline' ),
 			'showFacts'      => __( 'Show the trip facts at the top', 'journeyline' ),
 			'showForm'       => __( 'Show the enquiry form at the end', 'journeyline' ),
+			'showAll'        => __( 'Show every trip before a search', 'journeyline' ),
 			'showRating'     => __( 'Show star ratings', 'journeyline' ),
 			'heading'        => __( 'Heading (optional)', 'journeyline' ),
-			'label'          => __( 'Button text (empty uses the one in Settings)', 'journeyline' ),
+			'label'          => 'journeyline/trip-download' === $block ? __( 'Link text (optional)', 'journeyline' ) : __( 'Button text (empty uses the one in Settings)', 'journeyline' ),
 			'message'        => __( 'Message (empty names the trip on trip pages)', 'journeyline' ),
 		);
 		$f = array(
