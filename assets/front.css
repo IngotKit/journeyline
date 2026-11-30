@@ -60,6 +60,14 @@
 	.jl-dep-status, .jl-dep-actions { grid-column: 2; }
 	.jl-dep-actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
 }
+/* The same compact layout whenever the dates sit in a narrow column (a sidebar, or a theme's
+   reading width), however wide the screen is. */
+.jl-departures { container-type: inline-size; }
+@container (max-width: 44rem) {
+	.jl-dep { grid-template-columns: 5rem minmax(0, 1fr); }
+	.jl-dep-status, .jl-dep-actions { grid-column: 2; }
+	.jl-dep-actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
+}
 
 /* itinerary */
 .jl-days { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--jl-line); }
@@ -187,7 +195,7 @@
 
 /* Trip search: the choices side by side where there's room, the button at the end. */
 .jl-trip-search { display: grid; gap: 2rem; }
-.jl-search-form { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); align-items: end; }
+.jl-search-form { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); align-items: end; }
 .jl-search-go { margin: 0; display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
 .jl-search-go .jl-submit { min-height: 48px; }
 .jl-search-clear { font-size: .95rem; }

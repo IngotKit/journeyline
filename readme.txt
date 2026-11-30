@@ -111,8 +111,8 @@ Yes. Copy any file from the plugin's templates folder into a folder named journe
 2. Dates and prices, with statuses that keep themselves up to date.
 3. Trip search: where, when and how long, with the matching trips below.
 4. The printable itinerary, ready to save as a PDF.
-5. Adding a trip: facts, lists, days, questions, photos and the map in one box.
-6. Settings: your words, your currency, enquiries, and sample trips.
+5. Adding a trip: the facts and lists in one box, with the days, questions, photos and map further down.
+6. Settings: your words for trips, your web addresses and your currency.
 
 == External services ==
 
@@ -128,6 +128,8 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 == Changelog ==
 
 = 0.15.1 =
+* Dates fit narrow columns (a theme's reading width, a sidebar): they switch to the compact layout by the space they have, not the screen size.
+* Trip search boxes are wider, so longer place names fit.
 * With the Reviews add-on, the ready-made trip page shows the trip's reviews, before the dates and prices.
 * Add-ons can add their own blocks to the Trip details block.
 
