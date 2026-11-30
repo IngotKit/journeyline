@@ -138,3 +138,4 @@ final class Trip_Designer extends Widget { const BLOCK = 'journeyline/trip-desig
 final class Reviews extends Widget { const BLOCK = 'journeyline/reviews'; }
 final class Review_Form extends Widget { const BLOCK = 'journeyline/review-form'; }
 final class Whatsapp extends Widget { const BLOCK = 'journeyline/whatsapp'; }
+final class Booking_Form extends Widget { const BLOCK = 'journeyline/booking-form'; }

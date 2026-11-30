@@ -75,3 +75,4 @@ final class Trip_Designer extends Module { const BLOCK = 'journeyline/trip-desig
 final class Reviews extends Module { const BLOCK = 'journeyline/reviews'; }
 final class Review_Form extends Module { const BLOCK = 'journeyline/review-form'; }
 final class Whatsapp extends Module { const BLOCK = 'journeyline/whatsapp'; }
+final class Booking_Form extends Module { const BLOCK = 'journeyline/booking-form'; }

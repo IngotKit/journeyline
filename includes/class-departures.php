@@ -49,7 +49,15 @@ final class Departures {
 		$total  = (int) get_post_meta( $id, 'jrnl_seats_total', true );
 		$total  = $total ? $total : (int) Settings::get( 'max_group' );
 		$booked = (int) get_post_meta( $id, 'jrnl_seats_booked', true );
-		$left   = max( 0, $total - $booked );
+		/**
+		 * Seats held for guests who are paying now (the Bookings add-on). They count as taken,
+		 * but not towards "Guaranteed", which needs confirmed bookings.
+		 *
+		 * @param int $held Seats held.
+		 * @param int $id   Departure ID.
+		 */
+		$held   = max( 0, (int) apply_filters( 'journeyline_seats_held', 0, $id ) );
+		$left   = max( 0, $total - $booked - $held );
 		$by     = (string) get_post_meta( $id, 'jrnl_book_by', true );
 		$today  = self::today();
 

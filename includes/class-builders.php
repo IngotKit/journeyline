@@ -40,6 +40,7 @@ final class Builders {
 			'journeyline/reviews'       => 'Reviews',
 			'journeyline/review-form'   => 'Review_Form',
 			'journeyline/whatsapp'      => 'Whatsapp',
+			'journeyline/booking-form'  => 'Booking_Form',
 		);
 	}
 
