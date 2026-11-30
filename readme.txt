@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.16.1
+Stable tag: 0.16.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,7 +64,9 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 
 = Add-ons =
 
-Journeyline is complete on its own. IngotKit also makes paid add-ons for companies that want more: online bookings and deposits, a step-by-step trip designer for private journeys, guest reviews, and a trip costing calculator.
+Journeyline is complete on its own. IngotKit also makes paid add-ons for companies that want more: online bookings and deposits, a step-by-step trip designer for private journeys, guest reviews, and a trip costing calculator. See [the add-ons and prices](https://ingotkit.com/journeyline/pricing).
+
+Guides for every feature: [Journeyline documentation](https://ingotkit.com/journeyline/docs/).
 
 == Installation ==
 
@@ -106,6 +108,10 @@ No. Journeyline collects nothing about visitors. The WhatsApp button is a plain 
 
 Yes. Copy any file from the plugin's templates folder into a folder named journeyline in your theme, and change it there. Your copy is used instead.
 
+= Where can I get help? =
+
+The [Journeyline documentation](https://ingotkit.com/journeyline/docs/) covers every feature. For questions about the free plugin, use the support forum here on WordPress.org. Buyers of the add-ons can write to support@ingotkit.com and manage licences and downloads in the [customer portal](https://ingotkit.com/journeyline/portal).
+
 == Screenshots ==
 
 1. A trip page in Twenty Twenty-Five: facts, highlights and the day-by-day plan, made ready by Journeyline.
@@ -125,6 +131,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.16.2 =
+Links to the new Journeyline website and documentation.
+
 = 0.16.1 =
 Shortcodes for the WhatsApp button and the add-ons' blocks.
 
@@ -135,6 +144,9 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.16.2 =
+* Links to the Journeyline website, documentation and add-ons.
 
 = 0.16.1 =
 * Shortcodes for the WhatsApp button and for the add-ons' blocks: [journeyline_whatsapp], [journeyline_trip_designer], [journeyline_reviews], [journeyline_review_form] and [journeyline_booking_form], with the same settings as the blocks.
