@@ -59,6 +59,10 @@ final class Fields {
 			'jrnl_included'   => array( 'array', array( 'type' => 'string' ) ),
 			'jrnl_excluded'   => array( 'array', array( 'type' => 'string' ) ),
 			'jrnl_itinerary'  => array( 'array', $day ),
+			'jrnl_faqs'       => array( 'array', array( 'type' => 'object', 'properties' => array( 'q' => array( 'type' => 'string' ), 'a' => array( 'type' => 'string' ) ) ) ),
+			'jrnl_gallery'    => array( 'array', array( 'type' => 'integer' ) ),
+			'jrnl_map_image'  => array( 'integer', null ),
+			'jrnl_map_url'    => array( 'string', null ),
 		);
 	}
 

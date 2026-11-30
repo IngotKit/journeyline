@@ -121,3 +121,66 @@
 .jl a.jl-card-link.jl-card-link { text-decoration: none; color: inherit; }
 .jl a.jl-card-link.jl-card-link:hover .jl-card-title,
 .jl a.jl-card-link.jl-card-link:focus-visible .jl-card-title { text-decoration: underline; text-underline-offset: .15em; }
+
+/* Trip questions: native details and summary, so they work without JavaScript. */
+.jl-trip-faqs { display: grid; border-top: 1px solid var(--jl-line); }
+.jl-faq { border-bottom: 1px solid var(--jl-line); }
+.jl-faq-q { cursor: pointer; padding: 1rem 2rem 1rem 0; font-weight: 600; list-style: none; position: relative; min-height: 24px; }
+.jl-faq-q::-webkit-details-marker { display: none; }
+.jl-faq-q::after { content: "+"; position: absolute; right: .25rem; top: 50%; transform: translateY(-50%); font-weight: 400; font-size: 1.4em; line-height: 1; }
+.jl-faq[open] .jl-faq-q::after { content: "\2212"; }
+.jl-faq-q:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.jl-faq-a { padding: 0 0 1rem; }
+.jl-faq-a > :first-child { margin-top: 0; }
+.jl-faq-a > :last-child { margin-bottom: 0; }
+
+/* Trip gallery: a grid of photos; the first one larger when there are several. */
+.jl-trip-gallery { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.jl-trip-gallery[data-count="1"] { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 700px) {
+	/* 3 photos: one large, two stacked. 4: two by two. 5 or more: one large, the rest in rows of four. */
+	.jl-trip-gallery[data-count="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.jl-trip-gallery[data-count="5"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.jl-trip-gallery[data-count="3"] .jl-photo:first-child, .jl-trip-gallery[data-count="5"] .jl-photo:first-child { grid-column: span 2; grid-row: span 2; }
+}
+.jl-photo { margin: 0; min-width: 0; }
+.jl .jl-photo-link { display: block; height: 100%; border-radius: var(--jl-radius); overflow: hidden; background: var(--jl-chip-bg); }
+.jl-photo-link img { display: block; width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .6s cubic-bezier(.22, 1, .36, 1); }
+.jl-photo-link:hover img { transform: scale(1.03); }
+.jl-photo-link:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
+/* Photo viewer. */
+.jl-viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 3.5rem 1rem 1rem; border: 0; background: rgba(10, 10, 10, .94); color: #fff; box-sizing: border-box; }
+.jl-viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; place-items: center; }
+.jl-viewer::backdrop { background: rgba(10, 10, 10, .6); }
+.jl-viewer-fig { margin: 0; display: grid; gap: .5rem; place-items: center; max-height: 100%; min-height: 0; }
+.jl-viewer-img { max-width: min(100%, 1400px); max-height: calc(100dvh - 9rem); object-fit: contain; }
+.jl-viewer-cap { font-size: .9rem; opacity: .85; text-align: center; }
+.jl-viewer-count { margin: .5rem 0 0; font-size: .85rem; opacity: .8; }
+.jl-viewer-btn { position: absolute; min-width: 44px; min-height: 44px; padding: .5rem 1rem; border: 1px solid rgba(255, 255, 255, .5); border-radius: 999px; background: rgba(0, 0, 0, .4); color: #fff; font: inherit; cursor: pointer; }
+.jl-viewer-btn:hover, .jl-viewer-btn:focus-visible { background: #fff; color: #111; outline: none; }
+.jl-viewer-close { top: .75rem; right: .75rem; }
+.jl-viewer-prev { left: .75rem; top: 50%; transform: translateY(-50%); }
+.jl-viewer-next { right: .75rem; top: 50%; transform: translateY(-50%); }
+@media (max-width: 600px) {
+	.jl-viewer-prev, .jl-viewer-next { top: auto; bottom: .75rem; transform: none; }
+}
+
+/* Trip map. */
+.jl-trip-map { display: grid; gap: 1rem; }
+.jl-map-image { margin: 0; }
+.jl-map-image img { display: block; width: 100%; height: auto; border-radius: var(--jl-radius); }
+.jl-map-image figcaption { margin-top: .4rem; font-size: .85rem; color: var(--jl-soft); }
+.jl-map-embed { display: grid; gap: .25rem; place-content: center; text-align: center; min-height: 220px; padding: 1.5rem; border-radius: var(--jl-radius); background: var(--jl-chip-bg); }
+.jl-map-embed p { margin: 0; }
+.jl-map-note { font-size: .9rem; color: var(--jl-soft); max-width: 46ch; }
+.jl-map-show { min-height: 44px; padding: .6rem 1.2rem; border: 1px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.jl-map-show:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.jl-map-show:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.jl-map-embed p:last-child { display: flex; flex-direction: column; align-items: center; gap: .6rem; margin-top: .5rem; }
+.jl-map-open { font-size: .9rem; }
+.jl-map-embed.is-loaded { display: block; padding: 0; min-height: 0; background: none; }
+.jl-map-frame { display: block; width: 100%; aspect-ratio: 4 / 3; max-height: 70vh; border: 0; border-radius: var(--jl-radius); }
+@media (prefers-reduced-motion: reduce) {
+	.jl-photo-link img { transition: none; }
+}

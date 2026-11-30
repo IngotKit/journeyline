@@ -2,18 +2,96 @@
 ( function () {
 	'use strict';
 	function renumber( list ) {
-		if ( ! list.classList.contains( 'jl-days' ) ) {
+		if ( ! list.classList.contains( 'jl-days' ) && ! list.classList.contains( 'jl-indexed' ) ) {
 			return;
 		}
+		var name = list.getAttribute( 'data-name' );
+		var re = new RegExp( name + '\\[[^\\]]*\\]' );
 		list.querySelectorAll( '.jl-rows > .jl-row' ).forEach( function ( row, i ) {
 			row.querySelectorAll( '[name]' ).forEach( function ( el ) {
-				el.name = el.name.replace( /jrnl_itinerary\[[^\]]*\]/, 'jrnl_itinerary[' + i + ']' );
+				el.name = el.name.replace( re, name + '[' + i + ']' );
 			} );
 		} );
 	}
+
+	var L = window.JL_ADMIN || {};
+
+	/* Photos and the map image come from the media library. */
+	function photoRow( att ) {
+		var li = document.createElement( 'li' );
+		li.className = 'jl-row jl-photo';
+		var thumb = ( att.sizes && ( att.sizes.thumbnail || att.sizes.medium ) ) || att;
+		li.innerHTML = '<input type="hidden" name="jrnl_gallery[]"><img alt=""><span class="jl-tools">' +
+			'<button type="button" class="button-link jl-up"></button><button type="button" class="button-link jl-down"></button><button type="button" class="button-link jl-remove"></button></span>';
+		li.querySelector( 'input' ).value = att.id;
+		li.querySelector( 'img' ).src = thumb.url;
+		li.querySelector( 'img' ).alt = att.alt || '';
+		[ [ '.jl-up', '↑', L.up ], [ '.jl-down', '↓', L.down ], [ '.jl-remove', '×', L.remove ] ].forEach( function ( b ) {
+			var el = li.querySelector( b[ 0 ] );
+			el.textContent = b[ 1 ];
+			el.setAttribute( 'aria-label', b[ 2 ] || '' );
+		} );
+		return li;
+	}
+	var frames = {};
+	var onSelect = {};
+	function chooser( title, button, multiple, done ) {
+		if ( ! window.wp || ! wp.media ) {
+			return;
+		}
+		var key = multiple ? 'photos' : 'map';
+		onSelect[ key ] = done;
+		if ( ! frames[ key ] ) { // One window each, opened again and again.
+			frames[ key ] = wp.media( { title: title, button: { text: button }, multiple: multiple, library: { type: 'image' } } );
+			frames[ key ].on( 'select', function () {
+				onSelect[ key ]( frames[ key ].state().get( 'selection' ).toJSON() );
+			} );
+		}
+		frames[ key ].open();
+	}
+	document.addEventListener( 'click', function ( e ) {
+		var pick = e.target.closest( '.jl-choose-photos, .jl-choose-map, .jl-clear-map' );
+		if ( ! pick ) {
+			return;
+		}
+		e.preventDefault();
+		var field = pick.closest( 'fieldset' );
+		if ( pick.classList.contains( 'jl-choose-photos' ) ) {
+			chooser( L.photos, L.addPhotos, 'add', function ( items ) {
+				var rows = field.querySelector( '.jl-rows' );
+				var have = Array.prototype.map.call( rows.querySelectorAll( 'input' ), function ( i ) { return i.value; } );
+				items.forEach( function ( att ) {
+					if ( have.indexOf( String( att.id ) ) === -1 ) {
+						rows.appendChild( photoRow( att ) );
+					}
+				} );
+				pick.focus();
+			} );
+		} else if ( pick.classList.contains( 'jl-choose-map' ) ) {
+			chooser( L.map, L.useMap, false, function ( items ) {
+				if ( ! items[ 0 ] ) {
+					return;
+				}
+				var att = items[ 0 ];
+				var size = ( att.sizes && ( att.sizes.medium || att.sizes.thumbnail ) ) || att;
+				field.querySelector( 'input[name="jrnl_map_image"]' ).value = att.id;
+				var prev = field.querySelector( '.jl-map-preview' );
+				prev.innerHTML = '<img alt="">';
+				prev.querySelector( 'img' ).src = size.url;
+				prev.querySelector( 'img' ).alt = att.alt || '';
+				field.querySelector( '.jl-clear-map' ).hidden = false;
+				pick.focus();
+			} );
+		} else {
+			field.querySelector( 'input[name="jrnl_map_image"]' ).value = '';
+			field.querySelector( '.jl-map-preview' ).innerHTML = '';
+			pick.hidden = true;
+			field.querySelector( '.jl-choose-map' ).focus();
+		}
+	} );
 	document.addEventListener( 'click', function ( e ) {
 		var btn = e.target.closest( '.jl-admin button' );
-		if ( ! btn ) {
+		if ( ! btn || btn.matches( '.jl-choose-photos, .jl-choose-map, .jl-clear-map' ) ) {
 			return;
 		}
 		var list = btn.closest( '.jl-list' );
@@ -32,7 +110,10 @@
 			var next = row.nextElementSibling || row.previousElementSibling;
 			row.remove();
 			renumber( list );
-			( next ? next.querySelector( 'input, textarea' ) : list.querySelector( '.jl-add' ) ).focus();
+			var to = ( next && next.querySelector( 'input:not([type="hidden"]), textarea, button' ) ) || list.querySelector( '.jl-add, .jl-choose-photos' );
+			if ( to ) {
+				to.focus();
+			}
 		} else if ( btn.classList.contains( 'jl-up' ) && row && row.previousElementSibling ) {
 			rows.insertBefore( row, row.previousElementSibling );
 			renumber( list );

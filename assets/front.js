@@ -153,10 +153,103 @@
 		} );
 	}
 
+	/* Gallery: each photo opens in a viewer (a native dialog) with previous, next and close; arrows and Escape work. */
+	function initGallery( list ) {
+		var links = Array.prototype.slice.call( list.querySelectorAll( 'a.jl-photo-link' ) );
+		if ( ! links.length || typeof HTMLDialogElement !== 'function' ) {
+			return; // Without dialog support each link simply opens the photo.
+		}
+		var labels = ( window.JOURNEYLINE && window.JOURNEYLINE.gallery ) || {};
+		var dlg = document.createElement( 'dialog' );
+		dlg.className = 'jl-viewer';
+		dlg.setAttribute( 'aria-label', labels.title || 'Photo' );
+		dlg.innerHTML = '<figure class="jl-viewer-fig"><img class="jl-viewer-img" alt=""><figcaption class="jl-viewer-cap"></figcaption></figure>' +
+			'<p class="jl-viewer-count" aria-live="polite"></p>' +
+			'<button type="button" class="jl-viewer-btn jl-viewer-prev"></button>' +
+			'<button type="button" class="jl-viewer-btn jl-viewer-next"></button>' +
+			'<button type="button" class="jl-viewer-btn jl-viewer-close"></button>';
+		document.body.appendChild( dlg );
+		var img = dlg.querySelector( '.jl-viewer-img' );
+		var cap = dlg.querySelector( '.jl-viewer-cap' );
+		var count = dlg.querySelector( '.jl-viewer-count' );
+		var prev = dlg.querySelector( '.jl-viewer-prev' );
+		var next = dlg.querySelector( '.jl-viewer-next' );
+		var close = dlg.querySelector( '.jl-viewer-close' );
+		prev.textContent = labels.prev || 'Previous';
+		next.textContent = labels.next || 'Next';
+		close.textContent = labels.close || 'Close';
+		prev.hidden = next.hidden = links.length < 2;
+		var at = 0;
+		var opener = null;
+		function show( i ) {
+			at = ( i + links.length ) % links.length;
+			var a = links[ at ];
+			var thumb = a.querySelector( 'img' );
+			img.src = a.href;
+			img.alt = thumb ? thumb.alt : '';
+			cap.textContent = a.getAttribute( 'data-caption' ) || '';
+			cap.hidden = ! cap.textContent;
+			count.textContent = ( labels.of || '%1$s of %2$s' ).replace( '%1$s', at + 1 ).replace( '%2$s', links.length );
+		}
+		links.forEach( function ( a, i ) {
+			a.addEventListener( 'click', function ( e ) {
+				e.preventDefault();
+				opener = a;
+				show( i );
+				dlg.showModal();
+				close.focus();
+			} );
+		} );
+		prev.addEventListener( 'click', function () { show( at - 1 ); } );
+		next.addEventListener( 'click', function () { show( at + 1 ); } );
+		close.addEventListener( 'click', function () { dlg.close(); } );
+		dlg.addEventListener( 'click', function ( e ) {
+			if ( e.target === dlg ) {
+				dlg.close(); // A click on the dark area around the photo.
+			}
+		} );
+		dlg.addEventListener( 'keydown', function ( e ) {
+			if ( 'ArrowLeft' === e.key ) {
+				show( at - 1 );
+			} else if ( 'ArrowRight' === e.key ) {
+				show( at + 1 );
+			}
+		} );
+		dlg.addEventListener( 'close', function () {
+			img.removeAttribute( 'src' );
+			if ( opener ) {
+				opener.focus();
+			}
+		} );
+	}
+
+	/* Map: the interactive map loads only when the visitor asks for it. */
+	function initMap( box ) {
+		var btn = box.querySelector( '.jl-map-show' );
+		if ( ! btn ) {
+			return;
+		}
+		btn.addEventListener( 'click', function () {
+			var frame = document.createElement( 'iframe' );
+			frame.src = box.getAttribute( 'data-jl-map' );
+			frame.title = box.getAttribute( 'data-title' ) || '';
+			frame.loading = 'lazy';
+			frame.referrerPolicy = 'no-referrer-when-downgrade';
+			frame.setAttribute( 'allowfullscreen', '' );
+			frame.className = 'jl-map-frame';
+			box.innerHTML = '';
+			box.appendChild( frame );
+			box.classList.add( 'is-loaded' );
+			frame.focus();
+		} );
+	}
+
 	function boot() {
 		document.querySelectorAll( 'form[data-jl-enquiry]' ).forEach( initForm );
 		document.querySelectorAll( '[data-jl-filter-scope]' ).forEach( initTrips );
 		document.querySelectorAll( '[data-jl-deps]' ).forEach( initDeps );
+		document.querySelectorAll( '[data-jl-gallery]' ).forEach( initGallery );
+		document.querySelectorAll( '[data-jl-map]' ).forEach( initMap );
 	}
 	if ( document.readyState === 'loading' ) {
 		document.addEventListener( 'DOMContentLoaded', boot );

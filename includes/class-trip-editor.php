@@ -35,8 +35,22 @@ final class Trip_Editor {
 		if ( ! $screen || Content_Types::TRIP !== $screen->post_type || ! in_array( $hook, array( 'post.php', 'post-new.php' ), true ) ) {
 			return;
 		}
+		wp_enqueue_media();
 		wp_enqueue_style( 'journeyline-admin', URL . 'assets/admin.css', array(), VERSION );
 		wp_enqueue_script( 'journeyline-admin', URL . 'assets/admin.js', array(), VERSION, true );
+		wp_localize_script(
+			'journeyline-admin',
+			'JL_ADMIN',
+			array(
+				'photos'    => __( 'Choose photos for this trip', 'journeyline' ),
+				'addPhotos' => __( 'Add to the gallery', 'journeyline' ),
+				'map'       => __( 'Choose a map image', 'journeyline' ),
+				'useMap'    => __( 'Use this map', 'journeyline' ),
+				'remove'    => __( 'Remove', 'journeyline' ),
+				'up'        => __( 'Move up', 'journeyline' ),
+				'down'      => __( 'Move down', 'journeyline' ),
+			)
+		);
 	}
 
 	/**
@@ -111,7 +125,71 @@ final class Trip_Editor {
 		echo '</ol><template>';
 		self::day_row( '__i__', array() );
 		echo '</template><button type="button" class="button jl-add">' . esc_html__( 'Add a day', 'journeyline' ) . '</button></fieldset>';
+
+		// Questions and answers.
+		$faqs = (array) get_post_meta( $post->ID, 'jrnl_faqs', true );
+		echo '<fieldset class="jl-list jl-indexed" data-name="jrnl_faqs"><legend>' . esc_html__( 'Questions guests ask', 'journeyline' ) . '</legend><ol class="jl-rows">';
+		foreach ( $faqs as $i => $q ) {
+			self::faq_row( (int) $i, (array) $q );
+		}
+		echo '</ol><template>';
+		self::faq_row( '__i__', array() );
+		echo '</template><button type="button" class="button jl-add">' . esc_html__( 'Add a question', 'journeyline' ) . '</button></fieldset>';
+
+		// Photos.
+		$photos = array_filter( array_map( 'absint', (array) get_post_meta( $post->ID, 'jrnl_gallery', true ) ) );
+		echo '<fieldset class="jl-list jl-gallery-field" data-name="jrnl_gallery"><legend>' . esc_html__( 'Photos', 'journeyline' ) . '</legend>';
+		echo '<p class="description">' . esc_html__( 'Shown as a gallery on the trip page. Give each photo its alt text (what it shows) and, in its caption, the photographer\'s credit.', 'journeyline' ) . '</p>';
+		echo '<input type="hidden" name="jrnl_gallery_sent" value="1"><ol class="jl-rows jl-photos">';
+		foreach ( $photos as $id ) {
+			self::photo_row( $id );
+		}
+		echo '</ol><button type="button" class="button jl-choose-photos">' . esc_html__( 'Choose photos', 'journeyline' ) . '</button></fieldset>';
+
+		// Map.
+		$map_img = absint( get_post_meta( $post->ID, 'jrnl_map_image', true ) );
+		$map_url = (string) get_post_meta( $post->ID, 'jrnl_map_url', true );
+		echo '<fieldset class="jl-list jl-map-field"><legend>' . esc_html__( 'Map', 'journeyline' ) . '</legend>';
+		echo '<div class="jl-map-pick"><input type="hidden" name="jrnl_map_image" value="' . esc_attr( $map_img ? (string) $map_img : '' ) . '"><span class="jl-map-preview">' . ( $map_img ? wp_get_attachment_image( $map_img, 'medium' ) : '' ) . '</span>';
+		echo '<button type="button" class="button jl-choose-map">' . esc_html__( 'Choose a map image', 'journeyline' ) . '</button> <button type="button" class="button-link jl-clear-map"' . ( $map_img ? '' : ' hidden' ) . '>' . esc_html__( 'Remove the map image', 'journeyline' ) . '</button></div>';
+		echo '<p class="jl-field"><label for="jrnl_map_url">' . esc_html__( 'Interactive map (optional)', 'journeyline' ) . '</label><input type="text" id="jrnl_map_url" name="jrnl_map_url" value="' . esc_attr( $map_url ) . '" spellcheck="false">';
+		echo '<span class="description">' . esc_html__( 'Paste the embed code or link from Google Maps (Share, then Embed a map), Google My Maps (Share, then Embed on my site) or OpenStreetMap (Share, then HTML). Visitors press "Show the map" to load it, so nothing is sent to the map service before they choose to.', 'journeyline' ) . '</span>';
+		if ( '' !== $map_url && '' === Blocks::map_src( $map_url ) ) {
+			echo '<span class="description jl-warn">' . esc_html__( 'This link can\'t be shown as a map. Use an embed link from Google Maps, Google My Maps or OpenStreetMap.', 'journeyline' ) . '</span>';
+		}
+		echo '</p></fieldset>';
 		echo '</div>';
+	}
+
+	/**
+	 * One question and its answer.
+	 *
+	 * @param int|string $i Index (or a placeholder in the template).
+	 * @param array      $q Question.
+	 */
+	private static function faq_row( $i, $q ) {
+		$n = 'jrnl_faqs[' . $i . ']';
+		echo '<li class="jl-row jl-day"><div class="jl-day-fields">';
+		printf( '<label class="jl-wide">%1$s<input type="text" name="%2$s[q]" value="%3$s"></label>', esc_html__( 'Question', 'journeyline' ), esc_attr( $n ), esc_attr( (string) ( $q['q'] ?? '' ) ) );
+		printf( '<label class="jl-wide">%1$s<textarea name="%2$s[a]" rows="3">%3$s</textarea></label>', esc_html__( 'Answer', 'journeyline' ), esc_attr( $n ), esc_textarea( (string) ( $q['a'] ?? '' ) ) );
+		echo '</div>';
+		self::row_tools();
+		echo '</li>';
+	}
+
+	/**
+	 * One photo in the gallery.
+	 *
+	 * @param int $id Attachment ID.
+	 */
+	private static function photo_row( $id ) {
+		$alt = (string) get_post_meta( $id, '_wp_attachment_image_alt', true );
+		echo '<li class="jl-row jl-photo"><input type="hidden" name="jrnl_gallery[]" value="' . esc_attr( (string) $id ) . '">' . wp_get_attachment_image( $id, 'thumbnail' );
+		if ( '' === trim( $alt ) ) {
+			echo '<span class="jl-warn">' . esc_html__( 'No alt text yet', 'journeyline' ) . '</span>';
+		}
+		self::row_tools();
+		echo '</li>';
 	}
 
 	/**
@@ -220,6 +298,41 @@ final class Trip_Editor {
 			}
 		}
 		update_post_meta( $post_id, 'jrnl_itinerary', $days );
+
+		$faqs = array();
+		if ( isset( $_POST['jrnl_faqs'] ) && is_array( $_POST['jrnl_faqs'] ) ) {
+			foreach ( wp_unslash( $_POST['jrnl_faqs'] ) as $q ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each part sanitised below.
+				$q   = (array) $q;
+				$row = array(
+					'q' => sanitize_text_field( (string) ( $q['q'] ?? '' ) ),
+					'a' => sanitize_textarea_field( (string) ( $q['a'] ?? '' ) ),
+				);
+				if ( '' !== $row['q'] && '' !== $row['a'] ) {
+					$faqs[] = $row;
+				}
+			}
+		}
+		update_post_meta( $post_id, 'jrnl_faqs', $faqs );
+
+		if ( isset( $_POST['jrnl_gallery_sent'] ) ) {
+			$ids = isset( $_POST['jrnl_gallery'] ) && is_array( $_POST['jrnl_gallery'] ) ? array_map( 'absint', wp_unslash( $_POST['jrnl_gallery'] ) ) : array();
+			$ids = array_values( array_unique( array_filter( $ids, 'wp_attachment_is_image' ) ) );
+			update_post_meta( $post_id, 'jrnl_gallery', $ids );
+		}
+		$map_img = isset( $_POST['jrnl_map_image'] ) ? absint( wp_unslash( $_POST['jrnl_map_image'] ) ) : 0;
+		if ( $map_img && wp_attachment_is_image( $map_img ) ) {
+			update_post_meta( $post_id, 'jrnl_map_image', $map_img );
+		} else {
+			delete_post_meta( $post_id, 'jrnl_map_image' );
+		}
+		$map_url = isset( $_POST['jrnl_map_url'] ) ? trim( (string) wp_unslash( $_POST['jrnl_map_url'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- reduced to a checked URL below.
+		$src     = Blocks::map_src( $map_url );
+		if ( '' === $map_url ) {
+			delete_post_meta( $post_id, 'jrnl_map_url' );
+		} else {
+			// A usable link is kept as its clean embed address; anything else is kept as typed, with a warning in the box.
+			update_post_meta( $post_id, 'jrnl_map_url', '' !== $src ? $src : sanitize_text_field( $map_url ) );
+		}
 		// phpcs:enable
 	}
 }

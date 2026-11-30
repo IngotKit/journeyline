@@ -39,3 +39,11 @@
 	box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #2271b1);
 	outline: 2px solid transparent;
 }
+
+/* Photos and map in the trip details box. */
+.jl-photos { list-style: none; padding-left: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.jl-photo { display: grid; gap: 4px; justify-items: start; border: 1px solid #dcdcde; border-radius: 6px; padding: 6px; }
+.jl-photo img { width: 100%; height: 100px; object-fit: cover; border-radius: 4px; }
+.jl-warn { color: #b32d2e; font-size: 12px; }
+.jl-map-pick { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+.jl-map-preview img { max-width: 240px; height: auto; border-radius: 4px; display: block; }

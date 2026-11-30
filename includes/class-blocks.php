@@ -60,6 +60,24 @@ final class Blocks {
 				'icon'  => 'email-alt',
 				'attrs' => array( 'showTopic' => array( 'boolean', false ), 'showTravellers' => array( 'boolean', true ), 'button' => array( 'string', '' ) ),
 			),
+			'trip-gallery' => array(
+				'title' => __( 'Trip gallery', 'journeyline' ),
+				'desc'  => __( 'The current trip\'s photos, opening full size.', 'journeyline' ),
+				'icon'  => 'format-gallery',
+				'attrs' => array(),
+			),
+			'trip-map'     => array(
+				'title' => __( 'Trip map', 'journeyline' ),
+				'desc'  => __( 'The current trip\'s map image, and its interactive map, loaded when the visitor asks.', 'journeyline' ),
+				'icon'  => 'location',
+				'attrs' => array(),
+			),
+			'trip-faqs'    => array(
+				'title' => __( 'Trip questions', 'journeyline' ),
+				'desc'  => __( 'The current trip\'s questions and answers.', 'journeyline' ),
+				'icon'  => 'editor-help',
+				'attrs' => array(),
+			),
 			'trip-details' => array(
 				'title' => __( 'Trip details', 'journeyline' ),
 				'desc'  => __( 'Everything about the current trip, each part with its heading: facts, highlights, day by day, included and not, dates and prices, and an enquiry form. Empty parts are left out.', 'journeyline' ),
@@ -188,6 +206,14 @@ final class Blocks {
 				'errConsent' => __( 'Tick the box so we can reply to you.', 'journeyline' ),
 				/* translators: 1: number shown, 2: total */
 				'showing'    => __( 'Showing %1$s of %2$s', 'journeyline' ),
+				'gallery'    => array(
+					'title' => __( 'Photo viewer', 'journeyline' ),
+					'prev'  => __( 'Previous photo', 'journeyline' ),
+					'next'  => __( 'Next photo', 'journeyline' ),
+					'close' => __( 'Close', 'journeyline' ),
+					/* translators: 1: photo number, 2: number of photos */
+					'of'    => __( 'Photo %1$s of %2$s', 'journeyline' ),
+				),
 			)
 		);
 		wp_register_script( 'journeyline-editor', URL . 'assets/editor.js', array( 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-server-side-render', 'wp-i18n' ), VERSION, true );
@@ -269,6 +295,50 @@ final class Blocks {
 		ob_start();
 		include $file;
 		return (string) ob_get_clean();
+	}
+
+	/**
+	 * A map link reduced to an address that can be embedded, or '' if it isn't from an allowed map service.
+	 * Accepts the embed code (an iframe) or the link itself.
+	 *
+	 * @param string $raw What was pasted.
+	 * @return string
+	 */
+	public static function map_src( $raw ) {
+		$raw = trim( (string) $raw );
+		if ( preg_match( '/<iframe[^>]+src=["\']([^"\']+)["\']/i', $raw, $m ) ) {
+			$raw = $m[1];
+		}
+		$url = html_entity_decode( $raw, ENT_QUOTES, 'UTF-8' );
+		$p   = wp_parse_url( $url );
+		if ( empty( $p['host'] ) || 'https' !== ( $p['scheme'] ?? '' ) ) {
+			return '';
+		}
+		$host = strtolower( $p['host'] );
+		$path = (string) ( $p['path'] ?? '' );
+		$ok   = false;
+		if ( in_array( $host, array( 'www.google.com', 'google.com', 'maps.google.com' ), true ) ) {
+			if ( preg_match( '#^/maps/d/(u/\d+/)?viewer$#', $path ) ) { // A My Maps link: its embed address is next door.
+				$url  = str_replace( $path, '/maps/d/embed', $url );
+				$path = '/maps/d/embed';
+			}
+			$ok = (bool) preg_match( '#^/maps/(embed|d/(u/\d+/)?embed)#', $path );
+		} elseif ( 'www.openstreetmap.org' === $host ) {
+			$ok = '/export/embed.html' === $path;
+		} elseif ( 'umap.openstreetmap.fr' === $host ) {
+			$ok = false !== strpos( $path, '/map/' );
+		}
+		return $ok ? esc_url_raw( $url ) : '';
+	}
+
+	/**
+	 * The name of the service a map comes from, for the "Show the map" note.
+	 *
+	 * @param string $src Embed address from map_src().
+	 * @return string
+	 */
+	public static function map_service( $src ) {
+		return false !== strpos( (string) wp_parse_url( $src, PHP_URL_HOST ), 'google' ) ? 'Google Maps' : 'OpenStreetMap';
 	}
 
 	/**

@@ -1,6 +1,7 @@
 <?php
 /**
- * Trip details block: everything about the current trip in one place, each part with its heading.
+ * Trip details block: everything about the current trip in one place, each part with its heading:
+ * facts, highlights, day by day, route map, included, not included, photos, dates, questions, enquiry form.
  * Parts with nothing in them are left out. Used by the ready-made trip page and on classic themes.
  * Variables: $attrs, $trip, $wrapper. Copy to yourtheme/journeyline/trip-details.php to change it.
  *
@@ -23,9 +24,12 @@ if ( ! empty( $attrs['showFacts'] ) ) {
 }
 $parts[] = array( __( 'Highlights', 'journeyline' ), 'trip-list', array( 'which' => 'highlights' ) );
 $parts[] = array( __( 'Day by day', 'journeyline' ), 'itinerary', array() );
+$parts[] = array( __( 'The route', 'journeyline' ), 'trip-map', array() );
 $parts[] = array( __( 'What\'s included', 'journeyline' ), 'trip-list', array( 'which' => 'included' ) );
 $parts[] = array( __( 'Not included', 'journeyline' ), 'trip-list', array( 'which' => 'excluded' ) );
+$parts[] = array( __( 'Photos', 'journeyline' ), 'trip-gallery', array() );
 $parts[] = array( __( 'Dates and prices', 'journeyline' ), 'departures', array( 'scope' => 'trip' ) );
+$parts[] = array( __( 'Questions', 'journeyline' ), 'trip-faqs', array() );
 if ( ! empty( $attrs['showForm'] ) ) {
 	/* translators: %s: the site's word for a trip, in lower case, such as "trip" or "tour". */
 	$parts[] = array( sprintf( __( 'Ask about this %s', 'journeyline' ), $word ), 'enquiry-form', array() );

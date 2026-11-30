@@ -4,7 +4,7 @@ Tags: travel, tours, trips, departures, itinerary
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.8.1
+Stable tag: 0.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,7 +14,7 @@ Trips, departures, destinations and trip styles for small travel companies. Work
 
 Journeyline gives small travel companies everything they need to show their trips:
 
-* Trips with a story, highlights, a day-by-day itinerary, what's included and what isn't.
+* Trips with a story, highlights, a day-by-day itinerary, what's included and what isn't, questions and answers, a photo gallery and a map.
 * Departures with dates, price per person, seats and book-by dates. Statuses update on their own: Booking open, Guaranteed, Sold out and Booking closed.
 * Destinations (countries and regions) and trip styles (the kinds of journey you offer).
 * Settings for your own words: Trip, Tour or Journey; your currency, chosen from 158; your group sizes.
@@ -38,9 +38,17 @@ Your theme's page is used. Journeyline's own trip page only appears when the the
 
 == External service ==
 
-Only when you change your currency with "Convert my prices" ticked, Journeyline asks the free ExchangeRate-API service (https://www.exchangerate-api.com) for today's rates against the US dollar, from your site's server. Nothing about your site, your team or your guests is sent. Terms: https://www.exchangerate-api.com/terms.
+Interactive maps: if you add a map link to a trip, the map service you chose (Google Maps or OpenStreetMap) receives the visit only when a visitor presses "Show the map". Before that, nothing is sent.
+
+Exchange rates: only when you change your currency with "Convert my prices" ticked, Journeyline asks the free ExchangeRate-API service (https://www.exchangerate-api.com) for today's rates against the US dollar, from your site's server. Nothing about your site, your team or your guests is sent. Terms: https://www.exchangerate-api.com/terms.
 
 == Changelog ==
+
+= 0.9.0 =
+* Questions and answers for each trip, and a Trip questions block.
+* A photo gallery for each trip, chosen from the media library, and a Trip gallery block: photos open in a viewer with previous, next and their captions (for photo credits).
+* A map for each trip: a map image, an interactive map from Google Maps, Google My Maps or OpenStreetMap, or both. The interactive map loads only when the visitor presses "Show the map".
+* The Trip details block and every page builder now include them.
 
 = 0.8.1 =
 * Trip cards aren't underlined on themes that underline every link, such as Astra.
