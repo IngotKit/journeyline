@@ -235,14 +235,17 @@ final class Messaging {
 		}
 		list( $which, $trip ) = self::context();
 		$label = (string) self::get( 'label' );
-		printf(
-			'<a class="jlm-float jlm-%1$s" href="%2$s" target="_blank" rel="noopener" data-jlm="float" aria-label="%3$s">%4$s<span class="jlm-label">%5$s</span></a>',
-			esc_attr( 'left' === self::get( 'side' ) ? 'left' : 'right' ),
-			esc_url( self::link( self::message( $which, $trip ) ) ),
-			/* translators: %s: button text */
-			esc_attr( sprintf( __( '%s (opens WhatsApp)', 'journeyline' ), $label ) ),
-			self::icon(), // phpcs:ignore WordPress.Security.EscapeOutput -- fixed SVG.
-			esc_html( $label )
+		echo wp_kses(
+			sprintf(
+				'<a class="jlm-float jlm-%1$s" href="%2$s" target="_blank" rel="noopener" data-jlm="float" aria-label="%3$s">%4$s<span class="jlm-label">%5$s</span></a>',
+				esc_attr( 'left' === self::get( 'side' ) ? 'left' : 'right' ),
+				esc_url( self::link( self::message( $which, $trip ) ) ),
+				/* translators: %s: button text */
+				esc_attr( sprintf( __( '%s (opens WhatsApp)', 'journeyline' ), $label ) ),
+				self::icon(),
+				esc_html( $label )
+			),
+			\Journeyline\Blocks::allowed_html()
 		);
 	}
 
@@ -262,15 +265,18 @@ final class Messaging {
 		$msg     = trim( (string) ( $attrs['message'] ?? '' ) );
 		$msg     = $msg ? $msg : self::message( $which, $trip );
 		$wrapper = get_block_wrapper_attributes( array( 'class' => 'jl jlm-block' ) );
-		return sprintf(
-			'<div %1$s><a class="jlm-button" href="%2$s" target="_blank" rel="noopener" data-jlm="%3$s" aria-label="%4$s">%5$s<span>%6$s</span></a></div>',
-			$wrapper,
-			esc_url( self::link( $msg ) ),
-			esc_attr( empty( $attrs['message'] ) ? 'follow' : 'fixed' ),
-			/* translators: %s: button text */
-			esc_attr( sprintf( __( '%s (opens WhatsApp)', 'journeyline' ), $label ) ),
-			self::icon(), // phpcs:ignore WordPress.Security.EscapeOutput -- fixed SVG.
-			esc_html( $label )
+		return wp_kses(
+			sprintf(
+				'<div %1$s><a class="jlm-button" href="%2$s" target="_blank" rel="noopener" data-jlm="%3$s" aria-label="%4$s">%5$s<span>%6$s</span></a></div>',
+				$wrapper,
+				esc_url( self::link( $msg ) ),
+				esc_attr( empty( $attrs['message'] ) ? 'follow' : 'fixed' ),
+				/* translators: %s: button text */
+				esc_attr( sprintf( __( '%s (opens WhatsApp)', 'journeyline' ), $label ) ),
+				self::icon(),
+				esc_html( $label )
+			),
+			\Journeyline\Blocks::allowed_html()
 		);
 	}
 
@@ -286,13 +292,16 @@ final class Messaging {
 			return;
 		}
 		$which = 'departure';
-		printf(
-			'<a class="jlm-dep" href="%1$s" target="_blank" rel="noopener" data-jlm="departure" aria-label="%2$s">%3$s<span>%4$s</span></a>',
-			esc_url( self::link( self::message( $which, $trip, $dep ) ) ),
-			/* translators: 1: trip, 2: date */
-			esc_attr( sprintf( __( 'WhatsApp us about %1$s, %2$s (opens WhatsApp)', 'journeyline' ), wp_specialchars_decode( get_the_title( $trip ), ENT_QUOTES ), self::date( $dep ) ) ),
-			self::icon(), // phpcs:ignore WordPress.Security.EscapeOutput -- fixed SVG.
-			esc_html__( 'WhatsApp', 'journeyline' )
+		echo wp_kses(
+			sprintf(
+				'<a class="jlm-dep" href="%1$s" target="_blank" rel="noopener" data-jlm="departure" aria-label="%2$s">%3$s<span>%4$s</span></a>',
+				esc_url( self::link( self::message( $which, $trip, $dep ) ) ),
+				/* translators: 1: trip, 2: date */
+				esc_attr( sprintf( __( 'WhatsApp us about %1$s, %2$s (opens WhatsApp)', 'journeyline' ), wp_specialchars_decode( get_the_title( $trip ), ENT_QUOTES ), self::date( $dep ) ) ),
+				self::icon(),
+				esc_html__( 'WhatsApp', 'journeyline' )
+			),
+			\Journeyline\Blocks::allowed_html()
 		);
 	}
 
@@ -351,7 +360,7 @@ final class Messaging {
 			return (string) self::get( $k );
 		};
 		$text = function ( $k, $label, $hint = '', $type = 'text', $extra = '' ) use ( $o, $v ) {
-			printf( '<tr><th scope="row"><label for="jlm-%1$s">%2$s</label></th><td><input type="%3$s" id="jlm-%1$s" name="%4$s[%1$s]" value="%5$s" class="large-text"%6$s>%7$s</td></tr>', esc_attr( $k ), esc_html( $label ), esc_attr( $type ), esc_attr( $o ), esc_attr( $v( $k ) ), $extra, $hint ? '<p class="description">' . esc_html( $hint ) . '</p>' : '' ); // phpcs:ignore WordPress.Security.EscapeOutput -- $extra is fixed markup.
+			echo wp_kses( sprintf( '<tr><th scope="row"><label for="jlm-%1$s">%2$s</label></th><td><input type="%3$s" id="jlm-%1$s" name="%4$s[%1$s]" value="%5$s" class="large-text"%6$s>%7$s</td></tr>', esc_attr( $k ), esc_html( $label ), esc_attr( $type ), esc_attr( $o ), esc_attr( $v( $k ) ), $extra, $hint ? '<p class="description">' . esc_html( $hint ) . '</p>' : '' ), \Journeyline\Blocks::allowed_html() );
 		};
 		$box  = function ( $k, $label ) use ( $o, $v ) {
 			printf( '<label><input type="checkbox" name="%1$s[%2$s]" value="1"%3$s> %4$s</label><br>', esc_attr( $o ), esc_attr( $k ), checked( $v( $k ), '1', false ), esc_html( $label ) );

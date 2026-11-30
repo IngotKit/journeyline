@@ -64,4 +64,4 @@ foreach ( $parts as $i => $p ) {
 if ( '' === $out ) {
 	return;
 }
-echo '<div ' . $wrapper . '>' . $out . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-escaped wrapper; parts come from Journeyline's own escaped templates.
+echo wp_kses( '<div ' . $wrapper . '>' . $out . '</div>', \Journeyline\Blocks::allowed_html() );

@@ -138,7 +138,7 @@ $back      = get_permalink( $trip );
 </div>
 <main class="jl-p">
 	<header class="jl-p-head">
-		<div class="jl-p-brand"><?php echo $logo_id ? wp_get_attachment_image( $logo_id, 'medium', false, array( 'alt' => $site ) ) : esc_html( $site ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core image markup. ?></div>
+		<div class="jl-p-brand"><?php echo wp_kses( $logo_id ? wp_get_attachment_image( $logo_id, 'medium', false, array( 'alt' => $site ) ) : esc_html( $site ), \Journeyline\Blocks::allowed_html() ); ?></div>
 		<div class="jl-p-site"><?php echo esc_html( wp_parse_url( home_url(), PHP_URL_HOST ) ); ?></div>
 	</header>
 
@@ -148,7 +148,7 @@ $back      = get_permalink( $trip );
 	<?php endif; ?>
 	<?php
 	if ( has_post_thumbnail( $trip ) ) {
-		echo get_the_post_thumbnail( $trip, 'large', array( 'class' => 'jl-p-photo' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core image markup.
+		echo wp_kses( get_the_post_thumbnail( $trip, 'large', array( 'class' => 'jl-p-photo' ) ), \Journeyline\Blocks::allowed_html() );
 	}
 	?>
 
@@ -198,7 +198,7 @@ $back      = get_permalink( $trip );
 
 	<?php if ( $map_img && wp_attachment_is_image( $map_img ) ) : ?>
 		<h2><?php esc_html_e( 'The route', 'journeyline' ); ?></h2>
-		<?php echo wp_get_attachment_image( $map_img, 'large', false, array( 'class' => 'jl-p-map' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core image markup. ?>
+		<?php echo wp_kses( wp_get_attachment_image( $map_img, 'large', false, array( 'class' => 'jl-p-map' ) ), \Journeyline\Blocks::allowed_html() ); ?>
 	<?php endif; ?>
 
 	<?php foreach ( array( __( 'What\'s included', 'journeyline' ), __( 'Not included', 'journeyline' ) ) as $heading ) : ?>

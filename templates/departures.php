@@ -19,7 +19,7 @@ $ids   = Departures::upcoming( array( 'trip' => $only, 'limit' => (int) $attrs['
 $group = ! empty( $attrs['groupByMonth'] );
 
 if ( ! $ids ) {
-	echo '<div ' . $wrapper . '><p class="jl-empty">' . esc_html__( 'No upcoming dates at the moment. Ask us about a private journey on dates that suit you.', 'journeyline' ) . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-escaped wrapper attributes.
+	echo wp_kses( '<div ' . $wrapper . '><p class="jl-empty">' . esc_html__( 'No upcoming dates at the moment. Ask us about a private journey on dates that suit you.', 'journeyline' ) . '</p></div>', \Journeyline\Blocks::allowed_html() );
 	return;
 }
 
@@ -43,7 +43,7 @@ foreach ( $ids as $id ) {
 	$rows[ $month ][] = compact( 'id', 'tid', 'start', 'end', 'country', 'style', 'st' );
 }
 
-echo '<div ' . $wrapper . ' data-jl-deps>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-escaped wrapper attributes.
+echo wp_kses( '<div ' . $wrapper . ' data-jl-deps>', \Journeyline\Blocks::allowed_html() );
 if ( ! empty( $attrs['showFilters'] ) && ! $only ) {
 	$labels = array( 'month' => __( 'Any month', 'journeyline' ), 'country' => __( 'Any destination', 'journeyline' ), 'style' => __( 'Any trip style', 'journeyline' ) );
 	$names  = array( 'month' => __( 'Month', 'journeyline' ), 'country' => __( 'Destination', 'journeyline' ), 'style' => __( 'Trip style', 'journeyline' ) );
@@ -91,7 +91,7 @@ foreach ( $rows as $month => $list ) {
 			/* translators: %s: price */
 			echo '<span class="jl-dep-price">' . esc_html( sprintf( __( 'From %s per person', 'journeyline' ), Departures::price( $price ) ) ) . '</span>';
 		}
-		echo '</div><div class="jl-dep-status"><span class="jl-badge jl-badge-' . esc_attr( $r['st']['key'] ) . '">' . ( 'guaranteed' === $r['st']['key'] ? Blocks::tick() : '' ) . esc_html( $r['st']['label'] ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- tick() is a fixed SVG.
+		echo wp_kses( '</div><div class="jl-dep-status"><span class="jl-badge jl-badge-' . esc_attr( $r['st']['key'] ) . '">' . ( 'guaranteed' === $r['st']['key'] ? Blocks::tick() : '' ) . esc_html( $r['st']['label'] ) . '</span>', \Journeyline\Blocks::allowed_html() );
 		$note = $r['st']['note'];
 		if ( $by && $r['st']['bookable'] ) {
 			/* translators: %s: date */

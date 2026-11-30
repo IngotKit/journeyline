@@ -46,7 +46,7 @@ if ( $next ) {
 	$st      = Departures::status( $next[0] );
 	$facts[] = array( __( 'Next departure', 'journeyline' ), wp_date( 'j M Y', strtotime( (string) get_post_meta( $next[0], 'jrnl_start', true ) ) ), trim( $st['note'] . ( 'guaranteed' === $st['key'] ? ' · ' . $st['label'] : '' ), ' ·' ) );
 }
-echo '<dl ' . $wrapper . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-escaped wrapper attributes.
+echo wp_kses( '<dl ' . $wrapper . '>', \Journeyline\Blocks::allowed_html() );
 foreach ( $facts as $f ) {
 	echo '<div class="jl-fact"><dt>' . esc_html( $f[0] ) . '</dt><dd><span class="jl-fact-value">' . esc_html( $f[1] ) . '</span>';
 	if ( ! empty( $f[3] ) ) {

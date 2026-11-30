@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.16.4
+Stable tag: 0.16.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -131,6 +131,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.16.5 =
+Safer output throughout.
+
 = 0.16.4 =
 Small tidy-up of dashboard notices.
 
@@ -150,6 +153,10 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.16.5 =
+* Safer output: everything Journeyline prints is escaped as it is printed, through one list of allowed HTML (filter: journeyline_allowed_html).
+* The trip's search engine data (schema.org) is printed with WordPress's script helper, with HTML characters encoded.
 
 = 0.16.4 =
 * No dashboard notice about the retired Journeyline Messaging add-on.

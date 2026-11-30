@@ -85,7 +85,7 @@ final class Term_Images {
 	 * Field on "Add new".
 	 */
 	public static function add_field() {
-		echo '<div class="form-field"><label>' . esc_html__( 'Photo', 'journeyline' ) . '</label>' . self::picker( 0 ) . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts.
+		echo wp_kses( '<div class="form-field"><label>' . esc_html__( 'Photo', 'journeyline' ) . '</label>' . self::picker( 0 ) . '</div>', \Journeyline\Blocks::allowed_html() );
 	}
 
 	/**
@@ -94,7 +94,7 @@ final class Term_Images {
 	 * @param \WP_Term $term Term.
 	 */
 	public static function edit_field( $term ) {
-		echo '<tr class="form-field"><th scope="row">' . esc_html__( 'Photo', 'journeyline' ) . '</th><td>' . self::picker( self::get( $term->term_id ) ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput -- built from escaped parts.
+		echo wp_kses( '<tr class="form-field"><th scope="row">' . esc_html__( 'Photo', 'journeyline' ) . '</th><td>' . self::picker( self::get( $term->term_id ) ) . '</td></tr>', \Journeyline\Blocks::allowed_html() );
 	}
 
 	/**

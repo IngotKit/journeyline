@@ -19,10 +19,10 @@ if ( ( ! $img || ! wp_attachment_is_image( $img ) ) && '' === $src ) {
 	return;
 }
 $title = get_the_title( $trip );
-echo '<div ' . $wrapper . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-escaped wrapper attributes.
+echo wp_kses( '<div ' . $wrapper . '>', \Journeyline\Blocks::allowed_html() );
 if ( $img && wp_attachment_is_image( $img ) ) {
 	$cap = wp_get_attachment_caption( $img );
-	echo '<figure class="jl-map-image">' . wp_get_attachment_image( $img, 'large', false, array( 'loading' => 'lazy' ) ) . ( $cap ? '<figcaption>' . esc_html( $cap ) . '</figcaption>' : '' ) . '</figure>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core image markup.
+	echo wp_kses( '<figure class="jl-map-image">' . wp_get_attachment_image( $img, 'large', false, array( 'loading' => 'lazy' ) ) . ( $cap ? '<figcaption>' . esc_html( $cap ) . '</figcaption>' : '' ) . '</figure>', \Journeyline\Blocks::allowed_html() );
 }
 if ( '' !== $src ) {
 	$service = Blocks::map_service( $src );

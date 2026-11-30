@@ -20,8 +20,8 @@ if ( ! $items ) {
 $mark = 'excluded' === $which
 	? '<svg class="jl-cross" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>'
 	: Blocks::tick();
-echo '<ul ' . $wrapper . ' data-which="' . esc_attr( $which ) . '">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-escaped wrapper attributes.
+echo wp_kses( '<ul ' . $wrapper . ' data-which="' . esc_attr( $which ) . '">', \Journeyline\Blocks::allowed_html() );
 foreach ( $items as $item ) {
-	echo '<li>' . $mark . '<span>' . esc_html( (string) $item ) . '</span></li>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed SVG.
+	echo wp_kses( '<li>' . $mark . '<span>' . esc_html( (string) $item ) . '</span></li>', \Journeyline\Blocks::allowed_html() );
 }
 echo '</ul>';

@@ -32,7 +32,7 @@ $field    = function ( $name, $label, $type = 'text', $req = false, $auto = '' )
 	);
 };
 
-echo '<div ' . $wrapper . ' id="enquire">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-escaped wrapper attributes.
+echo wp_kses( '<div ' . $wrapper . ' id="enquire">', \Journeyline\Blocks::allowed_html() );
 echo '<form class="jl-form" method="post" action="' . esc_url( rest_url( Enquiries::ROUTE . '/enquiry' ) ) . '" data-jl-enquiry novalidate>';
 echo '<input type="hidden" name="form" value="' . esc_attr( $trip ? 'trip' : 'enquiry' ) . '"><input type="hidden" name="trip" value="' . esc_attr( (string) $trip ) . '"><input type="hidden" name="_t" value="' . esc_attr( (string) time() ) . '">';
 echo '<p class="jl-hp" aria-hidden="true"><label>' . esc_html__( 'Leave this empty', 'journeyline' ) . '<input type="text" name="_hp" tabindex="-1" autocomplete="off"></label></p>';

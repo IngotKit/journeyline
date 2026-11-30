@@ -14,10 +14,10 @@ $days = $trip ? (array) get_post_meta( $trip, 'jrnl_itinerary', true ) : array()
 if ( ! $days ) {
 	return;
 }
-echo '<div ' . $wrapper . '><ol class="jl-days" role="list">'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-escaped wrapper attributes.
+echo wp_kses( '<div ' . $wrapper . '><ol class="jl-days" role="list">', \Journeyline\Blocks::allowed_html() );
 foreach ( array_values( $days ) as $i => $d ) {
 	$open = ( 0 === $i && ! empty( $attrs['openFirst'] ) ) ? ' open' : '';
-	echo '<li class="jl-day" data-stop="' . esc_attr( (string) ( $d['stop'] ?? '' ) ) . '"><details' . $open . '><summary>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- fixed string.
+	echo wp_kses( '<li class="jl-day" data-stop="' . esc_attr( (string) ( $d['stop'] ?? '' ) ) . '"><details' . $open . '><summary>', \Journeyline\Blocks::allowed_html() );
 	/* translators: %d: day number */
 	echo '<span class="jl-day-no">' . esc_html( sprintf( __( 'Day %d', 'journeyline' ), $i + 1 ) ) . '</span><span class="jl-day-title">' . esc_html( (string) ( $d['title'] ?? '' ) ) . '</span></summary>';
 	echo '<div class="jl-day-body">';

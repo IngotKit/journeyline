@@ -370,6 +370,127 @@ final class Blocks {
 	}
 
 	/**
+	 * The HTML Journeyline's blocks may print: everything allowed in post content, plus the forms,
+	 * icons and image attributes its templates use. Output is passed through wp_kses() with this
+	 * list as it is printed.
+	 *
+	 * @return array
+	 */
+	public static function allowed_html() {
+		static $tags = null;
+		if ( null !== $tags ) {
+			return $tags;
+		}
+		$common = array(
+			'class'       => true,
+			'id'          => true,
+			'style'       => true,
+			'title'       => true,
+			'role'        => true,
+			'hidden'      => true,
+			'tabindex'    => true,
+			'lang'        => true,
+			'dir'         => true,
+			'data-*'      => true,
+		);
+		foreach ( array( 'atomic', 'busy', 'checked', 'controls', 'current', 'describedby', 'details', 'disabled', 'expanded', 'haspopup', 'hidden', 'invalid', 'label', 'labelledby', 'live', 'modal', 'orientation', 'owns', 'posinset', 'pressed', 'relevant', 'required', 'roledescription', 'selected', 'setsize', 'valuemax', 'valuemin', 'valuenow', 'valuetext' ) as $a ) {
+			$common[ 'aria-' . $a ] = true; // wp_kses() keeps aria- attributes only when each is named.
+		}
+		$svg    = array_merge(
+			$common,
+			array(
+				'xmlns'             => true,
+				'viewbox'           => true,
+				'width'             => true,
+				'height'            => true,
+				'fill'              => true,
+				'stroke'            => true,
+				'stroke-width'      => true,
+				'stroke-linecap'    => true,
+				'stroke-linejoin'   => true,
+				'stroke-dasharray'  => true,
+				'stroke-miterlimit' => true,
+				'fill-rule'         => true,
+				'clip-rule'         => true,
+				'focusable'         => true,
+				'opacity'           => true,
+				'transform'         => true,
+				'd'                 => true,
+				'cx'                => true,
+				'cy'                => true,
+				'r'                 => true,
+				'rx'                => true,
+				'ry'                => true,
+				'x'                 => true,
+				'y'                 => true,
+				'x1'                => true,
+				'x2'                => true,
+				'y1'                => true,
+				'y2'                => true,
+				'points'            => true,
+				'preserveaspectratio' => true,
+			)
+		);
+		$field  = array_merge(
+			$common,
+			array(
+				'name'         => true,
+				'value'        => true,
+				'type'         => true,
+				'required'     => true,
+				'disabled'     => true,
+				'readonly'     => true,
+				'placeholder'  => true,
+				'autocomplete' => true,
+				'inputmode'    => true,
+				'min'          => true,
+				'max'          => true,
+				'step'         => true,
+				'maxlength'    => true,
+				'minlength'    => true,
+				'pattern'      => true,
+				'size'         => true,
+				'checked'      => true,
+				'multiple'     => true,
+				'rows'         => true,
+				'cols'         => true,
+				'spellcheck'   => true,
+				'form'         => true,
+				'accept'       => true,
+			)
+		);
+		$tags   = wp_kses_allowed_html( 'post' );
+		foreach ( array( 'input', 'select', 'textarea', 'button' ) as $t ) {
+			$tags[ $t ] = array_merge( $tags[ $t ] ?? array(), $field );
+		}
+		$tags['form']     = array_merge( $common, array( 'action' => true, 'method' => true, 'novalidate' => true, 'autocomplete' => true, 'name' => true, 'enctype' => true, 'target' => true ) );
+		$tags['option']   = array_merge( $common, array( 'value' => true, 'selected' => true, 'disabled' => true, 'label' => true ) );
+		$tags['optgroup'] = array_merge( $common, array( 'label' => true, 'disabled' => true ) );
+		$tags['label']    = array_merge( $tags['label'] ?? array(), $common, array( 'for' => true ) );
+		$tags['fieldset'] = array_merge( $tags['fieldset'] ?? array(), $common, array( 'disabled' => true, 'name' => true ) );
+		$tags['legend']   = array_merge( $tags['legend'] ?? array(), $common );
+		$tags['output']   = array_merge( $common, array( 'for' => true, 'name' => true ) );
+		$tags['details']  = array_merge( $tags['details'] ?? array(), $common, array( 'open' => true, 'name' => true ) );
+		$tags['summary']  = array_merge( $tags['summary'] ?? array(), $common );
+		$tags['time']     = array_merge( $tags['time'] ?? array(), $common, array( 'datetime' => true ) );
+		$tags['img']      = array_merge( $tags['img'] ?? array(), $common, array( 'srcset' => true, 'sizes' => true, 'decoding' => true, 'fetchpriority' => true, 'loading' => true, 'width' => true, 'height' => true, 'alt' => true, 'src' => true ) );
+		$tags['a']        = array_merge( $tags['a'] ?? array(), $common, array( 'href' => true, 'target' => true, 'rel' => true, 'download' => true, 'hreflang' => true ) );
+		foreach ( array( 'svg', 'g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon', 'use', 'defs', 'symbol', 'title' ) as $t ) {
+			$tags[ $t ] = array_merge( $tags[ $t ] ?? array(), $svg );
+		}
+		foreach ( array( 'div', 'span', 'p', 'ul', 'ol', 'li', 'dl', 'dt', 'dd', 'section', 'nav', 'figure', 'figcaption', 'h2', 'h3', 'h4', 'small', 'strong', 'b', 'em', 'i', 'mark', 'blockquote', 'cite', 'article', 'header', 'footer', 'aside', 'main' ) as $t ) {
+			$tags[ $t ] = array_merge( $tags[ $t ] ?? array(), $common );
+		}
+		/**
+		 * Change the HTML Journeyline's blocks may print.
+		 *
+		 * @param array $tags Allowed tags and attributes, as for wp_kses().
+		 */
+		$tags = (array) apply_filters( 'journeyline_allowed_html', $tags );
+		return $tags;
+	}
+
+	/**
 	 * The printable itinerary's address: the trip's own, with ?journeyline_print=1.
 	 *
 	 * @param int $trip Trip ID.

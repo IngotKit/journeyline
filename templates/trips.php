@@ -32,11 +32,11 @@ $trips = get_posts(
 	)
 );
 if ( ! $trips ) {
-	echo '<div ' . $wrapper . '><p class="jl-empty">' . esc_html__( 'No trips to show yet.', 'journeyline' ) . '</p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-escaped wrapper attributes.
+	echo wp_kses( '<div ' . $wrapper . '><p class="jl-empty">' . esc_html__( 'No trips to show yet.', 'journeyline' ) . '</p></div>', \Journeyline\Blocks::allowed_html() );
 	return;
 }
 $filters = array();
-echo '<div ' . $wrapper . ' data-jl-filter-scope>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-escaped wrapper attributes.
+echo wp_kses( '<div ' . $wrapper . ' data-jl-filter-scope>', \Journeyline\Blocks::allowed_html() );
 ob_start();
 echo '<ul class="jl-cards" role="list">';
 foreach ( $trips as $t ) {
@@ -45,7 +45,7 @@ foreach ( $trips as $t ) {
 	foreach ( array_merge( $dest, $styles ) as $term ) {
 		$filters[ $term->taxonomy ][ $term->slug ] = $term->name;
 	}
-	echo Blocks::card( $t ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Blocks::card().
+	echo wp_kses( Blocks::card( $t ), \Journeyline\Blocks::allowed_html() );
 }
 echo '</ul>';
 $cards = (string) ob_get_clean();
@@ -60,5 +60,5 @@ if ( ! empty( $attrs['showFilters'] ) && $filters ) {
 	}
 	echo '</div><p class="jl-count" aria-live="polite"></p>';
 }
-echo $cards; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped above.
+echo wp_kses( $cards, \Journeyline\Blocks::allowed_html() );
 echo '</div>';

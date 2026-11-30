@@ -117,7 +117,7 @@ abstract class Widget extends \Elementor\Widget_Base {
 	 * Output: the block itself.
 	 */
 	protected function render() {
-		echo Builders::render( static::BLOCK, (array) $this->get_settings_for_display() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block output, escaped in its templates.
+		echo wp_kses( Builders::render( static::BLOCK, (array) $this->get_settings_for_display() ), \Journeyline\Blocks::allowed_html() );
 	}
 }
 

@@ -8,4 +8,4 @@
 
 defined( 'ABSPATH' ) || exit;
 
-echo $module->journeyline_html( $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block output, escaped in its templates.
+echo wp_kses( $module->journeyline_html( $settings ), \Journeyline\Blocks::allowed_html() );

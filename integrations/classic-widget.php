@@ -57,12 +57,12 @@ final class Classic_Widget extends \WP_Widget {
 		if ( '' === trim( $html ) ) {
 			return;
 		}
-		echo $args['before_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- theme markup.
+		echo wp_kses( $args['before_widget'], \Journeyline\Blocks::allowed_html() );
 		if ( ! empty( $instance['title'] ) ) {
-			echo $args['before_title'] . esc_html( (string) $instance['title'] ) . $args['after_title']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- theme markup.
+			echo wp_kses( $args['before_title'] . esc_html( (string) $instance['title'] ) . $args['after_title'], \Journeyline\Blocks::allowed_html() );
 		}
-		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- block output, escaped in its templates.
-		echo $args['after_widget']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- theme markup.
+		echo wp_kses( $html, \Journeyline\Blocks::allowed_html() );
+		echo wp_kses( $args['after_widget'], \Journeyline\Blocks::allowed_html() );
 	}
 
 	/**

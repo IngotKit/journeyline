@@ -42,7 +42,7 @@ $any      = array(
 	'length' => __( 'Any length', 'journeyline' ),
 );
 
-echo '<div ' . $wrapper . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-escaped wrapper attributes.
+echo wp_kses( '<div ' . $wrapper . '>', \Journeyline\Blocks::allowed_html() );
 /* translators: %s: the site's word for several trips, in lower case */
 echo '<form class="jl-search-form" method="get" action="' . esc_url( $path . '#' . $uid . '-results' ) . '" role="search" aria-label="' . esc_attr( sprintf( __( 'Search %s', 'journeyline' ), $plural ) ) . '">';
 foreach ( $keep as $k => $v ) {
@@ -80,7 +80,7 @@ if ( $searched || ! empty( $attrs['showAll'] ) ) {
 	if ( $ids ) {
 		echo '<ul class="jl-cards" role="list">';
 		foreach ( $ids as $id ) {
-			echo Blocks::card( $id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped in Blocks::card().
+			echo wp_kses( Blocks::card( $id ), \Journeyline\Blocks::allowed_html() );
 		}
 		echo '</ul>';
 	}

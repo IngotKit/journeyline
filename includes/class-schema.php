@@ -77,6 +77,10 @@ final class Schema {
 		if ( $offers ) {
 			$data['offers'] = $offers;
 		}
-		echo '<script type="application/ld+json">' . wp_json_encode( apply_filters( 'journeyline_trip_schema', $data, $id ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . "</script>\n";
+		// JSON_HEX_TAG and JSON_HEX_AMP keep "<", ">" and "&" from trip text out of the markup, so nothing can close the script tag.
+		wp_print_inline_script_tag(
+			(string) wp_json_encode( apply_filters( 'journeyline_trip_schema', $data, $id ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ),
+			array( 'type' => 'application/ld+json' )
+		);
 	}
 }

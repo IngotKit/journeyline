@@ -98,7 +98,7 @@ final class Trip_Editor {
 				echo '<textarea id="' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" rows="2">' . esc_textarea( $val ) . '</textarea>';
 			} else {
 				$extra = 'number' === $f[1] ? ' min="' . ( 'jrnl_activity' === $key ? '1' : '0' ) . '"' . ( 'jrnl_activity' === $key ? ' max="5"' : '' ) . ' step="1"' : '';
-				echo '<input type="' . esc_attr( $f[1] ) . '" id="' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" value="' . esc_attr( $val ) . '"' . $extra . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $extra is built from fixed strings.
+				echo wp_kses( '<input type="' . esc_attr( $f[1] ) . '" id="' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" value="' . esc_attr( $val ) . '"' . $extra . '>', \Journeyline\Blocks::allowed_html() );
 			}
 			if ( $f[2] ) {
 				echo '<span class="description">' . esc_html( $f[2] ) . '</span>';
