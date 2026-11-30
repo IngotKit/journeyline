@@ -79,6 +79,7 @@ final class Departures {
 	 */
 	public static function upcoming( $args = array() ) {
 		$args  = wp_parse_args( $args, array( 'trip' => 0, 'limit' => -1, 'seats_only' => false, 'destination' => '' ) );
+		$args['trip'] = I18n::original( (int) $args['trip'] ); // Departures belong to the trip in the site's main language.
 		$meta  = array(
 			'relation' => 'AND',
 			array( 'key' => 'jrnl_start', 'value' => self::today(), 'compare' => '>=', 'type' => 'DATE' ),
@@ -98,6 +99,7 @@ final class Departures {
 			if ( ! $trips ) {
 				return array();
 			}
+			$trips  = array_values( array_unique( array_map( array( I18n::class, 'original' ), $trips ) ) );
 			$meta[] = array( 'key' => 'jrnl_trip_id', 'value' => $trips, 'compare' => 'IN', 'type' => 'NUMERIC' );
 		}
 		$ids = get_posts(

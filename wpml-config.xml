@@ -1,0 +1,47 @@
+<wpml-config>
+	<!-- Journeyline for WPML and Polylang: trips, destinations and trip styles are translated;
+	     departures, enquiries, reviews and costings stay with the trip in the site's main language. -->
+	<custom-types>
+		<custom-type translate="1">jrnl_trip</custom-type>
+		<custom-type translate="0">jrnl_departure</custom-type>
+		<custom-type translate="0">jrnl_enquiry</custom-type>
+		<custom-type translate="0">jrnl_review</custom-type>
+		<custom-type translate="0">jrnl_costing</custom-type>
+	</custom-types>
+	<taxonomies>
+		<taxonomy translate="1">jrnl_destination</taxonomy>
+		<taxonomy translate="1">jrnl_style</taxonomy>
+	</taxonomies>
+	<custom-fields>
+		<!-- Words: translated for each language. -->
+		<custom-field action="translate">jrnl_hook</custom-field>
+		<custom-field action="translate">jrnl_moment</custom-field>
+		<custom-field action="translate">jrnl_season</custom-field>
+		<custom-field action="translate">jrnl_stays</custom-field>
+		<custom-field action="translate">jrnl_good_for</custom-field>
+		<custom-field action="translate">jrnl_trip_type</custom-field>
+		<custom-field action="translate">jrnl_highlights</custom-field>
+		<custom-field action="translate">jrnl_included</custom-field>
+		<custom-field action="translate">jrnl_excluded</custom-field>
+		<custom-field action="translate">jrnl_itinerary</custom-field>
+		<custom-field action="translate">jrnl_faqs</custom-field>
+		<!-- Numbers, photos and maps: the same in every language. -->
+		<custom-field action="copy">jrnl_days</custom-field>
+		<custom-field action="copy">jrnl_nights</custom-field>
+		<custom-field action="copy">jrnl_activity</custom-field>
+		<custom-field action="copy">jrnl_min_age</custom-field>
+		<custom-field action="copy">jrnl_group_min</custom-field>
+		<custom-field action="copy">jrnl_group_max</custom-field>
+		<custom-field action="copy">jrnl_from_price</custom-field>
+		<custom-field action="copy">jrnl_gallery</custom-field>
+		<custom-field action="copy">jrnl_map_image</custom-field>
+		<custom-field action="copy">jrnl_map_url</custom-field>
+	</custom-fields>
+	<admin-texts>
+		<key name="journeyline_settings">
+			<key name="trip_label" />
+			<key name="trips_label" />
+			<key name="guest_message" />
+		</key>
+	</admin-texts>
+</wpml-config>

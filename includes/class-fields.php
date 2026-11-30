@@ -155,6 +155,7 @@ final class Fields {
 				'fields'         => 'ids',
 			)
 		);
+		$trips = array_values( array_filter( $trips, array( I18n::class, 'is_original' ) ) ); // Departures go with the main-language trip.
 		$max   = (int) Settings::get( 'max_group' );
 		echo '<table class="form-table" role="presentation"><tbody>';
 		echo '<tr><th scope="row"><label for="jrnl_trip_id">' . esc_html( (string) Settings::get( 'trip_label' ) ) . '</label></th><td><select id="jrnl_trip_id" name="jrnl_trip_id" required><option value="">' . esc_html__( 'Choose one', 'journeyline' ) . '</option>';

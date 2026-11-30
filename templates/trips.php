@@ -20,6 +20,7 @@ foreach ( array( 'destination' => Content_Types::DESTINATION, 'style' => Content
 	}
 }
 $trips = get_posts(
+	\Journeyline\I18n::in_language(
 	array(
 		'post_type'      => Content_Types::TRIP,
 		'post_status'    => 'publish',
@@ -27,6 +28,7 @@ $trips = get_posts(
 		'orderby'        => 'menu_order title',
 		'order'          => 'ASC',
 		'tax_query'      => $tax, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- small lists.
+	)
 	)
 );
 if ( ! $trips ) {

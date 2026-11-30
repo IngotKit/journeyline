@@ -32,15 +32,18 @@ final class Search {
 		}
 		$out = array();
 		$ids = get_posts(
-			array(
-				'post_type'      => Content_Types::TRIP,
-				'post_status'    => 'publish',
-				'posts_per_page' => -1,
-				'fields'         => 'ids',
-				'orderby'        => 'menu_order title',
-				'order'          => 'ASC',
+			I18n::in_language(
+				array(
+					'post_type'      => Content_Types::TRIP,
+					'post_status'    => 'publish',
+					'posts_per_page' => -1,
+					'fields'         => 'ids',
+					'orderby'        => 'menu_order title',
+					'order'          => 'ASC',
+				)
 			)
 		);
+		$by_original = array(); // Departures belong to the main-language trip; find the visitor's copy.
 		foreach ( $ids as $id ) {
 			$out[ $id ] = array(
 				'dest'   => wp_get_post_terms( $id, Content_Types::DESTINATION, array( 'fields' => 'ids' ) ),
@@ -48,9 +51,10 @@ final class Search {
 				'price'  => (float) Blocks::from_price( $id ),
 				'months' => array(), // YYYY-MM => lowest price that month (0 if none set).
 			);
+			$by_original[ I18n::original( $id ) ] = $id;
 		}
 		foreach ( Departures::upcoming() as $dep ) {
-			$trip = (int) get_post_meta( $dep, 'jrnl_trip_id', true );
+			$trip = $by_original[ (int) get_post_meta( $dep, 'jrnl_trip_id', true ) ] ?? 0;
 			if ( ! isset( $out[ $trip ] ) ) {
 				continue;
 			}

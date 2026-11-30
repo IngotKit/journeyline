@@ -8,6 +8,7 @@
 use Journeyline\Blocks;
 use Journeyline\Content_Types;
 use Journeyline\Departures;
+use Journeyline\I18n;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -25,7 +26,7 @@ if ( ! $ids ) {
 $rows    = array();
 $filters = array( 'month' => array(), 'country' => array(), 'style' => array() );
 foreach ( $ids as $id ) {
-	$tid     = (int) get_post_meta( $id, 'jrnl_trip_id', true );
+	$tid     = I18n::here( (int) get_post_meta( $id, 'jrnl_trip_id', true ) ); // The trip in the visitor's language.
 	$start   = (string) get_post_meta( $id, 'jrnl_start', true );
 	$end     = (string) get_post_meta( $id, 'jrnl_end', true );
 	$month   = substr( $start, 0, 7 );
