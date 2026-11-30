@@ -1,0 +1,72 @@
+<?php
+/**
+ * Beaver Builder modules: one per Journeyline block, in a "Journeyline" group.
+ * Loaded only when Beaver Builder is active. Settings and output come from Builders;
+ * includes/frontend.php draws every module.
+ *
+ * @package Journeyline
+ */
+
+namespace Journeyline\Beaver;
+
+use Journeyline\Builders;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * A Journeyline block as a Beaver Builder module. Each subclass names its block.
+ */
+abstract class Module extends \FLBuilderModule {
+
+	const BLOCK = '';
+
+	/**
+	 * Set up from the block's description.
+	 */
+	public function __construct() {
+		$all = Builders::widgets();
+		$def = $all[ static::BLOCK ] ?? array( 'title' => static::BLOCK, 'desc' => '' );
+		parent::__construct(
+			array(
+				'name'            => $def['title'],
+				'description'     => $def['desc'],
+				'category'        => __( 'Journeyline', 'journeyline' ),
+				'group'           => __( 'Journeyline', 'journeyline' ),
+				'slug'            => 'journeyline-' . str_replace( 'journeyline/', '', static::BLOCK ),
+				'dir'             => __DIR__ . '/',
+				'url'             => \Journeyline\URL . 'integrations/beaver/',
+				'partial_refresh' => true,
+			)
+		);
+	}
+
+	/**
+	 * Output: the block itself.
+	 *
+	 * @param object $settings Module settings.
+	 * @return string
+	 */
+	public function journeyline_html( $settings ) {
+		return Builders::render( static::BLOCK, (array) $settings );
+	}
+
+	/**
+	 * Load the block's styles and scripts with the page.
+	 */
+	public function enqueue_scripts() {
+		Builders::all_styles();
+	}
+}
+
+// phpcs:disable Generic.Files.OneObjectStructurePerFile.MultipleFound, Squiz.Commenting.ClassComment.Missing
+final class Trips extends Module { const BLOCK = 'journeyline/trips'; }
+final class Departures extends Module { const BLOCK = 'journeyline/departures'; }
+final class Trip_Details extends Module { const BLOCK = 'journeyline/trip-details'; }
+final class Trip_Facts extends Module { const BLOCK = 'journeyline/trip-facts'; }
+final class Itinerary extends Module { const BLOCK = 'journeyline/itinerary'; }
+final class Trip_List extends Module { const BLOCK = 'journeyline/trip-list'; }
+final class Enquiry_Form extends Module { const BLOCK = 'journeyline/enquiry-form'; }
+final class Trip_Designer extends Module { const BLOCK = 'journeyline/trip-designer'; }
+final class Reviews extends Module { const BLOCK = 'journeyline/reviews'; }
+final class Review_Form extends Module { const BLOCK = 'journeyline/review-form'; }
+final class Whatsapp extends Module { const BLOCK = 'journeyline/whatsapp'; }

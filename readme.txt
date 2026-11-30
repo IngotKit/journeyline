@@ -4,7 +4,7 @@ Tags: travel, tours, trips, departures, itinerary
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.7.0
+Stable tag: 0.8.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,8 @@ Journeyline gives small travel companies everything they need to show their trip
 * Settings for your own words: Trip, Tour or Journey; your currency, chosen from 158; your group sizes.
 * Blocks for trips, departures, itineraries, trip facts and an enquiry form, in any block theme.
 * A ready-made trip page: on a block theme without its own, Journeyline supplies one you can change in the Site Editor; on a classic theme, the trip's details follow its story.
-* Shortcodes for every block, for page builders such as Elementor, Divi, Bricks and Beaver Builder, and for classic themes.
+* Widgets for Elementor and Beaver Builder, and classic WordPress widgets: every Journeyline block, add-ons' blocks included, in a Journeyline group with its settings.
+* Shortcodes for every block, for other page builders such as Divi and Bricks.
 * Enquiries saved in WordPress and emailed to you, with a copy and your own message for the guest.
 
 Journeyline is accessible, translation-ready and collects no data about your visitors.
@@ -29,7 +30,7 @@ Journeyline is accessible, translation-ready and collects no data about your vis
 
 = Does it work with Elementor, Divi or another page builder? =
 
-Yes, with shortcodes. Add a Shortcode widget or module and type, for example, [journeyline_trips limit="6" show_filters="yes"] or [journeyline_departures scope="all"]. Each shortcode takes the same settings as its block.
+Elementor and Beaver Builder: yes, with widgets in a Journeyline group. Other builders, such as Divi and Bricks: with shortcodes. Add a Shortcode widget or module and type, for example, [journeyline_trips limit="6" show_filters="yes"] or [journeyline_departures scope="all"]. Each shortcode takes the same settings as its block.
 
 = My theme already has its own trip page. =
 
@@ -40,6 +41,10 @@ Your theme's page is used. Journeyline's own trip page only appears when the the
 Only when you change your currency with "Convert my prices" ticked, Journeyline asks the free ExchangeRate-API service (https://www.exchangerate-api.com) for today's rates against the US dollar, from your site's server. Nothing about your site, your team or your guests is sent. Terms: https://www.exchangerate-api.com/terms.
 
 == Changelog ==
+
+= 0.8.0 =
+* Elementor widgets and Beaver Builder modules for every Journeyline block, add-ons' blocks included, with destinations and trip styles chosen from a list.
+* Classic WordPress widgets for every block, for sites that use the classic widget screen.
 
 = 0.7.0 =
 * Changing your currency can convert every trip and departure price at today's rate ("Convert my prices", ticked by default). Add-ons convert their own amounts too.
