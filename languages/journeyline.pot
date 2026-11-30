@@ -1,0 +1,2067 @@
+# Copyright (C) 2026 IngotKit
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Journeyline 0.11.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/journeyline\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-30T01:55:51+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: journeyline\n"
+
+#. Plugin Name of the plugin
+#: journeyline.php
+#: includes/class-builders.php:209
+#: integrations/beaver/modules.php:33
+#: integrations/beaver/modules.php:34
+msgid "Journeyline"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: journeyline.php
+msgid "https://github.com/cosmicmarkhor/journeyline"
+msgstr ""
+
+#. Description of the plugin
+#: journeyline.php
+msgid "Trips, departures, destinations and trip styles for small travel companies. Works with any modern WordPress theme."
+msgstr ""
+
+#. Author of the plugin
+#: journeyline.php
+msgid "IngotKit"
+msgstr ""
+
+#: includes/class-blocks.php:28
+#: includes/class-settings.php:44
+msgid "Trips"
+msgstr ""
+
+#: includes/class-blocks.php:29
+msgid "A grid of trips, optionally filtered by destination or trip style."
+msgstr ""
+
+#: includes/class-blocks.php:34
+#: includes/class-content-types.php:77
+#: includes/class-content-types.php:81
+msgid "Departures"
+msgstr ""
+
+#: includes/class-blocks.php:35
+msgid "Upcoming departure dates with status, seats and price. On a trip page it shows that trip only."
+msgstr ""
+
+#: includes/class-blocks.php:40
+msgid "Itinerary"
+msgstr ""
+
+#: includes/class-blocks.php:41
+msgid "The day-by-day plan of the current trip."
+msgstr ""
+
+#: includes/class-blocks.php:46
+msgid "Trip facts"
+msgstr ""
+
+#: includes/class-blocks.php:47
+msgid "Price from, length, activity level, group size and next departure of the current trip."
+msgstr ""
+
+#: includes/class-blocks.php:52
+msgid "Trip list"
+msgstr ""
+
+#: includes/class-blocks.php:53
+msgid "Highlights, what is included, or what is not, for the current trip."
+msgstr ""
+
+#: includes/class-blocks.php:58
+msgid "Enquiry form"
+msgstr ""
+
+#: includes/class-blocks.php:59
+msgid "A short form that saves enquiries in WordPress and emails you."
+msgstr ""
+
+#: includes/class-blocks.php:64
+msgid "Trip gallery"
+msgstr ""
+
+#: includes/class-blocks.php:65
+msgid "The current trip's photos, opening full size."
+msgstr ""
+
+#: includes/class-blocks.php:70
+msgid "Trip map"
+msgstr ""
+
+#: includes/class-blocks.php:71
+msgid "The current trip's map image, and its interactive map, loaded when the visitor asks."
+msgstr ""
+
+#: includes/class-blocks.php:76
+msgid "Trip questions"
+msgstr ""
+
+#: includes/class-blocks.php:77
+msgid "The current trip's questions and answers."
+msgstr ""
+
+#: includes/class-blocks.php:82
+#: includes/class-trip-editor.php:60
+msgid "Trip details"
+msgstr ""
+
+#: includes/class-blocks.php:83
+msgid "Everything about the current trip, each part with its heading: facts, highlights, day by day, included and not, dates and prices, and an enquiry form. Empty parts are left out."
+msgstr ""
+
+#. translators: %s: the site's word for a trip, such as "Trip" or "Tour".
+#: includes/class-blocks.php:156
+#, php-format
+msgid "Single %s"
+msgstr ""
+
+#: includes/class-blocks.php:157
+msgid "Journeyline's page for one trip: title, photo, story and the Trip details block."
+msgstr ""
+
+#: includes/class-blocks.php:202
+msgid "Sending…"
+msgstr ""
+
+#: includes/class-blocks.php:203
+msgid "Sorry, that did not send. Please check your connection and try again."
+msgstr ""
+
+#: includes/class-blocks.php:204
+#: includes/class-enquiries.php:237
+msgid "Enter your name so we know who to reply to."
+msgstr ""
+
+#: includes/class-blocks.php:205
+#: includes/class-enquiries.php:240
+msgid "Enter an email address like name@example.com."
+msgstr ""
+
+#: includes/class-blocks.php:206
+#: includes/class-enquiries.php:243
+msgid "Tick the box so we can reply to you."
+msgstr ""
+
+#. translators: 1: number shown, 2: total
+#: includes/class-blocks.php:208
+#, php-format
+msgid "Showing %1$s of %2$s"
+msgstr ""
+
+#: includes/class-blocks.php:210
+msgid "Photo viewer"
+msgstr ""
+
+#: includes/class-blocks.php:211
+msgid "Previous photo"
+msgstr ""
+
+#: includes/class-blocks.php:212
+msgid "Next photo"
+msgstr ""
+
+#: includes/class-blocks.php:213
+msgid "Close"
+msgstr ""
+
+#. translators: 1: photo number, 2: number of photos
+#: includes/class-blocks.php:215
+#, php-format
+msgid "Photo %1$s of %2$s"
+msgstr ""
+
+#: includes/class-builders.php:106
+msgid "Only this destination"
+msgstr ""
+
+#: includes/class-builders.php:107
+msgid "Only this trip style"
+msgstr ""
+
+#: includes/class-builders.php:108
+msgid "How many (0 for all)"
+msgstr ""
+
+#: includes/class-builders.php:109
+#: assets/editor.js:17
+msgid "Show filters"
+msgstr ""
+
+#: includes/class-builders.php:110
+msgid "Which reviews"
+msgstr ""
+
+#: includes/class-builders.php:110
+#: assets/editor.js:18
+msgid "Which departures"
+msgstr ""
+
+#: includes/class-builders.php:111
+#: assets/editor.js:19
+msgid "Group by month"
+msgstr ""
+
+#: includes/class-builders.php:112
+#: assets/editor.js:20
+msgid "Open the first day"
+msgstr ""
+
+#: includes/class-builders.php:113
+#: assets/editor.js:21
+msgid "Which list"
+msgstr ""
+
+#: includes/class-builders.php:114
+#: assets/editor.js:22
+msgid "Ask what it is about"
+msgstr ""
+
+#: includes/class-builders.php:115
+#: assets/editor.js:23
+msgid "Ask how many are travelling"
+msgstr ""
+
+#: includes/class-builders.php:116
+#: assets/editor.js:24
+msgid "Button text"
+msgstr ""
+
+#: includes/class-builders.php:117
+#: assets/editor.js:25
+msgid "Show the trip facts at the top"
+msgstr ""
+
+#: includes/class-builders.php:118
+#: assets/editor.js:26
+msgid "Show the enquiry form at the end"
+msgstr ""
+
+#: includes/class-builders.php:119
+msgid "Show star ratings"
+msgstr ""
+
+#: includes/class-builders.php:120
+msgid "Heading (optional)"
+msgstr ""
+
+#: includes/class-builders.php:121
+msgid "Button text (empty uses the one in Settings)"
+msgstr ""
+
+#: includes/class-builders.php:122
+msgid "Message (empty names the trip on trip pages)"
+msgstr ""
+
+#: includes/class-builders.php:132
+#: assets/editor.js:29
+msgid "This trip on trip pages, otherwise all"
+msgstr ""
+
+#: includes/class-builders.php:133
+#: assets/editor.js:29
+msgid "All trips"
+msgstr ""
+
+#: includes/class-builders.php:137
+#: includes/class-trip-editor.php:111
+#: templates/trip-details.php:25
+#: assets/editor.js:30
+msgid "Highlights"
+msgstr ""
+
+#: includes/class-builders.php:138
+#: includes/class-trip-editor.php:112
+#: assets/editor.js:30
+msgid "Included"
+msgstr ""
+
+#: includes/class-builders.php:139
+#: includes/class-trip-editor.php:113
+#: templates/trip-details.php:29
+#: assets/editor.js:30
+msgid "Not included"
+msgstr ""
+
+#: includes/class-builders.php:142
+#: templates/trips.php:84
+msgid "All"
+msgstr ""
+
+#: includes/class-builders.php:258
+msgid "Yes"
+msgstr ""
+
+#: includes/class-builders.php:258
+msgid "No"
+msgstr ""
+
+#: includes/class-builders.php:275
+#: includes/class-settings.php:125
+#: integrations/elementor.php:83
+msgid "Settings"
+msgstr ""
+
+#: includes/class-builders.php:278
+#: integrations/elementor.php:89
+msgid "This widget has no settings."
+msgstr ""
+
+#. translators: %s: name for one trip, e.g. Tour
+#: includes/class-content-types.php:44
+#, php-format
+msgid "Add new %s"
+msgstr ""
+
+#. translators: %s: name for one trip
+#: includes/class-content-types.php:46
+#, php-format
+msgid "Edit %s"
+msgstr ""
+
+#. translators: %s: name for one trip
+#: includes/class-content-types.php:48
+#, php-format
+msgid "View %s"
+msgstr ""
+
+#. translators: %s: name for several trips
+#: includes/class-content-types.php:50
+#, php-format
+msgid "All %s"
+msgstr ""
+
+#. translators: %s: name for several trips
+#: includes/class-content-types.php:52
+#, php-format
+msgid "Search %s"
+msgstr ""
+
+#. translators: %s: name for several trips
+#: includes/class-content-types.php:54
+#, php-format
+msgid "No %s found."
+msgstr ""
+
+#: includes/class-content-types.php:68
+msgid "The story of this trip, in a few short paragraphs."
+msgstr ""
+
+#: includes/class-content-types.php:78
+#: includes/class-departures.php:150
+#: includes/class-enquiries.php:195
+msgid "Departure"
+msgstr ""
+
+#: includes/class-content-types.php:79
+msgid "Add new departure"
+msgstr ""
+
+#: includes/class-content-types.php:80
+msgid "Edit departure"
+msgstr ""
+
+#: includes/class-content-types.php:82
+msgid "No departures yet."
+msgstr ""
+
+#: includes/class-content-types.php:99
+msgid "Destinations"
+msgstr ""
+
+#: includes/class-content-types.php:100
+#: templates/departures.php:46
+msgid "Destination"
+msgstr ""
+
+#: includes/class-content-types.php:101
+msgid "Add new destination"
+msgstr ""
+
+#: includes/class-content-types.php:102
+msgid "Edit destination"
+msgstr ""
+
+#: includes/class-content-types.php:103
+msgid "Search destinations"
+msgstr ""
+
+#: includes/class-content-types.php:104
+msgid "All destinations"
+msgstr ""
+
+#: includes/class-content-types.php:105
+msgid "Country or region it is in"
+msgstr ""
+
+#: includes/class-content-types.php:106
+msgid "New destination name"
+msgstr ""
+
+#: includes/class-content-types.php:107
+msgid "No destinations yet."
+msgstr ""
+
+#: includes/class-content-types.php:108
+msgid "Country"
+msgstr ""
+
+#: includes/class-content-types.php:110
+msgid "Countries, and regions within them."
+msgstr ""
+
+#: includes/class-content-types.php:128
+msgid "Trip styles"
+msgstr ""
+
+#: includes/class-content-types.php:129
+#: templates/departures.php:46
+msgid "Trip style"
+msgstr ""
+
+#: includes/class-content-types.php:130
+msgid "Add new trip style"
+msgstr ""
+
+#: includes/class-content-types.php:131
+msgid "Edit trip style"
+msgstr ""
+
+#: includes/class-content-types.php:132
+msgid "Search trip styles"
+msgstr ""
+
+#: includes/class-content-types.php:133
+msgid "All trip styles"
+msgstr ""
+
+#: includes/class-content-types.php:134
+msgid "Part of"
+msgstr ""
+
+#: includes/class-content-types.php:135
+msgid "New trip style name"
+msgstr ""
+
+#: includes/class-content-types.php:136
+msgid "No trip styles yet."
+msgstr ""
+
+#: includes/class-content-types.php:138
+msgid "The kinds of journey you offer, for example food, heritage or trekking."
+msgstr ""
+
+#: includes/class-currencies.php:26
+msgid "United Arab Emirates dirham"
+msgstr ""
+
+#: includes/class-currencies.php:27
+msgid "Afghan afghani"
+msgstr ""
+
+#: includes/class-currencies.php:28
+msgid "Albanian lek"
+msgstr ""
+
+#: includes/class-currencies.php:29
+msgid "Armenian dram"
+msgstr ""
+
+#: includes/class-currencies.php:30
+msgid "Netherlands Antillean guilder"
+msgstr ""
+
+#: includes/class-currencies.php:31
+msgid "Angolan kwanza"
+msgstr ""
+
+#: includes/class-currencies.php:32
+msgid "Argentine peso"
+msgstr ""
+
+#: includes/class-currencies.php:33
+msgid "Australian dollar"
+msgstr ""
+
+#: includes/class-currencies.php:34
+msgid "Aruban florin"
+msgstr ""
+
+#: includes/class-currencies.php:35
+msgid "Azerbaijani manat"
+msgstr ""
+
+#: includes/class-currencies.php:36
+msgid "Bosnia-Herzegovina Convertible mark"
+msgstr ""
+
+#: includes/class-currencies.php:37
+msgid "Barbadian dollar"
+msgstr ""
+
+#: includes/class-currencies.php:38
+msgid "Bangladeshi taka"
+msgstr ""
+
+#: includes/class-currencies.php:39
+msgid "Bulgarian lev"
+msgstr ""
+
+#: includes/class-currencies.php:40
+msgid "Bahraini dinar"
+msgstr ""
+
+#: includes/class-currencies.php:41
+msgid "Burundian franc"
+msgstr ""
+
+#: includes/class-currencies.php:42
+msgid "Bermudian dollar"
+msgstr ""
+
+#: includes/class-currencies.php:43
+msgid "Brunei dollar"
+msgstr ""
+
+#: includes/class-currencies.php:44
+msgid "Bolivian boliviano"
+msgstr ""
+
+#: includes/class-currencies.php:45
+msgid "Brazilian real"
+msgstr ""
+
+#: includes/class-currencies.php:46
+msgid "Bahamian dollar"
+msgstr ""
+
+#: includes/class-currencies.php:47
+msgid "Bhutanese ngultrum"
+msgstr ""
+
+#: includes/class-currencies.php:48
+msgid "Botswanan pula"
+msgstr ""
+
+#: includes/class-currencies.php:49
+msgid "Belarusian rouble"
+msgstr ""
+
+#: includes/class-currencies.php:50
+msgid "Belize dollar"
+msgstr ""
+
+#: includes/class-currencies.php:51
+msgid "Canadian dollar"
+msgstr ""
+
+#: includes/class-currencies.php:52
+msgid "Congolese franc"
+msgstr ""
+
+#: includes/class-currencies.php:53
+msgid "Swiss franc"
+msgstr ""
+
+#: includes/class-currencies.php:54
+msgid "Chilean peso"
+msgstr ""
+
+#: includes/class-currencies.php:55
+msgid "Chinese yuan"
+msgstr ""
+
+#: includes/class-currencies.php:56
+msgid "Colombian peso"
+msgstr ""
+
+#: includes/class-currencies.php:57
+msgid "Costa Rican colón"
+msgstr ""
+
+#: includes/class-currencies.php:58
+msgid "Cuban peso"
+msgstr ""
+
+#: includes/class-currencies.php:59
+msgid "Cape Verdean escudo"
+msgstr ""
+
+#: includes/class-currencies.php:60
+msgid "Czech koruna"
+msgstr ""
+
+#: includes/class-currencies.php:61
+msgid "Djiboutian franc"
+msgstr ""
+
+#: includes/class-currencies.php:62
+msgid "Danish krone"
+msgstr ""
+
+#: includes/class-currencies.php:63
+msgid "Dominican peso"
+msgstr ""
+
+#: includes/class-currencies.php:64
+msgid "Algerian dinar"
+msgstr ""
+
+#: includes/class-currencies.php:65
+msgid "Egyptian pound"
+msgstr ""
+
+#: includes/class-currencies.php:66
+msgid "Eritrean nakfa"
+msgstr ""
+
+#: includes/class-currencies.php:67
+msgid "Ethiopian birr"
+msgstr ""
+
+#: includes/class-currencies.php:68
+msgid "Euro"
+msgstr ""
+
+#: includes/class-currencies.php:69
+msgid "Fijian dollar"
+msgstr ""
+
+#: includes/class-currencies.php:70
+msgid "Falkland Islands pound"
+msgstr ""
+
+#: includes/class-currencies.php:71
+msgid "British pound"
+msgstr ""
+
+#: includes/class-currencies.php:72
+msgid "Georgian lari"
+msgstr ""
+
+#: includes/class-currencies.php:73
+msgid "Ghanaian cedi"
+msgstr ""
+
+#: includes/class-currencies.php:74
+msgid "Gibraltar pound"
+msgstr ""
+
+#: includes/class-currencies.php:75
+msgid "Gambian dalasi"
+msgstr ""
+
+#: includes/class-currencies.php:76
+msgid "Guinean franc"
+msgstr ""
+
+#: includes/class-currencies.php:77
+msgid "Guatemalan quetzal"
+msgstr ""
+
+#: includes/class-currencies.php:78
+msgid "Guyanaese dollar"
+msgstr ""
+
+#: includes/class-currencies.php:79
+msgid "Hong Kong dollar"
+msgstr ""
+
+#: includes/class-currencies.php:80
+msgid "Honduran lempira"
+msgstr ""
+
+#: includes/class-currencies.php:81
+msgid "Croatian kuna"
+msgstr ""
+
+#: includes/class-currencies.php:82
+msgid "Haitian gourde"
+msgstr ""
+
+#: includes/class-currencies.php:83
+msgid "Hungarian forint"
+msgstr ""
+
+#: includes/class-currencies.php:84
+msgid "Indonesian rupiah"
+msgstr ""
+
+#: includes/class-currencies.php:85
+msgid "Israeli New shekel"
+msgstr ""
+
+#: includes/class-currencies.php:86
+msgid "Indian rupee"
+msgstr ""
+
+#: includes/class-currencies.php:87
+msgid "Iraqi dinar"
+msgstr ""
+
+#: includes/class-currencies.php:88
+msgid "Iranian rial"
+msgstr ""
+
+#: includes/class-currencies.php:89
+msgid "Icelandic króna"
+msgstr ""
+
+#: includes/class-currencies.php:90
+msgid "Jamaican dollar"
+msgstr ""
+
+#: includes/class-currencies.php:91
+msgid "Jordanian dinar"
+msgstr ""
+
+#: includes/class-currencies.php:92
+msgid "Japanese yen"
+msgstr ""
+
+#: includes/class-currencies.php:93
+msgid "Kenyan shilling"
+msgstr ""
+
+#: includes/class-currencies.php:94
+msgid "Kyrgyz som"
+msgstr ""
+
+#: includes/class-currencies.php:95
+msgid "Cambodian riel"
+msgstr ""
+
+#: includes/class-currencies.php:96
+msgid "Comorian franc"
+msgstr ""
+
+#: includes/class-currencies.php:97
+msgid "South Korean won"
+msgstr ""
+
+#: includes/class-currencies.php:98
+msgid "Kuwaiti dinar"
+msgstr ""
+
+#: includes/class-currencies.php:99
+msgid "Cayman Islands dollar"
+msgstr ""
+
+#: includes/class-currencies.php:100
+msgid "Kazakhstani tenge"
+msgstr ""
+
+#: includes/class-currencies.php:101
+msgid "Laotian kip"
+msgstr ""
+
+#: includes/class-currencies.php:102
+msgid "Lebanese pound"
+msgstr ""
+
+#: includes/class-currencies.php:103
+msgid "Sri Lankan rupee"
+msgstr ""
+
+#: includes/class-currencies.php:104
+msgid "Liberian dollar"
+msgstr ""
+
+#: includes/class-currencies.php:105
+msgid "Lesotho loti"
+msgstr ""
+
+#: includes/class-currencies.php:106
+msgid "Libyan dinar"
+msgstr ""
+
+#: includes/class-currencies.php:107
+msgid "Moroccan dirham"
+msgstr ""
+
+#: includes/class-currencies.php:108
+msgid "Moldovan leu"
+msgstr ""
+
+#: includes/class-currencies.php:109
+msgid "Malagasy ariary"
+msgstr ""
+
+#: includes/class-currencies.php:110
+msgid "Macedonian denar"
+msgstr ""
+
+#: includes/class-currencies.php:111
+msgid "Myanmar kyat"
+msgstr ""
+
+#: includes/class-currencies.php:112
+msgid "Mongolian tugrik"
+msgstr ""
+
+#: includes/class-currencies.php:113
+msgid "Macanese pataca"
+msgstr ""
+
+#: includes/class-currencies.php:114
+msgid "Mauritanian ouguiya"
+msgstr ""
+
+#: includes/class-currencies.php:115
+msgid "Mauritian rupee"
+msgstr ""
+
+#: includes/class-currencies.php:116
+msgid "Maldivian rufiyaa"
+msgstr ""
+
+#: includes/class-currencies.php:117
+msgid "Malawian kwacha"
+msgstr ""
+
+#: includes/class-currencies.php:118
+msgid "Mexican peso"
+msgstr ""
+
+#: includes/class-currencies.php:119
+msgid "Malaysian ringgit"
+msgstr ""
+
+#: includes/class-currencies.php:120
+msgid "Mozambican metical"
+msgstr ""
+
+#: includes/class-currencies.php:121
+msgid "Namibian dollar"
+msgstr ""
+
+#: includes/class-currencies.php:122
+msgid "Nigerian naira"
+msgstr ""
+
+#: includes/class-currencies.php:123
+msgid "Nicaraguan córdoba"
+msgstr ""
+
+#: includes/class-currencies.php:124
+msgid "Norwegian krone"
+msgstr ""
+
+#: includes/class-currencies.php:125
+msgid "Nepalese rupee"
+msgstr ""
+
+#: includes/class-currencies.php:126
+msgid "New Zealand dollar"
+msgstr ""
+
+#: includes/class-currencies.php:127
+msgid "Omani rial"
+msgstr ""
+
+#: includes/class-currencies.php:128
+msgid "Panamanian balboa"
+msgstr ""
+
+#: includes/class-currencies.php:129
+msgid "Peruvian sol"
+msgstr ""
+
+#: includes/class-currencies.php:130
+msgid "Papua New Guinean kina"
+msgstr ""
+
+#: includes/class-currencies.php:131
+msgid "Philippine peso"
+msgstr ""
+
+#: includes/class-currencies.php:132
+msgid "Pakistani rupee"
+msgstr ""
+
+#: includes/class-currencies.php:133
+msgid "Polish zloty"
+msgstr ""
+
+#: includes/class-currencies.php:134
+msgid "Paraguayan guarani"
+msgstr ""
+
+#: includes/class-currencies.php:135
+msgid "Qatari riyal"
+msgstr ""
+
+#: includes/class-currencies.php:136
+msgid "Romanian leu"
+msgstr ""
+
+#: includes/class-currencies.php:137
+msgid "Serbian dinar"
+msgstr ""
+
+#: includes/class-currencies.php:138
+msgid "Russian rouble"
+msgstr ""
+
+#: includes/class-currencies.php:139
+msgid "Rwandan franc"
+msgstr ""
+
+#: includes/class-currencies.php:140
+msgid "Saudi riyal"
+msgstr ""
+
+#: includes/class-currencies.php:141
+msgid "Solomon Islands dollar"
+msgstr ""
+
+#: includes/class-currencies.php:142
+msgid "Seychellois rupee"
+msgstr ""
+
+#: includes/class-currencies.php:143
+msgid "Sudanese pound"
+msgstr ""
+
+#: includes/class-currencies.php:144
+msgid "Swedish krona"
+msgstr ""
+
+#: includes/class-currencies.php:145
+msgid "Singapore dollar"
+msgstr ""
+
+#: includes/class-currencies.php:146
+msgid "St Helena pound"
+msgstr ""
+
+#: includes/class-currencies.php:147
+msgid "Sierra Leonean leone"
+msgstr ""
+
+#: includes/class-currencies.php:148
+msgid "Sierra Leonean Leone (1964—2022)"
+msgstr ""
+
+#: includes/class-currencies.php:149
+msgid "Somali shilling"
+msgstr ""
+
+#: includes/class-currencies.php:150
+msgid "Surinamese dollar"
+msgstr ""
+
+#: includes/class-currencies.php:151
+msgid "South Sudanese pound"
+msgstr ""
+
+#: includes/class-currencies.php:152
+msgid "São Tomé & Príncipe dobra"
+msgstr ""
+
+#: includes/class-currencies.php:153
+msgid "Syrian pound"
+msgstr ""
+
+#: includes/class-currencies.php:154
+msgid "Swazi lilangeni"
+msgstr ""
+
+#: includes/class-currencies.php:155
+msgid "Thai baht"
+msgstr ""
+
+#: includes/class-currencies.php:156
+msgid "Tajikistani somoni"
+msgstr ""
+
+#: includes/class-currencies.php:157
+msgid "Turkmenistani manat"
+msgstr ""
+
+#: includes/class-currencies.php:158
+msgid "Tunisian dinar"
+msgstr ""
+
+#: includes/class-currencies.php:159
+msgid "Tongan paʻanga"
+msgstr ""
+
+#: includes/class-currencies.php:160
+msgid "Turkish lira"
+msgstr ""
+
+#: includes/class-currencies.php:161
+msgid "Trinidad & Tobago dollar"
+msgstr ""
+
+#: includes/class-currencies.php:162
+msgid "New Taiwan dollar"
+msgstr ""
+
+#: includes/class-currencies.php:163
+msgid "Tanzanian shilling"
+msgstr ""
+
+#: includes/class-currencies.php:164
+msgid "Ukrainian hryvnia"
+msgstr ""
+
+#: includes/class-currencies.php:165
+msgid "Ugandan shilling"
+msgstr ""
+
+#: includes/class-currencies.php:166
+msgid "US dollar"
+msgstr ""
+
+#: includes/class-currencies.php:167
+msgid "Uruguayan peso"
+msgstr ""
+
+#: includes/class-currencies.php:168
+msgid "Uzbekistani som"
+msgstr ""
+
+#: includes/class-currencies.php:169
+msgid "Venezuelan bolívar"
+msgstr ""
+
+#: includes/class-currencies.php:170
+msgid "Vietnamese dong"
+msgstr ""
+
+#: includes/class-currencies.php:171
+msgid "Vanuatu vatu"
+msgstr ""
+
+#: includes/class-currencies.php:172
+msgid "Samoan tala"
+msgstr ""
+
+#: includes/class-currencies.php:173
+msgid "Central African CFA franc"
+msgstr ""
+
+#: includes/class-currencies.php:174
+msgid "East Caribbean dollar"
+msgstr ""
+
+#: includes/class-currencies.php:175
+msgid "Caribbean guilder"
+msgstr ""
+
+#: includes/class-currencies.php:176
+msgid "Special Drawing rights"
+msgstr ""
+
+#: includes/class-currencies.php:177
+msgid "West African CFA franc"
+msgstr ""
+
+#: includes/class-currencies.php:178
+msgid "CFP franc"
+msgstr ""
+
+#: includes/class-currencies.php:179
+msgid "Yemeni rial"
+msgstr ""
+
+#: includes/class-currencies.php:180
+msgid "South African rand"
+msgstr ""
+
+#: includes/class-currencies.php:181
+msgid "Zambian kwacha"
+msgstr ""
+
+#: includes/class-currencies.php:182
+msgid "Zimbabwean gold"
+msgstr ""
+
+#: includes/class-currencies.php:183
+msgid "Zimbabwean Dollar (2009–2024)"
+msgstr ""
+
+#. translators: %d: number of seats left
+#: includes/class-departures.php:57
+#, php-format
+msgid "%d seat left"
+msgid_plural "%d seats left"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/class-departures.php:60
+msgid "Cancelled"
+msgstr ""
+
+#: includes/class-departures.php:63
+msgid "Sold out"
+msgstr ""
+
+#: includes/class-departures.php:63
+#: templates/departures.php:98
+msgid "Join the waitlist"
+msgstr ""
+
+#: includes/class-departures.php:66
+msgid "Booking closed"
+msgstr ""
+
+#: includes/class-departures.php:66
+msgid "Ask us about last-minute places"
+msgstr ""
+
+#: includes/class-departures.php:69
+msgid "Guaranteed"
+msgstr ""
+
+#: includes/class-departures.php:71
+msgid "Booking open"
+msgstr ""
+
+#: includes/class-departures.php:151
+msgid "Dates"
+msgstr ""
+
+#: includes/class-departures.php:152
+msgid "Seats"
+msgstr ""
+
+#: includes/class-departures.php:153
+msgid "Shows as"
+msgstr ""
+
+#. translators: 1: seats booked, 2: seats in total
+#: includes/class-departures.php:173
+#, php-format
+msgid "%1$d of %2$d booked"
+msgstr ""
+
+#: includes/class-enquiries.php:69
+msgid "WordPress couldn't send it. Your host may not send email from websites."
+msgstr ""
+
+#: includes/class-enquiries.php:86
+msgid "Enquiry emails aren't being sent."
+msgstr ""
+
+#. translators: %s: the reason WordPress gave
+#: includes/class-enquiries.php:88
+#, php-format
+msgid "Every enquiry is still saved here. The last email failed: %s"
+msgstr ""
+
+#: includes/class-enquiries.php:89
+msgid "Your website needs a way to send email, usually an email-sending (SMTP) plugin set up with your email provider."
+msgstr ""
+
+#: includes/class-enquiries.php:91
+#: includes/class-enquiries.php:137
+msgid "Send a test email"
+msgstr ""
+
+#: includes/class-enquiries.php:100
+msgid "Sorry, you can't do that."
+msgstr ""
+
+#. translators: %s: site name
+#: includes/class-enquiries.php:105
+#, php-format
+msgid "[%s] Test email from Journeyline"
+msgstr ""
+
+#. translators: %s: site name
+#: includes/class-enquiries.php:105
+msgid "This is a test. If you can read it, your website can send enquiry emails."
+msgstr ""
+
+#: includes/class-enquiries.php:121
+#: includes/class-enquiries.php:190
+#: includes/class-enquiries.php:461
+#: templates/enquiry-form.php:38
+msgid "Email"
+msgstr ""
+
+#. translators: %s: email address
+#: includes/class-enquiries.php:127
+#, php-format
+msgid "WordPress handed a test email to your host for %s. If it hasn't arrived within five minutes, and isn't in spam, your host isn't delivering your website's email: set up an email-sending (SMTP) plugin with your email provider."
+msgstr ""
+
+#. translators: %s: the reason WordPress gave
+#: includes/class-enquiries.php:130
+#, php-format
+msgid "The test email couldn't be sent: %s"
+msgstr ""
+
+#. translators: %s: email address
+#: includes/class-enquiries.php:134
+#, php-format
+msgid "Check that your website can send email. A test goes to %s."
+msgstr ""
+
+#: includes/class-enquiries.php:148
+#: includes/class-enquiries.php:151
+#: includes/class-privacy.php:149
+#: includes/class-privacy.php:188
+msgid "Enquiries"
+msgstr ""
+
+#: includes/class-enquiries.php:149
+#: includes/class-enquiries.php:150
+#: includes/class-enquiries.php:460
+msgid "Enquiry"
+msgstr ""
+
+#: includes/class-enquiries.php:152
+msgid "No enquiries yet."
+msgstr ""
+
+#: includes/class-enquiries.php:189
+msgid "Name"
+msgstr ""
+
+#: includes/class-enquiries.php:191
+msgid "Phone or WhatsApp"
+msgstr ""
+
+#: includes/class-enquiries.php:192
+msgid "Lives in"
+msgstr ""
+
+#: includes/class-enquiries.php:193
+msgid "About"
+msgstr ""
+
+#: includes/class-enquiries.php:194
+#: includes/class-settings.php:43
+msgid "Trip"
+msgstr ""
+
+#: includes/class-enquiries.php:196
+#: templates/enquiry-form.php:53
+msgid "Travellers"
+msgstr ""
+
+#: includes/class-enquiries.php:197
+msgid "Reply by"
+msgstr ""
+
+#: includes/class-enquiries.php:198
+msgid "Message"
+msgstr ""
+
+#: includes/class-enquiries.php:224
+msgid "We have had several messages from you in the last hour. Please try again a little later, or message us on WhatsApp."
+msgstr ""
+
+#: includes/class-enquiries.php:246
+msgid "Some details need another look."
+msgstr ""
+
+#. translators: 1: person's name, 2: what it is about
+#: includes/class-enquiries.php:256
+#, php-format
+msgid "%1$s · %2$s"
+msgstr ""
+
+#. translators: 1: person's name, 2: what it is about
+#: includes/class-enquiries.php:256
+msgid "General enquiry"
+msgstr ""
+
+#: includes/class-enquiries.php:261
+msgid "Sorry, your message could not be saved. Please try again or email us."
+msgstr ""
+
+#: includes/class-enquiries.php:313
+msgid "Open in WordPress:"
+msgstr ""
+
+#. translators: 1: site name, 2: enquiry title
+#: includes/class-enquiries.php:315
+#, php-format
+msgid "[%1$s] New enquiry: %2$s"
+msgstr ""
+
+#. translators: %s: guest's name
+#: includes/class-enquiries.php:387
+#, php-format
+msgid "Hello %s,"
+msgstr ""
+
+#. translators: %s: site name
+#: includes/class-enquiries.php:397
+#, php-format
+msgid "Your message to %s"
+msgstr ""
+
+#: includes/class-enquiries.php:413
+msgid "What they sent"
+msgstr ""
+
+#: includes/class-enquiries.php:436
+#: includes/class-privacy.php:145
+msgid "Sent from"
+msgstr ""
+
+#: includes/class-enquiries.php:440
+msgid "Email to you"
+msgstr ""
+
+#: includes/class-enquiries.php:440
+#: includes/class-enquiries.php:443
+#: includes/class-privacy.php:132
+msgid "Sent"
+msgstr ""
+
+#: includes/class-enquiries.php:440
+msgid "Couldn't be sent:"
+msgstr ""
+
+#: includes/class-enquiries.php:443
+msgid "Copy to guest"
+msgstr ""
+
+#: includes/class-enquiries.php:447
+msgid "Reply by email"
+msgstr ""
+
+#: includes/class-enquiries.php:462
+msgid "Form"
+msgstr ""
+
+#: includes/class-enquiries.php:463
+msgid "Received"
+msgstr ""
+
+#: includes/class-fields.php:135
+msgid "Departure details"
+msgstr ""
+
+#: includes/class-fields.php:160
+msgid "Choose one"
+msgstr ""
+
+#: includes/class-fields.php:166
+msgid "First day"
+msgstr ""
+
+#: includes/class-fields.php:167
+msgid "Last day"
+msgstr ""
+
+#: includes/class-fields.php:168
+msgid "Book by"
+msgstr ""
+
+#: includes/class-fields.php:168
+msgid "After this date the departure shows as Booking closed."
+msgstr ""
+
+#. translators: %s: currency label, e.g. US$
+#: includes/class-fields.php:170
+#, php-format
+msgid "Price per person (%s)"
+msgstr ""
+
+#: includes/class-fields.php:171
+msgid "Seats in total"
+msgstr ""
+
+#: includes/class-fields.php:172
+msgid "Seats booked"
+msgstr ""
+
+#: includes/class-fields.php:189
+msgid "Overrides"
+msgstr ""
+
+#: includes/class-fields.php:189
+msgid "Close booking now"
+msgstr ""
+
+#: includes/class-fields.php:189
+msgid "Cancelled (hidden from the site)"
+msgstr ""
+
+#. translators: %s: status label, e.g. Guaranteed
+#: includes/class-fields.php:193
+#, php-format
+msgid "Shows on the site as: %s"
+msgstr ""
+
+#: includes/class-privacy.php:38
+#: includes/class-privacy.php:52
+msgid "Journeyline enquiries"
+msgstr ""
+
+#: includes/class-privacy.php:187
+msgid "Journeyline suggests the text below. Change it to match how you work, for example how long you keep enquiries."
+msgstr ""
+
+#: includes/class-privacy.php:189
+msgid "When you send us an enquiry, we keep what you write in the form (your name, email address and any other details you give) so we can reply and plan your trip. It is stored privately on this website and emailed to our team."
+msgstr ""
+
+#: includes/class-privacy.php:189
+msgid "We also email you a copy of what you sent."
+msgstr ""
+
+#: includes/class-privacy.php:189
+msgid "We keep enquiries until you ask us to delete them, or until we no longer need them."
+msgstr ""
+
+#: includes/class-privacy.php:190
+msgid "Maps"
+msgstr ""
+
+#: includes/class-privacy.php:191
+msgid "Some trip pages offer an interactive map from Google Maps or OpenStreetMap. It only loads when you press \"Show the map\"; that service then receives your visit, under its own privacy policy."
+msgstr ""
+
+#: includes/class-privacy.php:198
+msgid "Your rights"
+msgstr ""
+
+#: includes/class-privacy.php:199
+msgid "You can ask for a copy of the details we hold about you, or for them to be deleted, by contacting us."
+msgstr ""
+
+#: includes/class-rates.php:35
+msgid "The exchange rate service didn't answer."
+msgstr ""
+
+#: includes/class-rates.php:39
+msgid "The exchange rate service sent something unexpected."
+msgstr ""
+
+#: includes/class-rates.php:49
+msgid "The exchange rate service sent too few rates."
+msgstr ""
+
+#: includes/class-rates.php:76
+msgid "There is no rate for that currency today."
+msgstr ""
+
+#: includes/class-settings.php:47
+msgid "Thank you for getting in touch. We have your message and will reply as soon as we can. Here is a copy of what you sent."
+msgstr ""
+
+#. translators: 1: old currency, 2: new currency, 3: rate, 4: number of trips, 5: number of departures
+#: includes/class-settings.php:107
+#, php-format
+msgid "Prices converted from %1$s to %2$s at today's rate (1 %1$s = %3$s %2$s): %4$d trip \"from\" prices and %5$d departure prices, rounded to whole numbers. Check them, and any prices written in your trips' text, which aren't changed."
+msgstr ""
+
+#: includes/class-settings.php:124
+#: includes/class-settings.php:228
+msgid "Journeyline settings"
+msgstr ""
+
+#. translators: %s: why the rate couldn't be fetched
+#: includes/class-settings.php:175
+#, php-format
+msgid "Your currency wasn't changed. %s Try again in a minute, or untick \"Convert my prices\" to change the currency without converting."
+msgstr ""
+
+#: includes/class-settings.php:214
+msgid "Name for one trip"
+msgstr ""
+
+#: includes/class-settings.php:214
+msgid "For example Trip, Tour or Journey. Used in menus and labels."
+msgstr ""
+
+#: includes/class-settings.php:215
+msgid "Name for several trips"
+msgstr ""
+
+#: includes/class-settings.php:216
+msgid "Web address for trips"
+msgstr ""
+
+#: includes/class-settings.php:216
+msgid "The part of the address before each trip, for example trips or tours."
+msgstr ""
+
+#: includes/class-settings.php:217
+msgid "Web address for trip styles"
+msgstr ""
+
+#: includes/class-settings.php:217
+msgid "The part of the address before each trip style's page, for example trip-styles or ways-to-travel."
+msgstr ""
+
+#: includes/class-settings.php:218
+msgid "Currency for prices"
+msgstr ""
+
+#: includes/class-settings.php:218
+msgid "The currency your prices are entered and shown in."
+msgstr ""
+
+#: includes/class-settings.php:219
+msgid "Currency shown on prices"
+msgstr ""
+
+#: includes/class-settings.php:219
+msgid "Filled in for you when you change the currency, for example US$ or £. Change it if you prefer another way."
+msgstr ""
+
+#: includes/class-settings.php:220
+msgid "Smallest group on a departure"
+msgstr ""
+
+#: includes/class-settings.php:221
+msgid "Largest group on a departure"
+msgstr ""
+
+#: includes/class-settings.php:222
+msgid "Departure guaranteed once this many have booked"
+msgstr ""
+
+#: includes/class-settings.php:223
+msgid "Send enquiries to"
+msgstr ""
+
+#: includes/class-settings.php:223
+msgid "Leave empty to use the site's admin email."
+msgstr ""
+
+#: includes/class-settings.php:224
+msgid "Email guests a copy"
+msgstr ""
+
+#: includes/class-settings.php:224
+msgid "Send each guest a copy of their enquiry with the message below. When they reply, it comes to the address above. Each email address gets at most two copies a day, so the form can't be used to flood someone's inbox."
+msgstr ""
+
+#: includes/class-settings.php:225
+msgid "Message to guests"
+msgstr ""
+
+#: includes/class-settings.php:225
+msgid "The start of the copy, after \"Hello\" and their name."
+msgstr ""
+
+#: includes/class-settings.php:226
+msgid "When the plugin is deleted"
+msgstr ""
+
+#: includes/class-settings.php:226
+msgid "Delete all Journeyline data too: trips, departures, enquiries, reviews, destinations, trip styles and settings. Leave unticked to keep everything, so you can install it again later. Photos in the media library are always kept. Switching the plugin off never deletes anything."
+msgstr ""
+
+#: includes/class-settings.php:244
+msgid "Convert my prices at today's rate when I change the currency"
+msgstr ""
+
+#: includes/class-settings.php:245
+msgid "Every trip's \"from\" price and every departure's price are converted and rounded to whole numbers, using today's rate from the free ExchangeRate-API service. Untick to keep the numbers as they are."
+msgstr ""
+
+#: includes/class-term-images.php:76
+#: includes/class-term-images.php:79
+msgid "Choose a photo"
+msgstr ""
+
+#: includes/class-term-images.php:80
+#: includes/class-trip-editor.php:49
+#: includes/class-trip-editor.php:247
+msgid "Remove"
+msgstr ""
+
+#: includes/class-term-images.php:81
+msgid "Shown on cards and at the top of its page. Remember to fill in the photo’s alt text in the media library."
+msgstr ""
+
+#: includes/class-term-images.php:88
+#: includes/class-term-images.php:97
+msgid "Photo"
+msgstr ""
+
+#: includes/class-trip-editor.php:45
+msgid "Choose photos for this trip"
+msgstr ""
+
+#: includes/class-trip-editor.php:46
+msgid "Add to the gallery"
+msgstr ""
+
+#: includes/class-trip-editor.php:47
+#: includes/class-trip-editor.php:154
+msgid "Choose a map image"
+msgstr ""
+
+#: includes/class-trip-editor.php:48
+msgid "Use this map"
+msgstr ""
+
+#: includes/class-trip-editor.php:50
+#: includes/class-trip-editor.php:247
+msgid "Move up"
+msgstr ""
+
+#: includes/class-trip-editor.php:51
+#: includes/class-trip-editor.php:247
+msgid "Move down"
+msgstr ""
+
+#: includes/class-trip-editor.php:70
+msgid "One-line hook"
+msgstr ""
+
+#: includes/class-trip-editor.php:70
+msgid "Shown under the trip name."
+msgstr ""
+
+#: includes/class-trip-editor.php:71
+msgid "Days"
+msgstr ""
+
+#: includes/class-trip-editor.php:72
+msgid "Nights"
+msgstr ""
+
+#. translators: %s: currency label
+#: includes/class-trip-editor.php:74
+#, php-format
+msgid "From price per person (%s)"
+msgstr ""
+
+#. translators: %s: currency label
+#: includes/class-trip-editor.php:74
+msgid "Leave empty to use the lowest upcoming departure price."
+msgstr ""
+
+#: includes/class-trip-editor.php:75
+msgid "Activity level (1 gentle to 5 demanding)"
+msgstr ""
+
+#: includes/class-trip-editor.php:76
+msgid "Minimum age"
+msgstr ""
+
+#: includes/class-trip-editor.php:77
+msgid "Trip type"
+msgstr ""
+
+#: includes/class-trip-editor.php:77
+msgid "For example: Small group, or private on request."
+msgstr ""
+
+#: includes/class-trip-editor.php:78
+msgid "Good for"
+msgstr ""
+
+#: includes/class-trip-editor.php:78
+msgid "For example: solo travellers, couples, families."
+msgstr ""
+
+#: includes/class-trip-editor.php:79
+msgid "Best season"
+msgstr ""
+
+#: includes/class-trip-editor.php:80
+msgid "Where you stay"
+msgstr ""
+
+#: includes/class-trip-editor.php:81
+msgid "The moment guests remember"
+msgstr ""
+
+#: includes/class-trip-editor.php:121
+#: templates/trip-details.php:26
+msgid "Day by day"
+msgstr ""
+
+#: includes/class-trip-editor.php:127
+msgid "Add a day"
+msgstr ""
+
+#: includes/class-trip-editor.php:131
+msgid "Questions guests ask"
+msgstr ""
+
+#: includes/class-trip-editor.php:137
+msgid "Add a question"
+msgstr ""
+
+#: includes/class-trip-editor.php:141
+#: templates/trip-details.php:30
+msgid "Photos"
+msgstr ""
+
+#: includes/class-trip-editor.php:142
+msgid "Shown as a gallery on the trip page. Give each photo its alt text (what it shows) and, in its caption, the photographer's credit."
+msgstr ""
+
+#: includes/class-trip-editor.php:147
+msgid "Choose photos"
+msgstr ""
+
+#: includes/class-trip-editor.php:152
+msgid "Map"
+msgstr ""
+
+#: includes/class-trip-editor.php:154
+msgid "Remove the map image"
+msgstr ""
+
+#: includes/class-trip-editor.php:155
+msgid "Interactive map (optional)"
+msgstr ""
+
+#: includes/class-trip-editor.php:156
+msgid "Paste the embed code or link from Google Maps (Share, then Embed a map), Google My Maps (Share, then Embed on my site) or OpenStreetMap (Share, then HTML). Visitors press \"Show the map\" to load it, so nothing is sent to the map service before they choose to."
+msgstr ""
+
+#: includes/class-trip-editor.php:158
+msgid "This link can't be shown as a map. Use an embed link from Google Maps, Google My Maps or OpenStreetMap."
+msgstr ""
+
+#: includes/class-trip-editor.php:173
+msgid "Question"
+msgstr ""
+
+#: includes/class-trip-editor.php:174
+msgid "Answer"
+msgstr ""
+
+#: includes/class-trip-editor.php:189
+msgid "No alt text yet"
+msgstr ""
+
+#: includes/class-trip-editor.php:209
+msgid "Add a line"
+msgstr ""
+
+#: includes/class-trip-editor.php:219
+msgid "Line"
+msgstr ""
+
+#: includes/class-trip-editor.php:233
+msgid "Day title"
+msgstr ""
+
+#: includes/class-trip-editor.php:234
+msgid "What happens"
+msgstr ""
+
+#: includes/class-trip-editor.php:235
+msgid "Meals"
+msgstr ""
+
+#: includes/class-trip-editor.php:236
+msgid "Overnight"
+msgstr ""
+
+#: includes/class-trip-editor.php:237
+msgid "Map stop number"
+msgstr ""
+
+#: includes/ingotkit-updater.php:251
+msgid "Updates for add-ons"
+msgstr ""
+
+#: includes/ingotkit-updater.php:251
+msgid "Paid add-ons update from private GitHub repositories. Paste a read-only GitHub key here so this site can fetch them. It is stored privately in your database and only ever sent to GitHub."
+msgstr ""
+
+#: includes/ingotkit-updater.php:254
+msgid "Read-only GitHub key"
+msgstr ""
+
+#: includes/ingotkit-updater.php:255
+msgid "A key is saved. Leave this empty to keep it, paste a new one to replace it, or type remove to delete it."
+msgstr ""
+
+#: includes/ingotkit-updater.php:255
+msgid "No key saved yet."
+msgstr ""
+
+#. translators: %s: widget name
+#: integrations/classic-widget.php:44
+#, php-format
+msgid "Journeyline: %s"
+msgstr ""
+
+#: integrations/classic-widget.php:75
+msgid "Title (optional)"
+msgstr ""
+
+#: templates/departures.php:19
+msgid "No upcoming dates at the moment. Ask us about a private journey on dates that suit you."
+msgstr ""
+
+#: templates/departures.php:45
+msgid "Any month"
+msgstr ""
+
+#: templates/departures.php:45
+msgid "Any destination"
+msgstr ""
+
+#: templates/departures.php:45
+msgid "Any trip style"
+msgstr ""
+
+#: templates/departures.php:46
+msgid "Month"
+msgstr ""
+
+#: templates/departures.php:59
+msgid "Seats available only"
+msgstr ""
+
+#. translators: %s: price
+#: templates/departures.php:89
+#, php-format
+msgid "From %s per person"
+msgstr ""
+
+#. translators: %s: date
+#: templates/departures.php:95
+#, php-format
+msgid "Book by %s"
+msgstr ""
+
+#: templates/departures.php:98
+msgid "Ask about this date"
+msgstr ""
+
+#: templates/departures.php:98
+msgid "Ask about places"
+msgstr ""
+
+#: templates/departures.php:118
+msgid "No dates match those filters."
+msgstr ""
+
+#: templates/enquiry-form.php:17
+msgid "Send"
+msgstr ""
+
+#: templates/enquiry-form.php:25
+#: templates/enquiry-form.php:56
+msgid "(optional)"
+msgstr ""
+
+#: templates/enquiry-form.php:36
+msgid "Leave this empty"
+msgstr ""
+
+#: templates/enquiry-form.php:37
+msgid "Your name"
+msgstr ""
+
+#: templates/enquiry-form.php:40
+msgid "What is it about?"
+msgstr ""
+
+#: templates/enquiry-form.php:42
+msgid "Where you live"
+msgstr ""
+
+#: templates/enquiry-form.php:45
+msgid "Preferred date"
+msgstr ""
+
+#: templates/enquiry-form.php:45
+msgid "Another date, or privately"
+msgstr ""
+
+#: templates/enquiry-form.php:56
+msgid "Your message"
+msgstr ""
+
+#: templates/enquiry-form.php:58
+msgid "I agree that you can use these details to reply to me."
+msgstr ""
+
+#: templates/enquiry-form.php:60
+msgid "Privacy policy"
+msgstr ""
+
+#: templates/enquiry-form.php:64
+msgid "Thank you. Your message is on its way."
+msgstr ""
+
+#: templates/enquiry-form.php:64
+msgid "We usually reply within 24 hours."
+msgstr ""
+
+#. translators: %d: day number
+#: templates/itinerary.php:20
+#, php-format
+msgid "Day %d"
+msgstr ""
+
+#. translators: %s: meals, e.g. B, L, D
+#: templates/itinerary.php:28
+#, php-format
+msgid "Meals: %s"
+msgstr ""
+
+#. translators: %s: place
+#: templates/itinerary.php:32
+#, php-format
+msgid "Overnight: %s"
+msgstr ""
+
+#: templates/trip-details.php:27
+msgid "The route"
+msgstr ""
+
+#: templates/trip-details.php:28
+msgid "What's included"
+msgstr ""
+
+#: templates/trip-details.php:31
+msgid "Dates and prices"
+msgstr ""
+
+#: templates/trip-details.php:32
+msgid "Questions"
+msgstr ""
+
+#. translators: %s: the site's word for a trip, in lower case, such as "trip" or "tour".
+#: templates/trip-details.php:35
+#, php-format
+msgid "Ask about this %s"
+msgstr ""
+
+#: templates/trip-facts.php:20
+msgid "From"
+msgstr ""
+
+#: templates/trip-facts.php:20
+msgid "per person"
+msgstr ""
+
+#. translators: %d: number of days
+#: templates/trip-facts.php:26
+#: templates/trips.php:66
+#, php-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of nights
+#: templates/trip-facts.php:28
+#, php-format
+msgid "%d night"
+msgid_plural "%d nights"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/trip-facts.php:29
+msgid "Length"
+msgstr ""
+
+#. translators: %d: level 1 to 5
+#: templates/trip-facts.php:34
+msgid "Activity level"
+msgstr ""
+
+#. translators: %d: level 1 to 5
+#: templates/trip-facts.php:34
+#, php-format
+msgid "%d of 5"
+msgstr ""
+
+#. translators: 1: smallest group, 2: largest group
+#: templates/trip-facts.php:41
+msgid "Group size"
+msgstr ""
+
+#. translators: 1: smallest group, 2: largest group
+#: templates/trip-facts.php:41
+#, php-format
+msgid "%1$d to %2$d"
+msgstr ""
+
+#. translators: 1: smallest group, 2: largest group
+#: templates/trip-facts.php:41
+msgid "guests"
+msgstr ""
+
+#: templates/trip-facts.php:45
+msgid "Next departure"
+msgstr ""
+
+#. translators: 1: photo number, 2: number of photos
+#: templates/trip-gallery.php:23
+#, php-format
+msgid "Photo %1$d of %2$d, open full size"
+msgstr ""
+
+#. translators: %s: trip name
+#: templates/trip-map.php:28
+#, php-format
+msgid "Map of %s"
+msgstr ""
+
+#. translators: %s: map service, such as Google Maps
+#: templates/trip-map.php:32
+#, php-format
+msgid "The interactive map comes from %1$s. It loads when you press the button, and %1$s then receives your visit."
+msgstr ""
+
+#: templates/trip-map.php:34
+msgid "Show the map"
+msgstr ""
+
+#: templates/trip-map.php:34
+msgid "Open it in a new tab"
+msgstr ""
+
+#: templates/trips.php:31
+msgid "No trips to show yet."
+msgstr ""
+
+#. translators: %s: price
+#: templates/trips.php:70
+#, php-format
+msgid "From %s"
+msgstr ""
+
+#. translators: 1: date, 2: status note
+#: templates/trips.php:76
+#, php-format
+msgid "Next: %1$s · %2$s"
+msgstr ""
+
+#: templates/trips.php:84
+msgid "Filter trips"
+msgstr ""
+
+#: assets/editor.js:14
+msgid "Destination (web name, for example pakistan)"
+msgstr ""
+
+#: assets/editor.js:15
+msgid "Trip style (web name)"
+msgstr ""
+
+#: assets/editor.js:16
+msgid "How many"
+msgstr ""
+
+#: assets/editor.js:70
+msgid "Shows here on trip pages, or once there is something to show."
+msgstr ""

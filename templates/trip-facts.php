@@ -22,8 +22,11 @@ if ( $price ) {
 $days   = (int) get_post_meta( $trip, 'jrnl_days', true );
 $nights = (int) get_post_meta( $trip, 'jrnl_nights', true );
 if ( $days ) {
-	/* translators: %d: days */
-	$facts[] = array( __( 'Length', 'journeyline' ), sprintf( _n( '%d day', '%d days', $days, 'journeyline' ), $days ), $nights ? sprintf( _n( '%d night', '%d nights', $nights, 'journeyline' ), $nights ) : '' ); // phpcs:ignore WordPress.WP.I18n.MissingTranslatorsComment -- obvious.
+	/* translators: %d: number of days */
+	$length = sprintf( _n( '%d day', '%d days', $days, 'journeyline' ), $days );
+	/* translators: %d: number of nights */
+	$length_nights = $nights ? sprintf( _n( '%d night', '%d nights', $nights, 'journeyline' ), $nights ) : '';
+	$facts[]       = array( __( 'Length', 'journeyline' ), $length, $length_nights );
 }
 $level = (int) get_post_meta( $trip, 'jrnl_activity', true );
 if ( $level ) {

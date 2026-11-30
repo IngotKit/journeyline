@@ -4,7 +4,7 @@ Tags: travel, tours, trips, departures, itinerary
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 0.11.0
+Stable tag: 0.12.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,6 +44,9 @@ Interactive maps: if you add a map link to a trip, the map service you chose (Go
 Exchange rates: only when you change your currency with "Convert my prices" ticked, Journeyline asks the free ExchangeRate-API service (https://www.exchangerate-api.com) for today's rates against the US dollar, from your site's server. Nothing about your site, your team or your guests is sent. Terms: https://www.exchangerate-api.com/terms.
 
 == Changelog ==
+
+= 0.12.0 =
+* Ready for translation: a translation file with every phrase, currency names included, and translations for the block editor's settings.
 
 = 0.11.0 =
 * Privacy: guests' enquiries are included in WordPress's "Export personal data" and "Erase personal data" tools (Tools menu), and Settings > Privacy suggests text for your privacy policy.

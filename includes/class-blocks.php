@@ -217,6 +217,7 @@ final class Blocks {
 			)
 		);
 		wp_register_script( 'journeyline-editor', URL . 'assets/editor.js', array( 'wp-blocks', 'wp-element', 'wp-components', 'wp-block-editor', 'wp-server-side-render', 'wp-i18n' ), VERSION, true );
+		wp_set_script_translations( 'journeyline-editor', 'journeyline', DIR . 'languages' );
 		$meta = array();
 		foreach ( self::blocks() as $slug => $b ) {
 			$attrs = array();
