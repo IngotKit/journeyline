@@ -105,6 +105,7 @@ final class Blocks {
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'register' ) );
 		add_action( 'init', array( __CLASS__, 'shortcodes' ) );
+		add_action( 'init', array( __CLASS__, 'addon_shortcodes' ), 30 ); // After the add-ons have registered their blocks.
 		add_action( 'init', array( __CLASS__, 'trip_page_template' ), 20 );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'front_assets' ) );
 		add_filter( 'the_content', array( __CLASS__, 'classic_trip_details' ), 12 );
@@ -143,6 +144,61 @@ final class Blocks {
 					wp_enqueue_style( 'journeyline' );
 					wp_enqueue_script( 'journeyline' );
 					return self::render( $slug, $attrs, true );
+				}
+			);
+		}
+	}
+
+	/**
+	 * Shortcodes for blocks that add-ons (and Journeyline's own WhatsApp button) register, such as
+	 * [journeyline_trip_designer], [journeyline_reviews], [journeyline_review_form],
+	 * [journeyline_booking_form] and [journeyline_whatsapp]. Settings work as for the other
+	 * shortcodes: the block's names in any case, or with underscores.
+	 */
+	public static function addon_shortcodes() {
+		$registry = \WP_Block_Type_Registry::get_instance();
+		foreach ( array_keys( Builders::known() ) as $name ) {
+			$tag  = 'journeyline_' . str_replace( '-', '_', substr( $name, strlen( 'journeyline/' ) ) );
+			$type = $registry->get_registered( $name );
+			if ( ! $type || shortcode_exists( $tag ) ) {
+				continue;
+			}
+			add_shortcode(
+				$tag,
+				function ( $atts ) use ( $name ) {
+					$type = \WP_Block_Type_Registry::get_instance()->get_registered( $name );
+					if ( ! $type ) {
+						return '';
+					}
+					$atts  = (array) $atts;
+					$attrs = array();
+					foreach ( (array) $type->attributes as $k => $a ) {
+						$snake = strtolower( (string) preg_replace( '/([a-z])([A-Z])/', '$1_$2', $k ) );
+						foreach ( array( strtolower( $k ), $snake ) as $try ) {
+							if ( array_key_exists( $try, $atts ) ) {
+								$v    = (string) $atts[ $try ];
+								$kind = (string) ( $a['type'] ?? 'string' );
+								if ( 'boolean' === $kind ) {
+									$attrs[ $k ] = in_array( strtolower( $v ), array( '1', 'true', 'yes', 'on' ), true );
+								} elseif ( 'number' === $kind || 'integer' === $kind ) {
+									$attrs[ $k ] = (int) $v;
+								} elseif ( 'string' === $kind ) {
+									$attrs[ $k ] = sanitize_text_field( $v );
+								}
+								break;
+							}
+						}
+					}
+					wp_enqueue_style( 'journeyline' );
+					return render_block(
+						array(
+							'blockName'    => $name,
+							'attrs'        => $attrs,
+							'innerBlocks'  => array(),
+							'innerHTML'    => '',
+							'innerContent' => array(),
+						)
+					);
 				}
 			);
 		}

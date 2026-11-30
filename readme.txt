@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.16.0
+Stable tag: 0.16.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -125,6 +125,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.16.1 =
+Shortcodes for the WhatsApp button and the add-ons' blocks.
+
 = 0.16.0 =
 The WhatsApp button is now part of Journeyline, free. If you have the Journeyline Messaging add-on, you can delete it: your settings stay.
 
@@ -132,6 +135,9 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.16.1 =
+* Shortcodes for the WhatsApp button and for the add-ons' blocks: [journeyline_whatsapp], [journeyline_trip_designer], [journeyline_reviews], [journeyline_review_form] and [journeyline_booking_form], with the same settings as the blocks.
 
 = 0.16.0 =
 * The WhatsApp button, the WhatsApp link beside each departure and the WhatsApp button block are now part of Journeyline (they were the Journeyline Messaging add-on). Settings are under Trips, then Messaging. Sites with the add-on keep their settings; while the add-on is still switched on, it carries on as before, and a notice says it can be deleted.
