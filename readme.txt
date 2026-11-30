@@ -4,7 +4,7 @@ Tags: travel, tours, trips, departures, itinerary
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.13.0
+Stable tag: 0.14.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -25,6 +25,7 @@ Journeyline gives small travel companies everything they need to show their trip
 * A ready-made trip page: on a block theme without its own, Journeyline supplies one you can change in the Site Editor; on a classic theme, the trip's details follow its story.
 * Widgets for Elementor and Beaver Builder, and classic WordPress widgets: every Journeyline block, add-ons' blocks included, in a Journeyline group with its settings.
 * Shortcodes for every block, for other page builders such as Divi and Bricks.
+* Multilingual with WPML or Polylang: translate trips, destinations and trip styles; dates and prices are entered once.
 * Enquiries saved in WordPress and emailed to you, with a copy and your own message for the guest.
 * Privacy built in: guests' details work with WordPress's export and erase tools, and you get suggested privacy policy text.
 
@@ -47,6 +48,10 @@ Interactive maps: if you add a map link to a trip, the map service you chose (Go
 Exchange rates: only when you change your currency with "Convert my prices" ticked, Journeyline asks the free ExchangeRate-API service (https://www.exchangerate-api.com) for today's rates against the US dollar, from your site's server. Nothing about your site, your team or your guests is sent. Terms: https://www.exchangerate-api.com/terms.
 
 == Changelog ==
+
+= 0.14.0 =
+* Works with WPML and Polylang: trips, destinations and trip styles are translated (wpml-config.xml says which fields are translated and which copied); departures, enquiries and reviews stay with the trip in your main language, so every translation shows the same dates and prices. Trip lists and search keep to the visitor's language, and your labels and guest message can be translated.
+* Requires PHP 8.2.
 
 = 0.13.0 =
 * Trip search block: where, when, budget per person and length. The choices come from your trips and departures, budget bands are set from your prices, and the search is in the address so it can be shared. Works without JavaScript.
