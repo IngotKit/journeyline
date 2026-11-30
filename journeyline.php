@@ -5,7 +5,7 @@
  * Description:       Trips, departures, destinations and trip styles for small travel companies. Works with any modern WordPress theme.
  * Version:           0.13.0
  * Requires at least: 6.7
- * Requires PHP:      8.1
+ * Requires PHP:      8.2
  * Author:            IngotKit
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
