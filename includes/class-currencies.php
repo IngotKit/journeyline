@@ -149,7 +149,7 @@ final class Currencies {
 			'SGD' => array( __( 'Singapore dollar', 'journeyline' ), 'SGD' ),
 			'SHP' => array( __( 'St Helena pound', 'journeyline' ), 'SHP' ),
 			'SLE' => array( __( 'Sierra Leonean leone', 'journeyline' ), 'SLE' ),
-			'SLL' => array( __( 'Sierra Leonean Leone (1964—2022)', 'journeyline' ), 'SLL' ),
+			'SLL' => array( __( 'Sierra Leonean Leone (1964 to 2022)', 'journeyline' ), 'SLL' ),
 			'SOS' => array( __( 'Somali shilling', 'journeyline' ), 'SOS' ),
 			'SRD' => array( __( 'Surinamese dollar', 'journeyline' ), 'SRD' ),
 			'SSP' => array( __( 'South Sudanese pound', 'journeyline' ), 'SSP' ),
@@ -184,7 +184,7 @@ final class Currencies {
 			'ZAR' => array( __( 'South African rand', 'journeyline' ), 'ZAR' ),
 			'ZMW' => array( __( 'Zambian kwacha', 'journeyline' ), 'ZMW' ),
 			'ZWG' => array( __( 'Zimbabwean gold', 'journeyline' ), 'ZWG' ),
-			'ZWL' => array( __( 'Zimbabwean Dollar (2009–2024)', 'journeyline' ), 'ZWL' ),
+			'ZWL' => array( __( 'Zimbabwean Dollar (2009 to 2024)', 'journeyline' ), 'ZWL' ),
 		);
 		if ( did_action( 'init' ) ) { // Translations are loaded by now, so the names can be kept.
 			$cache = $list;

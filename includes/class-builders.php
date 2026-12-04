@@ -146,7 +146,7 @@ final class Builders {
 			$options = array( '' => __( 'All', 'journeyline' ) );
 			$terms   = get_terms( array( 'taxonomy' => 'destination' === $key ? Content_Types::DESTINATION : Content_Types::STYLE, 'hide_empty' => false ) );
 			foreach ( is_array( $terms ) ? $terms : array() as $t ) {
-				$options[ $t->slug ] = ( $t->parent ? '— ' : '' ) . $t->name;
+				$options[ $t->slug ] = ( $t->parent ? '· ' : '' ) . $t->name;
 			}
 		}
 		if ( $options ) {

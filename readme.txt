@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.16.7
+Stable tag: 0.16.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -131,6 +131,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.16.8 =
+Small wording and clean-up improvements.
+
 = 0.16.7 =
 Trip search results no longer appear in search engines as duplicate pages.
 
@@ -159,6 +162,10 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.16.8 =
+* Tidier wording: sub-destinations in lists are marked with a dot, and two historic currency names read "1964 to 2022" and "2009 to 2024".
+* Deleting Journeyline with "Delete all data" also removes the add-ons' newer saved exchange rates.
 
 = 0.16.7 =
 * Trip search results (addresses with search choices) are kept out of search engines, so each combination isn't indexed as another copy of the page; the page's canonical address stays the page itself. Works with WordPress's own robots tag, Yoast SEO and Rank Math.

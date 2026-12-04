@@ -160,7 +160,7 @@ final class Search {
 		foreach ( $top as $term ) {
 			$where[ $term->slug ] = $term->name;
 			foreach ( $kids[ $term->term_id ] ?? array() as $kid ) {
-				$where[ $kid->slug ] = '— ' . $kid->name;
+				$where[ $kid->slug ] = '· ' . $kid->name;
 			}
 		}
 		$when = array();
