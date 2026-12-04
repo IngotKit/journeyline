@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.16.8
+Stable tag: 0.17.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -42,6 +42,8 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 
 * An enquiry form on every trip page, and anywhere else you place it.
 * Enquiries are saved in WordPress and emailed to you. Guests get a copy, starting with your own message.
+* An enquiry inbox: mark each enquiry new, replied, booked or lost, choose who is handling it, keep private notes, and download the list as a spreadsheet. The menu shows how many are new.
+* See where each enquiry came from: a campaign, an advert, a search engine, a social network, an AI assistant such as ChatGPT or Perplexity, or another website.
 * Spam protection without puzzles or paid services.
 * A "Send a test email" button, and a warning if your site can't send email.
 * A WhatsApp button that opens with the trip already written, and the date once a guest picks one. Also a WhatsApp link beside every departure, and a WhatsApp button block for any page. Nothing shows until you add your number.
@@ -131,6 +133,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.17.0 =
+A new enquiry inbox, and where each enquiry came from.
+
 = 0.16.8 =
 Small wording and clean-up improvements.
 
@@ -162,6 +167,11 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.17.0 =
+* Enquiry inbox: statuses (new, replied, booked, lost), who is handling each enquiry, private notes with dates, status links with counts, bulk status changes, a count of new enquiries in the menu, and a CSV download. The time of the first answer is recorded.
+* Where each enquiry came from: campaign tags (utm_source and others), adverts, search engines, social networks, AI assistants and other websites, read in the visitor's browser when they send the form. Optionally (Settings), remember the first page and campaign of the visit in the browser's session storage.
+* New filter journeyline_enquiry_limit: how many enquiries one visitor may send in an hour (default 5).
 
 = 0.16.8 =
 * Tidier wording: sub-destinations in lists are marked with a dot, and two historic currency names read "1964 to 2022" and "2009 to 2024".

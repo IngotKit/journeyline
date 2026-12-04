@@ -38,6 +38,7 @@
 				data[ k ] = v;
 			} );
 			data.page = window.location.href;
+			data.source = typeof window.JourneylineSource === 'function' ? window.JourneylineSource() : {};
 			var errs = {};
 			if ( ! ( data.name || '' ).trim() ) {
 				errs.name = cfg.errName;

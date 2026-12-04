@@ -326,7 +326,12 @@ final class Enquiries {
 		}
 		$key = 'journeyline_enq_' . self::visitor_key();
 		$n   = (int) get_transient( $key );
-		if ( $n >= 5 ) {
+		/**
+		 * How many enquiries one visitor may send in an hour.
+		 *
+		 * @param int $limit Default 5.
+		 */
+		if ( $n >= (int) apply_filters( 'journeyline_enquiry_limit', 5 ) ) {
 			return new \WP_Error( 'journeyline_busy', __( 'We have had several messages from you in the last hour. Please try again a little later, or message us on WhatsApp.', 'journeyline' ), array( 'status' => 429 ) );
 		}
 
@@ -379,6 +384,8 @@ final class Enquiries {
 		update_post_meta( $id, 'jrnl_email', strtolower( (string) $data['email'] ) ); // On its own, for the privacy tools.
 		update_post_meta( $id, 'jrnl_details', $extra );
 		update_post_meta( $id, 'jrnl_page', isset( $p['page'] ) ? esc_url_raw( (string) $p['page'] ) : '' );
+		update_post_meta( $id, 'jrnl_status', 'new' );
+		update_post_meta( $id, 'jrnl_source', Inbox::clean_source( $p['source'] ?? array() ) );
 		set_transient( $key, $n + 1, HOUR_IN_SECONDS );
 
 		self::notify( $id, $data, $extra, $form );
@@ -573,8 +580,11 @@ final class Enquiries {
 		return array(
 			'cb'        => $cols['cb'] ?? '',
 			'title'     => __( 'Enquiry', 'journeyline' ),
-			'jrnl_from' => __( 'Email', 'journeyline' ),
-			'jrnl_form' => __( 'Form', 'journeyline' ),
+			'jrnl_status' => __( 'Status', 'journeyline' ),
+			'jrnl_from'   => __( 'Email', 'journeyline' ),
+			'jrnl_src'    => __( 'Came from', 'journeyline' ),
+			'jrnl_owner'  => __( 'Handled by', 'journeyline' ),
+			'jrnl_form'   => __( 'Form', 'journeyline' ),
 			'date'      => __( 'Received', 'journeyline' ),
 		);
 	}
@@ -589,6 +599,14 @@ final class Enquiries {
 		$data = (array) get_post_meta( $id, 'jrnl_data', true );
 		if ( 'jrnl_from' === $col ) {
 			echo esc_html( (string) ( $data['email'] ?? '' ) );
+		} elseif ( 'jrnl_status' === $col ) {
+			$s = Inbox::status( $id );
+			echo '<span class="jl-status jl-status-' . esc_attr( $s ) . '">' . esc_html( Inbox::statuses()[ $s ] ) . '</span>';
+		} elseif ( 'jrnl_src' === $col ) {
+			echo esc_html( Inbox::source_label( (array) get_post_meta( $id, 'jrnl_source', true ) ) );
+		} elseif ( 'jrnl_owner' === $col ) {
+			$u = get_userdata( (int) get_post_meta( $id, 'jrnl_owner', true ) );
+			echo $u ? esc_html( $u->display_name ) : '';
 		} elseif ( 'jrnl_form' === $col ) {
 			echo esc_html( (string) get_post_meta( $id, 'jrnl_form', true ) );
 		}

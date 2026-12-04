@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Journeyline 0.16.8\n"
+"Project-Id-Version: Journeyline 0.17.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/journeyline\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-04T23:21:39+00:00\n"
+"POT-Creation-Date: 2026-12-04T23:53:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: journeyline\n"
@@ -161,17 +161,17 @@ msgid "Sorry, that did not send. Please check your connection and try again."
 msgstr ""
 
 #: includes/class-blocks.php:278
-#: includes/class-enquiries.php:351
+#: includes/class-enquiries.php:356
 msgid "Enter your name so we know who to reply to."
 msgstr ""
 
 #: includes/class-blocks.php:279
-#: includes/class-enquiries.php:354
+#: includes/class-enquiries.php:359
 msgid "Enter an email address like name@example.com."
 msgstr ""
 
 #: includes/class-blocks.php:280
-#: includes/class-enquiries.php:357
+#: includes/class-enquiries.php:362
 msgid "Tick the box so we can reply to you."
 msgstr ""
 
@@ -368,7 +368,7 @@ msgid "No"
 msgstr ""
 
 #: includes/class-builders.php:279
-#: includes/class-settings.php:125
+#: includes/class-settings.php:126
 #: integrations/elementor.php:83
 msgid "Settings"
 msgstr ""
@@ -1259,7 +1259,7 @@ msgstr ""
 
 #: includes/class-enquiries.php:228
 #: includes/class-enquiries.php:297
-#: includes/class-enquiries.php:576
+#: includes/class-enquiries.php:584
 #: templates/enquiry-form.php:40
 msgid "Email"
 msgstr ""
@@ -1284,14 +1284,14 @@ msgstr ""
 
 #: includes/class-enquiries.php:255
 #: includes/class-enquiries.php:258
-#: includes/class-privacy.php:149
-#: includes/class-privacy.php:188
+#: includes/class-privacy.php:156
+#: includes/class-privacy.php:195
 msgid "Enquiries"
 msgstr ""
 
 #: includes/class-enquiries.php:256
 #: includes/class-enquiries.php:257
-#: includes/class-enquiries.php:575
+#: includes/class-enquiries.php:582
 msgid "Enquiry"
 msgstr ""
 
@@ -1333,87 +1333,109 @@ msgstr ""
 msgid "Message"
 msgstr ""
 
-#: includes/class-enquiries.php:330
+#: includes/class-enquiries.php:335
 msgid "We have had several messages from you in the last hour. Please try again a little later, or message us on WhatsApp."
 msgstr ""
 
-#: includes/class-enquiries.php:360
+#: includes/class-enquiries.php:365
 msgid "Some details need another look."
 msgstr ""
 
 #. translators: 1: person's name, 2: what it is about
-#: includes/class-enquiries.php:370
+#: includes/class-enquiries.php:375
 #, php-format
 msgid "%1$s · %2$s"
 msgstr ""
 
 #. translators: 1: person's name, 2: what it is about
-#: includes/class-enquiries.php:370
+#: includes/class-enquiries.php:375
 msgid "General enquiry"
 msgstr ""
 
-#: includes/class-enquiries.php:375
+#: includes/class-enquiries.php:380
 msgid "Sorry, your message could not be saved. Please try again or email us."
 msgstr ""
 
-#: includes/class-enquiries.php:428
+#: includes/class-enquiries.php:435
 msgid "Open in WordPress:"
 msgstr ""
 
 #. translators: 1: site name, 2: enquiry title
-#: includes/class-enquiries.php:430
+#: includes/class-enquiries.php:437
 #, php-format
 msgid "[%1$s] New enquiry: %2$s"
 msgstr ""
 
 #. translators: %s: guest's name
-#: includes/class-enquiries.php:502
+#: includes/class-enquiries.php:509
 #, php-format
 msgid "Hello %s,"
 msgstr ""
 
 #. translators: %s: site name
-#: includes/class-enquiries.php:512
+#: includes/class-enquiries.php:519
 #, php-format
 msgid "Your message to %s"
 msgstr ""
 
-#: includes/class-enquiries.php:528
+#: includes/class-enquiries.php:535
 msgid "What they sent"
 msgstr ""
 
-#: includes/class-enquiries.php:551
-#: includes/class-privacy.php:145
+#: includes/class-enquiries.php:558
+#: includes/class-privacy.php:152
 msgid "Sent from"
 msgstr ""
 
-#: includes/class-enquiries.php:555
+#: includes/class-enquiries.php:562
 msgid "Email to you"
 msgstr ""
 
-#: includes/class-enquiries.php:555
-#: includes/class-enquiries.php:558
+#: includes/class-enquiries.php:562
+#: includes/class-enquiries.php:565
 #: includes/class-privacy.php:132
 msgid "Sent"
 msgstr ""
 
-#: includes/class-enquiries.php:555
+#: includes/class-enquiries.php:562
 msgid "Couldn't be sent:"
 msgstr ""
 
-#: includes/class-enquiries.php:558
+#: includes/class-enquiries.php:565
 msgid "Copy to guest"
 msgstr ""
 
-#: includes/class-enquiries.php:562
+#: includes/class-enquiries.php:569
 msgid "Reply by email"
 msgstr ""
 
-#: includes/class-enquiries.php:577
+#: includes/class-enquiries.php:583
+#: includes/class-inbox.php:199
+#: includes/class-inbox.php:412
+#: templates/print-itinerary.php:214
+msgid "Status"
+msgstr ""
+
+#: includes/class-enquiries.php:585
+#: includes/class-inbox.php:223
+#: includes/class-inbox.php:412
+#: includes/class-privacy.php:145
+msgid "Came from"
+msgstr ""
+
+#: includes/class-enquiries.php:586
+#: includes/class-inbox.php:205
+#: includes/class-inbox.php:412
+msgid "Handled by"
+msgstr ""
+
+#: includes/class-enquiries.php:587
+#: includes/class-inbox.php:412
 msgid "Form"
 msgstr ""
 
-#: includes/class-enquiries.php:578
+#: includes/class-enquiries.php:588
+#: includes/class-inbox.php:412
 msgid "Received"
 msgstr ""
 
@@ -1471,6 +1493,132 @@ msgstr ""
 #: includes/class-fields.php:194
 #, php-format
 msgid "Shows on the site as: %s"
+msgstr ""
+
+#: includes/class-inbox.php:56
+msgid "New"
+msgstr ""
+
+#: includes/class-inbox.php:57
+msgid "Replied"
+msgstr ""
+
+#: includes/class-inbox.php:58
+msgid "Booked"
+msgstr ""
+
+#: includes/class-inbox.php:59
+msgid "Lost"
+msgstr ""
+
+#. translators: 1: source, 2: campaign
+#: includes/class-inbox.php:139
+#, php-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: includes/class-inbox.php:142
+msgid "Google Ads"
+msgstr ""
+
+#: includes/class-inbox.php:142
+msgid "Facebook or Instagram ads"
+msgstr ""
+
+#: includes/class-inbox.php:142
+msgid "Microsoft Ads"
+msgstr ""
+
+#: includes/class-inbox.php:147
+msgid "Direct or unknown"
+msgstr ""
+
+#. translators: %s: name of an AI assistant
+#: includes/class-inbox.php:151
+#, php-format
+msgid "AI assistant: %s"
+msgstr ""
+
+#. translators: %s: name of a search engine
+#: includes/class-inbox.php:153
+#, php-format
+msgid "Search: %s"
+msgstr ""
+
+#. translators: %s: name of a social network
+#: includes/class-inbox.php:155
+#, php-format
+msgid "Social: %s"
+msgstr ""
+
+#. translators: %s: website name
+#: includes/class-inbox.php:167
+#, php-format
+msgid "Website: %s"
+msgstr ""
+
+#: includes/class-inbox.php:188
+msgid "Follow-up"
+msgstr ""
+
+#: includes/class-inbox.php:213
+msgid "Nobody yet"
+msgstr ""
+
+#: includes/class-inbox.php:225
+msgid "First page:"
+msgstr ""
+
+#. translators: %d: minutes
+#: includes/class-inbox.php:231
+#, php-format
+msgid "%d minute"
+msgid_plural "%d minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: hours
+#: includes/class-inbox.php:231
+#, php-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: how long
+#: includes/class-inbox.php:233
+#, php-format
+msgid "First answered after %s."
+msgstr ""
+
+#: includes/class-inbox.php:235
+msgid "Add a private note"
+msgstr ""
+
+#: includes/class-inbox.php:235
+msgid "Only your team sees notes. They are saved when you press Update."
+msgstr ""
+
+#. translators: %s: status
+#: includes/class-inbox.php:357
+#, php-format
+msgid "Mark as %s"
+msgstr ""
+
+#: includes/class-inbox.php:395
+msgid "Download CSV"
+msgstr ""
+
+#: includes/class-inbox.php:404
+msgid "Sorry, you are not allowed to do that."
+msgstr ""
+
+#: includes/class-inbox.php:412
+msgid "First page"
+msgstr ""
+
+#: includes/class-inbox.php:416
+msgid "Other details"
 msgstr ""
 
 #: includes/class-messaging.php:58
@@ -1609,35 +1757,39 @@ msgstr ""
 msgid "Journeyline enquiries"
 msgstr ""
 
-#: includes/class-privacy.php:187
+#: includes/class-privacy.php:148
+msgid "Note"
+msgstr ""
+
+#: includes/class-privacy.php:194
 msgid "Journeyline suggests the text below. Change it to match how you work, for example how long you keep enquiries."
 msgstr ""
 
-#: includes/class-privacy.php:189
+#: includes/class-privacy.php:196
 msgid "When you send us an enquiry, we keep what you write in the form (your name, email address and any other details you give) so we can reply and plan your trip. It is stored privately on this website and emailed to our team."
 msgstr ""
 
-#: includes/class-privacy.php:189
+#: includes/class-privacy.php:196
 msgid "We also email you a copy of what you sent."
 msgstr ""
 
-#: includes/class-privacy.php:189
+#: includes/class-privacy.php:196
 msgid "We keep enquiries until you ask us to delete them, or until we no longer need them."
 msgstr ""
 
-#: includes/class-privacy.php:190
+#: includes/class-privacy.php:197
 msgid "Maps"
 msgstr ""
 
-#: includes/class-privacy.php:191
+#: includes/class-privacy.php:198
 msgid "Some trip pages offer an interactive map from Google Maps or OpenStreetMap. It only loads when you press \"Show the map\"; that service then receives your visit, under its own privacy policy."
 msgstr ""
 
-#: includes/class-privacy.php:198
+#: includes/class-privacy.php:205
 msgid "Your rights"
 msgstr ""
 
-#: includes/class-privacy.php:199
+#: includes/class-privacy.php:206
 msgid "You can ask for a copy of the details we hold about you, or for them to be deleted, by contacting us."
 msgstr ""
 
@@ -1954,120 +2106,128 @@ msgstr ""
 msgid "%s or more"
 msgstr ""
 
-#: includes/class-settings.php:47
+#: includes/class-settings.php:48
 msgid "Thank you for getting in touch. We have your message and will reply as soon as we can. Here is a copy of what you sent."
 msgstr ""
 
 #. translators: 1: old currency, 2: new currency, 3: rate, 4: number of trips, 5: number of departures
-#: includes/class-settings.php:107
+#: includes/class-settings.php:108
 #, php-format
 msgid "Prices converted from %1$s to %2$s at today's rate (1 %1$s = %3$s %2$s): %4$d trip \"from\" prices and %5$d departure prices, rounded to whole numbers. Check them, and any prices written in your trips' text, which aren't changed."
 msgstr ""
 
-#: includes/class-settings.php:124
-#: includes/class-settings.php:228
+#: includes/class-settings.php:125
+#: includes/class-settings.php:231
 msgid "Journeyline settings"
 msgstr ""
 
 #. translators: %s: why the rate couldn't be fetched
-#: includes/class-settings.php:175
+#: includes/class-settings.php:176
 #, php-format
 msgid "Your currency wasn't changed. %s Try again in a minute, or untick \"Convert my prices\" to change the currency without converting."
 msgstr ""
 
-#: includes/class-settings.php:214
+#: includes/class-settings.php:216
 msgid "Name for one trip"
 msgstr ""
 
-#: includes/class-settings.php:214
+#: includes/class-settings.php:216
 msgid "For example Trip, Tour or Journey. Used in menus and labels."
 msgstr ""
 
-#: includes/class-settings.php:215
+#: includes/class-settings.php:217
 msgid "Name for several trips"
 msgstr ""
 
-#: includes/class-settings.php:216
+#: includes/class-settings.php:218
 msgid "Web address for trips"
 msgstr ""
 
-#: includes/class-settings.php:216
+#: includes/class-settings.php:218
 msgid "The part of the address before each trip, for example trips or tours."
 msgstr ""
 
-#: includes/class-settings.php:217
+#: includes/class-settings.php:219
 msgid "Web address for trip styles"
 msgstr ""
 
-#: includes/class-settings.php:217
+#: includes/class-settings.php:219
 msgid "The part of the address before each trip style's page, for example trip-styles or ways-to-travel."
 msgstr ""
 
-#: includes/class-settings.php:218
+#: includes/class-settings.php:220
 msgid "Currency for prices"
 msgstr ""
 
-#: includes/class-settings.php:218
+#: includes/class-settings.php:220
 msgid "The currency your prices are entered and shown in."
 msgstr ""
 
-#: includes/class-settings.php:219
+#: includes/class-settings.php:221
 msgid "Currency shown on prices"
 msgstr ""
 
-#: includes/class-settings.php:219
+#: includes/class-settings.php:221
 msgid "Filled in for you when you change the currency, for example US$ or £. Change it if you prefer another way."
 msgstr ""
 
-#: includes/class-settings.php:220
+#: includes/class-settings.php:222
 msgid "Smallest group on a departure"
 msgstr ""
 
-#: includes/class-settings.php:221
+#: includes/class-settings.php:223
 msgid "Largest group on a departure"
 msgstr ""
 
-#: includes/class-settings.php:222
+#: includes/class-settings.php:224
 msgid "Departure guaranteed once this many have booked"
 msgstr ""
 
-#: includes/class-settings.php:223
+#: includes/class-settings.php:225
 msgid "Send enquiries to"
 msgstr ""
 
-#: includes/class-settings.php:223
+#: includes/class-settings.php:225
 msgid "Leave empty to use the site's admin email."
 msgstr ""
 
-#: includes/class-settings.php:224
+#: includes/class-settings.php:226
 msgid "Email guests a copy"
 msgstr ""
 
-#: includes/class-settings.php:224
+#: includes/class-settings.php:226
 msgid "Send each guest a copy of their enquiry with the message below. When they reply, it comes to the address above. Each email address gets at most two copies a day, so the form can't be used to flood someone's inbox."
 msgstr ""
 
-#: includes/class-settings.php:225
+#: includes/class-settings.php:227
 msgid "Message to guests"
 msgstr ""
 
-#: includes/class-settings.php:225
+#: includes/class-settings.php:227
 msgid "The start of the copy, after \"Hello\" and their name."
 msgstr ""
 
-#: includes/class-settings.php:226
+#: includes/class-settings.php:228
+msgid "Where visitors came from"
+msgstr ""
+
+#: includes/class-settings.php:228
+msgid "Remember the first page and campaign of each visit, so enquiries show where the visitor first arrived from even after browsing other pages. This uses the visitor's browser session storage, which the browser clears when it is closed. If your site asks visitors for consent to analytics, check that this is covered. When unticked, each enquiry still records the page and any campaign or referring website for the page it was sent from, and nothing is stored."
+msgstr ""
+
+#: includes/class-settings.php:229
 msgid "When the plugin is deleted"
 msgstr ""
 
-#: includes/class-settings.php:226
+#: includes/class-settings.php:229
 msgid "Delete all Journeyline data too: trips, departures, enquiries, reviews, destinations, trip styles and settings. Leave unticked to keep everything, so you can install it again later. Photos in the media library are always kept. Switching the plugin off never deletes anything."
 msgstr ""
 
-#: includes/class-settings.php:244
+#: includes/class-settings.php:247
 msgid "Convert my prices at today's rate when I change the currency"
 msgstr ""
 
-#: includes/class-settings.php:245
+#: includes/class-settings.php:248
 msgid "Every trip's \"from\" price and every departure's price are converted and rounded to whole numbers, using today's rate from the free ExchangeRate-API service. Untick to keep the numbers as they are."
 msgstr ""
 
@@ -2517,10 +2677,6 @@ msgstr ""
 
 #: templates/print-itinerary.php:214
 msgid "Price per person"
-msgstr ""
-
-#: templates/print-itinerary.php:214
-msgid "Status"
 msgstr ""
 
 #: templates/print-itinerary.php:232

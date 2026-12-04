@@ -140,6 +140,13 @@ final class Privacy {
 			foreach ( $extra as $label => $value ) {
 				$rows[] = array( 'name' => (string) $label, 'value' => (string) $value );
 			}
+			$src = (array) get_post_meta( $id, 'jrnl_source', true );
+			if ( $src ) {
+				$rows[] = array( 'name' => __( 'Came from', 'journeyline' ), 'value' => Inbox::source_label( $src ) );
+			}
+			foreach ( array_filter( (array) get_post_meta( $id, 'jrnl_notes', true ), 'is_array' ) as $n ) {
+				$rows[] = array( 'name' => __( 'Note', 'journeyline' ), 'value' => wp_date( 'j F Y, H:i', (int) ( $n['time'] ?? 0 ) ) . ': ' . (string) ( $n['text'] ?? '' ) );
+			}
 			$page_url = (string) get_post_meta( $id, 'jrnl_page', true );
 			if ( $page_url ) {
 				$rows[] = array( 'name' => __( 'Sent from', 'journeyline' ), 'value' => $page_url );
