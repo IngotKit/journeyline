@@ -112,6 +112,9 @@ final class Blocks {
 		add_filter( 'query_vars', array( __CLASS__, 'query_vars' ) );
 		add_filter( 'template_include', array( __CLASS__, 'print_template' ), 99 );
 		add_filter( 'wp_robots', array( __CLASS__, 'print_robots' ) );
+		// SEO plugins that print their own robots tag get the same answer.
+		add_filter( 'wpseo_robots', array( __CLASS__, 'seo_plugin_robots' ) );
+		add_filter( 'rank_math/frontend/robots', array( __CLASS__, 'seo_plugin_robots' ) );
 	}
 
 	/**
@@ -535,15 +538,51 @@ final class Blocks {
 	}
 
 	/**
+	 * Whether the page is showing trip search results: its address carries search choices. Such
+	 * addresses are kept out of search engines (each combination would be another copy of the
+	 * page); WordPress's canonical link already points to the page itself.
+	 *
+	 * @return bool
+	 */
+	public static function is_filtered() {
+		foreach ( Search::PARAMS as $p ) {
+			if ( isset( $_GET[ $p ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only reads whether a public search is shown.
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
+	 * Yoast SEO (a string) and Rank Math (a list): noindex for search results and the printable itinerary.
+	 *
+	 * @param string|array $robots The plugin's robots value.
+	 * @return string|array
+	 */
+	public static function seo_plugin_robots( $robots ) {
+		if ( ! self::is_print() && ! self::is_filtered() ) {
+			return $robots;
+		}
+		if ( is_array( $robots ) ) {
+			$robots['index']  = 'noindex';
+			$robots['follow'] = 'follow';
+			return $robots;
+		}
+		return 'noindex, follow';
+	}
+
+	/**
 	 * Search engines list the trip page, not its printable copy.
 	 *
 	 * @param array $robots Robots directives.
 	 * @return array
 	 */
 	public static function print_robots( $robots ) {
-		if ( self::is_print() ) {
+		if ( self::is_print() || self::is_filtered() ) {
 			$robots['noindex'] = true;
-			$robots['follow']  = true;
+			if ( empty( $robots['nofollow'] ) ) { // A site that discourages search engines keeps its nofollow.
+				$robots['follow'] = true;
+			}
 		}
 		return $robots;
 	}
