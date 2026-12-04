@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Journeyline 0.16.5\n"
+"Project-Id-Version: Journeyline 0.16.6\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/journeyline\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T22:22:39+00:00\n"
+"POT-Creation-Date: 2026-12-04T12:41:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: journeyline\n"
@@ -161,17 +161,17 @@ msgid "Sorry, that did not send. Please check your connection and try again."
 msgstr ""
 
 #: includes/class-blocks.php:275
-#: includes/class-enquiries.php:264
+#: includes/class-enquiries.php:351
 msgid "Enter your name so we know who to reply to."
 msgstr ""
 
 #: includes/class-blocks.php:276
-#: includes/class-enquiries.php:267
+#: includes/class-enquiries.php:354
 msgid "Enter an email address like name@example.com."
 msgstr ""
 
 #: includes/class-blocks.php:277
-#: includes/class-enquiries.php:270
+#: includes/class-enquiries.php:357
 msgid "Tick the box so we can reply to you."
 msgstr ""
 
@@ -424,7 +424,7 @@ msgstr ""
 
 #: includes/class-content-types.php:78
 #: includes/class-departures.php:160
-#: includes/class-enquiries.php:215
+#: includes/class-enquiries.php:302
 #: includes/class-sample.php:81
 #: includes/class-sample.php:98
 #: includes/class-sample.php:115
@@ -1217,203 +1217,203 @@ msgstr ""
 msgid "%1$d of %2$d booked"
 msgstr ""
 
-#: includes/class-enquiries.php:89
+#: includes/class-enquiries.php:176
 msgid "WordPress couldn't send it. Your host may not send email from websites."
 msgstr ""
 
-#: includes/class-enquiries.php:106
+#: includes/class-enquiries.php:193
 msgid "Enquiry emails aren't being sent."
 msgstr ""
 
 #. translators: %s: the reason WordPress gave
-#: includes/class-enquiries.php:108
+#: includes/class-enquiries.php:195
 #, php-format
 msgid "Every enquiry is still saved here. The last email failed: %s"
 msgstr ""
 
-#: includes/class-enquiries.php:109
+#: includes/class-enquiries.php:196
 msgid "Your website needs a way to send email, usually an email-sending (SMTP) plugin set up with your email provider."
 msgstr ""
 
-#: includes/class-enquiries.php:111
-#: includes/class-enquiries.php:157
+#: includes/class-enquiries.php:198
+#: includes/class-enquiries.php:244
 msgid "Send a test email"
 msgstr ""
 
-#: includes/class-enquiries.php:120
+#: includes/class-enquiries.php:207
 #: includes/class-sample.php:302
 #: includes/class-sample.php:314
 msgid "Sorry, you can't do that."
 msgstr ""
 
 #. translators: %s: site name
-#: includes/class-enquiries.php:125
+#: includes/class-enquiries.php:212
 #, php-format
 msgid "[%s] Test email from Journeyline"
 msgstr ""
 
 #. translators: %s: site name
-#: includes/class-enquiries.php:125
+#: includes/class-enquiries.php:212
 msgid "This is a test. If you can read it, your website can send enquiry emails."
 msgstr ""
 
-#: includes/class-enquiries.php:141
-#: includes/class-enquiries.php:210
-#: includes/class-enquiries.php:489
+#: includes/class-enquiries.php:228
+#: includes/class-enquiries.php:297
+#: includes/class-enquiries.php:576
 #: templates/enquiry-form.php:40
 msgid "Email"
 msgstr ""
 
 #. translators: %s: email address
-#: includes/class-enquiries.php:147
+#: includes/class-enquiries.php:234
 #, php-format
 msgid "WordPress handed a test email to your host for %s. If it hasn't arrived within five minutes, and isn't in spam, your host isn't delivering your website's email: set up an email-sending (SMTP) plugin with your email provider."
 msgstr ""
 
 #. translators: %s: the reason WordPress gave
-#: includes/class-enquiries.php:150
+#: includes/class-enquiries.php:237
 #, php-format
 msgid "The test email couldn't be sent: %s"
 msgstr ""
 
 #. translators: %s: email address
-#: includes/class-enquiries.php:154
+#: includes/class-enquiries.php:241
 #, php-format
 msgid "Check that your website can send email. A test goes to %s."
 msgstr ""
 
-#: includes/class-enquiries.php:168
-#: includes/class-enquiries.php:171
+#: includes/class-enquiries.php:255
+#: includes/class-enquiries.php:258
 #: includes/class-privacy.php:149
 #: includes/class-privacy.php:188
 msgid "Enquiries"
 msgstr ""
 
-#: includes/class-enquiries.php:169
-#: includes/class-enquiries.php:170
-#: includes/class-enquiries.php:488
+#: includes/class-enquiries.php:256
+#: includes/class-enquiries.php:257
+#: includes/class-enquiries.php:575
 msgid "Enquiry"
 msgstr ""
 
-#: includes/class-enquiries.php:172
+#: includes/class-enquiries.php:259
 msgid "No enquiries yet."
 msgstr ""
 
-#: includes/class-enquiries.php:209
+#: includes/class-enquiries.php:296
 msgid "Name"
 msgstr ""
 
-#: includes/class-enquiries.php:211
+#: includes/class-enquiries.php:298
 msgid "Phone or WhatsApp"
 msgstr ""
 
-#: includes/class-enquiries.php:212
+#: includes/class-enquiries.php:299
 msgid "Lives in"
 msgstr ""
 
-#: includes/class-enquiries.php:213
+#: includes/class-enquiries.php:300
 msgid "About"
 msgstr ""
 
-#: includes/class-enquiries.php:214
+#: includes/class-enquiries.php:301
 #: includes/class-settings.php:43
 msgid "Trip"
 msgstr ""
 
-#: includes/class-enquiries.php:216
+#: includes/class-enquiries.php:303
 #: templates/enquiry-form.php:55
 msgid "Travellers"
 msgstr ""
 
-#: includes/class-enquiries.php:217
+#: includes/class-enquiries.php:304
 msgid "Reply by"
 msgstr ""
 
-#: includes/class-enquiries.php:218
+#: includes/class-enquiries.php:305
 msgid "Message"
 msgstr ""
 
-#: includes/class-enquiries.php:243
+#: includes/class-enquiries.php:330
 msgid "We have had several messages from you in the last hour. Please try again a little later, or message us on WhatsApp."
 msgstr ""
 
-#: includes/class-enquiries.php:273
+#: includes/class-enquiries.php:360
 msgid "Some details need another look."
 msgstr ""
 
 #. translators: 1: person's name, 2: what it is about
-#: includes/class-enquiries.php:283
+#: includes/class-enquiries.php:370
 #, php-format
 msgid "%1$s · %2$s"
 msgstr ""
 
 #. translators: 1: person's name, 2: what it is about
-#: includes/class-enquiries.php:283
+#: includes/class-enquiries.php:370
 msgid "General enquiry"
 msgstr ""
 
-#: includes/class-enquiries.php:288
+#: includes/class-enquiries.php:375
 msgid "Sorry, your message could not be saved. Please try again or email us."
 msgstr ""
 
-#: includes/class-enquiries.php:341
+#: includes/class-enquiries.php:428
 msgid "Open in WordPress:"
 msgstr ""
 
 #. translators: 1: site name, 2: enquiry title
-#: includes/class-enquiries.php:343
+#: includes/class-enquiries.php:430
 #, php-format
 msgid "[%1$s] New enquiry: %2$s"
 msgstr ""
 
 #. translators: %s: guest's name
-#: includes/class-enquiries.php:415
+#: includes/class-enquiries.php:502
 #, php-format
 msgid "Hello %s,"
 msgstr ""
 
 #. translators: %s: site name
-#: includes/class-enquiries.php:425
+#: includes/class-enquiries.php:512
 #, php-format
 msgid "Your message to %s"
 msgstr ""
 
-#: includes/class-enquiries.php:441
+#: includes/class-enquiries.php:528
 msgid "What they sent"
 msgstr ""
 
-#: includes/class-enquiries.php:464
+#: includes/class-enquiries.php:551
 #: includes/class-privacy.php:145
 msgid "Sent from"
 msgstr ""
 
-#: includes/class-enquiries.php:468
+#: includes/class-enquiries.php:555
 msgid "Email to you"
 msgstr ""
 
-#: includes/class-enquiries.php:468
-#: includes/class-enquiries.php:471
+#: includes/class-enquiries.php:555
+#: includes/class-enquiries.php:558
 #: includes/class-privacy.php:132
 msgid "Sent"
 msgstr ""
 
-#: includes/class-enquiries.php:468
+#: includes/class-enquiries.php:555
 msgid "Couldn't be sent:"
 msgstr ""
 
-#: includes/class-enquiries.php:471
+#: includes/class-enquiries.php:558
 msgid "Copy to guest"
 msgstr ""
 
-#: includes/class-enquiries.php:475
+#: includes/class-enquiries.php:562
 msgid "Reply by email"
 msgstr ""
 
-#: includes/class-enquiries.php:490
+#: includes/class-enquiries.php:577
 msgid "Form"
 msgstr ""
 
-#: includes/class-enquiries.php:491
+#: includes/class-enquiries.php:578
 msgid "Received"
 msgstr ""
 

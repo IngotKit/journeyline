@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.16.5
+Stable tag: 0.16.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -131,6 +131,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.16.6 =
+Stronger spam limits on enquiry forms.
+
 = 0.16.5 =
 Safer output throughout.
 
@@ -153,6 +156,9 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.16.6 =
+* The hourly limits on forms use Cloudflare's header for the visitor's address only when the request really comes from Cloudflare (checked against its published address ranges), so the header can't be faked to get past them. New filters: journeyline_visitor_ip and journeyline_cloudflare_ranges.
 
 = 0.16.5 =
 * Safer output: everything Journeyline prints is escaped as it is printed, through one list of allowed HTML (filter: journeyline_allowed_html).

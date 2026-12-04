@@ -43,23 +43,110 @@ final class Enquiries {
 	private static $mail_error = '';
 
 	/**
+	 * Cloudflare's published address ranges (https://www.cloudflare.com/ips/). Only a request that
+	 * arrives from one of these may name the real visitor in Cloudflare's header.
+	 *
+	 * @return array
+	 */
+	public static function cloudflare_ranges() {
+		$ranges = array(
+			'173.245.48.0/20',
+			'103.21.244.0/22',
+			'103.22.200.0/22',
+			'103.31.4.0/22',
+			'141.101.64.0/18',
+			'108.162.192.0/18',
+			'190.93.240.0/20',
+			'188.114.96.0/20',
+			'197.234.240.0/22',
+			'198.41.128.0/17',
+			'162.158.0.0/15',
+			'104.16.0.0/13',
+			'104.24.0.0/14',
+			'172.64.0.0/13',
+			'131.0.72.0/22',
+			'2400:cb00::/32',
+			'2606:4700::/32',
+			'2803:f800::/32',
+			'2405:b500::/32',
+			'2405:8100::/32',
+			'2a06:98c0::/29',
+			'2c0f:f248::/32',
+		);
+		/**
+		 * Change the address ranges whose requests may name the real visitor in the
+		 * CF-Connecting-IP header. Return an empty list to never use that header.
+		 *
+		 * @param array $ranges Ranges in CIDR form.
+		 */
+		return (array) apply_filters( 'journeyline_cloudflare_ranges', $ranges );
+	}
+
+	/**
+	 * Whether an address falls within a range written in CIDR form (IPv4 or IPv6).
+	 *
+	 * @param string $ip    Address.
+	 * @param string $range Range, such as 162.158.0.0/15.
+	 * @return bool
+	 */
+	public static function ip_in_range( $ip, $range ) {
+		$parts = explode( '/', (string) $range, 2 );
+		$addr  = @inet_pton( (string) $ip ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- an invalid address simply doesn't match.
+		$net   = @inet_pton( $parts[0] ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- as above.
+		if ( false === $addr || false === $net || strlen( $addr ) !== strlen( $net ) ) {
+			return false;
+		}
+		$bits = isset( $parts[1] ) ? (int) $parts[1] : strlen( $net ) * 8;
+		$full = intdiv( $bits, 8 );
+		if ( substr( $addr, 0, $full ) !== substr( $net, 0, $full ) ) {
+			return false;
+		}
+		$rest = $bits % 8;
+		if ( ! $rest ) {
+			return true;
+		}
+		$mask = chr( ( 0xff << ( 8 - $rest ) ) & 0xff );
+		return ( $addr[ $full ] & $mask ) === ( $net[ $full ] & $mask );
+	}
+
+	/**
+	 * The visitor's internet address. This is the address the request came from, except when it
+	 * came through Cloudflare (checked against Cloudflare's published ranges): then Cloudflare's
+	 * header naming the real visitor is used. A visitor can't fake their way past the limits by
+	 * sending that header themselves.
+	 *
+	 * @return string
+	 */
+	public static function visitor_ip() {
+		$remote = isset( $_SERVER['REMOTE_ADDR'] ) ? trim( sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) ) : '';
+		$remote = false !== filter_var( $remote, FILTER_VALIDATE_IP ) ? $remote : '';
+		$ip     = $remote;
+		if ( '' !== $remote && isset( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) {
+			foreach ( self::cloudflare_ranges() as $range ) {
+				if ( self::ip_in_range( $remote, $range ) ) {
+					$cf = trim( sanitize_text_field( wp_unslash( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) );
+					$ip = false !== filter_var( $cf, FILTER_VALIDATE_IP ) ? $cf : $remote;
+					break;
+				}
+			}
+		}
+		/**
+		 * Change the address used for the hourly limits on forms, for example behind another
+		 * proxy that you trust.
+		 *
+		 * @param string $ip     Address Journeyline will use.
+		 * @param string $remote Address the request came from.
+		 */
+		return (string) apply_filters( 'journeyline_visitor_ip', $ip, $remote );
+	}
+
+	/**
 	 * Who is sending, for the hourly limits on forms: their internet address, as a one-way code.
-	 * Behind Cloudflare every visitor arrives from Cloudflare's address, so its header naming the real
-	 * visitor is used when present. Someone faking that header can only dodge the limit, not reach
-	 * anything; the spam checks still apply.
 	 *
 	 * @return string
 	 */
 	public static function visitor_key() {
-		$ip = '';
-		foreach ( array( 'HTTP_CF_CONNECTING_IP', 'REMOTE_ADDR' ) as $h ) {
-			$v = isset( $_SERVER[ $h ] ) ? trim( sanitize_text_field( wp_unslash( $_SERVER[ $h ] ) ) ) : '';
-			if ( '' !== $v && false !== filter_var( $v, FILTER_VALIDATE_IP ) ) {
-				$ip = $v;
-				break;
-			}
-		}
-		return md5( $ip );
+		return md5( self::visitor_ip() );
 	}
 
 	/**
