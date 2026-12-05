@@ -269,4 +269,31 @@
 	} else {
 		boot();
 	}
+
+	/* The "Talk to us" bar: shown once the visitor has scrolled a little, out of the way while the
+	   enquiry form is on screen. Without this script it simply stays visible. */
+	function bar() {
+		var b = document.querySelector( '[data-jl-bar]' );
+		if ( ! b ) {
+			return;
+		}
+		b.classList.add( 'is-js' );
+		document.body.classList.add( 'has-jl-bar' );
+		var form = document.getElementById( 'enquire' );
+		var update = function () {
+			var r = form ? form.getBoundingClientRect() : null;
+			var atForm = r && r.top < window.innerHeight && r.bottom > 0;
+			var show = window.scrollY > Math.min( 400, window.innerHeight * 0.5 ) && ! atForm;
+			b.classList.toggle( 'is-shown', show );
+			document.body.classList.toggle( 'has-jl-bar-shown', show );
+		};
+		window.addEventListener( 'scroll', function () { window.requestAnimationFrame( update ); }, { passive: true } );
+		window.addEventListener( 'resize', update );
+		update();
+	}
+	if ( document.readyState === 'loading' ) {
+		document.addEventListener( 'DOMContentLoaded', bar );
+	} else {
+		bar();
+	}
 } )();

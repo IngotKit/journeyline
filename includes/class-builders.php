@@ -37,6 +37,7 @@ final class Builders {
 			'journeyline/trip-faqs'     => 'Trip_Faqs',
 			'journeyline/trip-summary'  => 'Trip_Summary',
 			'journeyline/breadcrumbs'   => 'Breadcrumbs',
+			'journeyline/talk-bar'      => 'Talk_Bar',
 			'journeyline/trip-hosts'    => 'Trip_Hosts',
 			'journeyline/trip-key-info' => 'Trip_Key_Info',
 			'journeyline/enquiry-form'  => 'Enquiry_Form',

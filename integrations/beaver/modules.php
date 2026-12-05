@@ -72,6 +72,7 @@ final class Trip_Map extends Module { const BLOCK = 'journeyline/trip-map'; }
 final class Trip_Faqs extends Module { const BLOCK = 'journeyline/trip-faqs'; }
 final class Trip_Summary extends Module { const BLOCK = 'journeyline/trip-summary'; }
 final class Breadcrumbs extends Module { const BLOCK = 'journeyline/breadcrumbs'; }
+final class Talk_Bar extends Module { const BLOCK = 'journeyline/talk-bar'; }
 final class Trip_Hosts extends Module { const BLOCK = 'journeyline/trip-hosts'; }
 final class Trip_Key_Info extends Module { const BLOCK = 'journeyline/trip-key-info'; }
 final class Enquiry_Form extends Module { const BLOCK = 'journeyline/enquiry-form'; }

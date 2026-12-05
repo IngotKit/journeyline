@@ -114,6 +114,12 @@ final class Blocks {
 				'icon'  => 'clipboard',
 				'attrs' => array(),
 			),
+			'talk-bar'     => array(
+				'title' => __( 'Talk to us bar', 'journeyline' ),
+				'desc'  => __( 'A bar fixed to the bottom of the screen on phones and tablets: the trip\'s price, WhatsApp and a button to the enquiry form. Add it once to the trip page template.', 'journeyline' ),
+				'icon'  => 'phone',
+				'attrs' => array( 'label' => array( 'string', '' ), 'link' => array( 'string', '' ), 'showPrice' => array( 'boolean', true ), 'showWhatsApp' => array( 'boolean', true ), 'desktop' => array( 'boolean', false ) ),
+			),
 			'trip-details' => array(
 				'title' => __( 'Trip details', 'journeyline' ),
 				'desc'  => __( 'Everything about the current trip, each part with its heading: facts, highlights, day by day, included and not, dates and prices, and an enquiry form. Empty parts are left out.', 'journeyline' ),
@@ -241,10 +247,12 @@ final class Blocks {
 		}
 		$content = '<!-- wp:template-part {"slug":"header","tagName":"header"} /-->'
 			. '<!-- wp:group {"tagName":"main","layout":{"type":"constrained"},"style":{"spacing":{"padding":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|50"}}}} --><main class="wp-block-group" style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">'
+			. '<!-- wp:journeyline/breadcrumbs /-->'
 			. '<!-- wp:post-title {"level":1} /-->'
 			. '<!-- wp:post-featured-image {"aspectRatio":"16/9","align":"wide"} /-->'
 			. '<!-- wp:post-content {"layout":{"type":"constrained"}} /-->'
 			. '<!-- wp:journeyline/trip-details /-->'
+			. '<!-- wp:journeyline/talk-bar /-->'
 			. '</main><!-- /wp:group -->'
 			. '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->';
 		register_block_template(
@@ -252,7 +260,7 @@ final class Blocks {
 			array(
 				/* translators: %s: the site's word for a trip, such as "Trip" or "Tour". */
 				'title'       => sprintf( __( 'Single %s', 'journeyline' ), (string) Settings::get( 'trip_label' ) ),
-				'description' => __( 'Journeyline\'s page for one trip: title, photo, story and the Trip details block.', 'journeyline' ),
+				'description' => __( 'Journeyline\'s page for one trip: breadcrumbs, title, photo, story, the Trip details block and the Talk to us bar.', 'journeyline' ),
 				'post_types'  => array( Content_Types::TRIP ),
 				'content'     => $content,
 			)

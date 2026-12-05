@@ -228,3 +228,22 @@
 .jl-breadcrumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3em; font-size: .875em; }
 .jl-breadcrumbs li + li::before { content: "/"; margin-right: .3em; opacity: .5; }
 .jl-breadcrumbs a { color: inherit; }
+
+/* "Talk to us" bar */
+.jl-talk-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9990; display: flex; align-items: center; gap: 12px; margin: 0; max-width: none; background: var(--wp--preset--color--base, #fff); color: var(--wp--preset--color--contrast, #1e1e1e); box-shadow: 0 -1px 0 rgba(0, 0, 0, .12), 0 -12px 28px -18px rgba(0, 0, 0, .35); padding: 10px max(14px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(14px, env(safe-area-inset-left, 0px)); box-sizing: border-box; }
+.jl-talk-bar.is-js { transform: translateY(110%); visibility: hidden; transition: transform .35s cubic-bezier(.22, 1, .36, 1), visibility 0s .35s; }
+.jl-talk-bar.is-js.is-shown { transform: none; visibility: visible; transition: transform .35s cubic-bezier(.22, 1, .36, 1); }
+.jl-bar-price { flex: 1; min-width: 0; line-height: 1.2; }
+.jl-bar-price small { display: block; font-size: .75rem; opacity: .75; }
+.jl-bar-price b { font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+.jl-bar-wa { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: inherit; box-shadow: inset 0 0 0 1.5px currentColor; }
+.jl-bar-wa svg { width: 22px; height: 22px; fill: currentColor; }
+.jl-bar-talk { flex: none; display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border-radius: 999px; background: var(--wp--preset--color--contrast, #1e1e1e); color: var(--wp--preset--color--base, #fff); font-weight: 600; text-decoration: none; }
+.jl-bar-wa:focus-visible, .jl-bar-talk:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+@media (min-width: 1024px) { .jl-talk-bar:not([data-desktop]) { display: none; } }
+@media (max-width: 1023px) {
+	body.has-jl-bar { padding-bottom: 76px; }
+	body.has-jl-bar-shown:has(.jl-bar-wa) .jlm-float { display: none; }
+	body.has-jl-bar-shown .jlm-float { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) { .jl-talk-bar.is-js, .jl-talk-bar.is-js.is-shown { transition: none; } }
