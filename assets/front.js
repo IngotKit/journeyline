@@ -28,10 +28,18 @@
 		var button = form.querySelector( '.jl-submit' );
 		var dep = form.querySelector( 'select[name="departure"]' );
 		var waitNote = form.querySelector( '.jl-waitnote' );
+		var hold = form.querySelector( '.jl-hold' );
 		function showWait() {
-			if ( dep && waitNote ) {
-				var o = dep.options[ dep.selectedIndex ];
+			var o = dep ? dep.options[ dep.selectedIndex ] : null;
+			if ( waitNote ) {
 				waitNote.hidden = ! ( o && o.getAttribute( 'data-full' ) );
+			}
+			if ( hold ) {
+				hold.hidden = ! ( o && o.getAttribute( 'data-hold' ) );
+				if ( hold.hidden ) {
+					hold.querySelector( 'input[name="hold"]' ).checked = false;
+					setError( form, 'hold', '' );
+				}
 			}
 		}
 		if ( dep ) {
@@ -52,14 +60,14 @@
 			data.page = window.location.href;
 			data.source = typeof window.JourneylineSource === 'function' ? window.JourneylineSource() : {};
 			var errs = {};
-			if ( ! ( data.name || '' ).trim() ) {
+			if ( form.querySelector( '[name="name"]' ) && ! ( data.name || '' ).trim() ) {
 				errs.name = cfg.errName;
 			}
 			if ( ! EMAIL.test( ( data.email || '' ).trim() ) ) {
 				errs.email = cfg.errEmail;
 			}
 			if ( ! data.consent ) {
-				errs.consent = cfg.errConsent;
+				errs.consent = form.getAttribute( 'data-err-consent' ) || cfg.errConsent;
 			}
 			[ 'name', 'email', 'consent' ].forEach( function ( k ) {
 				setError( form, k, errs[ k ] );
@@ -71,7 +79,7 @@
 			}
 			button.disabled = true;
 			status.textContent = cfg.sending || 'Sending…';
-			fetch( cfg.endpoint || form.action, {
+			fetch( form.hasAttribute( 'data-jl-own-action' ) ? form.action : ( cfg.endpoint || form.action ), {
 				method: 'POST',
 				headers: { 'Content-Type': 'application/json' },
 				body: JSON.stringify( data ),
@@ -86,6 +94,12 @@
 					if ( res.ok ) {
 						form.hidden = true;
 						var sent = wrap.querySelector( '.jl-sent' );
+						if ( res.body && res.body.note ) {
+							var note = document.createElement( 'p' );
+							note.className = 'jl-sent-note';
+							note.textContent = res.body.note;
+							sent.appendChild( note );
+						}
 						sent.hidden = false;
 						sent.focus();
 						wrap.dispatchEvent( new CustomEvent( 'journeyline:sent', { bubbles: true, detail: data } ) );
@@ -106,6 +120,37 @@
 					status.textContent = cfg.failed || 'Sorry, that did not send.';
 				} );
 		} );
+	}
+
+	// Departure calendar: one month at a time, with Previous and Next.
+	function initCalendar( cal ) {
+		var months = cal.querySelectorAll( '.jl-cal-month' );
+		var nav = cal.querySelector( '.jl-cal-nav' );
+		if ( ! nav || months.length < 1 ) {
+			return;
+		}
+		var prev = nav.querySelector( '.jl-cal-prev' );
+		var next = nav.querySelector( '.jl-cal-next' );
+		var now = nav.querySelector( '.jl-cal-now' );
+		var at = 0;
+		function show( i ) {
+			at = Math.max( 0, Math.min( months.length - 1, i ) );
+			months.forEach( function ( m, j ) {
+				m.hidden = j !== at;
+			} );
+			now.textContent = months[ at ].getAttribute( 'data-month' );
+			prev.disabled = at === 0;
+			next.disabled = at === months.length - 1;
+		}
+		prev.addEventListener( 'click', function () {
+			show( at - 1 );
+		} );
+		next.addEventListener( 'click', function () {
+			show( at + 1 );
+		} );
+		nav.hidden = false;
+		cal.classList.add( 'is-paged' );
+		show( 0 );
 	}
 
 	function initTrips( scope ) {
@@ -259,6 +304,7 @@
 
 	function boot() {
 		document.querySelectorAll( 'form[data-jl-enquiry]' ).forEach( initForm );
+		document.querySelectorAll( '[data-jl-cal]' ).forEach( initCalendar );
 		document.querySelectorAll( '[data-jl-filter-scope]' ).forEach( initTrips );
 		document.querySelectorAll( '[data-jl-deps]' ).forEach( initDeps );
 		document.querySelectorAll( '[data-jl-gallery]' ).forEach( initGallery );

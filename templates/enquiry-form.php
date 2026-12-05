@@ -18,6 +18,7 @@ $deps     = $trip ? Departures::upcoming( array( 'trip' => $trip ) ) : array();
 $pre      = isset( $_GET['departure'] ) ? absint( $_GET['departure'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only preselects an option.
 $button   = '' !== (string) $attrs['button'] ? (string) $attrs['button'] : __( 'Send', 'journeyline' );
 $privacy  = get_privacy_policy_url();
+$holds    = \Journeyline\Holds::on();
 $field    = function ( $name, $label, $type = 'text', $req = false, $auto = '' ) use ( $uid ) {
 	$id = $uid . '-' . $name;
 	printf(
@@ -47,9 +48,19 @@ if ( $deps ) {
 	echo '<p class="jl-field"><label for="' . esc_attr( $sid ) . '">' . esc_html__( 'Preferred date', 'journeyline' ) . '</label><select id="' . esc_attr( $sid ) . '" name="departure"><option value="">' . esc_html__( 'Another date, or privately', 'journeyline' ) . '</option>';
 	foreach ( $deps as $d ) {
 		$st = Departures::status( $d );
-		printf( '<option value="%1$d"%2$s%3$s>%4$s</option>', (int) $d, selected( $pre, $d, false ), 'sold-out' === $st['key'] ? ' data-full="1"' : '', esc_html( wp_date( 'j M Y', strtotime( (string) get_post_meta( $d, 'jrnl_start', true ) ) ) . ' · ' . $st['label'] ) );
+		printf( '<option value="%1$d"%2$s%3$s%5$s>%4$s</option>', (int) $d, selected( $pre, $d, false ), 'sold-out' === $st['key'] ? ' data-full="1"' : '', esc_html( wp_date( 'j M Y', strtotime( (string) get_post_meta( $d, 'jrnl_start', true ) ) ) . ' · ' . $st['label'] ), $holds && $st['bookable'] ? ' data-hold="' . (int) $st['seats_left'] . '"' : '' );
 	}
 	echo '</select></p>';
+	if ( $holds ) {
+		$hid = $uid . '-hold';
+		echo '<p class="jl-field jl-wide jl-hold" hidden><span class="jl-hold-row"><input id="' . esc_attr( $hid ) . '" name="hold" type="checkbox" value="1"><label for="' . esc_attr( $hid ) . '">';
+		/* translators: %d: hours */
+		echo esc_html( sprintf( __( 'Hold my seats for %d hours while we talk. There is nothing to pay.', 'journeyline' ), \Journeyline\Holds::hours() ) ) . '</label></span>';
+		if ( empty( $attrs['showTravellers'] ) ) {
+			echo '<label class="jl-hold-seats">' . esc_html__( 'Seats', 'journeyline' ) . ' <input name="hold_seats" type="number" min="1" max="20" step="1" value="1" inputmode="numeric"></label>';
+		}
+		echo '<span class="jl-error" id="' . esc_attr( $hid ) . '-e" aria-live="polite"></span></p>';
+	}
 	echo '<p class="jl-wide jl-waitnote" hidden role="status">' . esc_html__( 'This date is full. Send your details and we\'ll add you to its waitlist and let you know if a place comes up.', 'journeyline' ) . '</p>';
 }
 if ( ! empty( $attrs['showTravellers'] ) ) {

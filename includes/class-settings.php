@@ -46,6 +46,9 @@ final class Settings {
 			'delete_on_uninstall' => 0,
 			'remember_source' => 0,
 			'risk_days'       => 21,
+			'hold_seats'      => 0,
+			'hold_hours'      => 48,
+			'date_alerts'     => 1,
 			'terms_url'       => '',
 			'package_url'     => '',
 			'company_name'    => '',
@@ -213,6 +216,9 @@ final class Settings {
 		$out['share_tags']          = empty( $input['share_tags'] ) ? 0 : 1;
 		$out['send_events']         = empty( $input['send_events'] ) ? 0 : 1;
 		$out['weekly_email']        = empty( $input['weekly_email'] ) ? 0 : 1;
+		$out['hold_seats']          = empty( $input['hold_seats'] ) ? 0 : 1;
+		$out['date_alerts']         = empty( $input['date_alerts'] ) ? 0 : 1;
+		$out['hold_hours']          = max( 1, min( 168, absint( $input['hold_hours'] ?? $was['hold_hours'] ?? 48 ) ) );
 		$out['risk_days']           = max( 1, min( 180, absint( $input['risk_days'] ?? $was['risk_days'] ?? 21 ) ) );
 		$out['guest_message']  = sanitize_textarea_field( (string) ( $input['guest_message'] ?? '' ) ) ?: $d['guest_message'];
 		$out['style_slug']     = sanitize_title( (string) ( $input['style_slug'] ?? $was['style_slug'] ) ) ?: $d['style_slug'];
@@ -245,6 +251,9 @@ final class Settings {
 			'max_group'      => array( __( 'Largest group on a departure', 'journeyline' ), 'number', '' ),
 			'guarantee_at'   => array( __( 'Departure guaranteed once this many have booked', 'journeyline' ), 'number', '' ),
 			'risk_days'      => array( __( 'Warn about departures at risk', 'journeyline' ), 'number', __( 'Days before the book-by date (or the start, if there is none) to flag departures that still have fewer guests than the number above. They show as "At risk" in Departures and in the dashboard.', 'journeyline' ) ),
+			'hold_seats'     => array( __( 'Hold my seat', 'journeyline' ), 'checkbox', __( 'Let guests who ask about an open date ask you to hold their seats for a while, with nothing to pay. Held seats count as taken until the hold ends, you release it, or you mark the enquiry booked or lost.', 'journeyline' ) ),
+			'hold_hours'     => array( __( 'Hold seats for', 'journeyline' ), 'number', __( 'Hours, for example 24, 48 or 72.', 'journeyline' ) ),
+			'date_alerts'    => array( __( 'Date alerts', 'journeyline' ), 'checkbox', __( 'On a trip with no upcoming dates, invite visitors to leave their email to hear when new dates are published. You can also place the Date alerts block anywhere. Sign-ups are under Trips, then Date alerts.', 'journeyline' ) ),
 			'enquiry_email'  => array( __( 'Send enquiries to', 'journeyline' ), 'email', __( 'Leave empty to use the site\'s admin email.', 'journeyline' ) ),
 			'terms_url'      => array( __( 'Booking terms page', 'journeyline' ), 'url', __( 'The web address of your booking terms. Linked from the Key information block.', 'journeyline' ) ),
 			'package_url'    => array( __( 'Package travel information', 'journeyline' ), 'url', __( 'If you sell package holidays to travellers in the EU or UK: the web address of the standard information form about their rights. Linked from the Key information block. Check your own country\'s rules.', 'journeyline' ) ),

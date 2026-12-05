@@ -40,6 +40,8 @@ final class Builders {
 			'journeyline/talk-bar'      => 'Talk_Bar',
 			'journeyline/trip-hosts'    => 'Trip_Hosts',
 			'journeyline/trip-key-info' => 'Trip_Key_Info',
+			'journeyline/date-alerts'   => 'Date_Alerts',
+			'journeyline/departure-calendar' => 'Departure_Calendar',
 			'journeyline/enquiry-form'  => 'Enquiry_Form',
 			'journeyline/trip-designer' => 'Trip_Designer',
 			'journeyline/reviews'       => 'Reviews',

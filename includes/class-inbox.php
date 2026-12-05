@@ -85,6 +85,16 @@ final class Inbox {
 		}
 		$was = (string) get_post_meta( $id, 'jrnl_status', true );
 		update_post_meta( $id, 'jrnl_status', $status );
+		if ( $was !== $status ) {
+			/**
+			 * After an enquiry's status changes.
+			 *
+			 * @param int    $id     Enquiry ID.
+			 * @param string $status New status.
+			 * @param string $was    Old status.
+			 */
+			do_action( 'journeyline_enquiry_status', $id, $status, $was );
+		}
 		if ( 'new' === $was && 'new' !== $status && ! get_post_meta( $id, 'jrnl_answered_at', true ) ) {
 			update_post_meta( $id, 'jrnl_answered_at', time() );
 		}
@@ -235,6 +245,12 @@ final class Inbox {
 			/* translators: %s: how long */
 			echo '<p><small>' . esc_html( sprintf( __( 'First answered after %s.', 'journeyline' ), $took ) ) . '</small></p>';
 		}
+		/**
+		 * More in the follow-up box, before the notes.
+		 *
+		 * @param \WP_Post $post Enquiry.
+		 */
+		do_action( 'journeyline_inbox_box', $post );
 		echo '<p><label for="jl-note"><b>' . esc_html__( 'Add a private note', 'journeyline' ) . '</b></label><textarea id="jl-note" name="jrnl_note" rows="3" class="widefat"></textarea><small>' . esc_html__( 'Only your team sees notes. They are saved when you press Update.', 'journeyline' ) . '</small></p>';
 		$notes = array_reverse( array_filter( (array) get_post_meta( $post->ID, 'jrnl_notes', true ), 'is_array' ) );
 		if ( $notes ) {

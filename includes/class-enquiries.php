@@ -361,6 +361,14 @@ final class Enquiries {
 		if ( empty( $p['consent'] ) ) {
 			$errors['consent'] = __( 'Tick the box so we can reply to you.', 'journeyline' );
 		}
+		/**
+		 * Check an enquiry before it is saved. Return field => message for anything that needs another look.
+		 *
+		 * @param array $errors Errors so far.
+		 * @param array $data   Cleaned main fields.
+		 * @param array $p      Everything the form sent.
+		 */
+		$errors = (array) apply_filters( 'journeyline_enquiry_errors', $errors, $data, $p );
 		if ( $errors ) {
 			return new \WP_Error( 'journeyline_invalid', __( 'Some details need another look.', 'journeyline' ), array( 'status' => 400, 'fields' => $errors ) );
 		}
@@ -398,9 +406,15 @@ final class Enquiries {
 		if ( self::guest_copy( $id, $data, $extra, $form ) ) {
 			update_post_meta( $id, 'jrnl_copy_sent', 1 );
 		}
-		do_action( 'journeyline_enquiry_received', $id, $data, $extra, $form );
+		do_action( 'journeyline_enquiry_received', $id, $data, $extra, $form, $p );
 
-		return new \WP_REST_Response( array( 'ok' => true, 'id' => $id ), 201 );
+		/**
+		 * The answer the form gets. A "note" is shown under the thank-you message.
+		 *
+		 * @param array $body Response.
+		 * @param int   $id   Enquiry ID.
+		 */
+		return new \WP_REST_Response( (array) apply_filters( 'journeyline_enquiry_response', array( 'ok' => true, 'id' => $id ), $id ), 201 );
 	}
 
 	/**

@@ -114,6 +114,18 @@ final class Blocks {
 				'icon'  => 'clipboard',
 				'attrs' => array(),
 			),
+			'departure-calendar' => array(
+				'title' => __( 'Departure calendar', 'journeyline' ),
+				'desc'  => __( 'Upcoming departures month by month, with their status and price. On a trip page it shows that trip\'s dates; elsewhere, every trip\'s, or one destination\'s.', 'journeyline' ),
+				'icon'  => 'calendar-alt',
+				'attrs' => array( 'scope' => array( 'string', 'auto' ), 'destination' => array( 'string', '' ), 'months' => array( 'number', 12 ) ),
+			),
+			'date-alerts'  => array(
+				'title' => __( 'Date alerts', 'journeyline' ),
+				'desc'  => __( 'A small form: "Tell me when new dates are published", for the current trip or destination, the destination you choose, or any trip.', 'journeyline' ),
+				'icon'  => 'bell',
+				'attrs' => array( 'heading' => array( 'string', '' ), 'destination' => array( 'string', '' ) ),
+			),
 			'talk-bar'     => array(
 				'title' => __( 'Talk to us bar', 'journeyline' ),
 				'desc'  => __( 'A bar fixed to the bottom of the screen on phones and tablets: the trip\'s price, WhatsApp and a button to the enquiry form. Add it once to the trip page template.', 'journeyline' ),

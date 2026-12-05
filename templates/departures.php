@@ -19,7 +19,8 @@ $ids   = Departures::upcoming( array( 'trip' => $only, 'limit' => (int) $attrs['
 $group = ! empty( $attrs['groupByMonth'] );
 
 if ( ! $ids ) {
-	echo wp_kses( '<div ' . $wrapper . '><p class="jl-empty">' . esc_html__( 'No upcoming dates at the moment. Ask us about a private journey on dates that suit you.', 'journeyline' ) . '</p></div>', \Journeyline\Blocks::allowed_html() );
+	$alerts = $only && \Journeyline\Settings::get( 'date_alerts' ) && ! \Journeyline\Departures::on_request( $only ) ? \Journeyline\Blocks::render( 'date-alerts', array(), true ) : '';
+	echo wp_kses( '<div ' . $wrapper . '><p class="jl-empty">' . esc_html__( 'No upcoming dates at the moment. Ask us about a private journey on dates that suit you.', 'journeyline' ) . '</p>' . $alerts . '</div>', \Journeyline\Blocks::allowed_html() );
 	return;
 }
 

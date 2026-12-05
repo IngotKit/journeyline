@@ -18,7 +18,7 @@ final class Plugin {
 	 * Load every part and hook it up. Runs once, when the plugin file loads.
 	 */
 	public static function boot() {
-		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'content-types', 'fields', 'departures', 'trip-editor', 'enquiries', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images', 'messaging', 'inbox', 'replies', 'hosts', 'seo', 'events', 'reports' ) as $part ) {
+		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'content-types', 'fields', 'departures', 'trip-editor', 'enquiries', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images', 'messaging', 'inbox', 'replies', 'holds', 'alerts', 'hosts', 'seo', 'events', 'reports' ) as $part ) {
 			require_once DIR . 'includes/class-' . $part . '.php';
 		}
 		add_action( 'init', array( __CLASS__, 'upgrade' ), 0 );
@@ -37,6 +37,8 @@ final class Plugin {
 		Messaging::init();
 		Inbox::init();
 		Replies::init();
+		Holds::init();
+		Alerts::init();
 		Hosts::init();
 		Seo::init();
 		Events::init();
@@ -91,6 +93,7 @@ final class Plugin {
 	public static function deactivate() {
 		wp_clear_scheduled_hook( 'journeyline_weekly_summary' );
 		wp_clear_scheduled_hook( 'journeyline_follow_up_reminders' );
+		wp_clear_scheduled_hook( 'journeyline_send_date_alerts' );
 		flush_rewrite_rules();
 	}
 }
