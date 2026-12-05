@@ -87,6 +87,33 @@ final class Departures {
 	}
 
 	/**
+	 * The people travelling on a departure: email => name. From enquiries marked "Booked" for
+	 * that date; add-ons add their own (the Bookings add-on adds paid bookings).
+	 *
+	 * @param int $id Departure.
+	 * @return array
+	 */
+	public static function guests( $id ) {
+		$id     = (int) $id;
+		$guests = array();
+		$ids    = get_posts( array_merge( array( 'post_type' => Enquiries::TYPE, 'post_status' => 'private', 'posts_per_page' => 1000, 'fields' => 'ids' ), Inbox::status_query( 'booked' ) ) );
+		foreach ( $ids as $e ) {
+			$data  = (array) get_post_meta( $e, 'jrnl_data', true );
+			$email = strtolower( (string) ( $data['email'] ?? '' ) );
+			if ( (int) ( $data['departure'] ?? 0 ) === $id && is_email( $email ) ) {
+				$guests[ $email ] = (string) ( $data['name'] ?? '' );
+			}
+		}
+		/**
+		 * Change the people travelling on a departure.
+		 *
+		 * @param array $guests email => name.
+		 * @param int   $id     Departure.
+		 */
+		return (array) apply_filters( 'journeyline_departure_guests', $guests, $id );
+	}
+
+	/**
 	 * Enquiries waiting for a place on a departure (not marked booked or lost).
 	 *
 	 * @param int $id Departure.

@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.17.0
+Stable tag: 0.18.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,6 +24,9 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 * A photo gallery that opens full screen, with captions for photo credits.
 * A route map image, an interactive map from Google Maps or OpenStreetMap, or both. The interactive map only loads when a visitor asks for it.
 * A printable itinerary for every trip, which guests can save as a PDF.
+* A short summary for search engines and share previews, a key information panel (what to know before booking), and your hosts and guides with their photo, role and languages.
+* A "Ready to publish?" checklist beside each trip that shows what is still missing.
+* "Price on request" for trips you would rather quote for each guest.
 
 = Dates and prices =
 
@@ -31,6 +34,9 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 * Statuses that keep themselves up to date: Booking open, Guaranteed (once enough people have booked), Sold out and Booking closed.
 * A list of upcoming dates for one trip or all of them, grouped by month and filterable.
 * Prices in your own currency, chosen from 158, and converted at today's rate if you ever change it.
+* A waiting list on full dates: guests ask for a place, and one button emails everyone waiting when seats free up.
+* Departures at risk: dates that still need more guests close to their book-by date are flagged in the dashboard.
+* "Dates and prices checked" with the date, so guests know the list is current.
 
 = Helping guests find the right trip =
 
@@ -46,6 +52,8 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 * See where each enquiry came from: a campaign, an advert, a search engine, a social network, an AI assistant such as ChatGPT or Perplexity, or another website.
 * Spam protection without puzzles or paid services.
 * A "Send a test email" button, and a warning if your site can't send email.
+* Follow-up reminders: choose a date on any enquiry and get an email that morning. A "Follow up due" view lists them.
+* A This week panel on the dashboard, departures and enquiries reports with spreadsheet downloads, and an optional weekly summary email.
 * A WhatsApp button that opens with the trip already written, and the date once a guest picks one. Also a WhatsApp link beside every departure, and a WhatsApp button block for any page. Nothing shows until you add your number.
 
 = Works with your site =
@@ -54,7 +62,9 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 * Blocks for everything, widgets for Elementor and Beaver Builder, classic WordPress widgets, and shortcodes for Divi, Bricks and other builders.
 * Multilingual with WPML or Polylang: translate trips, destinations and trip styles; dates and prices are entered once.
 * Your own words: Trip, Tour or Journey; your own web addresses for trips and trip styles.
-* Search engine data (schema.org TouristTrip) on every trip page.
+* Search engine data (schema.org TouristTrip) on every trip page, with your business details, breadcrumbs and share previews for social networks and messaging apps. If you use Yoast SEO, Rank Math or another SEO plugin, Journeyline leaves those parts to it.
+* A "Talk to us" bar that stays at the bottom of phone screens on trip pages.
+* Enquiries, WhatsApp clicks and trip searches are passed to the analytics you already use (Google Analytics, Tag Manager, Plausible, Fathom, Matomo or Umami). Nothing is sent anywhere else.
 
 = Built carefully =
 
@@ -133,6 +143,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.18.0 =
+Waiting lists, departures at risk, hosts and guides, reports, a weekly summary email, follow-up reminders and a Talk to us bar.
+
 = 0.17.0 =
 A new enquiry inbox, and where each enquiry came from.
 
@@ -167,6 +180,20 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.18.0 =
+* Waitlist: on full dates guests can ask for a place; the departure's screen lists them with a button to email everyone waiting (BCC).
+* Departures at risk: a setting for how many days ahead to warn, an "At risk" view in Departures and a line in the dashboard.
+* Price on request: a trip setting that hides prices everywhere and invites an enquiry instead.
+* Hosts and guides: a new content type with photo, role and languages, chosen on each trip and shown on the trip page.
+* Trip summary, a key information panel, and a "Ready to publish?" checklist (filter journeyline_trip_readiness).
+* "Dates and prices checked" line under a trip's departures.
+* Business details in Settings (name, phone, email, address, social profiles) for search engine data; breadcrumbs block; share previews (Open Graph). Left to your SEO plugin when one is active (filter journeyline_other_seo_plugin).
+* Visitor events for your analytics: generate_lead, whatsapp_click, talk_click, itinerary_download and search. Also a journeyline:event browser event.
+* "Talk to us" bar block, on the ready-made trip page by default (filter journeyline_talk_bar_buttons).
+* This week panel on the dashboard; Trips, then Reports, with departures and enquiries tabs and CSV downloads; a weekly summary email on Mondays (off until you switch it on).
+* Follow-up reminders: a "Remind me on" date on each enquiry, a "Follow up due" view, and an email that morning.
+* For add-ons: the journeyline_card_extra filter on trip cards, Departures::guests() with the journeyline_departure_guests filter, and Departures::price_of().
 
 = 0.17.0 =
 * Enquiry inbox: statuses (new, replied, booked, lost), who is handling each enquiry, private notes with dates, status links with counts, bulk status changes, a count of new enquiries in the menu, and a CSV download. The time of the first answer is recorded.

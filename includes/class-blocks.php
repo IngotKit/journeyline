@@ -672,6 +672,14 @@ final class Blocks {
 			/* translators: 1: date, 2: status note */
 			$o .= '<span class="jl-card-next">' . esc_html( sprintf( __( 'Next: %1$s · %2$s', 'journeyline' ), wp_date( 'j M Y', strtotime( (string) get_post_meta( $next[0], 'jrnl_start', true ) ) ), 'guaranteed' === $st['key'] ? $st['label'] : $st['note'] ) ) . '</span>';
 		}
+		/**
+		 * Add to a trip card, after its date line (the Reviews add-on adds the rating).
+		 * Return HTML; it is checked against Journeyline's allowed HTML when printed.
+		 *
+		 * @param string $html Extra HTML.
+		 * @param int    $trip Trip ID.
+		 */
+		$o .= (string) apply_filters( 'journeyline_card_extra', '', $t->ID );
 		$o .= '</span></a></li>';
 
 		return $o;

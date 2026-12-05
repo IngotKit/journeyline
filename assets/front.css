@@ -247,3 +247,8 @@
 	body.has-jl-bar-shown .jlm-float { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (prefers-reduced-motion: reduce) { .jl-talk-bar.is-js, .jl-talk-bar.is-js.is-shown { transition: none; } }
+
+/* Rating on trip cards (Reviews add-on) */
+.jl-card-rating { display: inline-flex; align-items: center; gap: .3em; font-size: .875em; font-variant-numeric: tabular-nums; }
+.jl-card-rating svg { width: 1em; height: 1em; fill: #b8860b; vertical-align: -.1em; margin-right: .2em; }
+.jl-card-rating-count { opacity: .75; }
