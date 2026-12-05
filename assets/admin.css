@@ -63,3 +63,11 @@
 .column-jrnl_wait { width: 6em; }
 .jl-check { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; }
 .jl-check input { margin-top: 3px; }
+
+/* Ready to publish? */
+.jl-ready { margin: 0; }
+.jl-ready li { padding-left: 22px; position: relative; margin-bottom: 6px; }
+.jl-ready li::before { position: absolute; left: 0; top: 0; font-weight: 700; }
+.jl-ready .is-done::before { content: "\2713"; color: #00a32a; }
+.jl-ready .is-todo::before { content: "\25CB"; color: #8c8f94; }
+.jl-ready small { display: block; color: #646970; }

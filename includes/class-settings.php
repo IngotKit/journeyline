@@ -46,6 +46,15 @@ final class Settings {
 			'delete_on_uninstall' => 0,
 			'remember_source' => 0,
 			'risk_days'       => 21,
+			'terms_url'       => '',
+			'package_url'     => '',
+			'company_name'    => '',
+			'company_phone'   => '',
+			'company_email'   => '',
+			'company_address' => '',
+			'company_profiles' => '',
+			'share_tags'      => 1,
+			'send_events'     => 1,
 			'guest_message'   => __( 'Thank you for getting in touch. We have your message and will reply as soon as we can. Here is a copy of what you sent.', 'journeyline' ),
 		);
 	}
@@ -193,6 +202,15 @@ final class Settings {
 		$out['guest_copy']     = empty( $input['guest_copy'] ) ? 0 : 1; // An unticked box sends nothing.
 		$out['delete_on_uninstall'] = empty( $input['delete_on_uninstall'] ) ? 0 : 1;
 		$out['remember_source']     = empty( $input['remember_source'] ) ? 0 : 1;
+		$out['terms_url']           = esc_url_raw( (string) ( $input['terms_url'] ?? '' ) );
+		$out['package_url']         = esc_url_raw( (string) ( $input['package_url'] ?? '' ) );
+		$out['company_name']        = sanitize_text_field( (string) ( $input['company_name'] ?? '' ) );
+		$out['company_phone']       = preg_replace( '/[^0-9+()\-. ]/', '', sanitize_text_field( (string) ( $input['company_phone'] ?? '' ) ) );
+		$out['company_email']       = sanitize_email( (string) ( $input['company_email'] ?? '' ) );
+		$out['company_address']     = sanitize_textarea_field( (string) ( $input['company_address'] ?? '' ) );
+		$out['company_profiles']    = implode( "\n", array_filter( array_map( 'esc_url_raw', preg_split( '/\s+/', (string) ( $input['company_profiles'] ?? '' ) ) ) ) );
+		$out['share_tags']          = empty( $input['share_tags'] ) ? 0 : 1;
+		$out['send_events']         = empty( $input['send_events'] ) ? 0 : 1;
 		$out['risk_days']           = max( 1, min( 180, absint( $input['risk_days'] ?? $was['risk_days'] ?? 21 ) ) );
 		$out['guest_message']  = sanitize_textarea_field( (string) ( $input['guest_message'] ?? '' ) ) ?: $d['guest_message'];
 		$out['style_slug']     = sanitize_title( (string) ( $input['style_slug'] ?? $was['style_slug'] ) ) ?: $d['style_slug'];
@@ -226,9 +244,18 @@ final class Settings {
 			'guarantee_at'   => array( __( 'Departure guaranteed once this many have booked', 'journeyline' ), 'number', '' ),
 			'risk_days'      => array( __( 'Warn about departures at risk', 'journeyline' ), 'number', __( 'Days before the book-by date (or the start, if there is none) to flag departures that still have fewer guests than the number above. They show as "At risk" in Departures and in the dashboard.', 'journeyline' ) ),
 			'enquiry_email'  => array( __( 'Send enquiries to', 'journeyline' ), 'email', __( 'Leave empty to use the site\'s admin email.', 'journeyline' ) ),
+			'terms_url'      => array( __( 'Booking terms page', 'journeyline' ), 'url', __( 'The web address of your booking terms. Linked from the Key information block.', 'journeyline' ) ),
+			'package_url'    => array( __( 'Package travel information', 'journeyline' ), 'url', __( 'If you sell package holidays to travellers in the EU or UK: the web address of the standard information form about their rights. Linked from the Key information block. Check your own country\'s rules.', 'journeyline' ) ),
 			'guest_copy'     => array( __( 'Email guests a copy', 'journeyline' ), 'checkbox', __( 'Send each guest a copy of their enquiry with the message below. When they reply, it comes to the address above. Each email address gets at most two copies a day, so the form can\'t be used to flood someone\'s inbox.', 'journeyline' ) ),
 			'guest_message'  => array( __( 'Message to guests', 'journeyline' ), 'textarea', __( 'The start of the copy, after "Hello" and their name.', 'journeyline' ) ),
 			'remember_source' => array( __( 'Where visitors came from', 'journeyline' ), 'checkbox', __( 'Remember the first page and campaign of each visit, so enquiries show where the visitor first arrived from even after browsing other pages. This uses the visitor\'s browser session storage, which the browser clears when it is closed. If your site asks visitors for consent to analytics, check that this is covered. When unticked, each enquiry still records the page and any campaign or referring website for the page it was sent from, and nothing is stored.', 'journeyline' ) ),
+			'company_name'   => array( __( 'Business name', 'journeyline' ), 'text', __( 'As search engines should show it. Leave empty to use the site title.', 'journeyline' ) ),
+			'company_phone'  => array( __( 'Business phone', 'journeyline' ), 'tel', __( 'With the country code, for example +44 20 7946 0000. Leave empty to leave it out.', 'journeyline' ) ),
+			'company_email'  => array( __( 'Public email address', 'journeyline' ), 'email', __( 'An address you are happy for anyone to see. Leave empty to leave it out.', 'journeyline' ) ),
+			'company_address' => array( __( 'Business address', 'journeyline' ), 'textarea', __( 'Leave empty if you work from home or don\'t want it shown.', 'journeyline' ) ),
+			'company_profiles' => array( __( 'Your profiles elsewhere', 'journeyline' ), 'textarea', __( 'The web addresses of your Instagram, Facebook, TripAdvisor or other profiles, one per line. They tell search engines and AI tools these profiles are yours.', 'journeyline' ) ),
+			'share_tags'     => array( __( 'Descriptions and share cards', 'journeyline' ), 'checkbox', __( 'Give trip, destination, trip style and host pages a description for search results, and a title, summary and photo when shared on WhatsApp, Facebook, LinkedIn and the like. Added only when no SEO plugin (such as Yoast SEO or Rank Math) is active, as those do this themselves.', 'journeyline' ) ),
+			'send_events'    => array( __( 'Visitor events', 'journeyline' ), 'checkbox', __( 'Tell your analytics tool (Google Analytics, Tag Manager, Plausible, Fathom, Matomo or Umami) when a visitor sends an enquiry, taps WhatsApp, searches trips or downloads an itinerary, so you can see which trips and pages bring enquiries. Journeyline adds no tracking of its own: with no analytics tool on the site, nothing is sent. The events are named generate_lead, whatsapp_click, search, itinerary_download and review_sent.', 'journeyline' ) ),
 			'delete_on_uninstall' => array( __( 'When the plugin is deleted', 'journeyline' ), 'checkbox', __( 'Delete all Journeyline data too: trips, departures, enquiries, reviews, destinations, trip styles and settings. Leave unticked to keep everything, so you can install it again later. Photos in the media library are always kept. Switching the plugin off never deletes anything.', 'journeyline' ) ),
 		);
 		echo '<div class="wrap"><h1>' . esc_html__( 'Journeyline settings', 'journeyline' ) . '</h1>';

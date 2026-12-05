@@ -43,6 +43,7 @@ final class Fields {
 		);
 		return array(
 			'jrnl_hook'       => array( 'string', null ),
+			'jrnl_summary'    => array( 'string', null ),
 			'jrnl_days'       => array( 'integer', null ),
 			'jrnl_nights'     => array( 'integer', null ),
 			'jrnl_activity'   => array( 'integer', null ),

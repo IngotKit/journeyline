@@ -121,4 +121,12 @@ foreach ( $rows as $month => $list ) {
 	}
 }
 echo '<p class="jl-empty" hidden>' . esc_html__( 'No dates match those filters.', 'journeyline' ) . '</p>';
+if ( $only ) {
+	// When these dates and prices were last checked: the latest change to any of them.
+	$checked = max( array_map( static fn( $d ) => (int) get_post_modified_time( 'U', true, $d ), $ids ) );
+	if ( $checked ) {
+		/* translators: %s: date */
+		echo '<p class="jl-checked">' . esc_html( sprintf( __( 'Dates and prices checked %s', 'journeyline' ), wp_date( 'j F Y', $checked ) ) ) . '</p>';
+	}
+}
 echo '</div>';

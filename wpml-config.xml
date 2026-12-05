@@ -3,6 +3,7 @@
 	     departures, enquiries, reviews and costings stay with the trip in the site's main language. -->
 	<custom-types>
 		<custom-type translate="1">jrnl_trip</custom-type>
+		<custom-type translate="1">jrnl_host</custom-type>
 		<custom-type translate="0">jrnl_departure</custom-type>
 		<custom-type translate="0">jrnl_enquiry</custom-type>
 		<custom-type translate="0">jrnl_review</custom-type>
@@ -16,6 +17,9 @@
 	<custom-fields>
 		<!-- Words: translated for each language. -->
 		<custom-field action="translate">jrnl_hook</custom-field>
+		<custom-field action="translate">jrnl_summary</custom-field>
+		<custom-field action="translate">jrnl_role</custom-field>
+		<custom-field action="translate">jrnl_languages</custom-field>
 		<custom-field action="translate">jrnl_moment</custom-field>
 		<custom-field action="translate">jrnl_season</custom-field>
 		<custom-field action="translate">jrnl_stays</custom-field>
@@ -29,6 +33,7 @@
 		<!-- Numbers, photos and maps: the same in every language. -->
 		<custom-field action="copy">jrnl_days</custom-field>
 		<custom-field action="copy">jrnl_price_on_request</custom-field>
+		<custom-field action="copy">jrnl_hosts</custom-field>
 		<custom-field action="copy">jrnl_nights</custom-field>
 		<custom-field action="copy">jrnl_activity</custom-field>
 		<custom-field action="copy">jrnl_min_age</custom-field>

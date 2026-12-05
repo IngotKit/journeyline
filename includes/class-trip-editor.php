@@ -58,6 +58,53 @@ final class Trip_Editor {
 	 */
 	public static function box() {
 		add_meta_box( 'journeyline-trip', __( 'Trip details', 'journeyline' ), array( __CLASS__, 'render' ), Content_Types::TRIP, 'normal', 'high' );
+		add_meta_box( 'journeyline-ready', __( 'Ready to publish?', 'journeyline' ), array( __CLASS__, 'render_ready' ), Content_Types::TRIP, 'side', 'high' );
+	}
+
+	/**
+	 * What a trip page needs to be complete: [done, label, why].
+	 *
+	 * @param int $id Trip.
+	 * @return array
+	 */
+	public static function readiness( $id ) {
+		$words   = str_word_count( wp_strip_all_tags( (string) get_post_field( 'post_content', $id ) ) );
+		$gallery = array_filter( array_map( 'absint', (array) get_post_meta( $id, 'jrnl_gallery', true ) ) );
+		$photos  = array_merge( has_post_thumbnail( $id ) ? array( (int) get_post_thumbnail_id( $id ) ) : array(), $gallery );
+		$no_alt  = count( array_filter( $photos, static fn( $p ) => '' === trim( (string) get_post_meta( $p, '_wp_attachment_image_alt', true ) ) ) );
+		$checks  = array(
+			array( '' !== trim( (string) get_post_meta( $id, 'jrnl_summary', true ) ), __( 'A summary', 'journeyline' ), __( 'Two or three sentences opening the page.', 'journeyline' ) ),
+			array( $words >= 150, __( 'A story of 150 words or more', 'journeyline' ), sprintf( /* translators: %d: words */ _n( 'Now %d word.', 'Now %d words.', $words, 'journeyline' ), $words ) ),
+			array( has_post_thumbnail( $id ), __( 'A main photo', 'journeyline' ), __( 'Set as the featured image.', 'journeyline' ) ),
+			array( $photos && ! $no_alt, __( 'Descriptions on every photo', 'journeyline' ), $no_alt ? sprintf( /* translators: %d: photos */ _n( '%d photo has no description (alternative text).', '%d photos have no description (alternative text).', $no_alt, 'journeyline' ), $no_alt ) : __( 'Alternative text, for screen readers and search engines.', 'journeyline' ) ),
+			array( (bool) array_filter( (array) get_post_meta( $id, 'jrnl_itinerary', true ) ), __( 'A day-by-day plan', 'journeyline' ), '' ),
+			array( (bool) array_filter( (array) get_post_meta( $id, 'jrnl_included', true ) ), __( 'What\'s included', 'journeyline' ), '' ),
+			array( Departures::on_request( $id ) || (bool) Departures::upcoming( array( 'trip' => $id, 'limit' => 1 ) ), __( 'Upcoming dates, or Price on request', 'journeyline' ), __( 'Add departures under Trips, then Departures.', 'journeyline' ) ),
+			array( (bool) array_filter( (array) get_post_meta( $id, 'jrnl_faqs', true ) ), __( 'At least one question and answer', 'journeyline' ), '' ),
+		);
+		/**
+		 * Change the readiness checks: each [done, label, why].
+		 *
+		 * @param array $checks Checks.
+		 * @param int   $id     Trip.
+		 */
+		return (array) apply_filters( 'journeyline_trip_readiness', $checks, $id );
+	}
+
+	/**
+	 * Draw the readiness checklist.
+	 *
+	 * @param \WP_Post $post Trip.
+	 */
+	public static function render_ready( $post ) {
+		$checks = self::readiness( $post->ID );
+		$done   = count( array_filter( $checks, static fn( $c ) => ! empty( $c[0] ) ) );
+		/* translators: 1: done, 2: total */
+		echo '<p><strong>' . esc_html( sprintf( __( '%1$d of %2$d ready', 'journeyline' ), $done, count( $checks ) ) ) . '</strong></p><ul class="jl-ready">';
+		foreach ( $checks as $c ) {
+			echo '<li class="' . ( $c[0] ? 'is-done' : 'is-todo' ) . '"><span class="screen-reader-text">' . esc_html( $c[0] ? __( 'Done:', 'journeyline' ) : __( 'To do:', 'journeyline' ) ) . '</span>' . esc_html( $c[1] ) . ( ! $c[0] && $c[2] ? '<small>' . esc_html( $c[2] ) . '</small>' : '' ) . '</li>';
+		}
+		echo '</ul><p class="description">' . esc_html__( 'Checked each time the trip is saved and the page reloads.', 'journeyline' ) . '</p>';
 	}
 
 	/**
@@ -68,6 +115,7 @@ final class Trip_Editor {
 	private static function simple() {
 		return array(
 			'jrnl_hook'       => array( __( 'One-line hook', 'journeyline' ), 'text', __( 'Shown under the trip name.', 'journeyline' ) ),
+			'jrnl_summary'    => array( __( 'Summary', 'journeyline' ), 'textarea', __( 'Two or three plain sentences saying what this trip is: where, how long, who it suits, what makes it special. It opens the trip page and is the passage search engines and AI tools are most likely to quote.', 'journeyline' ) ),
 			'jrnl_days'       => array( __( 'Days', 'journeyline' ), 'number', '' ),
 			'jrnl_nights'     => array( __( 'Nights', 'journeyline' ), 'number', '' ),
 			/* translators: %s: currency label */

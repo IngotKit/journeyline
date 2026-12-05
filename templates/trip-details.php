@@ -21,6 +21,7 @@ if ( ! $trip ) {
 
 $word  = function_exists( 'mb_strtolower' ) ? mb_strtolower( (string) Settings::get( 'trip_label' ) ) : strtolower( (string) Settings::get( 'trip_label' ) );
 $parts = array();
+$parts[] = array( '', 'trip-summary', array() );
 if ( ! empty( $attrs['showFacts'] ) ) {
 	$parts[] = array( '', 'trip-facts', array() );
 }
@@ -30,9 +31,11 @@ $parts[] = array( '', 'trip-download', array() );
 $parts[] = array( __( 'The route', 'journeyline' ), 'trip-map', array() );
 $parts[] = array( __( 'What\'s included', 'journeyline' ), 'trip-list', array( 'which' => 'included' ) );
 $parts[] = array( __( 'Not included', 'journeyline' ), 'trip-list', array( 'which' => 'excluded' ) );
+$parts[] = array( __( 'Your hosts', 'journeyline' ), 'trip-hosts', array() );
 $parts[] = array( __( 'Photos', 'journeyline' ), 'trip-gallery', array() );
 $parts[] = array( __( 'Dates and prices', 'journeyline' ), 'departures', array( 'scope' => 'trip' ) );
 $parts[] = array( __( 'Questions', 'journeyline' ), 'trip-faqs', array() );
+$parts[] = array( __( 'Key information', 'journeyline' ), 'trip-key-info', array() );
 if ( ! empty( $attrs['showForm'] ) ) {
 	/* translators: %s: the site's word for a trip, in lower case, such as "trip" or "tour". */
 	$parts[] = array( sprintf( __( 'Ask about this %s', 'journeyline' ), $word ), 'enquiry-form', array() );

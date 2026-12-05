@@ -90,6 +90,30 @@ final class Blocks {
 				'icon'  => 'editor-help',
 				'attrs' => array(),
 			),
+			'breadcrumbs'  => array(
+				'title' => __( 'Breadcrumbs', 'journeyline' ),
+				'desc'  => __( 'Where the current trip, destination, trip style or host page sits, from the home page down.', 'journeyline' ),
+				'icon'  => 'arrow-right-alt2',
+				'attrs' => array(),
+			),
+			'trip-summary' => array(
+				'title' => __( 'Trip summary', 'journeyline' ),
+				'desc'  => __( 'Two or three plain sentences saying what the current trip is.', 'journeyline' ),
+				'icon'  => 'text-page',
+				'attrs' => array(),
+			),
+			'trip-hosts'   => array(
+				'title' => __( 'Your hosts', 'journeyline' ),
+				'desc'  => __( 'The hosts and guides chosen for the current trip.', 'journeyline' ),
+				'icon'  => 'groups',
+				'attrs' => array(),
+			),
+			'trip-key-info' => array(
+				'title' => __( 'Key information', 'journeyline' ),
+				'desc'  => __( 'Length, dates, group size, price, what is included and not, and links to your booking terms and package travel information.', 'journeyline' ),
+				'icon'  => 'clipboard',
+				'attrs' => array(),
+			),
 			'trip-details' => array(
 				'title' => __( 'Trip details', 'journeyline' ),
 				'desc'  => __( 'Everything about the current trip, each part with its heading: facts, highlights, day by day, included and not, dates and prices, and an enquiry form. Empty parts are left out.', 'journeyline' ),

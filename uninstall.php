@@ -21,7 +21,7 @@ if ( ! function_exists( 'journeyline_uninstall_site' ) ) {
 			return;
 		}
 		// Journeyline's own records, and its add-ons': reviews, saved costings and bookings.
-		$types = array( 'jrnl_trip', 'jrnl_departure', 'jrnl_enquiry', 'jrnl_review', 'jrnl_costing', 'jrnl_booking' );
+		$types = array( 'jrnl_trip', 'jrnl_departure', 'jrnl_enquiry', 'jrnl_review', 'jrnl_costing', 'jrnl_booking', 'jrnl_host' );
 		foreach ( $types as $type ) {
 			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s", $type ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- uninstall; post types aren't registered now.
 			foreach ( $ids as $id ) {

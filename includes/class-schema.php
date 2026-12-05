@@ -34,8 +34,8 @@ final class Schema {
 			'@type'       => 'TouristTrip',
 			'name'        => get_the_title( $id ),
 			'url'         => get_permalink( $id ),
-			'description' => wp_strip_all_tags( (string) ( get_post_meta( $id, 'jrnl_hook', true ) ?: get_the_excerpt( $id ) ) ),
-			'provider'    => array( '@type' => 'Organization', 'name' => get_bloginfo( 'name' ), 'url' => home_url( '/' ) ),
+			'description' => wp_strip_all_tags( (string) ( get_post_meta( $id, 'jrnl_summary', true ) ?: get_post_meta( $id, 'jrnl_hook', true ) ?: get_the_excerpt( $id ) ) ),
+			'provider'    => Seo::organisation(),
 		);
 		$img = get_the_post_thumbnail_url( $id, 'full' );
 		if ( $img ) {

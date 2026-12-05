@@ -208,3 +208,23 @@
 .jl .jl-download-link { display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; font-weight: 600; }
 .jl-download-note { font-weight: 400; color: var(--jl-soft); }
 .jl-waitnote { margin: 0; padding: .75rem 1rem; border-radius: var(--jl-radius); border: 1px solid var(--jl-line); background: color-mix(in srgb, currentColor 5%, transparent); font-size: .95em; }
+
+/* Trip summary, hosts, key information, last checked */
+.jl-trip-summary { font-size: 1.125em; line-height: 1.6; margin: 0 0 1.5em; }
+.jl-trip-hosts { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5em; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.jl-host { display: flex; gap: 1em; align-items: flex-start; }
+.jl-host-photo { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; flex: none; }
+.jl-host-name { font-size: 1.1em; margin: 0 0 .2em; }
+.jl-host-name a { color: inherit; }
+.jl-host-role, .jl-host-langs { margin: 0; font-size: .9em; opacity: .8; }
+.jl-host-line { margin: .4em 0; }
+.jl-keyinfo { margin: 0; display: grid; gap: 0; }
+.jl-keyinfo > div { display: grid; grid-template-columns: minmax(8em, 30%) 1fr; gap: 1em; padding: .7em 0; border-bottom: 1px solid currentColor; border-bottom-color: color-mix(in srgb, currentColor 18%, transparent); }
+.jl-keyinfo dt { font-weight: 600; }
+.jl-keyinfo dd { margin: 0; }
+.jl-keyinfo-links { margin: 1em 0 0; }
+.jl-checked { font-size: .875em; opacity: .75; margin: .8em 0 0; }
+@media (max-width: 480px) { .jl-keyinfo > div { grid-template-columns: 1fr; gap: .2em; } }
+.jl-breadcrumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .3em; font-size: .875em; }
+.jl-breadcrumbs li + li::before { content: "/"; margin-right: .3em; opacity: .5; }
+.jl-breadcrumbs a { color: inherit; }
