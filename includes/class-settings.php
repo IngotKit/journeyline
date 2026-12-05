@@ -49,6 +49,8 @@ final class Settings {
 			'hold_seats'      => 0,
 			'hold_hours'      => 48,
 			'date_alerts'     => 1,
+			'trips_feed'      => 1,
+			'ai_crawlers'     => 'allow',
 			'terms_url'       => '',
 			'package_url'     => '',
 			'company_name'    => '',
@@ -218,6 +220,8 @@ final class Settings {
 		$out['weekly_email']        = empty( $input['weekly_email'] ) ? 0 : 1;
 		$out['hold_seats']          = empty( $input['hold_seats'] ) ? 0 : 1;
 		$out['date_alerts']         = empty( $input['date_alerts'] ) ? 0 : 1;
+		$out['trips_feed']          = empty( $input['trips_feed'] ) ? 0 : 1;
+		$out['ai_crawlers']         = in_array( $input['ai_crawlers'] ?? '', array( 'allow', 'training', 'all' ), true ) ? $input['ai_crawlers'] : ( $was['ai_crawlers'] ?? 'allow' );
 		$out['hold_hours']          = max( 1, min( 168, absint( $input['hold_hours'] ?? $was['hold_hours'] ?? 48 ) ) );
 		$out['risk_days']           = max( 1, min( 180, absint( $input['risk_days'] ?? $was['risk_days'] ?? 21 ) ) );
 		$out['guest_message']  = sanitize_textarea_field( (string) ( $input['guest_message'] ?? '' ) ) ?: $d['guest_message'];
@@ -266,6 +270,17 @@ final class Settings {
 			'company_email'  => array( __( 'Public email address', 'journeyline' ), 'email', __( 'An address you are happy for anyone to see. Leave empty to leave it out.', 'journeyline' ) ),
 			'company_address' => array( __( 'Business address', 'journeyline' ), 'textarea', __( 'Leave empty if you work from home or don\'t want it shown.', 'journeyline' ) ),
 			'company_profiles' => array( __( 'Your profiles elsewhere', 'journeyline' ), 'textarea', __( 'The web addresses of your Instagram, Facebook, TripAdvisor or other profiles, one per line. They tell search engines and AI tools these profiles are yours.', 'journeyline' ) ),
+			'trips_feed'     => array( __( 'Trips feed', 'journeyline' ), 'checkbox', __( 'Publish your trips and upcoming dates as data (JSON) and a spreadsheet (CSV) that partners, agents and AI tools can read. Only what your trip pages already show. The addresses are at the bottom of this screen.', 'journeyline' ) ),
+			'ai_crawlers'    => array(
+				__( 'AI crawlers', 'journeyline' ),
+				'select',
+				__( 'What your site\'s robots.txt file tells AI companies\' crawlers. Allowing them helps your trips appear in answers from ChatGPT, Claude, Gemini and Perplexity. "Answers only" keeps your pages out of AI training while still letting AI assistants read them to answer people\'s questions. Ordinary search engines such as Google and Bing are not affected. Crawlers choose whether to follow robots.txt; the well-known ones do.', 'journeyline' ),
+				array(
+					'allow'    => __( 'Allow all AI crawlers', 'journeyline' ),
+					'training' => __( 'Answers only: block AI training', 'journeyline' ),
+					'all'      => __( 'Block all AI crawlers', 'journeyline' ),
+				),
+			),
 			'share_tags'     => array( __( 'Descriptions and share cards', 'journeyline' ), 'checkbox', __( 'Give trip, destination, trip style and host pages a description for search results, and a title, summary and photo when shared on WhatsApp, Facebook, LinkedIn and the like. Added only when no SEO plugin (such as Yoast SEO or Rank Math) is active, as those do this themselves.', 'journeyline' ) ),
 			'send_events'    => array( __( 'Visitor events', 'journeyline' ), 'checkbox', __( 'Tell your analytics tool (Google Analytics, Tag Manager, Plausible, Fathom, Matomo or Umami) when a visitor sends an enquiry, taps WhatsApp, searches trips or downloads an itinerary, so you can see which trips and pages bring enquiries. Journeyline adds no tracking of its own: with no analytics tool on the site, nothing is sent. The events are named generate_lead, whatsapp_click, search, itinerary_download and review_sent.', 'journeyline' ) ),
 			'delete_on_uninstall' => array( __( 'When the plugin is deleted', 'journeyline' ), 'checkbox', __( 'Delete all Journeyline data too: trips, departures, enquiries, reviews, destinations, trip styles and settings. Leave unticked to keep everything, so you can install it again later. Photos in the media library are always kept. Switching the plugin off never deletes anything.', 'journeyline' ) ),
@@ -289,6 +304,14 @@ final class Settings {
 					esc_html__( 'Convert my prices at today\'s rate when I change the currency', 'journeyline' ),
 					esc_html__( 'Every trip\'s "from" price and every departure\'s price are converted and rounded to whole numbers, using today\'s rate from the free ExchangeRate-API service. Untick to keep the numbers as they are.', 'journeyline' )
 				);
+				continue;
+			}
+			if ( 'select' === $row[1] ) {
+				echo '<tr><th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $row[0] ) . '</label></th><td><select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name . '[' . $key . ']' ) . '">';
+				foreach ( (array) $row[3] as $v => $label ) {
+					echo '<option value="' . esc_attr( (string) $v ) . '"' . selected( (string) $s[ $key ], (string) $v, false ) . '>' . esc_html( $label ) . '</option>';
+				}
+				echo '</select>' . ( $row[2] ? '<p class="description">' . esc_html( $row[2] ) . '</p>' : '' ) . '</td></tr>';
 				continue;
 			}
 			if ( 'checkbox' === $row[1] ) {

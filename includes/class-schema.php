@@ -25,10 +25,23 @@ final class Schema {
 	 * TouristTrip with its days and upcoming departures as offers.
 	 */
 	public static function trip() {
-		if ( ! is_singular( Content_Types::TRIP ) ) {
-			return;
+		if ( ! is_singular( Content_Types::TRIP ) || Seo_Plugins::merged() ) {
+			return; // With Yoast SEO or Rank Math, the trip joins their data instead.
 		}
-		$id   = get_queried_object_id();
+		// JSON_HEX_TAG and JSON_HEX_AMP keep "<", ">" and "&" from trip text out of the markup, so nothing can close the script tag.
+		wp_print_inline_script_tag(
+			(string) wp_json_encode( self::data( get_queried_object_id() ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ),
+			array( 'type' => 'application/ld+json' )
+		);
+	}
+
+	/**
+	 * A trip's search engine data (schema.org TouristTrip).
+	 *
+	 * @param int $id Trip.
+	 * @return array
+	 */
+	public static function data( $id ) {
 		$data = array(
 			'@context'    => 'https://schema.org',
 			'@type'       => 'TouristTrip',
@@ -77,10 +90,12 @@ final class Schema {
 		if ( $offers ) {
 			$data['offers'] = $offers;
 		}
-		// JSON_HEX_TAG and JSON_HEX_AMP keep "<", ">" and "&" from trip text out of the markup, so nothing can close the script tag.
-		wp_print_inline_script_tag(
-			(string) wp_json_encode( apply_filters( 'journeyline_trip_schema', $data, $id ), JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE ),
-			array( 'type' => 'application/ld+json' )
-		);
+		/**
+		 * Change a trip's search engine data.
+		 *
+		 * @param array $data TouristTrip.
+		 * @param int   $id   Trip ID.
+		 */
+		return (array) apply_filters( 'journeyline_trip_schema', $data, $id );
 	}
 }

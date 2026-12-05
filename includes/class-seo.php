@@ -27,6 +27,50 @@ final class Seo {
 		add_filter( 'wpseo_metadesc', array( __CLASS__, 'fill_description' ) );
 		add_filter( 'wpseo_opengraph_desc', array( __CLASS__, 'fill_description' ) );
 		add_filter( 'rank_math/frontend/description', array( __CLASS__, 'fill_description' ) );
+		add_filter( 'robots_txt', array( __CLASS__, 'robots' ), 20, 2 );
+	}
+
+	/**
+	 * AI crawlers by what they are for. Training: collecting pages to train AI models. Answers:
+	 * reading pages to answer someone's question, or to index them for AI search.
+	 *
+	 * @return array{training: string[], answers: string[]}
+	 */
+	public static function ai_crawlers() {
+		/**
+		 * The AI crawlers robots.txt names, by kind.
+		 *
+		 * @param array $bots Keys training and answers, each a list of user agents.
+		 */
+		return (array) apply_filters(
+			'journeyline_ai_crawlers',
+			array(
+				'training' => array( 'GPTBot', 'ClaudeBot', 'anthropic-ai', 'Google-Extended', 'Applebot-Extended', 'CCBot', 'Meta-ExternalAgent', 'Bytespider', 'cohere-training-data-crawler', 'Amazonbot' ),
+				'answers'  => array( 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Meta-ExternalFetcher', 'DuckAssistBot', 'MistralAI-User' ),
+			)
+		);
+	}
+
+	/**
+	 * Add the AI crawler choice to WordPress's robots.txt. A robots.txt file uploaded to the
+	 * site's folder replaces WordPress's, and then this has no effect.
+	 *
+	 * @param string $output Robots.txt so far.
+	 * @param bool   $public Whether search engines may index the site.
+	 * @return string
+	 */
+	public static function robots( $output, $public ) {
+		$choice = (string) Settings::get( 'ai_crawlers' );
+		if ( 'allow' === $choice ) {
+			return $output;
+		}
+		$bots = self::ai_crawlers();
+		$list = 'all' === $choice ? array_merge( (array) $bots['training'], (array) $bots['answers'] ) : (array) $bots['training'];
+		$out  = "\n# Journeyline: AI crawlers (Trips, Settings)\n";
+		foreach ( $list as $bot ) {
+			$out .= 'User-agent: ' . sanitize_text_field( (string) $bot ) . "\nDisallow: /\n\n";
+		}
+		return rtrim( $output ) . "\n" . $out;
 	}
 
 	/**
@@ -36,7 +80,7 @@ final class Seo {
 	 * @return bool
 	 */
 	public static function other_plugin() {
-		$active = defined( 'WPSEO_VERSION' ) || class_exists( 'RankMath' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) || defined( 'THE_SEO_FRAMEWORK_VERSION' ) || defined( 'SLIM_SEO_VER' ) || defined( 'SQ_VERSION' );
+		$active = defined( 'WPSEO_VERSION' ) || Seo_Plugins::rank_math() || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) || defined( 'THE_SEO_FRAMEWORK_VERSION' ) || defined( 'SLIM_SEO_VER' ) || defined( 'SQ_VERSION' );
 		/**
 		 * Whether another plugin looks after descriptions and share cards. Return true to stop
 		 * Journeyline adding its own, or false to add them anyway.

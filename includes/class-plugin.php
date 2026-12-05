@@ -18,7 +18,7 @@ final class Plugin {
 	 * Load every part and hook it up. Runs once, when the plugin file loads.
 	 */
 	public static function boot() {
-		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'content-types', 'fields', 'departures', 'trip-editor', 'enquiries', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images', 'messaging', 'inbox', 'replies', 'holds', 'alerts', 'hosts', 'seo', 'events', 'reports' ) as $part ) {
+		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'content-types', 'fields', 'departures', 'trip-editor', 'enquiries', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images', 'messaging', 'inbox', 'replies', 'holds', 'alerts', 'feeds', 'hosts', 'seo', 'seo-plugins', 'events', 'reports' ) as $part ) {
 			require_once DIR . 'includes/class-' . $part . '.php';
 		}
 		add_action( 'init', array( __CLASS__, 'upgrade' ), 0 );
@@ -39,8 +39,10 @@ final class Plugin {
 		Replies::init();
 		Holds::init();
 		Alerts::init();
+		Feeds::init();
 		Hosts::init();
 		Seo::init();
+		Seo_Plugins::init();
 		Events::init();
 		Reports::init();
 		// The GitHub copy updates from GitHub releases; the WordPress.org copy leaves this file out.

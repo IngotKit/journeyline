@@ -13,6 +13,12 @@ defined( 'ABSPATH' ) || exit;
 
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included inside Blocks::render(), so these variables are local to that function.
 
+// With Yoast SEO's or Rank Math's breadcrumbs switched on, show theirs, so the page has one trail.
+$theirs = \Journeyline\Seo_Plugins::their_breadcrumbs();
+if ( '' !== $theirs ) {
+	echo wp_kses( '<nav ' . $wrapper . ' aria-label="' . esc_attr__( 'Breadcrumbs', 'journeyline' ) . '">' . $theirs . '</nav>', \Journeyline\Blocks::allowed_html() );
+	return;
+}
 $trail = Seo::trail();
 if ( count( $trail ) < 2 ) {
 	return;
