@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-05T17:48:00+00:00\n"
+"POT-Creation-Date: 2026-12-05T17:56:27+00:00\n"
 "Project-Id-Version: Journeyline 0.18.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/journeyline\n"
 "X-Domain: journeyline\n"
@@ -1356,7 +1356,7 @@ msgstr ""
 
 #: includes/class-enquiries.php:228
 #: includes/class-enquiries.php:297
-#: includes/class-enquiries.php:590
+#: includes/class-enquiries.php:587
 #: templates/enquiry-form.php:40
 msgid "Email"
 msgstr ""
@@ -1381,8 +1381,8 @@ msgstr ""
 
 #: includes/class-enquiries.php:255
 #: includes/class-enquiries.php:258
-#: includes/class-privacy.php:156
-#: includes/class-privacy.php:195
+#: includes/class-privacy.php:159
+#: includes/class-privacy.php:198
 #: includes/class-reports.php:319
 #: includes/class-reports.php:372
 #: includes/class-reports.php:402
@@ -1391,7 +1391,7 @@ msgstr ""
 
 #: includes/class-enquiries.php:256
 #: includes/class-enquiries.php:257
-#: includes/class-enquiries.php:588
+#: includes/class-enquiries.php:585
 msgid "Enquiry"
 msgstr ""
 
@@ -1431,6 +1431,7 @@ msgid "Reply by"
 msgstr ""
 
 #: includes/class-enquiries.php:305
+#: includes/class-replies.php:118
 msgid "Message"
 msgstr ""
 
@@ -1487,7 +1488,7 @@ msgid "What they sent"
 msgstr ""
 
 #: includes/class-enquiries.php:564
-#: includes/class-privacy.php:152
+#: includes/class-privacy.php:155
 msgid "Sent from"
 msgstr ""
 
@@ -1509,43 +1510,39 @@ msgstr ""
 msgid "Copy to guest"
 msgstr ""
 
-#: includes/class-enquiries.php:575
-msgid "Reply by email"
-msgstr ""
-
-#: includes/class-enquiries.php:589
-#: includes/class-inbox.php:199
-#: includes/class-inbox.php:452
+#: includes/class-enquiries.php:586
+#: includes/class-inbox.php:200
+#: includes/class-inbox.php:453
 #: includes/class-reports.php:218
 #: templates/print-itinerary.php:216
 msgid "Status"
 msgstr ""
 
-#: includes/class-enquiries.php:591
-#: includes/class-inbox.php:225
-#: includes/class-inbox.php:452
+#: includes/class-enquiries.php:588
+#: includes/class-inbox.php:226
+#: includes/class-inbox.php:453
 #: includes/class-privacy.php:145
 msgid "Came from"
 msgstr ""
 
-#: includes/class-enquiries.php:592
-#: includes/class-inbox.php:205
-#: includes/class-inbox.php:452
+#: includes/class-enquiries.php:589
+#: includes/class-inbox.php:206
+#: includes/class-inbox.php:453
 msgid "Handled by"
 msgstr ""
 
-#: includes/class-enquiries.php:593
-#: includes/class-inbox.php:452
+#: includes/class-enquiries.php:590
+#: includes/class-inbox.php:453
 msgid "Form"
 msgstr ""
 
-#: includes/class-enquiries.php:594
-#: includes/class-inbox.php:452
+#: includes/class-enquiries.php:591
+#: includes/class-inbox.php:453
 msgid "Received"
 msgstr ""
 
 #. translators: %s: date
-#: includes/class-enquiries.php:614
+#: includes/class-enquiries.php:611
 #, php-format
 msgid "Follow up %s"
 msgstr ""
@@ -1555,6 +1552,7 @@ msgid "Departure details"
 msgstr ""
 
 #: includes/class-fields.php:163
+#: includes/class-replies.php:110
 msgid "Choose one"
 msgstr ""
 
@@ -1666,92 +1664,92 @@ msgstr ""
 msgid "Hosts and guides on this trip"
 msgstr ""
 
-#: includes/class-inbox.php:56
+#: includes/class-inbox.php:57
 msgid "New"
 msgstr ""
 
-#: includes/class-inbox.php:57
+#: includes/class-inbox.php:58
 msgid "Replied"
 msgstr ""
 
-#: includes/class-inbox.php:58
+#: includes/class-inbox.php:59
 #: includes/class-reports.php:372
 #: includes/class-reports.php:402
 msgid "Booked"
 msgstr ""
 
-#: includes/class-inbox.php:59
+#: includes/class-inbox.php:60
 msgid "Lost"
 msgstr ""
 
 #. translators: 1: source, 2: campaign
-#: includes/class-inbox.php:139
+#: includes/class-inbox.php:140
 #, php-format
 msgid "%1$s (%2$s)"
 msgstr ""
 
-#: includes/class-inbox.php:142
+#: includes/class-inbox.php:143
 msgid "Google Ads"
 msgstr ""
 
-#: includes/class-inbox.php:142
+#: includes/class-inbox.php:143
 msgid "Facebook or Instagram ads"
 msgstr ""
 
-#: includes/class-inbox.php:142
+#: includes/class-inbox.php:143
 msgid "Microsoft Ads"
 msgstr ""
 
-#: includes/class-inbox.php:147
+#: includes/class-inbox.php:148
 msgid "Direct or unknown"
 msgstr ""
 
 #. translators: %s: name of an AI assistant
-#: includes/class-inbox.php:151
+#: includes/class-inbox.php:152
 #, php-format
 msgid "AI assistant: %s"
 msgstr ""
 
 #. translators: %s: name of a search engine
-#: includes/class-inbox.php:153
+#: includes/class-inbox.php:154
 #, php-format
 msgid "Search: %s"
 msgstr ""
 
 #. translators: %s: name of a social network
-#: includes/class-inbox.php:155
+#: includes/class-inbox.php:156
 #, php-format
 msgid "Social: %s"
 msgstr ""
 
 #. translators: %s: website name
-#: includes/class-inbox.php:167
+#: includes/class-inbox.php:168
 #, php-format
 msgid "Website: %s"
 msgstr ""
 
-#: includes/class-inbox.php:188
+#: includes/class-inbox.php:189
 msgid "Follow-up"
 msgstr ""
 
-#: includes/class-inbox.php:213
+#: includes/class-inbox.php:214
 msgid "Nobody yet"
 msgstr ""
 
-#: includes/class-inbox.php:223
+#: includes/class-inbox.php:224
 msgid "Remind me on"
 msgstr ""
 
-#: includes/class-inbox.php:223
+#: includes/class-inbox.php:224
 msgid "On this day the enquiry shows under \"Follow up due\", and whoever handles it gets an email, unless it is marked booked or lost by then."
 msgstr ""
 
-#: includes/class-inbox.php:227
+#: includes/class-inbox.php:228
 msgid "First page:"
 msgstr ""
 
 #. translators: %d: minutes
-#: includes/class-inbox.php:233
+#: includes/class-inbox.php:234
 #, php-format
 msgid "%d minute"
 msgid_plural "%d minutes"
@@ -1759,7 +1757,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: minutes
-#: includes/class-inbox.php:233
+#: includes/class-inbox.php:234
 #, php-format
 msgid "%d hour"
 msgid_plural "%d hours"
@@ -1767,45 +1765,45 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: how long
-#: includes/class-inbox.php:235
+#: includes/class-inbox.php:236
 #, php-format
 msgid "First answered after %s."
 msgstr ""
 
-#: includes/class-inbox.php:237
+#: includes/class-inbox.php:238
 msgid "Add a private note"
 msgstr ""
 
-#: includes/class-inbox.php:237
+#: includes/class-inbox.php:238
 msgid "Only your team sees notes. They are saved when you press Update."
 msgstr ""
 
-#: includes/class-inbox.php:301
+#: includes/class-inbox.php:302
 msgid "Follow up due"
 msgstr ""
 
 #. translators: %s: status
-#: includes/class-inbox.php:397
+#: includes/class-inbox.php:398
 #, php-format
 msgid "Mark as %s"
 msgstr ""
 
-#: includes/class-inbox.php:435
+#: includes/class-inbox.php:436
 #: includes/class-reports.php:348
 msgid "Download CSV"
 msgstr ""
 
-#: includes/class-inbox.php:444
+#: includes/class-inbox.php:445
 #: includes/class-reports.php:390
 #: includes/class-reports.php:504
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: includes/class-inbox.php:452
+#: includes/class-inbox.php:453
 msgid "First page"
 msgstr ""
 
-#: includes/class-inbox.php:456
+#: includes/class-inbox.php:457
 msgid "Other details"
 msgstr ""
 
@@ -1949,35 +1947,39 @@ msgstr ""
 msgid "Note"
 msgstr ""
 
-#: includes/class-privacy.php:194
-msgid "Journeyline suggests the text below. Change it to match how you work, for example how long you keep enquiries."
-msgstr ""
-
-#: includes/class-privacy.php:196
-msgid "When you send us an enquiry, we keep what you write in the form (your name, email address and any other details you give) so we can reply and plan your trip. It is stored privately on this website and emailed to our team."
-msgstr ""
-
-#: includes/class-privacy.php:196
-msgid "We also email you a copy of what you sent."
-msgstr ""
-
-#: includes/class-privacy.php:196
-msgid "We keep enquiries until you ask us to delete them, or until we no longer need them."
+#: includes/class-privacy.php:151
+msgid "Our reply"
 msgstr ""
 
 #: includes/class-privacy.php:197
+msgid "Journeyline suggests the text below. Change it to match how you work, for example how long you keep enquiries."
+msgstr ""
+
+#: includes/class-privacy.php:199
+msgid "When you send us an enquiry, we keep what you write in the form (your name, email address and any other details you give) so we can reply and plan your trip. It is stored privately on this website and emailed to our team."
+msgstr ""
+
+#: includes/class-privacy.php:199
+msgid "We also email you a copy of what you sent."
+msgstr ""
+
+#: includes/class-privacy.php:199
+msgid "We keep enquiries until you ask us to delete them, or until we no longer need them."
+msgstr ""
+
+#: includes/class-privacy.php:200
 msgid "Maps"
 msgstr ""
 
-#: includes/class-privacy.php:198
+#: includes/class-privacy.php:201
 msgid "Some trip pages offer an interactive map from Google Maps or OpenStreetMap. It only loads when you press \"Show the map\"; that service then receives your visit, under its own privacy policy."
 msgstr ""
 
-#: includes/class-privacy.php:205
+#: includes/class-privacy.php:208
 msgid "Your rights"
 msgstr ""
 
-#: includes/class-privacy.php:206
+#: includes/class-privacy.php:209
 msgid "You can ask for a copy of the details we hold about you, or for them to be deleted, by contacting us."
 msgstr ""
 
@@ -1995,6 +1997,81 @@ msgstr ""
 
 #: includes/class-rates.php:76
 msgid "There is no rate for that currency today."
+msgstr ""
+
+#: includes/class-replies.php:88
+msgid "Reply"
+msgstr ""
+
+#: includes/class-replies.php:102
+msgid "Reply sent."
+msgstr ""
+
+#. translators: %s: guest's email address
+#: includes/class-replies.php:108
+#, php-format
+msgid "Sent to %s from this website, with your enquiry address to reply to."
+msgstr ""
+
+#: includes/class-replies.php:110
+msgid "Start from a saved reply"
+msgstr ""
+
+#: includes/class-replies.php:114
+msgid "Delete the chosen saved reply"
+msgstr ""
+
+#: includes/class-replies.php:116
+msgid "Your enquiry about {trip}"
+msgstr ""
+
+#: includes/class-replies.php:116
+#: includes/class-replies.php:173
+msgid "Your enquiry to {site}"
+msgstr ""
+
+#: includes/class-replies.php:117
+msgid "Subject"
+msgstr ""
+
+#: includes/class-replies.php:119
+msgid "{name} (their first name), {trip}, {date} and {site} are filled in when you send."
+msgstr ""
+
+#: includes/class-replies.php:120
+msgid "Also save it as a saved reply, named"
+msgstr ""
+
+#: includes/class-replies.php:120
+msgid "Name of the saved reply"
+msgstr ""
+
+#: includes/class-replies.php:121
+msgid "Send reply"
+msgstr ""
+
+#: includes/class-replies.php:121
+msgid "Open in my email program"
+msgstr ""
+
+#: includes/class-replies.php:124
+msgid "Replies sent"
+msgstr ""
+
+#: includes/class-replies.php:157
+msgid "Write a message first."
+msgstr ""
+
+#: includes/class-replies.php:180
+msgid "WordPress couldn't send it. Your host may not send email from websites. Your message is still below."
+msgstr ""
+
+#: includes/class-replies.php:210
+msgid "Replace what you have written?"
+msgstr ""
+
+#: includes/class-replies.php:210
+msgid "Delete this saved reply for everyone?"
 msgstr ""
 
 #. translators: %s: number

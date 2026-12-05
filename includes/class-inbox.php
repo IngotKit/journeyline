@@ -2,6 +2,7 @@
 /**
  * The enquiry inbox: a status for each enquiry (new, replied, booked, lost), who is handling it,
  * private notes, where it came from, a count of new enquiries in the menu, and a CSV download.
+ * Replying from the dashboard is in class-replies.php.
  *
  * Where an enquiry came from is read in the visitor's browser when they send it: campaign tags
  * in the address (utm_source and so on), the name of the website that sent them (never its full

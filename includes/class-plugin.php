@@ -18,7 +18,7 @@ final class Plugin {
 	 * Load every part and hook it up. Runs once, when the plugin file loads.
 	 */
 	public static function boot() {
-		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'content-types', 'fields', 'departures', 'trip-editor', 'enquiries', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images', 'messaging', 'inbox', 'hosts', 'seo', 'events', 'reports' ) as $part ) {
+		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'content-types', 'fields', 'departures', 'trip-editor', 'enquiries', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images', 'messaging', 'inbox', 'replies', 'hosts', 'seo', 'events', 'reports' ) as $part ) {
 			require_once DIR . 'includes/class-' . $part . '.php';
 		}
 		add_action( 'init', array( __CLASS__, 'upgrade' ), 0 );
@@ -36,6 +36,7 @@ final class Plugin {
 		Term_Images::init();
 		Messaging::init();
 		Inbox::init();
+		Replies::init();
 		Hosts::init();
 		Seo::init();
 		Events::init();

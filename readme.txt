@@ -49,6 +49,7 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 * An enquiry form on every trip page, and anywhere else you place it.
 * Enquiries are saved in WordPress and emailed to you. Guests get a copy, starting with your own message.
 * An enquiry inbox: mark each enquiry new, replied, booked or lost, choose who is handling it, keep private notes, and download the list as a spreadsheet. The menu shows how many are new.
+* Reply to guests from the dashboard, starting from saved replies your team shares. Their first name and the trip are filled in for you.
 * See where each enquiry came from: a campaign, an advert, a search engine, a social network, an AI assistant such as ChatGPT or Perplexity, or another website.
 * Spam protection without puzzles or paid services.
 * A "Send a test email" button, and a warning if your site can't send email.
@@ -144,7 +145,7 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 == Upgrade Notice ==
 
 = 0.18.0 =
-Waiting lists, departures at risk, hosts and guides, reports, a weekly summary email, follow-up reminders and a Talk to us bar.
+Replies and saved replies, waiting lists, departures at risk, hosts and guides, reports, a weekly summary email, follow-up reminders and a Talk to us bar.
 
 = 0.17.0 =
 A new enquiry inbox, and where each enquiry came from.
@@ -192,6 +193,7 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 * Visitor events for your analytics: generate_lead, whatsapp_click, talk_click, itinerary_download and search. Also a journeyline:event browser event.
 * "Talk to us" bar block, on the ready-made trip page by default (filter journeyline_talk_bar_buttons).
 * This week panel on the dashboard; Trips, then Reports, with departures and enquiries tabs and CSV downloads; a weekly summary email on Mondays (off until you switch it on).
+* Reply from the dashboard: a Reply box on each enquiry sends your message to the guest (Reply-To your enquiry address), keeps a record of replies sent, marks a new enquiry replied, and offers saved replies shared by the team, with {name}, {trip}, {date} and {site} filled in. Filters and actions: journeyline_reply_placeholders, journeyline_reply_sent.
 * Follow-up reminders: a "Remind me on" date on each enquiry, a "Follow up due" view, and an email that morning.
 * For add-ons: the journeyline_card_extra filter on trip cards, Departures::guests() with the journeyline_departure_guests filter, and Departures::price_of().
 

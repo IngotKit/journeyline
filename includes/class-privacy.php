@@ -147,6 +147,9 @@ final class Privacy {
 			foreach ( array_filter( (array) get_post_meta( $id, 'jrnl_notes', true ), 'is_array' ) as $n ) {
 				$rows[] = array( 'name' => __( 'Note', 'journeyline' ), 'value' => wp_date( 'j F Y, H:i', (int) ( $n['time'] ?? 0 ) ) . ': ' . (string) ( $n['text'] ?? '' ) );
 			}
+			foreach ( array_filter( (array) get_post_meta( $id, 'jrnl_replies', true ), 'is_array' ) as $r ) {
+				$rows[] = array( 'name' => __( 'Our reply', 'journeyline' ), 'value' => wp_date( 'j F Y, H:i', (int) ( $r['time'] ?? 0 ) ) . ': ' . (string) ( $r['subject'] ?? '' ) . "\n" . (string) ( $r['text'] ?? '' ) );
+			}
 			$page_url = (string) get_post_meta( $id, 'jrnl_page', true );
 			if ( $page_url ) {
 				$rows[] = array( 'name' => __( 'Sent from', 'journeyline' ), 'value' => $page_url );

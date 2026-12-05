@@ -571,9 +571,6 @@ final class Enquiries {
 			echo '<tr><th scope="row">' . esc_html__( 'Copy to guest', 'journeyline' ) . '</th><td>' . esc_html__( 'Sent', 'journeyline' ) . '</td></tr>';
 		}
 		echo '</tbody></table>';
-		if ( ! empty( $data['email'] ) ) {
-			echo '<p><a class="button button-primary" href="' . esc_url( 'mailto:' . $data['email'] ) . '">' . esc_html__( 'Reply by email', 'journeyline' ) . '</a></p>';
-		}
 	}
 
 	/**
