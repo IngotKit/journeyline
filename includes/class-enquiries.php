@@ -608,6 +608,11 @@ final class Enquiries {
 		} elseif ( 'jrnl_status' === $col ) {
 			$s = Inbox::status( $id );
 			echo '<span class="jl-status jl-status-' . esc_attr( $s ) . '">' . esc_html( Inbox::statuses()[ $s ] ) . '</span>';
+			$due = (string) get_post_meta( $id, 'jrnl_follow_up', true );
+			if ( $due && ! in_array( $s, array( 'booked', 'lost' ), true ) ) {
+				/* translators: %s: date */
+				echo '<br><small class="jl-due' . ( $due <= wp_date( 'Y-m-d' ) ? ' is-due' : '' ) . '">' . esc_html( sprintf( __( 'Follow up %s', 'journeyline' ), wp_date( 'j M', strtotime( $due ) ) ) ) . '</small>';
+			}
 		} elseif ( 'jrnl_src' === $col ) {
 			echo esc_html( Inbox::source_label( (array) get_post_meta( $id, 'jrnl_source', true ) ) );
 		} elseif ( 'jrnl_owner' === $col ) {

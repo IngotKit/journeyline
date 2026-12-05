@@ -18,7 +18,7 @@ final class Plugin {
 	 * Load every part and hook it up. Runs once, when the plugin file loads.
 	 */
 	public static function boot() {
-		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'content-types', 'fields', 'departures', 'trip-editor', 'enquiries', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images', 'messaging', 'inbox', 'hosts', 'seo', 'events' ) as $part ) {
+		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'content-types', 'fields', 'departures', 'trip-editor', 'enquiries', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images', 'messaging', 'inbox', 'hosts', 'seo', 'events', 'reports' ) as $part ) {
 			require_once DIR . 'includes/class-' . $part . '.php';
 		}
 		add_action( 'init', array( __CLASS__, 'upgrade' ), 0 );
@@ -39,6 +39,7 @@ final class Plugin {
 		Hosts::init();
 		Seo::init();
 		Events::init();
+		Reports::init();
 		// The GitHub copy updates from GitHub releases; the WordPress.org copy leaves this file out.
 		if ( is_readable( DIR . 'includes/ingotkit-updater.php' ) ) {
 			require_once DIR . 'includes/ingotkit-updater.php';
@@ -87,6 +88,8 @@ final class Plugin {
 	 * On deactivation: tidy permalinks. Content and settings stay until the plugin is deleted.
 	 */
 	public static function deactivate() {
+		wp_clear_scheduled_hook( 'journeyline_weekly_summary' );
+		wp_clear_scheduled_hook( 'journeyline_follow_up_reminders' );
 		flush_rewrite_rules();
 	}
 }

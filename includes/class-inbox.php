@@ -219,6 +219,8 @@ final class Inbox {
 			Blocks::allowed_html()
 		);
 		echo '</p>';
+		$due = (string) get_post_meta( $post->ID, 'jrnl_follow_up', true );
+		echo '<p><label for="jl-follow-up"><b>' . esc_html__( 'Remind me on', 'journeyline' ) . '</b></label><br><input type="date" id="jl-follow-up" name="jrnl_follow_up" class="widefat" value="' . esc_attr( $due ) . '"><small>' . esc_html__( 'On this day the enquiry shows under "Follow up due", and whoever handles it gets an email, unless it is marked booked or lost by then.', 'journeyline' ) . '</small></p>';
 		$src = (array) get_post_meta( $post->ID, 'jrnl_source', true );
 		echo '<p><b>' . esc_html__( 'Came from', 'journeyline' ) . '</b><br>' . esc_html( self::source_label( $src ) );
 		if ( ! empty( $src['landing'] ) ) {
@@ -261,6 +263,14 @@ final class Inbox {
 			$owner = absint( $_POST['jrnl_owner'] );
 			update_post_meta( $id, 'jrnl_owner', $owner && user_can( $owner, 'edit_posts' ) ? $owner : 0 );
 		}
+		if ( isset( $_POST['jrnl_follow_up'] ) ) {
+			$due = sanitize_text_field( wp_unslash( $_POST['jrnl_follow_up'] ) );
+			$due = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $due ) ? $due : '';
+			if ( get_post_meta( $id, 'jrnl_follow_up', true ) !== $due ) {
+				update_post_meta( $id, 'jrnl_follow_up', $due );
+				delete_post_meta( $id, 'jrnl_follow_up_sent' ); // A new date gets its own reminder.
+			}
+		}
 		$note = isset( $_POST['jrnl_note'] ) ? trim( sanitize_textarea_field( wp_unslash( $_POST['jrnl_note'] ) ) ) : '';
 		if ( '' !== $note ) {
 			$notes   = array_filter( (array) get_post_meta( $id, 'jrnl_notes', true ), 'is_array' );
@@ -281,6 +291,16 @@ final class Inbox {
 		$out     = array( 'all' => $views['all'] ?? '' );
 		if ( $current ) {
 			$out['all'] = preg_replace( '/ class="current"| aria-current="page"/', '', (string) $out['all'] );
+		}
+		$due = self::count( 'due' );
+		if ( $due ) {
+			$out['jl-due'] = sprintf(
+				'<a href="%1$s"%2$s>%3$s <span class="count">(%4$s)</span></a>',
+				esc_url( add_query_arg( 'journeyline_status', 'due', $base ) ),
+				'due' === $current ? ' class="current" aria-current="page"' : '',
+				esc_html__( 'Follow up due', 'journeyline' ),
+				esc_html( number_format_i18n( $due ) )
+			);
 		}
 		foreach ( self::statuses() as $k => $label ) {
 			$n = self::count( $k );
@@ -315,7 +335,27 @@ final class Inbox {
 	 * @param string $status Status.
 	 * @return array
 	 */
-	private static function status_query( $status ) {
+	public static function status_query( $status ) {
+		if ( 'due' === $status ) { // Reminders due today or earlier, on enquiries still open.
+			return array(
+				'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- an admin list.
+					'relation' => 'AND',
+					array( 'key' => 'jrnl_follow_up', 'value' => wp_date( 'Y-m-d' ), 'compare' => '<=', 'type' => 'DATE' ),
+					array( 'key' => 'jrnl_follow_up', 'value' => '', 'compare' => '!=' ),
+					array(
+						'relation' => 'OR',
+						array( 'key' => 'jrnl_status', 'value' => array( 'booked', 'lost' ), 'compare' => 'NOT IN' ),
+						array( 'key' => 'jrnl_status', 'compare' => 'NOT EXISTS' ),
+					),
+				),
+			);
+		}
+		if ( 'stale' === $status ) { // New for more than a day.
+			return array(
+				'date_query' => array( array( 'before' => gmdate( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS ), 'column' => 'post_date_gmt' ) ),
+				'meta_query' => array( array( 'key' => 'jrnl_status', 'value' => 'new' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- an admin list.
+			);
+		}
 		if ( 'replied' === $status ) {
 			return array(
 				'meta_query' => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- an admin list.
@@ -338,7 +378,7 @@ final class Inbox {
 			return;
 		}
 		$status = sanitize_key( wp_unslash( $_GET['journeyline_status'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a list filter.
-		if ( isset( self::statuses()[ $status ] ) ) {
+		if ( isset( self::statuses()[ $status ] ) || in_array( $status, array( 'due', 'stale' ), true ) ) {
 			foreach ( self::status_query( $status ) as $k => $v ) {
 				$q->set( $k, $v );
 			}
@@ -431,7 +471,16 @@ final class Inbox {
 			$row[]  = implode( '; ', $extra );
 			$rows[] = $row;
 		}
-		$name = 'enquiries-' . wp_date( 'Y-m-d' ) . '.csv';
+		self::send_csv( 'enquiries-' . wp_date( 'Y-m-d' ) . '.csv', $rows );
+	}
+
+	/**
+	 * Send rows as a CSV download, safe to open in a spreadsheet.
+	 *
+	 * @param string $name File name.
+	 * @param array  $rows Rows.
+	 */
+	public static function send_csv( $name, $rows ) {
 		nocache_headers();
 		header( 'Content-Type: text/csv; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename="' . $name . '"' );
@@ -450,7 +499,7 @@ final class Inbox {
 	 */
 	public static function styles() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( $screen && in_array( $screen->post_type, array( Enquiries::TYPE, Content_Types::DEPARTURE ), true ) ) {
+		if ( $screen && ( 'dashboard' === $screen->id || in_array( $screen->post_type, array( Enquiries::TYPE, Content_Types::DEPARTURE ), true ) ) ) {
 			wp_enqueue_style( 'journeyline-admin', URL . 'assets/admin.css', array(), VERSION );
 		}
 	}

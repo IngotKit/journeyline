@@ -71,3 +71,19 @@
 .jl-ready .is-done::before { content: "\2713"; color: #00a32a; }
 .jl-ready .is-todo::before { content: "\25CB"; color: #8c8f94; }
 .jl-ready small { display: block; color: #646970; }
+
+/* This week panel, reports, follow-ups */
+.jl-week { margin: 0 0 12px; }
+.jl-week li { margin-bottom: 6px; }
+.jl-week li.is-attention a { font-weight: 600; color: #b32d2e; }
+.jl-week-deps td { vertical-align: top; }
+.jl-week-more { margin: 12px 0 0; }
+.jl-due { color: #646970; }
+.jl-due.is-due { color: #b32d2e; font-weight: 600; }
+.jl-report-filters { margin: 16px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.jl-report-scroll { overflow-x: auto; }
+.jl-report .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.jl-report tfoot th, .jl-report tfoot td { font-weight: 600; }
+.jl-meter { display: inline-block; width: 48px; height: 6px; margin-right: 6px; vertical-align: middle; border-radius: 3px; background: linear-gradient(90deg, #2271b1 var(--jl-full), #dcdcde var(--jl-full)); }
+.jl-report-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
+.jl-report-grid h2 { font-size: 1.1em; }

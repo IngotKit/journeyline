@@ -55,6 +55,7 @@ final class Settings {
 			'company_profiles' => '',
 			'share_tags'      => 1,
 			'send_events'     => 1,
+			'weekly_email'    => 0,
 			'guest_message'   => __( 'Thank you for getting in touch. We have your message and will reply as soon as we can. Here is a copy of what you sent.', 'journeyline' ),
 		);
 	}
@@ -211,6 +212,7 @@ final class Settings {
 		$out['company_profiles']    = implode( "\n", array_filter( array_map( 'esc_url_raw', preg_split( '/\s+/', (string) ( $input['company_profiles'] ?? '' ) ) ) ) );
 		$out['share_tags']          = empty( $input['share_tags'] ) ? 0 : 1;
 		$out['send_events']         = empty( $input['send_events'] ) ? 0 : 1;
+		$out['weekly_email']        = empty( $input['weekly_email'] ) ? 0 : 1;
 		$out['risk_days']           = max( 1, min( 180, absint( $input['risk_days'] ?? $was['risk_days'] ?? 21 ) ) );
 		$out['guest_message']  = sanitize_textarea_field( (string) ( $input['guest_message'] ?? '' ) ) ?: $d['guest_message'];
 		$out['style_slug']     = sanitize_title( (string) ( $input['style_slug'] ?? $was['style_slug'] ) ) ?: $d['style_slug'];
@@ -246,6 +248,7 @@ final class Settings {
 			'enquiry_email'  => array( __( 'Send enquiries to', 'journeyline' ), 'email', __( 'Leave empty to use the site\'s admin email.', 'journeyline' ) ),
 			'terms_url'      => array( __( 'Booking terms page', 'journeyline' ), 'url', __( 'The web address of your booking terms. Linked from the Key information block.', 'journeyline' ) ),
 			'package_url'    => array( __( 'Package travel information', 'journeyline' ), 'url', __( 'If you sell package holidays to travellers in the EU or UK: the web address of the standard information form about their rights. Linked from the Key information block. Check your own country\'s rules.', 'journeyline' ) ),
+			'weekly_email'   => array( __( 'Weekly summary email', 'journeyline' ), 'checkbox', __( 'Every Monday at 8 in the morning, email the address above this week\'s figures: new enquiries, enquiries still waiting for a reply, follow-ups due, departures at risk, book-by dates coming up and the next departures. Reminders you set on enquiries are emailed on their day either way.', 'journeyline' ) ),
 			'guest_copy'     => array( __( 'Email guests a copy', 'journeyline' ), 'checkbox', __( 'Send each guest a copy of their enquiry with the message below. When they reply, it comes to the address above. Each email address gets at most two copies a day, so the form can\'t be used to flood someone\'s inbox.', 'journeyline' ) ),
 			'guest_message'  => array( __( 'Message to guests', 'journeyline' ), 'textarea', __( 'The start of the copy, after "Hello" and their name.', 'journeyline' ) ),
 			'remember_source' => array( __( 'Where visitors came from', 'journeyline' ), 'checkbox', __( 'Remember the first page and campaign of each visit, so enquiries show where the visitor first arrived from even after browsing other pages. This uses the visitor\'s browser session storage, which the browser clears when it is closed. If your site asks visitors for consent to analytics, check that this is covered. When unticked, each enquiry still records the page and any campaign or referring website for the page it was sent from, and nothing is stored.', 'journeyline' ) ),
