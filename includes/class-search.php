@@ -59,7 +59,7 @@ final class Search {
 				continue;
 			}
 			$month = substr( (string) get_post_meta( $dep, 'jrnl_start', true ), 0, 7 );
-			$price = (float) get_post_meta( $dep, 'jrnl_price', true );
+			$price = Departures::price_of( $dep );
 			$was   = $out[ $trip ]['months'][ $month ] ?? null;
 			if ( null === $was || ( $price > 0 && ( 0.0 === (float) $was || $price < $was ) ) ) {
 				$out[ $trip ]['months'][ $month ] = $price;

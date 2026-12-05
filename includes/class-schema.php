@@ -59,7 +59,7 @@ final class Schema {
 		}
 		$offers = array();
 		foreach ( Departures::upcoming( array( 'trip' => $id ) ) as $d ) {
-			$price = (float) get_post_meta( $d, 'jrnl_price', true );
+			$price = Departures::price_of( $d );
 			if ( ! $price ) {
 				continue;
 			}

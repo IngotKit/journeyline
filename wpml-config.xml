@@ -28,6 +28,7 @@
 		<custom-field action="translate">jrnl_faqs</custom-field>
 		<!-- Numbers, photos and maps: the same in every language. -->
 		<custom-field action="copy">jrnl_days</custom-field>
+		<custom-field action="copy">jrnl_price_on_request</custom-field>
 		<custom-field action="copy">jrnl_nights</custom-field>
 		<custom-field action="copy">jrnl_activity</custom-field>
 		<custom-field action="copy">jrnl_min_age</custom-field>

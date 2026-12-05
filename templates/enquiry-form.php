@@ -46,9 +46,11 @@ if ( $deps ) {
 	$sid = $uid . '-departure';
 	echo '<p class="jl-field"><label for="' . esc_attr( $sid ) . '">' . esc_html__( 'Preferred date', 'journeyline' ) . '</label><select id="' . esc_attr( $sid ) . '" name="departure"><option value="">' . esc_html__( 'Another date, or privately', 'journeyline' ) . '</option>';
 	foreach ( $deps as $d ) {
-		printf( '<option value="%1$d"%2$s>%3$s</option>', (int) $d, selected( $pre, $d, false ), esc_html( wp_date( 'j M Y', strtotime( (string) get_post_meta( $d, 'jrnl_start', true ) ) ) . ' · ' . Departures::status( $d )['label'] ) );
+		$st = Departures::status( $d );
+		printf( '<option value="%1$d"%2$s%3$s>%4$s</option>', (int) $d, selected( $pre, $d, false ), 'sold-out' === $st['key'] ? ' data-full="1"' : '', esc_html( wp_date( 'j M Y', strtotime( (string) get_post_meta( $d, 'jrnl_start', true ) ) ) . ' · ' . $st['label'] ) );
 	}
 	echo '</select></p>';
+	echo '<p class="jl-wide jl-waitnote" hidden role="status">' . esc_html__( 'This date is full. Send your details and we\'ll add you to its waitlist and let you know if a place comes up.', 'journeyline' ) . '</p>';
 }
 if ( ! empty( $attrs['showTravellers'] ) ) {
 	$tid = $uid . '-travellers';

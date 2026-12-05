@@ -631,6 +631,8 @@ final class Blocks {
 		if ( $price ) {
 			/* translators: %s: price */
 			$o .= '<span class="jl-price">' . esc_html( sprintf( __( 'From %s', 'journeyline' ), Departures::price( $price ) ) ) . '</span>';
+		} elseif ( Departures::on_request( $t->ID ) ) {
+			$o .= '<span class="jl-price">' . esc_html__( 'Price on request', 'journeyline' ) . '</span>';
 		}
 		$o .= '</span>';
 		if ( $next ) {
@@ -694,6 +696,9 @@ final class Blocks {
 	 * @return float
 	 */
 	public static function from_price( $trip ) {
+		if ( Departures::on_request( $trip ) ) {
+			return 0.0;
+		}
 		$set = (float) get_post_meta( $trip, 'jrnl_from_price', true );
 		if ( $set > 0 ) {
 			return $set;

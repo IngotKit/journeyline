@@ -26,6 +26,18 @@
 		var wrap = form.parentNode;
 		var status = form.querySelector( '.jl-status' );
 		var button = form.querySelector( '.jl-submit' );
+		var dep = form.querySelector( 'select[name="departure"]' );
+		var waitNote = form.querySelector( '.jl-waitnote' );
+		function showWait() {
+			if ( dep && waitNote ) {
+				var o = dep.options[ dep.selectedIndex ];
+				waitNote.hidden = ! ( o && o.getAttribute( 'data-full' ) );
+			}
+		}
+		if ( dep ) {
+			dep.addEventListener( 'change', showWait );
+			showWait();
+		}
 		form.addEventListener( 'input', function ( e ) {
 			if ( e.target.name ) {
 				setError( form, e.target.name, '' );

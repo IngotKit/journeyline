@@ -379,6 +379,12 @@ final class Enquiries {
 		if ( is_wp_error( $id ) ) {
 			return new \WP_Error( 'journeyline_save', __( 'Sorry, your message could not be saved. Please try again or email us.', 'journeyline' ), array( 'status' => 500 ) );
 		}
+		$dep = (int) ( $data['departure'] ?? 0 );
+		if ( $dep && 'sold-out' === Departures::status( $dep )['key'] ) {
+			// A full date: the guest joins its waitlist.
+			update_post_meta( $id, 'jrnl_waitlist_dep', $dep );
+			$extra[ __( 'Waitlist', 'journeyline' ) ] = __( 'Yes: this date is full, so they joined its waitlist.', 'journeyline' );
+		}
 		update_post_meta( $id, 'jrnl_form', $form );
 		update_post_meta( $id, 'jrnl_data', $data );
 		update_post_meta( $id, 'jrnl_email', strtolower( (string) $data['email'] ) ); // On its own, for the privacy tools.

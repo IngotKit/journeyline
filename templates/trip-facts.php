@@ -20,6 +20,8 @@ $facts = array();
 $price = Blocks::from_price( $trip );
 if ( $price ) {
 	$facts[] = array( __( 'From', 'journeyline' ), Departures::price( $price ), __( 'per person', 'journeyline' ) );
+} elseif ( Departures::on_request( $trip ) ) {
+	$facts[] = array( __( 'Price', 'journeyline' ), __( 'On request', 'journeyline' ), '' );
 }
 $days   = (int) get_post_meta( $trip, 'jrnl_days', true );
 $nights = (int) get_post_meta( $trip, 'jrnl_nights', true );

@@ -30,6 +30,8 @@ $price = Blocks::from_price( $trip );
 if ( $price ) {
 	/* translators: %s: price */
 	$facts[ __( 'Price', 'journeyline' ) ] = sprintf( __( 'From %s per person', 'journeyline' ), Departures::price( $price ) );
+} elseif ( Departures::on_request( $trip ) ) {
+	$facts[ __( 'Price', 'journeyline' ) ] = __( 'On request', 'journeyline' );
 }
 $days   = (int) $m( 'jrnl_days' );
 $nights = (int) $m( 'jrnl_nights' );
@@ -217,11 +219,11 @@ $back      = get_permalink( $trip );
 			foreach ( $deps as $dep ) {
 				$start = strtotime( (string) get_post_meta( $dep, 'jrnl_start', true ) );
 				$end   = strtotime( (string) get_post_meta( $dep, 'jrnl_end', true ) );
-				$p     = (float) get_post_meta( $dep, 'jrnl_price', true );
+				$p     = Departures::price_of( $dep );
 				$st    = Departures::status( $dep );
 				/* translators: 1: start date, 2: end date */
 				$range = $end ? sprintf( __( '%1$s to %2$s', 'journeyline' ), wp_date( 'j M', $start ), wp_date( 'j M Y', $end ) ) : wp_date( 'j M Y', $start );
-				echo '<tr><td>' . esc_html( $range ) . '</td><td>' . esc_html( $p ? Departures::price( $p ) : '' ) . '</td><td>' . esc_html( $st['label'] ) . '</td></tr>';
+				echo '<tr><td>' . esc_html( $range ) . '</td><td>' . esc_html( $p ? Departures::price( $p ) : ( Departures::on_request( $trip ) ? __( 'On request', 'journeyline' ) : '' ) ) . '</td><td>' . esc_html( $st['label'] ) . '</td></tr>';
 			}
 			?>
 			</tbody>

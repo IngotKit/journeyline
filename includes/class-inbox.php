@@ -450,7 +450,7 @@ final class Inbox {
 	 */
 	public static function styles() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( $screen && Enquiries::TYPE === $screen->post_type ) {
+		if ( $screen && in_array( $screen->post_type, array( Enquiries::TYPE, Content_Types::DEPARTURE ), true ) ) {
 			wp_enqueue_style( 'journeyline-admin', URL . 'assets/admin.css', array(), VERSION );
 		}
 	}

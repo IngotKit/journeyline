@@ -28,6 +28,146 @@ final class Departures {
 	public static function init() {
 		add_filter( 'manage_' . Content_Types::DEPARTURE . '_posts_columns', array( __CLASS__, 'columns' ) );
 		add_action( 'manage_' . Content_Types::DEPARTURE . '_posts_custom_column', array( __CLASS__, 'column' ), 10, 2 );
+		add_action( 'add_meta_boxes_' . Content_Types::DEPARTURE, array( __CLASS__, 'waitlist_box' ) );
+		add_filter( 'views_edit-' . Content_Types::DEPARTURE, array( __CLASS__, 'views' ) );
+		add_action( 'pre_get_posts', array( __CLASS__, 'filter_list' ) );
+	}
+
+	/**
+	 * Whether a trip shows "Price on request" instead of prices.
+	 *
+	 * @param int $trip Trip.
+	 * @return bool
+	 */
+	public static function on_request( $trip ) {
+		return (bool) get_post_meta( (int) $trip, 'jrnl_price_on_request', true );
+	}
+
+	/**
+	 * A departure's price per person to show: 0 when there is none, or its trip is "Price on request".
+	 *
+	 * @param int $id Departure.
+	 * @return float
+	 */
+	public static function price_of( $id ) {
+		$trip = (int) get_post_meta( $id, 'jrnl_trip_id', true );
+		return $trip && self::on_request( $trip ) ? 0.0 : (float) get_post_meta( $id, 'jrnl_price', true );
+	}
+
+	/**
+	 * At risk: an upcoming departure, not cancelled, with fewer confirmed guests than the minimum
+	 * to run, whose book-by date (or start, if none) is within the warning period from today.
+	 *
+	 * @param int $id Departure.
+	 * @return bool
+	 */
+	public static function at_risk( $id ) {
+		if ( get_post_meta( $id, 'jrnl_cancelled', true ) ) {
+			return false;
+		}
+		$start = (string) get_post_meta( $id, 'jrnl_start', true );
+		$by    = (string) get_post_meta( $id, 'jrnl_book_by', true );
+		$due   = $by ? $by : $start;
+		$today = self::today();
+		if ( ! $start || $start < $today || ! $due ) {
+			return false;
+		}
+		$booked = (int) get_post_meta( $id, 'jrnl_seats_booked', true );
+		$limit  = gmdate( 'Y-m-d', strtotime( $today . ' +' . max( 1, (int) Settings::get( 'risk_days' ) ) . ' days' ) );
+		return $booked < (int) Settings::get( 'guarantee_at' ) && $due <= $limit;
+	}
+
+	/**
+	 * Upcoming departures at risk.
+	 *
+	 * @return int[]
+	 */
+	public static function at_risk_ids() {
+		return array_values( array_filter( self::upcoming( array( 'limit' => 500 ) ), array( __CLASS__, 'at_risk' ) ) );
+	}
+
+	/**
+	 * Enquiries waiting for a place on a departure (not marked booked or lost).
+	 *
+	 * @param int $id Departure.
+	 * @return int[]
+	 */
+	public static function waitlist( $id ) {
+		$ids = get_posts(
+			array(
+				'post_type'      => Enquiries::TYPE,
+				'post_status'    => 'private',
+				'posts_per_page' => 200,
+				'fields'         => 'ids',
+				'orderby'        => 'date',
+				'order'          => 'ASC',
+				'meta_key'       => 'jrnl_waitlist_dep', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- small, admin only.
+				'meta_value'     => (int) $id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- as above.
+			)
+		);
+		return array_values( array_filter( $ids, static fn( $e ) => ! in_array( Inbox::status( $e ), array( 'booked', 'lost' ), true ) ) );
+	}
+
+	/**
+	 * The waitlist on a departure's screen, with one button to email everyone when places are free.
+	 */
+	public static function waitlist_box() {
+		global $post;
+		if ( $post && self::waitlist( $post->ID ) ) {
+			add_meta_box( 'journeyline-waitlist', __( 'Waitlist', 'journeyline' ), array( __CLASS__, 'render_waitlist' ), Content_Types::DEPARTURE, 'side', 'high' );
+		}
+	}
+
+	/**
+	 * Draw the waitlist.
+	 *
+	 * @param \WP_Post $post Departure.
+	 */
+	public static function render_waitlist( $post ) {
+		$ids    = self::waitlist( $post->ID );
+		$emails = array();
+		echo '<ol class="jl-waitlist">';
+		foreach ( $ids as $e ) {
+			$data     = (array) get_post_meta( $e, 'jrnl_data', true );
+			$emails[] = (string) ( $data['email'] ?? '' );
+			echo '<li><a href="' . esc_url( (string) get_edit_post_link( $e ) ) . '">' . esc_html( (string) ( $data['name'] ?? '' ) ) . '</a> <small>' . esc_html( get_the_date( 'j M', $e ) ) . '</small></li>';
+		}
+		echo '</ol>';
+		$st = self::status( $post->ID );
+		if ( $st['seats_left'] > 0 && 'cancelled' !== $st['key'] ) {
+			/* translators: %d: seats free */
+			echo '<p><strong>' . esc_html( sprintf( _n( '%d place is free now.', '%d places are free now.', $st['seats_left'], 'journeyline' ), $st['seats_left'] ) ) . '</strong></p>';
+			$subject = sprintf( /* translators: 1: trip, 2: date */ __( 'A place on %1$s, %2$s', 'journeyline' ), get_the_title( (int) get_post_meta( $post->ID, 'jrnl_trip_id', true ) ), wp_date( 'j F Y', strtotime( (string) get_post_meta( $post->ID, 'jrnl_start', true ) ) ) );
+			$to      = 'mailto:?bcc=' . rawurlencode( implode( ',', array_filter( $emails, 'is_email' ) ) ) . '&subject=' . rawurlencode( $subject );
+			echo '<p><a class="button button-primary" href="' . esc_url( $to, array( 'mailto' ) ) . '">' . esc_html__( 'Email everyone waiting', 'journeyline' ) . '</a></p><p class="description">' . esc_html__( 'Opens your email program with the addresses as BCC, so guests don\'t see each other\'s.', 'journeyline' ) . '</p>';
+		}
+	}
+
+	/**
+	 * An "At risk" link above the departures list.
+	 *
+	 * @param array $views Views.
+	 * @return array
+	 */
+	public static function views( $views ) {
+		$n = count( self::at_risk_ids() );
+		if ( $n ) {
+			$on                = isset( $_GET['journeyline_risk'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a list filter.
+			$views['jl-risk']  = sprintf( '<a href="%1$s"%2$s>%3$s <span class="count">(%4$s)</span></a>', esc_url( add_query_arg( 'journeyline_risk', 1, admin_url( 'edit.php?post_type=' . Content_Types::DEPARTURE ) ) ), $on ? ' class="current" aria-current="page"' : '', esc_html__( 'At risk', 'journeyline' ), esc_html( number_format_i18n( $n ) ) );
+		}
+		return $views;
+	}
+
+	/**
+	 * Show only departures at risk.
+	 *
+	 * @param \WP_Query $q Query.
+	 */
+	public static function filter_list( $q ) {
+		if ( is_admin() && $q->is_main_query() && Content_Types::DEPARTURE === $q->get( 'post_type' ) && isset( $_GET['journeyline_risk'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a list filter.
+			$ids = self::at_risk_ids();
+			$q->set( 'post__in', $ids ? $ids : array( 0 ) );
+		}
 	}
 
 	/**
@@ -161,6 +301,7 @@ final class Departures {
 			'jrnl_dates'   => __( 'Dates', 'journeyline' ),
 			'jrnl_seats'   => __( 'Seats', 'journeyline' ),
 			'jrnl_status'  => __( 'Shows as', 'journeyline' ),
+			'jrnl_wait'    => __( 'Waitlist', 'journeyline' ),
 		);
 	}
 
@@ -175,7 +316,7 @@ final class Departures {
 		if ( 'jrnl_dates' === $col ) {
 			$a = (string) get_post_meta( $id, 'jrnl_start', true );
 			$b = (string) get_post_meta( $id, 'jrnl_end', true );
-			echo esc_html( ( $a ? wp_date( $fmt, strtotime( $a ) ) : '' ) . ( $b ? ' to ' . wp_date( $fmt, strtotime( $b ) ) : '' ) );
+			echo esc_html( ( $a ? wp_date( $fmt, strtotime( $a ) ) : '' ) . ( $b ? ' ' . __( 'to', 'journeyline' ) . ' ' . wp_date( $fmt, strtotime( $b ) ) : '' ) );
 		} elseif ( 'jrnl_seats' === $col ) {
 			$st = self::status( $id );
 			$t  = (int) get_post_meta( $id, 'jrnl_seats_total', true );
@@ -184,6 +325,12 @@ final class Departures {
 		} elseif ( 'jrnl_status' === $col ) {
 			$st = self::status( $id );
 			echo esc_html( $st['label'] . ( $st['note'] ? ' · ' . $st['note'] : '' ) );
+			if ( self::at_risk( $id ) ) {
+				echo ' <span class="jl-status jl-status-new">' . esc_html__( 'At risk', 'journeyline' ) . '</span>';
+			}
+		} elseif ( 'jrnl_wait' === $col ) {
+			$n = count( self::waitlist( $id ) );
+			echo $n ? esc_html( number_format_i18n( $n ) ) : '';
 		}
 	}
 }

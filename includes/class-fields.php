@@ -50,6 +50,7 @@ final class Fields {
 			'jrnl_group_min'  => array( 'integer', null ),
 			'jrnl_group_max'  => array( 'integer', null ),
 			'jrnl_from_price' => array( 'number', null ),
+			'jrnl_price_on_request' => array( 'integer', null ),
 			'jrnl_moment'     => array( 'string', null ),
 			'jrnl_season'     => array( 'string', null ),
 			'jrnl_stays'      => array( 'string', null ),

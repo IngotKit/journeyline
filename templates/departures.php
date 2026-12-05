@@ -69,7 +69,7 @@ foreach ( $rows as $month => $list ) {
 	}
 	echo '<ul class="jl-deps" role="list">';
 	foreach ( $list as $r ) {
-		$price = (float) get_post_meta( $r['id'], 'jrnl_price', true );
+		$price = Departures::price_of( $r['id'] );
 		$by    = (string) get_post_meta( $r['id'], 'jrnl_book_by', true );
 		printf(
 			'<li class="jl-dep jl-is-%1$s" data-month="%2$s" data-country="%3$s" data-style="%4$s" data-open="%5$s">',
@@ -79,7 +79,7 @@ foreach ( $rows as $month => $list ) {
 			esc_attr( $r['style'] ? $r['style'][0]->slug : '' ),
 			$r['st']['bookable'] ? '1' : '0'
 		);
-		echo '<p class="jl-dep-date"><span class="jl-dep-day">' . esc_html( wp_date( 'j', strtotime( $r['start'] ) ) ) . '</span><span class="jl-dep-range">' . esc_html( wp_date( 'j M', strtotime( $r['start'] ) ) . ( $r['end'] ? ' to ' . wp_date( 'j M Y', strtotime( $r['end'] ) ) : wp_date( ' Y', strtotime( $r['start'] ) ) ) ) . '</span></p>';
+		echo '<p class="jl-dep-date"><span class="jl-dep-day">' . esc_html( wp_date( 'j', strtotime( $r['start'] ) ) ) . '</span><span class="jl-dep-range">' . esc_html( wp_date( 'j M', strtotime( $r['start'] ) ) . ( $r['end'] ? ' ' . __( 'to', 'journeyline' ) . ' ' . wp_date( 'j M Y', strtotime( $r['end'] ) ) : wp_date( ' Y', strtotime( $r['start'] ) ) ) ) . '</span></p>';
 		echo '<div class="jl-dep-trip">';
 		if ( ! $only ) {
 			echo '<a class="jl-dep-name" href="' . esc_url( get_permalink( $r['tid'] ) ) . '">' . esc_html( get_the_title( $r['tid'] ) ) . '</a>';
@@ -90,6 +90,8 @@ foreach ( $rows as $month => $list ) {
 		if ( $price ) {
 			/* translators: %s: price */
 			echo '<span class="jl-dep-price">' . esc_html( sprintf( __( 'From %s per person', 'journeyline' ), Departures::price( $price ) ) ) . '</span>';
+		} elseif ( Departures::on_request( $r['tid'] ) ) {
+			echo '<span class="jl-dep-price">' . esc_html__( 'Price on request', 'journeyline' ) . '</span>';
 		}
 		echo wp_kses( '</div><div class="jl-dep-status"><span class="jl-badge jl-badge-' . esc_attr( $r['st']['key'] ) . '">' . ( 'guaranteed' === $r['st']['key'] ? Blocks::tick() : '' ) . esc_html( $r['st']['label'] ) . '</span>', \Journeyline\Blocks::allowed_html() );
 		$note = $r['st']['note'];

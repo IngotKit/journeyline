@@ -58,4 +58,8 @@
 .jl-notes { margin: 8px 0 0; padding: 0; list-style: none; }
 .jl-notes li { padding: 8px 0; border-top: 1px solid #dcdcde; }
 .jl-notes small { color: #50575e; }
-
+.jl-waitlist { margin: 0 0 8px 1.4em; }
+.jl-waitlist li { margin: 4px 0; }
+.column-jrnl_wait { width: 6em; }
+.jl-check { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; }
+.jl-check input { margin-top: 3px; }
