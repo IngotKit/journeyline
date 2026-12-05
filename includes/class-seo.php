@@ -214,7 +214,7 @@ final class Seo {
 		} elseif ( is_singular( Hosts::TYPE ) ) {
 			$text = get_the_excerpt( get_queried_object_id() );
 		} elseif ( is_tax( array( Content_Types::DESTINATION, Content_Types::STYLE ) ) ) {
-			$text = term_description();
+			$text = term_description() ?: (string) get_term_meta( get_queried_object_id(), Term_Pages::INTRO, true );
 		} elseif ( is_post_type_archive( Content_Types::TRIP ) ) {
 			$text = get_bloginfo( 'description' );
 		}

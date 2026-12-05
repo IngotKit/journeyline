@@ -126,6 +126,18 @@ final class Blocks {
 				'icon'  => 'bell',
 				'attrs' => array( 'heading' => array( 'string', '' ), 'destination' => array( 'string', '' ) ),
 			),
+			'term-guide'   => array(
+				'title' => __( 'Destination guide', 'journeyline' ),
+				'desc'  => __( 'A destination\'s or trip style\'s introduction, when to go and questions, from its edit screen. On its own page it shows that one; elsewhere, enter its slug.', 'journeyline' ),
+				'icon'  => 'location-alt',
+				'attrs' => array( 'term' => array( 'string', '' ), 'showIntro' => array( 'boolean', true ), 'showWhen' => array( 'boolean', true ), 'showFaqs' => array( 'boolean', true ) ),
+			),
+			'newsletter'   => array(
+				'title' => __( 'Newsletter sign-up', 'journeyline' ),
+				'desc'  => __( 'A short form to join your newsletter, with a consent box. Sign-ups are under Trips, then Newsletter.', 'journeyline' ),
+				'icon'  => 'email-alt',
+				'attrs' => array( 'heading' => array( 'string', '' ), 'intro' => array( 'string', '' ), 'button' => array( 'string', '' ), 'showName' => array( 'boolean', false ) ),
+			),
 			'talk-bar'     => array(
 				'title' => __( 'Talk to us bar', 'journeyline' ),
 				'desc'  => __( 'A bar fixed to the bottom of the screen on phones and tablets: the trip\'s price, WhatsApp and a button to the enquiry form. Add it once to the trip page template.', 'journeyline' ),

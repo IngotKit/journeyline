@@ -75,6 +75,10 @@ if ( $privacy ) {
 	echo ' <a href="' . esc_url( $privacy ) . '">' . esc_html__( 'Privacy policy', 'journeyline' ) . '</a>';
 }
 echo '</label><span class="jl-error" id="' . esc_attr( $cid ) . '-e" aria-live="polite"></span></p>';
+if ( \Journeyline\Settings::get( 'newsletter_on_enquiry' ) ) {
+	$nid = $uid . '-newsletter';
+	echo '<p class="jl-field jl-wide jl-consent"><input id="' . esc_attr( $nid ) . '" name="newsletter" type="checkbox" value="1"><label for="' . esc_attr( $nid ) . '">' . esc_html__( 'Send me the newsletter too. I can unsubscribe at any time.', 'journeyline' ) . '</label></p>';
+}
 echo '<p class="jl-actions jl-wide"><button type="submit" class="jl-submit wp-element-button">' . esc_html( $button ) . '</button><span class="jl-status" role="status" aria-live="polite"></span></p>';
 echo '</form><div class="jl-sent" hidden tabindex="-1"><p class="jl-sent-title">' . esc_html__( 'Thank you. Your message is on its way.', 'journeyline' ) . '</p><p>' . esc_html__( 'We usually reply within 24 hours.', 'journeyline' ) . '</p></div>';
 echo '</div>';

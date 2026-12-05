@@ -286,3 +286,18 @@
 .jl-card-rating { display: inline-flex; align-items: center; gap: .3em; font-size: .875em; font-variant-numeric: tabular-nums; }
 .jl-card-rating svg { width: 1em; height: 1em; fill: #b8860b; vertical-align: -.1em; margin-right: .2em; }
 .jl-card-rating-count { opacity: .75; }
+
+/* Destination guide */
+.jl-term-guide > * + * { margin-top: 2rem; }
+.jl-guide-when h2, .jl-guide-faqs h2 { margin-bottom: .75rem; }
+.jl-months { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; max-width: 40rem; }
+@media (min-width: 600px) { .jl-months { grid-template-columns: repeat(12, 1fr); } }
+.jl-month { text-align: center; padding: .55em 0; border-radius: 4px; background: var(--jl-chip-bg); font-size: .85rem; }
+.jl-month abbr { text-decoration: none; }
+.jl-month-good { background: var(--jl-good); color: #fff; font-weight: 700; }
+.jl-months-key { display: flex; align-items: center; gap: .5em; font-size: .85rem; color: var(--jl-soft); margin: .5rem 0 1rem; }
+.jl-month-swatch { width: 1em; height: 1em; border-radius: 3px; background: var(--jl-good); }
+
+/* Newsletter sign-up */
+.jl-news-title { font-weight: 700; font-size: 1.15rem; margin: 0 0 .25rem; }
+.jl-news-intro { margin: 0 0 1rem; color: var(--jl-soft); }

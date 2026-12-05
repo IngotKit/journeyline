@@ -49,6 +49,9 @@ final class Settings {
 			'hold_seats'      => 0,
 			'hold_hours'      => 48,
 			'date_alerts'     => 1,
+			'term_guides'     => 1,
+			'newsletter_confirm'    => 1,
+			'newsletter_on_enquiry' => 0,
 			'trips_feed'      => 1,
 			'ai_crawlers'     => 'allow',
 			'terms_url'       => '',
@@ -220,6 +223,9 @@ final class Settings {
 		$out['weekly_email']        = empty( $input['weekly_email'] ) ? 0 : 1;
 		$out['hold_seats']          = empty( $input['hold_seats'] ) ? 0 : 1;
 		$out['date_alerts']         = empty( $input['date_alerts'] ) ? 0 : 1;
+		$out['term_guides']         = empty( $input['term_guides'] ) ? 0 : 1;
+		$out['newsletter_confirm']    = empty( $input['newsletter_confirm'] ) ? 0 : 1;
+		$out['newsletter_on_enquiry'] = empty( $input['newsletter_on_enquiry'] ) ? 0 : 1;
 		$out['trips_feed']          = empty( $input['trips_feed'] ) ? 0 : 1;
 		$out['ai_crawlers']         = in_array( $input['ai_crawlers'] ?? '', array( 'allow', 'training', 'all' ), true ) ? $input['ai_crawlers'] : ( $was['ai_crawlers'] ?? 'allow' );
 		$out['hold_hours']          = max( 1, min( 168, absint( $input['hold_hours'] ?? $was['hold_hours'] ?? 48 ) ) );
@@ -258,6 +264,9 @@ final class Settings {
 			'hold_seats'     => array( __( 'Hold my seat', 'journeyline' ), 'checkbox', __( 'Let guests who ask about an open date ask you to hold their seats for a while, with nothing to pay. Held seats count as taken until the hold ends, you release it, or you mark the enquiry booked or lost.', 'journeyline' ) ),
 			'hold_hours'     => array( __( 'Hold seats for', 'journeyline' ), 'number', __( 'Hours, for example 24, 48 or 72.', 'journeyline' ) ),
 			'date_alerts'    => array( __( 'Date alerts', 'journeyline' ), 'checkbox', __( 'On a trip with no upcoming dates, invite visitors to leave their email to hear when new dates are published. You can also place the Date alerts block anywhere. Sign-ups are under Trips, then Date alerts.', 'journeyline' ) ),
+			'term_guides'    => array( __( 'Destination guides', 'journeyline' ), 'checkbox', __( 'On destination and trip style pages, show the introduction, when to go and questions from their edit screens, after the description. If your theme\'s page for them has no description, place the Destination guide block in it instead.', 'journeyline' ) ),
+			'newsletter_confirm'    => array( __( 'Newsletter: confirm by email', 'journeyline' ), 'checkbox', __( 'New subscribers get an email with a link to confirm before they join the list (double opt-in). Recommended: it keeps out mistyped and fake addresses, and is expected in the UK and EU.', 'journeyline' ) ),
+			'newsletter_on_enquiry' => array( __( 'Newsletter on the enquiry form', 'journeyline' ), 'checkbox', __( 'Add an optional tick box, "Send me the newsletter", to the enquiry form. It is never ticked for the guest.', 'journeyline' ) ),
 			'enquiry_email'  => array( __( 'Send enquiries to', 'journeyline' ), 'email', __( 'Leave empty to use the site\'s admin email.', 'journeyline' ) ),
 			'terms_url'      => array( __( 'Booking terms page', 'journeyline' ), 'url', __( 'The web address of your booking terms. Linked from the Key information block.', 'journeyline' ) ),
 			'package_url'    => array( __( 'Package travel information', 'journeyline' ), 'url', __( 'If you sell package holidays to travellers in the EU or UK: the web address of the standard information form about their rights. Linked from the Key information block. Check your own country\'s rules.', 'journeyline' ) ),

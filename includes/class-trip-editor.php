@@ -294,7 +294,7 @@ final class Trip_Editor {
 	/**
 	 * Move up, move down and remove buttons.
 	 */
-	private static function row_tools() {
+	public static function row_tools() {
 		echo '<span class="jl-tools"><button type="button" class="button-link jl-up" aria-label="' . esc_attr__( 'Move up', 'journeyline' ) . '">↑</button><button type="button" class="button-link jl-down" aria-label="' . esc_attr__( 'Move down', 'journeyline' ) . '">↓</button><button type="button" class="button-link jl-remove" aria-label="' . esc_attr__( 'Remove', 'journeyline' ) . '">×</button></span>';
 	}
 
