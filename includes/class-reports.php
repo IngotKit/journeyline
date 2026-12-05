@@ -160,13 +160,29 @@ final class Reports {
 	}
 
 	/**
+	 * The report tabs: Journeyline's two, and any an add-on adds.
+	 *
+	 * @return array key => label
+	 */
+	public static function tabs() {
+		/**
+		 * Add report tabs. An add-on draws its tab on the action journeyline_report_page_{key} and can
+		 * give its CSV rows with the filter journeyline_report_csv_rows. Its tab gets the period filter.
+		 *
+		 * @param array $tabs key => label.
+		 */
+		return (array) apply_filters( 'journeyline_report_tabs', array( 'departures' => __( 'Departures', 'journeyline' ), 'enquiries' => __( 'Enquiries', 'journeyline' ) ) );
+	}
+
+	/**
 	 * The chosen filters, from the address.
 	 *
 	 * @return array
 	 */
 	private static function args() {
 		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- report filters, which change nothing.
-		$tab    = isset( $_GET['tab'] ) && 'enquiries' === $_GET['tab'] ? 'enquiries' : 'departures';
+		$tab    = isset( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : 'departures';
+		$tab    = isset( self::tabs()[ $tab ] ) ? $tab : 'departures';
 		$when   = isset( $_GET['when'] ) ? sanitize_key( wp_unslash( $_GET['when'] ) ) : 'upcoming';
 		$trip   = isset( $_GET['trip'] ) ? absint( $_GET['trip'] ) : 0;
 		$months = isset( $_GET['months'] ) ? absint( $_GET['months'] ) : 12;
@@ -316,7 +332,7 @@ final class Reports {
 		$base = admin_url( 'edit.php?post_type=' . Content_Types::TRIP . '&page=' . self::PAGE );
 		echo '<div class="wrap jl-reports"><h1>' . esc_html__( 'Reports', 'journeyline' ) . '</h1>';
 		echo '<nav class="nav-tab-wrapper" aria-label="' . esc_attr__( 'Reports', 'journeyline' ) . '">';
-		foreach ( array( 'departures' => __( 'Departures', 'journeyline' ), 'enquiries' => __( 'Enquiries', 'journeyline' ) ) as $k => $label ) {
+		foreach ( self::tabs() as $k => $label ) {
 			echo '<a class="nav-tab' . ( $a['tab'] === $k ? ' nav-tab-active" aria-current="page' : '' ) . '" href="' . esc_url( add_query_arg( 'tab', $k, $base ) ) . '">' . esc_html( $label ) . '</a>';
 		}
 		echo '</nav>';
@@ -347,6 +363,16 @@ final class Reports {
 		}
 		echo ' <button class="button">' . esc_html__( 'Show', 'journeyline' ) . '</button> <a class="button" href="' . esc_url( $csv ) . '">' . esc_html__( 'Download CSV', 'journeyline' ) . '</a> <a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=journeyline_send_summary' ), 'journeyline_send_summary' ) ) . '">' . esc_html__( 'Email me this week\'s summary now', 'journeyline' ) . '</a></form>';
 
+		if ( ! in_array( $a['tab'], array( 'departures', 'enquiries' ), true ) ) {
+			/**
+			 * Draw an add-on's report tab.
+			 *
+			 * @param array $a Filters: tab, when, trip, months.
+			 */
+			do_action( 'journeyline_report_page_' . $a['tab'], $a );
+			echo '</div>';
+			return;
+		}
 		if ( 'departures' === $a['tab'] ) {
 			list( $head, $rows, $tot ) = self::departures( $a );
 			if ( ! $rows ) {
@@ -390,6 +416,17 @@ final class Reports {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'journeyline' ) );
 		}
 		$a = self::args();
+		if ( ! in_array( $a['tab'], array( 'departures', 'enquiries' ), true ) ) {
+			/**
+			 * An add-on tab's CSV: a list of rows, the first being the headings.
+			 *
+			 * @param array $rows Rows.
+			 * @param array $a    Filters.
+			 */
+			$rows = (array) apply_filters( 'journeyline_report_csv_rows', array(), $a );
+			Inbox::send_csv( $a['tab'] . '-' . wp_date( 'Y-m-d' ) . '.csv', $rows );
+			return;
+		}
 		if ( 'departures' === $a['tab'] ) {
 			list( $head, $rows ) = self::departures( $a );
 			$out = array( $head );
