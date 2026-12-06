@@ -58,14 +58,18 @@ final class Inbox {
 	}
 
 	/**
-	 * The date column of an enquiry says when it came in, not "Last Modified".
+	 * The date column of an enquiry says when it came in, not "Last Modified". Other private
+	 * Journeyline records (bookings, for example) show the date alone.
 	 *
 	 * @param string   $status Label above the date.
 	 * @param \WP_Post $post   Post.
 	 * @return string
 	 */
 	public static function received_label( $status, $post ) {
-		return Enquiries::TYPE === $post->post_type ? __( 'Received', 'journeyline' ) : $status;
+		if ( Enquiries::TYPE === $post->post_type ) {
+			return __( 'Received', 'journeyline' );
+		}
+		return ( 'private' === $post->post_status && 0 === strpos( $post->post_type, 'jrnl_' ) ) ? '' : $status;
 	}
 
 	/**
