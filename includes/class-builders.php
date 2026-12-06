@@ -51,6 +51,7 @@ final class Builders {
 			'journeyline/whatsapp'      => 'Whatsapp',
 			'journeyline/booking-form'  => 'Booking_Form',
 			'journeyline/gift-voucher'  => 'Gift_Voucher',
+			'journeyline/trip-brochure' => 'Trip_Brochure',
 		);
 	}
 

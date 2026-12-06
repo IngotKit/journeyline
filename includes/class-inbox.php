@@ -98,9 +98,6 @@ final class Inbox {
 		if ( 'new' === $was && 'new' !== $status && ! get_post_meta( $id, 'jrnl_answered_at', true ) ) {
 			update_post_meta( $id, 'jrnl_answered_at', time() );
 		}
-		if ( $was !== $status ) {
-			do_action( 'journeyline_enquiry_status', $id, $status, $was );
-		}
 	}
 
 	/**
