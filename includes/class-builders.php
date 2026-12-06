@@ -50,6 +50,7 @@ final class Builders {
 			'journeyline/review-form'   => 'Review_Form',
 			'journeyline/whatsapp'      => 'Whatsapp',
 			'journeyline/booking-form'  => 'Booking_Form',
+			'journeyline/gift-voucher'  => 'Gift_Voucher',
 		);
 	}
 

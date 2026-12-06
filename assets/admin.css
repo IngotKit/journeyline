@@ -87,3 +87,8 @@
 .jl-meter { display: inline-block; width: 48px; height: 6px; margin-right: 6px; vertical-align: middle; border-radius: 3px; background: linear-gradient(90deg, #2271b1 var(--jl-full), #dcdcde var(--jl-full)); }
 .jl-report-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
 .jl-report-grid h2 { font-size: 1.1em; }
+.jl-report-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); margin: 16px 0 24px; }
+.jl-report-grid > * { min-width: 0; }
+.jl-report-card { background: #fff; border: 1px solid #c3c4c7; border-radius: 4px; padding: 12px 16px; }
+.jl-report-card p { margin: 0; }
+.jl-report-card-n { font-size: 1.6em; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.3; }
