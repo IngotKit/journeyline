@@ -207,7 +207,7 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 = 0.19.3 =
 * Fixed: the printable itinerary ran a trip's paragraphs together when they were saved without line breaks between them (for example by an import).
 * Fixed: in the trip's details box, the "Price on request" tick box stretched across its column and repeated its explanation.
-* Changed: lists of enquiries, bookings and other always-private records no longer say "Private" after every name, and the enquiry list's dates are labelled "Received".
+* Changed: lists of enquiries, bookings and other always-private records no longer say "Private" after every name or "Last Modified" above every date; the enquiry list's dates are labelled "Received".
 
 = 0.19.2 =
 * Fixed: on pages without Journeyline blocks, the floating WhatsApp button appeared unstyled at the bottom of the page, because its style and script were only loaded alongside those blocks.
