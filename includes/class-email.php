@@ -1,6 +1,6 @@
 <?php
 /**
- * Emails in the business's brand: logo, colours and fonts from Trips, then Brand, with the plain text
+ * Emails in the business's brand: logo, colours and fonts from Journeyline, then Settings, then Brand, with the plain text
  * inside too, for mail apps that prefer it. Journeyline and its add-ons send every guest and team
  * email through here. "Plain text" on the Brand screen sends them as before.
  *

@@ -1,6 +1,6 @@
 <?php
 /**
- * Trips > Import: bring trips in from a spreadsheet, WP Travel Engine or WP Travel. Three steps:
+ * Journeyline, then Settings, then Import: bring trips in from a spreadsheet, WP Travel Engine or WP Travel. Three steps:
  * choose where from, see what will be made (and what can't be brought across), then import. Trips
  * arrive as drafts to check; their departures go live when the trip is published. Running it again
  * skips trips already imported.

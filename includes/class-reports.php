@@ -152,7 +152,7 @@ final class Reports {
 	/* ---------------------------------------------------------------- Reports page */
 
 	/**
-	 * Trips, then Reports.
+	 * Journeyline, then Reports.
 	 */
 	public static function menu() {
 		$hook = add_submenu_page( 'edit.php?post_type=' . Content_Types::TRIP, __( 'Reports', 'journeyline' ), __( 'Reports', 'journeyline' ), 'edit_posts', self::PAGE, array( __CLASS__, 'page' ) );

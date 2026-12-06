@@ -3,7 +3,7 @@
  * Feeds.
  *
  * Calendar feed: every departure as an all-day event, for the team's Google Calendar, Outlook or
- * Apple Calendar. Its address carries a secret key, shown under Trips, then Settings; making a new
+ * Apple Calendar. Its address carries a secret key, shown under Journeyline, then Settings; making a new
  * address stops the old one.
  *
  * Trips feed: the public trips and dates as JSON or CSV, for partners, agents and AI tools, at

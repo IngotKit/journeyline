@@ -2,7 +2,7 @@
 /**
  * Newsletter sign-ups: the Newsletter sign-up block, and optionally a tick box on the enquiry
  * form. Each person confirms by email first (unless switched off), and every email has a link to
- * unsubscribe. The team sees the list under Trips, then Newsletter, and can download it for their
+ * unsubscribe. The team sees the list under Journeyline, then Newsletter, and can download it for their
  * email service; the Automations add-on can keep Sender, Mailchimp or Brevo up to date instead.
  *
  * @package Journeyline

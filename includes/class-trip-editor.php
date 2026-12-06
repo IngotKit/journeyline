@@ -79,7 +79,7 @@ final class Trip_Editor {
 			array( $photos && ! $no_alt, __( 'Descriptions on every photo', 'journeyline' ), $no_alt ? sprintf( /* translators: %d: photos */ _n( '%d photo has no description (alternative text).', '%d photos have no description (alternative text).', $no_alt, 'journeyline' ), $no_alt ) : __( 'Alternative text, for screen readers and search engines.', 'journeyline' ) ),
 			array( (bool) array_filter( (array) get_post_meta( $id, 'jrnl_itinerary', true ) ), __( 'A day-by-day plan', 'journeyline' ), '' ),
 			array( (bool) array_filter( (array) get_post_meta( $id, 'jrnl_included', true ) ), __( 'What\'s included', 'journeyline' ), '' ),
-			array( Departures::on_request( $id ) || (bool) Departures::upcoming( array( 'trip' => $id, 'limit' => 1 ) ), __( 'Upcoming dates, or Price on request', 'journeyline' ), __( 'Add departures under Trips, then Departures.', 'journeyline' ) ),
+			array( Departures::on_request( $id ) || (bool) Departures::upcoming( array( 'trip' => $id, 'limit' => 1 ) ), __( 'Upcoming dates, or Price on request', 'journeyline' ), __( 'Add departures under Journeyline, then Departures.', 'journeyline' ) ),
 			array( (bool) array_filter( (array) get_post_meta( $id, 'jrnl_faqs', true ) ), __( 'At least one question and answer', 'journeyline' ), '' ),
 		);
 		/**

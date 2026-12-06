@@ -8,7 +8,7 @@
  * "Update available" like any other plugin, and its automatic updates work too.
  *
  * Private repositories (paid add-ons) need a read-only GitHub key. The site owner pastes it into
- * Trips > Settings; it is stored in the database, never in code, and only sent to api.github.com.
+ * Journeyline, then Settings; it is stored in the database, never in code, and only sent to api.github.com.
  * Every plugin carries the same file; whichever loads first defines the class.
  *
  * @package IngotKit

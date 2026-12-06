@@ -1,6 +1,6 @@
 <?php
 /**
- * Brand: the business's logo, colours, fonts and corners, set once (Trips, then Brand) and used by
+ * Brand: the business's logo, colours, fonts and corners, set once (Journeyline, then Settings, then Brand) and used by
  * everything Journeyline makes: blocks, the printable itinerary, guest pages and emails.
  *
  * Until something is saved on the Brand screen, Journeyline's own standard design is used (deep

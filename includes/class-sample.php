@@ -66,7 +66,7 @@ final class Sample {
 			array(
 				'title'   => __( 'Sample trip: Highland villages on foot', 'journeyline' ),
 				'hook'    => __( 'A week of gentle walks between hill villages, with nights in family guesthouses.', 'journeyline' ),
-				'story'   => __( 'This is a sample trip, added by Journeyline so you can see how a trip looks. Replace it with your own, or remove all sample content in Trips > Settings.', 'journeyline' ),
+				'story'   => __( 'This is a sample trip, added by Journeyline so you can see how a trip looks. Replace it with your own, or remove all sample content in Journeyline, then Settings.', 'journeyline' ),
 				'dest'    => 'highlands',
 				'style'   => 'walking',
 				'days'    => 8,
@@ -84,7 +84,7 @@ final class Sample {
 			array(
 				'title'   => __( 'Sample trip: Coastal food and markets', 'journeyline' ),
 				'hook'    => __( 'Markets at dawn, kitchens by the sea, and long lunches with the people who cook them.', 'journeyline' ),
-				'story'   => __( 'This is a sample trip, added by Journeyline so you can see how a trip looks. Replace it with your own, or remove all sample content in Trips > Settings.', 'journeyline' ),
+				'story'   => __( 'This is a sample trip, added by Journeyline so you can see how a trip looks. Replace it with your own, or remove all sample content in Journeyline, then Settings.', 'journeyline' ),
 				'dest'    => 'coast',
 				'style'   => 'food',
 				'days'    => 6,
@@ -101,7 +101,7 @@ final class Sample {
 			array(
 				'title'   => __( 'Sample trip: Old towns and craft workshops', 'journeyline' ),
 				'hook'    => __( 'Two weeks through old towns, meeting the makers who keep their crafts alive.', 'journeyline' ),
-				'story'   => __( 'This is a sample trip, added by Journeyline so you can see how a trip looks. Replace it with your own, or remove all sample content in Trips > Settings.', 'journeyline' ),
+				'story'   => __( 'This is a sample trip, added by Journeyline so you can see how a trip looks. Replace it with your own, or remove all sample content in Journeyline, then Settings.', 'journeyline' ),
 				'dest'    => 'highlands',
 				'style'   => 'culture',
 				'days'    => 12,
@@ -184,7 +184,7 @@ final class Sample {
 				$id,
 				'jrnl_faqs',
 				array(
-					array( 'q' => __( 'Is this a real trip?', 'journeyline' ), 'a' => __( 'No. It is sample content from Journeyline. Remove it in Trips > Settings when your own trips are in.', 'journeyline' ) ),
+					array( 'q' => __( 'Is this a real trip?', 'journeyline' ), 'a' => __( 'No. It is sample content from Journeyline. Remove it in Journeyline, then Settings when your own trips are in.', 'journeyline' ) ),
 					array( 'q' => __( 'Can I travel on my own?', 'journeyline' ), 'a' => __( 'Yes. Questions like this are added in the Trip details box, under "Questions guests ask".', 'journeyline' ) ),
 				)
 			);

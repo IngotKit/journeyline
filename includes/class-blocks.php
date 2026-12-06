@@ -134,7 +134,7 @@ final class Blocks {
 			),
 			'newsletter'   => array(
 				'title' => __( 'Newsletter sign-up', 'journeyline' ),
-				'desc'  => __( 'A short form to join your newsletter, with a consent box. Sign-ups are under Trips, then Newsletter.', 'journeyline' ),
+				'desc'  => __( 'A short form to join your newsletter, with a consent box. Sign-ups are under Journeyline, then Newsletter.', 'journeyline' ),
 				'icon'  => 'email-alt',
 				'attrs' => array( 'heading' => array( 'string', '' ), 'intro' => array( 'string', '' ), 'button' => array( 'string', '' ), 'showName' => array( 'boolean', false ) ),
 			),

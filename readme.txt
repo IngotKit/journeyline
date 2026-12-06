@@ -92,12 +92,12 @@ Guides for every feature: [Journeyline documentation](https://ingotkit.com/journ
 == Installation ==
 
 1. In your dashboard, go to Plugins, then Add New Plugin, search for Journeyline, then Install Now and Activate.
-2. A Trips menu appears. To see Journeyline working straight away, go to Trips, then Settings, and press "Add sample trips".
-3. In Trips, then Settings, choose your word for a trip, your currency and where enquiries go. Press "Send a test email" to check your site can send email.
-4. Add your trips under Trips, then Add new Trip, and their dates under Trips, then Departures.
+2. A Journeyline menu appears. To see Journeyline working straight away, go to Journeyline, then Settings, and press "Add sample trips".
+3. In Journeyline, then Settings, choose your word for a trip, your currency and where enquiries go. Press "Send a test email" to check your site can send email.
+4. Add your trips under Journeyline, then All Trips, then Add new, and their dates under Journeyline, then Departures.
 5. Put the Trips, Departures or Trip search block on any page. Trip pages are ready-made.
 
-When your own trips are in, remove the samples in Trips, then Settings.
+When your own trips are in, remove the samples in Journeyline, then Settings.
 
 == Frequently Asked Questions ==
 
@@ -148,14 +148,14 @@ The [Journeyline documentation](https://ingotkit.com/journeyline/docs/) covers e
 
 Interactive maps: if you add a map link to a trip, the map service you chose (Google Maps at google.com, OpenStreetMap at openstreetmap.org, or uMap at umap.openstreetmap.fr) is loaded in the visitor's browser only when they press "Show the map". The service then receives the visit, as with any embedded map. Before that, nothing is sent. Google's terms: https://policies.google.com/terms, privacy: https://policies.google.com/privacy. OpenStreetMap's terms: https://wiki.osmfoundation.org/wiki/Terms_of_Use, privacy: https://osmfoundation.org/wiki/Privacy_Policy. uMap: https://umap.openstreetmap.fr/en/about/.
 
-WhatsApp: if you add your WhatsApp number in Trips, then Messaging, the WhatsApp buttons and links open WhatsApp's click-to-chat address (https://wa.me) with your number and a ready-written message, only when a visitor presses one. Nothing is loaded from WhatsApp before that. WhatsApp's terms: https://www.whatsapp.com/legal/terms-of-service. Privacy: https://www.whatsapp.com/legal/privacy-policy.
+WhatsApp: if you add your WhatsApp number in Journeyline, then Settings, then Messaging, the WhatsApp buttons and links open WhatsApp's click-to-chat address (https://wa.me) with your number and a ready-written message, only when a visitor presses one. Nothing is loaded from WhatsApp before that. WhatsApp's terms: https://www.whatsapp.com/legal/terms-of-service. Privacy: https://www.whatsapp.com/legal/privacy-policy.
 
 Exchange rates: only when you change your currency with "Convert my prices" ticked, Journeyline asks the free ExchangeRate-API service for today's rates against the US dollar, from your site's server, at https://open.er-api.com/v6/latest/USD. Nothing about your site, your team or your guests is sent, beyond the request itself. Terms: https://www.exchangerate-api.com/terms. Privacy: https://www.exchangerate-api.com/privacy.
 
 == Upgrade Notice ==
 
 = 0.20.0 =
-New Brand screen (Trips, then Brand): Journeyline's standard design until you set your own logo, colours, fonts and corners, once, for the blocks, the printable itinerary, guest pages and emails. Emails are now designed in your brand; choose "Plain text" there to keep them as before.
+A tidier menu, called Journeyline, with one Settings screen in tabs. New Brand screen (Journeyline, then Settings, then Brand): Journeyline's standard design until you set your own logo, colours, fonts and corners, once, for the blocks, the printable itinerary, guest pages and emails. Emails are now designed in your brand; choose "Plain text" there to keep them as before.
 
 = 0.19.2 =
 The floating WhatsApp button is styled on every page again, not only on trip pages.
@@ -205,8 +205,9 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 == Changelog ==
 
 = 0.20.0 =
-* New: Trips, then Brand. Your logo (and a light version for dark backgrounds), colours, heading and body fonts, and corners, set once. The trip blocks, the printable itinerary, guest pages (bookings, proposals) and emails all follow it, with a live preview. Until you set your own, Journeyline's standard design is used (deep teal, terracotta and cream, the device's own font). "Use my theme's colours, fonts and logo" fills it in from your theme in one click (theme.json settings.custom.journeyline first, then the theme's styles).
+* New: Journeyline, then Settings, then Brand. Your logo (and a light version for dark backgrounds), colours, heading and body fonts, and corners, set once. The trip blocks, the printable itinerary, guest pages (bookings, proposals) and emails all follow it, with a live preview. Until you set your own, Journeyline's standard design is used (deep teal, terracotta and cream, the device's own font). "Use my theme's colours, fonts and logo" fills it in from your theme in one click (theme.json settings.custom.journeyline first, then the theme's styles).
 * New: designed emails. Every email to guests and your team has your logo, colours and fonts, a clear button for the main link, and a plain-text copy inside for mail apps that prefer it. "Plain text" on the Brand screen sends them as before. Developers: \Journeyline\Email::send() and the filter journeyline_email_html.
+* New: a tidier menu, now called Journeyline on every site. Small group labels (Trips, Sales, Guests, Planning), and one Settings item whose screens (General, Brand, Messaging, add-on settings, Import) are tabs. Old addresses still work. Add-ons can use the filters journeyline_menu_groups and journeyline_settings_tabs.
 * Fixed: the printable itinerary ran a trip's paragraphs together when they were saved without line breaks between them (for example by an import).
 * Fixed: in the trip's details box, the "Price on request" tick box stretched across its column and repeated its explanation.
 * Changed: lists of enquiries, bookings and other always-private records no longer say "Private" after every name or "Last Modified" above every date; the enquiry list's dates are labelled "Received".

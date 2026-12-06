@@ -52,7 +52,7 @@ final class Content_Types {
 					'search_items'       => sprintf( __( 'Search %s', 'journeyline' ), $many ),
 					/* translators: %s: name for several trips */
 					'not_found'          => sprintf( __( 'No %s found.', 'journeyline' ), strtolower( $many ) ),
-					'menu_name'          => $many,
+					'menu_name'          => 'Journeyline', // The plugin's name, on every site (not translated: a name).
 				),
 				'public'        => true,
 				'show_in_rest'  => true,

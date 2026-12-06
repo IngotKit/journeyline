@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T10:11:06+00:00\n"
+"POT-Creation-Date: 2026-12-06T10:15:21+00:00\n"
 "Project-Id-Version: Journeyline 0.20.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/journeyline\n"
 "X-Domain: journeyline\n"
@@ -198,6 +198,7 @@ msgid "For"
 msgstr ""
 
 #: includes/class-blocks.php:28
+#: includes/class-menu.php:53
 #: includes/class-settings.php:44
 msgid "Trips"
 msgstr ""
@@ -352,7 +353,7 @@ msgid "Newsletter sign-up"
 msgstr ""
 
 #: includes/class-blocks.php:137
-msgid "A short form to join your newsletter, with a consent box. Sign-ups are under Trips, then Newsletter."
+msgid "A short form to join your newsletter, with a consent box. Sign-ups are under Journeyline, then Newsletter."
 msgstr ""
 
 #: includes/class-blocks.php:142
@@ -557,6 +558,7 @@ msgstr ""
 
 #: includes/class-brand.php:444
 #: includes/class-brand.php:576
+#: includes/class-menu.php:74
 msgid "Brand"
 msgstr ""
 
@@ -851,6 +853,7 @@ msgid "No"
 msgstr ""
 
 #: includes/class-builders.php:290
+#: includes/class-menu.php:151
 #: includes/class-settings.php:145
 #: integrations/elementor.php:83
 msgid "Settings"
@@ -2362,6 +2365,7 @@ msgid "Import trips"
 msgstr ""
 
 #: includes/class-import.php:40
+#: includes/class-menu.php:80
 msgid "Import"
 msgstr ""
 
@@ -2672,6 +2676,55 @@ msgstr ""
 msgid "Other details"
 msgstr ""
 
+#: includes/class-menu.php:54
+msgid "Sales"
+msgstr ""
+
+#: includes/class-menu.php:55
+msgid "Guests"
+msgstr ""
+
+#: includes/class-menu.php:56
+msgid "Planning"
+msgstr ""
+
+#: includes/class-menu.php:73
+msgid "General"
+msgstr ""
+
+#: includes/class-menu.php:75
+#: includes/class-messaging.php:315
+#: includes/class-messaging.php:371
+msgid "Messaging"
+msgstr ""
+
+#: includes/class-menu.php:76
+msgid "Bookings"
+msgstr ""
+
+#: includes/class-menu.php:77
+msgid "Proposals"
+msgstr ""
+
+#: includes/class-menu.php:78
+msgid "Automations"
+msgstr ""
+
+#: includes/class-menu.php:79
+#: includes/class-reports.php:285
+msgid "Trip Designer"
+msgstr ""
+
+#: includes/class-menu.php:143
+msgid "More"
+msgstr ""
+
+#: includes/class-menu.php:237
+#: includes/class-settings.php:144
+#: includes/class-settings.php:297
+msgid "Journeyline settings"
+msgstr ""
+
 #: includes/class-messaging.php:58
 msgid "Chat on WhatsApp"
 msgstr ""
@@ -2705,7 +2758,7 @@ msgid "%s (opens WhatsApp)"
 msgstr ""
 
 #: includes/class-messaging.php:263
-msgid "Add your WhatsApp number under Trips > Messaging to show this button."
+msgid "Add your WhatsApp number under Journeyline, then Settings, then Messaging to show this button."
 msgstr ""
 
 #. translators: 1: trip, 2: date
@@ -2716,11 +2769,6 @@ msgstr ""
 
 #: includes/class-messaging.php:305
 msgid "WhatsApp"
-msgstr ""
-
-#: includes/class-messaging.php:315
-#: includes/class-messaging.php:371
-msgid "Messaging"
 msgstr ""
 
 #: includes/class-messaging.php:339
@@ -3125,10 +3173,6 @@ msgstr ""
 msgid "General enquiry form"
 msgstr ""
 
-#: includes/class-reports.php:285
-msgid "Trip Designer"
-msgstr ""
-
 #: includes/class-reports.php:294
 msgid "No particular trip"
 msgstr ""
@@ -3274,7 +3318,7 @@ msgstr ""
 #: includes/class-sample.php:69
 #: includes/class-sample.php:87
 #: includes/class-sample.php:104
-msgid "This is a sample trip, added by Journeyline so you can see how a trip looks. Replace it with your own, or remove all sample content in Trips > Settings."
+msgid "This is a sample trip, added by Journeyline so you can see how a trip looks. Replace it with your own, or remove all sample content in Journeyline, then Settings."
 msgstr ""
 
 #: includes/class-sample.php:77
@@ -3473,7 +3517,7 @@ msgid "Is this a real trip?"
 msgstr ""
 
 #: includes/class-sample.php:187
-msgid "No. It is sample content from Journeyline. Remove it in Trips > Settings when your own trips are in."
+msgid "No. It is sample content from Journeyline. Remove it in Journeyline, then Settings when your own trips are in."
 msgstr ""
 
 #: includes/class-sample.php:188
@@ -3600,11 +3644,6 @@ msgstr ""
 msgid "Prices converted from %1$s to %2$s at today's rate (1 %1$s = %3$s %2$s): %4$d trip \"from\" prices and %5$d departure prices, rounded to whole numbers. Check them, and any prices written in your trips' text, which aren't changed."
 msgstr ""
 
-#: includes/class-settings.php:144
-#: includes/class-settings.php:297
-msgid "Journeyline settings"
-msgstr ""
-
 #. translators: %s: why the rate couldn't be fetched
 #: includes/class-settings.php:195
 #, php-format
@@ -3692,7 +3731,7 @@ msgid "Hours, for example 24, 48 or 72."
 msgstr ""
 
 #: includes/class-settings.php:266
-msgid "On a trip with no upcoming dates, invite visitors to leave their email to hear when new dates are published. You can also place the Date alerts block anywhere. Sign-ups are under Trips, then Date alerts."
+msgid "On a trip with no upcoming dates, invite visitors to leave their email to hear when new dates are published. You can also place the Date alerts block anywhere. Sign-ups are under Journeyline, then Date alerts."
 msgstr ""
 
 #: includes/class-settings.php:267
@@ -4032,7 +4071,7 @@ msgid "Upcoming dates, or Price on request"
 msgstr ""
 
 #: includes/class-trip-editor.php:82
-msgid "Add departures under Trips, then Departures."
+msgid "Add departures under Journeyline, then Departures."
 msgstr ""
 
 #: includes/class-trip-editor.php:83

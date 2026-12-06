@@ -260,7 +260,7 @@ final class Messaging {
 	 */
 	public static function render_block( $attrs ) {
 		if ( ! self::get( 'number' ) ) {
-			return current_user_can( 'manage_options' ) && wp_is_serving_rest_request() ? '<p>' . esc_html__( 'Add your WhatsApp number under Trips > Messaging to show this button.', 'journeyline' ) . '</p>' : '';
+			return current_user_can( 'manage_options' ) && wp_is_serving_rest_request() ? '<p>' . esc_html__( 'Add your WhatsApp number under Journeyline, then Settings, then Messaging to show this button.', 'journeyline' ) . '</p>' : '';
 		}
 		list( $which, $trip ) = self::context();
 		$label   = trim( (string) ( $attrs['label'] ?? '' ) );

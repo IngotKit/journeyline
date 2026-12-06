@@ -1,7 +1,7 @@
 <?php
 /**
  * Runs when Journeyline is deleted (not when it is switched off). Nothing is removed unless
- * "Delete all Journeyline data when the plugin is deleted" is ticked in Trips > Settings.
+ * "Delete all Journeyline data when the plugin is deleted" is ticked in Journeyline, then Settings.
  * Then trips, departures, enquiries, destinations, trip styles, settings and add-ons' records go.
  * Photos in the media library stay.
  *
