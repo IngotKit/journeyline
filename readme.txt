@@ -155,7 +155,7 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 == Upgrade Notice ==
 
 = 0.20.0 =
-New Brand screen (Trips, then Brand): your logo, colours, fonts and corners, set once for the blocks, the printable itinerary, guest pages and emails. Emails are now designed in your brand; choose "Plain text" there to keep them as before.
+New Brand screen (Trips, then Brand): Journeyline's standard design until you set your own logo, colours, fonts and corners, once, for the blocks, the printable itinerary, guest pages and emails. Emails are now designed in your brand; choose "Plain text" there to keep them as before.
 
 = 0.19.2 =
 The floating WhatsApp button is styled on every page again, not only on trip pages.
@@ -205,7 +205,7 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 == Changelog ==
 
 = 0.20.0 =
-* New: Trips, then Brand. Your logo (and a light version for dark backgrounds), colours, heading and body fonts, and corners, set once. The trip blocks, the printable itinerary, guest pages (bookings, proposals) and emails all follow it, with a live preview. Anything left empty comes from your theme (theme.json, or settings.custom.journeyline in it), so block themes usually need nothing set.
+* New: Trips, then Brand. Your logo (and a light version for dark backgrounds), colours, heading and body fonts, and corners, set once. The trip blocks, the printable itinerary, guest pages (bookings, proposals) and emails all follow it, with a live preview. Until you set your own, Journeyline's standard design is used (deep teal, terracotta and cream, the device's own font). "Use my theme's colours, fonts and logo" fills it in from your theme in one click (theme.json settings.custom.journeyline first, then the theme's styles).
 * New: designed emails. Every email to guests and your team has your logo, colours and fonts, a clear button for the main link, and a plain-text copy inside for mail apps that prefer it. "Plain text" on the Brand screen sends them as before. Developers: \Journeyline\Email::send() and the filter journeyline_email_html.
 * Fixed: the printable itinerary ran a trip's paragraphs together when they were saved without line breaks between them (for example by an import).
 * Fixed: in the trip's details box, the "Price on request" tick box stretched across its column and repeated its explanation.

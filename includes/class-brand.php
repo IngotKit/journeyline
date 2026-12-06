@@ -3,9 +3,10 @@
  * Brand: the business's logo, colours, fonts and corners, set once (Trips, then Brand) and used by
  * everything Journeyline makes: blocks, the printable itinerary, guest pages and emails.
  *
- * Each value comes from, in order: the Brand screen; the `journeyline_brand` filter; the theme's
- * theme.json under settings.custom.journeyline; the theme's own styles (colours, fonts, site logo);
- * Journeyline's plain defaults.
+ * Until something is saved on the Brand screen, Journeyline's own standard design is used (deep
+ * teal, terracotta and cream, the device's own font). The screen can copy the theme's colours, fonts
+ * and logo in one click (theme.json settings.custom.journeyline first, then the theme's own styles).
+ * The `journeyline_brand` filter can change the result.
  *
  * @package Journeyline
  */
@@ -23,6 +24,17 @@ final class Brand {
 	const PAGE   = 'journeyline-brand';
 
 	/**
+	 * Journeyline's standard design, used for anything not set on the Brand screen.
+	 */
+	const STANDARD = array(
+		'ink'       => '#1a2b2a',
+		'bg'        => '#ffffff',
+		'soft'      => '#f6efe4',
+		'accent'    => '#123c3a',
+		'highlight' => '#a84e2b',
+	);
+
+	/**
 	 * The worked-out brand for this request.
 	 *
 	 * @var array|null
@@ -38,6 +50,7 @@ final class Brand {
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'admin_assets' ) );
 		add_action( 'wp_enqueue_scripts', array( __CLASS__, 'front' ), 30 );
 		add_action( 'update_option_' . self::OPTION, array( __CLASS__, 'forget' ) );
+		add_action( 'admin_post_journeyline_brand_theme', array( __CLASS__, 'copy_theme' ) );
 	}
 
 	/**
@@ -118,20 +131,16 @@ final class Brand {
 			return self::$brand;
 		}
 		$saved = self::saved();
-		$theme = self::from_theme();
 		$from  = array();
-		$pick  = function ( $key, $fallback ) use ( $saved, $theme, &$from ) {
+		$pick  = function ( $key, $fallback ) use ( $saved, &$from ) {
 			if ( '' !== (string) ( $saved[ $key ] ?? '' ) && 0 !== $saved[ $key ] ) {
 				$from[ $key ] = 'yours';
 				return $saved[ $key ];
 			}
-			if ( '' !== (string) ( $theme[ $key ] ?? '' ) ) {
-				$from[ $key ] = 'theme';
-				return $theme[ $key ];
-			}
-			$from[ $key ] = 'default';
+			$from[ $key ] = 'standard';
 			return $fallback;
 		};
+		$std = self::STANDARD;
 
 		$fonts = self::fonts();
 		$font  = function ( $v ) use ( $fonts ) {
@@ -141,21 +150,22 @@ final class Brand {
 			return self::resolve_font( (string) $v );
 		};
 
-		$ink    = self::hex( $pick( 'ink', '#1d1d1b' ) ) ?: '#1d1d1b';
-		$bg     = self::hex( $pick( 'bg', '#ffffff' ) ) ?: '#ffffff';
-		$accent = self::hex( $pick( 'accent', $ink ) ) ?: $ink;
+		$ink    = self::hex( $pick( 'ink', $std['ink'] ) ) ?: $std['ink'];
+		$bg     = self::hex( $pick( 'bg', $std['bg'] ) ) ?: $std['bg'];
+		$accent = self::hex( $pick( 'accent', $std['accent'] ) ) ?: $std['accent'];
+		$custom = array_filter( array_intersect_key( $saved, array_flip( array( 'ink', 'bg', 'accent' ) ) ) ); // Own main colours: the soft and small-touch colours follow them.
 		$b      = array(
 			'name'         => (string) ( Settings::get( 'company_name' ) ?: wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ),
 			'logo'         => self::logo_url( $pick( 'logo', '' ) ),
 			'logo_light'   => self::logo_url( $pick( 'logo_light', '' ) ),
 			'ink'          => $ink,
 			'bg'           => $bg,
-			'soft'         => self::hex( $pick( 'soft', '' ) ) ?: self::mix( $ink, $bg, .05 ),
+			'soft'         => self::hex( $pick( 'soft', '' ) ) ?: ( $custom ? self::mix( $ink, $bg, .05 ) : $std['soft'] ),
 			'line'         => self::mix( $ink, $bg, .16 ),
 			'muted'        => self::mix( $ink, $bg, .72 ),
 			'accent'       => $accent,
 			'accent_text'  => self::hex( $pick( 'accent_text', '' ) ) ?: ( self::contrast( '#ffffff', $accent ) >= 4.5 ? '#ffffff' : $ink ),
-			'highlight'    => self::hex( $pick( 'highlight', '' ) ) ?: $accent,
+			'highlight'    => self::hex( $pick( 'highlight', '' ) ) ?: ( $custom ? $accent : $std['highlight'] ),
 			'heading_font' => $font( $pick( 'heading_font', '' ) ) ?: '',
 			'body_font'    => $font( $pick( 'body_font', '' ) ) ?: '',
 			'radius'       => 8,
@@ -187,6 +197,7 @@ final class Brand {
 
 	/**
 	 * What the theme says: its theme.json settings.custom.journeyline first, then its own styles.
+	 * Only used when someone presses "Use my theme's colours, fonts and logo" on the Brand screen.
 	 *
 	 * @return array Same keys as the Brand screen; values not yet resolved.
 	 */
@@ -393,7 +404,7 @@ final class Brand {
 		$b    = self::get();
 		$from = $b['from'];
 		$own  = function ( $key ) use ( $from ) {
-			return 'yours' === ( $from[ $key ] ?? '' ) || ( 'theme' === ( $from[ $key ] ?? '' ) && self::theme_set( $key ) );
+			return 'yours' === ( $from[ $key ] ?? '' );
 		};
 		$css = ':root{--jl-radius:' . absint( $b['radius'] ) . 'px;--jl-accent:' . self::hex( $b['accent'] ) . ';}';
 		if ( $own( 'accent' ) || $own( 'accent_text' ) ) {
@@ -406,18 +417,6 @@ final class Brand {
 			$css .= '.jl :is(h2,h3,h4,.jl-alerts-title),.jla-dialog .jl-alerts-title{font-family:' . self::resolve_font( $b['heading_font'] ) . ';}';
 		}
 		wp_add_inline_style( 'journeyline', $css );
-	}
-
-	/**
-	 * Whether the theme set this for Journeyline on purpose (theme.json settings.custom.journeyline).
-	 *
-	 * @param string $key Brand key.
-	 * @return bool
-	 */
-	private static function theme_set( $key ) {
-		$map    = array( 'accent' => 'accent', 'accent_text' => 'accentText', 'body_font' => 'bodyFont', 'heading_font' => 'headingFont' );
-		$custom = function_exists( 'wp_get_global_settings' ) ? (array) wp_get_global_settings( array( 'custom', 'journeyline' ) ) : array();
-		return isset( $map[ $key ], $custom[ $map[ $key ] ] ) && '' !== (string) $custom[ $map[ $key ] ];
 	}
 
 	/**
@@ -466,7 +465,7 @@ final class Brand {
 			$v = $in[ $key ] ?? '';
 			switch ( $f[1] ) {
 				case 'logo':
-					$out[ $key ] = absint( $v );
+					$out[ $key ] = self::clean_logo( $v );
 					break;
 				case 'colour':
 					$out[ $key ] = (string) sanitize_hex_color( (string) $v );
@@ -483,6 +482,52 @@ final class Brand {
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * A logo value: a Media Library ID, or an image path inside the theme (copied from the theme).
+	 *
+	 * @param mixed $v Value.
+	 * @return int|string
+	 */
+	private static function clean_logo( $v ) {
+		if ( is_numeric( $v ) ) {
+			return absint( $v );
+		}
+		$v = ltrim( (string) $v, '/' );
+		return preg_match( '#^[\w./-]+\.(png|jpe?g|gif|webp|svg)$#i', $v ) && false === strpos( $v, '..' ) && file_exists( get_theme_file_path( $v ) ) ? $v : 0;
+	}
+
+	/**
+	 * "Use my theme's colours, fonts and logo": saves what the theme has, as if chosen on the screen.
+	 */
+	public static function copy_theme() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'journeyline' ), 403 );
+		}
+		check_admin_referer( 'journeyline_brand_theme' );
+		$theme = self::from_theme();
+		$fonts = self::fonts();
+		$in    = self::saved();
+		foreach ( array( 'ink', 'bg', 'soft', 'accent', 'accent_text', 'highlight' ) as $k ) {
+			$in[ $k ] = self::hex( $theme[ $k ] ?? '' );
+		}
+		foreach ( array( 'heading_font', 'body_font' ) as $k ) {
+			$fam      = self::resolve_font( (string) ( $theme[ $k ] ?? '' ) );
+			$in[ $k ] = '';
+			foreach ( $fonts as $slug => $ff ) {
+				if ( '' !== $fam && $ff[1] === $fam ) {
+					$in[ $k ] = $slug;
+					break;
+				}
+			}
+		}
+		foreach ( array( 'logo', 'logo_light', 'corners' ) as $k ) {
+			$in[ $k ] = $theme[ $k ] ?? ( 'corners' === $k ? '' : 0 );
+		}
+		update_option( self::OPTION, self::sanitize( $in ) );
+		wp_safe_redirect( add_query_arg( array( 'post_type' => Content_Types::TRIP, 'page' => self::PAGE, 'copied' => 1 ), admin_url( 'edit.php' ) ) );
+		exit;
 	}
 
 	/**
@@ -529,9 +574,24 @@ final class Brand {
 		$trip  = get_posts( array( 'post_type' => Content_Types::TRIP, 'post_status' => 'publish', 'posts_per_page' => 1, 'fields' => 'ids' ) );
 
 		echo '<div class="wrap jl-brand-screen"><h1>' . esc_html__( 'Brand', 'journeyline' ) . '</h1>';
-		echo '<p class="description" style="max-width:52rem">' . esc_html__( 'Your logo, colours and fonts, set once for everything Journeyline makes: the blocks on your pages, the printable itinerary, guest pages and emails. Anything left empty comes from your theme, so on most sites there is nothing to change.', 'journeyline' ) . '</p>';
+		echo '<p class="description" style="max-width:52rem">' . esc_html__( 'Your logo, colours and fonts, set once for everything Journeyline makes: the printable itinerary, guest pages, emails and add-on screens, and the buttons and fonts of the blocks on your pages. Anything left empty uses Journeyline\'s standard design.', 'journeyline' ) . '</p>';
 		settings_errors();
-		echo '<style>.jl-brand-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:2rem;align-items:start}@media (max-width:1100px){.jl-brand-cols{grid-template-columns:minmax(0,1fr)}}.jl-brand-theme{display:inline-flex;align-items:center;gap:6px;color:#50575e}.jl-brand-sw{display:inline-block;width:16px;height:16px;border-radius:3px;border:1px solid rgba(0,0,0,.2);vertical-align:-3px}.jl-logo-box img{max-height:56px;width:auto;display:block;margin-bottom:6px;background:#f6f7f7;padding:6px;border-radius:4px}.jl-brand-preview{position:sticky;top:46px;border:1px solid #dcdcde;border-radius:6px;overflow:hidden;background:#fff}.jl-brand-preview h2{font-size:13px;margin:0;padding:10px 14px;border-bottom:1px solid #dcdcde;background:#f6f7f7}</style>';
+		if ( isset( $_GET['copied'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only shows a message.
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Your theme\'s colours, fonts and logo are now your brand. Change anything below.', 'journeyline' ) . '</p></div>';
+		}
+		$swatches = '';
+		foreach ( array( 'ink', 'bg', 'soft', 'accent', 'highlight' ) as $k ) {
+			$t = self::hex( $theme[ $k ] ?? '' );
+			if ( $t ) {
+				$swatches .= '<span class="jl-brand-sw" style="background:' . esc_attr( $t ) . '" title="' . esc_attr( $t ) . '"></span> ';
+			}
+		}
+		if ( $swatches || ! empty( $theme['logo'] ) ) {
+			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" class="jl-brand-copy"><input type="hidden" name="action" value="journeyline_brand_theme">';
+			wp_nonce_field( 'journeyline_brand_theme' );
+			echo '<p>' . wp_kses_post( $swatches ) . '<button type="submit" class="button">' . esc_html__( 'Use my theme\'s colours, fonts and logo', 'journeyline' ) . '</button> <span class="description">' . esc_html__( 'Fills in the choices below from your theme. You can change them afterwards.', 'journeyline' ) . '</span></p></form>';
+		}
+		echo '<style>.jl-brand-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:2rem;align-items:start}@media (max-width:1100px){.jl-brand-cols{grid-template-columns:minmax(0,1fr)}}.jl-brand-theme{display:inline-flex;align-items:center;gap:6px;color:#50575e}.jl-brand-sw{display:inline-block;width:16px;height:16px;border-radius:3px;border:1px solid rgba(0,0,0,.2);vertical-align:-3px}.jl-logo-box img{max-height:56px;width:auto;display:block;margin-bottom:6px;background:#f6f7f7;padding:6px;border-radius:4px}.jl-logo-box[data-for="jl-brand-logo_light"] img{background:#1d2327}.jl-brand-preview{position:sticky;top:46px;border:1px solid #dcdcde;border-radius:6px;overflow:hidden;background:#fff}.jl-brand-preview h2{font-size:13px;margin:0;padding:10px 14px;border-bottom:1px solid #dcdcde;background:#f6f7f7}</style>';
 		echo '<div class="jl-brand-cols"><form method="post" action="options.php">';
 		settings_fields( self::PAGE );
 		echo '<table class="form-table" role="presentation">';
@@ -540,33 +600,22 @@ final class Brand {
 			echo '<tr><th scope="row"><label for="' . esc_attr( $id ) . '">' . esc_html( $f[0] ) . '</label></th><td>';
 			switch ( $f[1] ) {
 				case 'logo':
-					$img = $s[ $key ] ? wp_get_attachment_image( (int) $s[ $key ], 'medium', false ) : '';
+					$img = $s[ $key ] ? ( is_numeric( $s[ $key ] ) ? wp_get_attachment_image( (int) $s[ $key ], 'medium', false ) : '<img src="' . esc_url( self::logo_url( $s[ $key ] ) ) . '" alt="">' ) : '';
 					echo '<div class="jl-logo-box" data-for="' . esc_attr( $id ) . '">' . wp_kses_post( $img ) . '</div>';
 					echo '<input type="hidden" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name . '[' . $key . ']' ) . '" value="' . esc_attr( (string) $s[ $key ] ) . '">';
 					echo '<button type="button" class="button jl-logo-pick" data-for="' . esc_attr( $id ) . '">' . esc_html__( 'Choose', 'journeyline' ) . '</button> ';
 					echo '<button type="button" class="button-link jl-logo-clear" data-for="' . esc_attr( $id ) . '"' . ( $s[ $key ] ? '' : ' hidden' ) . '>' . esc_html__( 'Remove', 'journeyline' ) . '</button>';
-					if ( ! $s[ $key ] && ! empty( $theme[ $key ] ) && self::logo_url( $theme[ $key ] ) ) {
-						echo '<p class="jl-brand-theme">' . esc_html__( 'Now using your theme\'s logo.', 'journeyline' ) . '</p>';
-					}
 					break;
 				case 'colour':
 					echo '<input type="text" class="jl-colour" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name . '[' . $key . ']' ) . '" value="' . esc_attr( (string) $s[ $key ] ) . '" data-key="' . esc_attr( $key ) . '" data-now="' . esc_attr( (string) $b[ $key ] ) . '">';
-					$t = self::hex( $theme[ $key ] ?? '' );
-					if ( $t ) {
+					if ( ! $s[ $key ] ) {
 						/* translators: %s: colour code */
-						echo '<p class="jl-brand-theme"><span class="jl-brand-sw" style="background:' . esc_attr( $t ) . '"></span>' . esc_html( sprintf( __( 'Your theme\'s: %s. Leave empty to keep it.', 'journeyline' ), $t ) ) . '</p>';
+						echo '<p class="jl-brand-theme"><span class="jl-brand-sw" style="background:' . esc_attr( (string) $b[ $key ] ) . '"></span>' . esc_html( sprintf( __( 'Now: %s', 'journeyline' ), (string) $b[ $key ] ) ) . '</p>';
 					}
 					break;
 				case 'font':
-					$t     = self::resolve_font( (string) ( $theme[ $key ] ?? '' ) );
-					$tname = '';
-					foreach ( $fonts as $slug => $ff ) {
-						if ( $ff[1] === $t ) {
-							$tname = $ff[0];
-						}
-					}
-					/* translators: %s: font name */
-					$first = $tname ? sprintf( __( 'Your theme\'s (%s)', 'journeyline' ), $tname ) : __( 'Your theme\'s', 'journeyline' );
+					$t     = $fonts['jl-system-sans'][1];
+					$first = __( 'Standard (the device\'s own sans-serif)', 'journeyline' );
 					echo '<select id="' . esc_attr( $id ) . '" name="' . esc_attr( $name . '[' . $key . ']' ) . '" data-key="' . esc_attr( $key ) . '" data-now="' . esc_attr( $t ) . '"><option value="">' . esc_html( $first ) . '</option>';
 					foreach ( $fonts as $slug => $ff ) {
 						echo '<option value="' . esc_attr( $slug ) . '"' . selected( $s[ $key ], $slug, false ) . '>' . esc_html( $ff[0] ) . '</option>';
@@ -607,7 +656,7 @@ final class Brand {
 		}
 		if ( 'plain' !== $b['emails'] ) {
 			$sample = __( 'Hello Sam,', 'journeyline' ) . "\n\n" . __( 'Thank you for asking about the trip. Here is the full itinerary, to read later or print:', 'journeyline' ) . "\n" . home_url( '/' ) . "\n\n" . __( 'Any questions, just reply to this email.', 'journeyline' );
-			echo '<h2>' . esc_html__( 'An email', 'journeyline' ) . '</h2><iframe title="' . esc_attr__( 'An email, as guests see it', 'journeyline' ) . '" srcdoc="' . esc_attr( Email::html( __( 'Your itinerary', 'journeyline' ), $sample, array( 'button' => array( __( 'Open the itinerary', 'journeyline' ), home_url( '/' ) ) ) ) ) . '" style="display:block;width:100%;height:460px;border:0" sandbox></iframe>';
+			echo '<h2>' . esc_html__( 'An email', 'journeyline' ) . '</h2><iframe title="' . esc_attr__( 'An email, as guests see it', 'journeyline' ) . '" srcdoc="' . htmlspecialchars( Email::html( __( 'Your itinerary', 'journeyline' ), $sample, array( 'button' => array( __( 'Open the itinerary', 'journeyline' ), home_url( '/' ) ) ) ), ENT_QUOTES, 'UTF-8', true ) . '" style="display:block;width:100%;height:460px;border:0" sandbox></iframe>';
 		}
 		echo '</div></div></div>';
 	}
