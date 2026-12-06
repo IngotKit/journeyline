@@ -160,7 +160,7 @@ $back      = get_permalink( $trip );
 		<?php endforeach; ?>
 	</dl>
 
-	<?php $story = trim( wp_strip_all_tags( (string) get_post_field( 'post_content', $trip ) ) ); ?>
+	<?php $story = trim( preg_replace( "/\n{3,}/", "\n\n", wp_strip_all_tags( preg_replace( '#</(p|h[1-6]|li|blockquote|figcaption|pre)>#i', "$0\n\n", (string) get_post_field( 'post_content', $trip ) ) ) ) ); // Paragraphs saved without line breaks between them stay apart. ?>
 	<?php if ( '' !== $story ) : ?>
 		<h2><?php esc_html_e( 'About the trip', 'journeyline' ); ?></h2>
 		<?php echo wp_kses_post( wpautop( esc_html( $story ) ) ); ?>

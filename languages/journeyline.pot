@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T05:20:12+00:00\n"
-"Project-Id-Version: Journeyline 0.19.0\n"
+"POT-Creation-Date: 2026-12-06T08:38:07+00:00\n"
+"Project-Id-Version: Journeyline 0.19.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/journeyline\n"
 "X-Domain: journeyline\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -515,7 +515,7 @@ msgid "Ask how many are travelling"
 msgstr ""
 
 #: includes/class-builders.php:130
-#: includes/class-messaging.php:375
+#: includes/class-messaging.php:378
 #: assets/editor.js:24
 msgid "Button text"
 msgstr ""
@@ -1692,8 +1692,8 @@ msgid "Copy to guest"
 msgstr ""
 
 #: includes/class-enquiries.php:600
-#: includes/class-inbox.php:207
-#: includes/class-inbox.php:466
+#: includes/class-inbox.php:235
+#: includes/class-inbox.php:494
 #: includes/class-newsletter.php:363
 #: includes/class-reports.php:234
 #: templates/print-itinerary.php:216
@@ -1701,25 +1701,26 @@ msgid "Status"
 msgstr ""
 
 #: includes/class-enquiries.php:602
-#: includes/class-inbox.php:233
-#: includes/class-inbox.php:466
+#: includes/class-inbox.php:261
+#: includes/class-inbox.php:494
 #: includes/class-privacy.php:145
 msgid "Came from"
 msgstr ""
 
 #: includes/class-enquiries.php:603
-#: includes/class-inbox.php:213
-#: includes/class-inbox.php:466
+#: includes/class-inbox.php:241
+#: includes/class-inbox.php:494
 msgid "Handled by"
 msgstr ""
 
 #: includes/class-enquiries.php:604
-#: includes/class-inbox.php:466
+#: includes/class-inbox.php:494
 msgid "Form"
 msgstr ""
 
 #: includes/class-enquiries.php:605
-#: includes/class-inbox.php:466
+#: includes/class-inbox.php:68
+#: includes/class-inbox.php:494
 msgid "Received"
 msgstr ""
 
@@ -2295,92 +2296,92 @@ msgstr ""
 msgid "See draft trips"
 msgstr ""
 
-#: includes/class-inbox.php:57
+#: includes/class-inbox.php:85
 msgid "New"
 msgstr ""
 
-#: includes/class-inbox.php:58
+#: includes/class-inbox.php:86
 msgid "Replied"
 msgstr ""
 
-#: includes/class-inbox.php:59
+#: includes/class-inbox.php:87
 #: includes/class-reports.php:398
 #: includes/class-reports.php:439
 msgid "Booked"
 msgstr ""
 
-#: includes/class-inbox.php:60
+#: includes/class-inbox.php:88
 msgid "Lost"
 msgstr ""
 
 #. translators: 1: source, 2: campaign
-#: includes/class-inbox.php:147
+#: includes/class-inbox.php:175
 #, php-format
 msgid "%1$s (%2$s)"
 msgstr ""
 
-#: includes/class-inbox.php:150
+#: includes/class-inbox.php:178
 msgid "Google Ads"
 msgstr ""
 
-#: includes/class-inbox.php:150
+#: includes/class-inbox.php:178
 msgid "Facebook or Instagram ads"
 msgstr ""
 
-#: includes/class-inbox.php:150
+#: includes/class-inbox.php:178
 msgid "Microsoft Ads"
 msgstr ""
 
-#: includes/class-inbox.php:155
+#: includes/class-inbox.php:183
 msgid "Direct or unknown"
 msgstr ""
 
 #. translators: %s: name of an AI assistant
-#: includes/class-inbox.php:159
+#: includes/class-inbox.php:187
 #, php-format
 msgid "AI assistant: %s"
 msgstr ""
 
 #. translators: %s: name of a search engine
-#: includes/class-inbox.php:161
+#: includes/class-inbox.php:189
 #, php-format
 msgid "Search: %s"
 msgstr ""
 
 #. translators: %s: name of a social network
-#: includes/class-inbox.php:163
+#: includes/class-inbox.php:191
 #, php-format
 msgid "Social: %s"
 msgstr ""
 
 #. translators: %s: website name
-#: includes/class-inbox.php:175
+#: includes/class-inbox.php:203
 #, php-format
 msgid "Website: %s"
 msgstr ""
 
-#: includes/class-inbox.php:196
+#: includes/class-inbox.php:224
 msgid "Follow-up"
 msgstr ""
 
-#: includes/class-inbox.php:221
+#: includes/class-inbox.php:249
 msgid "Nobody yet"
 msgstr ""
 
-#: includes/class-inbox.php:231
+#: includes/class-inbox.php:259
 msgid "Remind me on"
 msgstr ""
 
-#: includes/class-inbox.php:231
+#: includes/class-inbox.php:259
 msgid "On this day the enquiry shows under \"Follow up due\", and whoever handles it gets an email, unless it is marked booked or lost by then."
 msgstr ""
 
-#: includes/class-inbox.php:235
+#: includes/class-inbox.php:263
 msgid "First page:"
 msgstr ""
 
 #. translators: %d: minutes
-#: includes/class-inbox.php:241
+#: includes/class-inbox.php:269
 #, php-format
 msgid "%d minute"
 msgid_plural "%d minutes"
@@ -2388,7 +2389,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: minutes
-#: includes/class-inbox.php:241
+#: includes/class-inbox.php:269
 #, php-format
 msgid "%d hour"
 msgid_plural "%d hours"
@@ -2396,46 +2397,46 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: how long
-#: includes/class-inbox.php:243
+#: includes/class-inbox.php:271
 #, php-format
 msgid "First answered after %s."
 msgstr ""
 
-#: includes/class-inbox.php:251
+#: includes/class-inbox.php:279
 msgid "Add a private note"
 msgstr ""
 
-#: includes/class-inbox.php:251
+#: includes/class-inbox.php:279
 msgid "Only your team sees notes. They are saved when you press Update."
 msgstr ""
 
-#: includes/class-inbox.php:315
+#: includes/class-inbox.php:343
 msgid "Follow up due"
 msgstr ""
 
 #. translators: %s: status
-#: includes/class-inbox.php:411
+#: includes/class-inbox.php:439
 #, php-format
 msgid "Mark as %s"
 msgstr ""
 
-#: includes/class-inbox.php:449
+#: includes/class-inbox.php:477
 #: includes/class-reports.php:364
 msgid "Download CSV"
 msgstr ""
 
-#: includes/class-inbox.php:458
+#: includes/class-inbox.php:486
 #: includes/class-newsletter.php:339
 #: includes/class-reports.php:416
 #: includes/class-reports.php:541
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: includes/class-inbox.php:466
+#: includes/class-inbox.php:494
 msgid "First page"
 msgstr ""
 
-#: includes/class-inbox.php:470
+#: includes/class-inbox.php:498
 msgid "Other details"
 msgstr ""
 
@@ -2465,108 +2466,108 @@ msgid "Message (empty fills in the trip on trip pages)"
 msgstr ""
 
 #. translators: %s: button text
-#: includes/class-messaging.php:244
-#: includes/class-messaging.php:275
+#: includes/class-messaging.php:247
+#: includes/class-messaging.php:278
 #, php-format
 msgid "%s (opens WhatsApp)"
 msgstr ""
 
-#: includes/class-messaging.php:260
+#: includes/class-messaging.php:263
 msgid "Add your WhatsApp number under Trips > Messaging to show this button."
 msgstr ""
 
 #. translators: 1: trip, 2: date
-#: includes/class-messaging.php:300
+#: includes/class-messaging.php:303
 #, php-format
 msgid "WhatsApp us about %1$s, %2$s (opens WhatsApp)"
 msgstr ""
 
-#: includes/class-messaging.php:302
+#: includes/class-messaging.php:305
 msgid "WhatsApp"
 msgstr ""
 
-#: includes/class-messaging.php:312
-#: includes/class-messaging.php:368
+#: includes/class-messaging.php:315
+#: includes/class-messaging.php:371
 msgid "Messaging"
 msgstr ""
 
-#: includes/class-messaging.php:336
+#: includes/class-messaging.php:339
 msgid "That WhatsApp number does not look complete. Use the full international number, starting with the country code, for example +92 300 1234567."
 msgstr ""
 
-#: includes/class-messaging.php:370
+#: includes/class-messaging.php:373
 msgid "Visitors tap the button and WhatsApp opens with a message already written, naming the trip and date they were looking at. They can change it before sending."
 msgstr ""
 
-#: includes/class-messaging.php:374
+#: includes/class-messaging.php:377
 msgid "WhatsApp number"
 msgstr ""
 
-#: includes/class-messaging.php:374
+#: includes/class-messaging.php:377
 msgid "Your full international number, starting with the country code, for example +92 300 1234567. Nothing shows on the site until this is filled in."
 msgstr ""
 
-#: includes/class-messaging.php:376
+#: includes/class-messaging.php:379
 msgid "Message on other pages"
 msgstr ""
 
-#: includes/class-messaging.php:376
+#: includes/class-messaging.php:379
 msgid "You can use {page} for the page name and {site} for your site name."
 msgstr ""
 
-#: includes/class-messaging.php:377
+#: includes/class-messaging.php:380
 msgid "Message on trip pages"
 msgstr ""
 
-#: includes/class-messaging.php:377
+#: includes/class-messaging.php:380
 msgid "{trip} becomes the trip name."
 msgstr ""
 
-#: includes/class-messaging.php:378
+#: includes/class-messaging.php:381
 msgid "Message about a date"
 msgstr ""
 
-#: includes/class-messaging.php:378
+#: includes/class-messaging.php:381
 msgid "{trip} becomes the trip name and {date} the start date. Used beside each departure, and on trip pages once a date is chosen in the enquiry form."
 msgstr ""
 
-#: includes/class-messaging.php:379
+#: includes/class-messaging.php:382
 msgid "Where it shows"
 msgstr ""
 
-#: includes/class-messaging.php:380
+#: includes/class-messaging.php:383
 msgid "A floating button in the corner of every page"
 msgstr ""
 
-#: includes/class-messaging.php:381
+#: includes/class-messaging.php:384
 msgid "A WhatsApp link beside every departure"
 msgstr ""
 
-#: includes/class-messaging.php:382
+#: includes/class-messaging.php:385
 msgid "Floating button side"
 msgstr ""
 
-#: includes/class-messaging.php:382
+#: includes/class-messaging.php:385
 msgid "Right"
 msgstr ""
 
-#: includes/class-messaging.php:382
+#: includes/class-messaging.php:385
 msgid "Left"
 msgstr ""
 
-#: includes/class-messaging.php:383
+#: includes/class-messaging.php:386
 msgid "Hide the floating button on"
 msgstr ""
 
-#: includes/class-messaging.php:383
+#: includes/class-messaging.php:386
 msgid "Page web names or ID numbers, separated by commas, for example contact, design-your-journey."
 msgstr ""
 
-#: includes/class-messaging.php:389
+#: includes/class-messaging.php:392
 msgid "Try it:"
 msgstr ""
 
-#: includes/class-messaging.php:389
+#: includes/class-messaging.php:392
 msgid "open the chat link"
 msgstr ""
 
@@ -3858,6 +3859,10 @@ msgstr ""
 
 #: includes/class-trip-editor.php:123
 msgid "Hide this trip's prices everywhere and show \"Price on request\" instead. Departures keep their prices for your own records."
+msgstr ""
+
+#: includes/class-trip-editor.php:123
+msgid "Show \"Price on request\" instead of prices"
 msgstr ""
 
 #: includes/class-trip-editor.php:124

@@ -38,6 +38,34 @@ final class Inbox {
 		add_action( 'admin_post_journeyline_enquiries_csv', array( __CLASS__, 'csv' ) );
 		add_action( 'admin_menu', array( __CLASS__, 'bubble' ), 99 );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'styles' ) );
+		add_filter( 'display_post_states', array( __CLASS__, 'no_private_label' ), 10, 2 );
+		add_filter( 'post_date_column_status', array( __CLASS__, 'received_label' ), 10, 2 );
+	}
+
+	/**
+	 * Records that are always private (enquiries, bookings, sign-ups and the like) don't need
+	 * "Private" after every name in their lists.
+	 *
+	 * @param array    $states Labels after the title.
+	 * @param \WP_Post $post   Post.
+	 * @return array
+	 */
+	public static function no_private_label( $states, $post ) {
+		if ( 0 === strpos( (string) $post->post_type, 'jrnl_' ) && 'private' === $post->post_status ) {
+			unset( $states['private'] );
+		}
+		return $states;
+	}
+
+	/**
+	 * The date column of an enquiry says when it came in, not "Last Modified".
+	 *
+	 * @param string   $status Label above the date.
+	 * @param \WP_Post $post   Post.
+	 * @return string
+	 */
+	public static function received_label( $status, $post ) {
+		return Enquiries::TYPE === $post->post_type ? __( 'Received', 'journeyline' ) : $status;
 	}
 
 	/**

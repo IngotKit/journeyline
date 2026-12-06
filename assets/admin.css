@@ -63,6 +63,8 @@
 .column-jrnl_wait { width: 6em; }
 .jl-check { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; }
 .jl-check input { margin-top: 3px; }
+.jl-field .jl-check { font-weight: 400; }
+.jl-field .jl-check input { width: auto; flex: none; }
 
 /* Ready to publish? */
 .jl-ready { margin: 0; }

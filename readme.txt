@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.19.2
+Stable tag: 0.19.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -135,12 +135,14 @@ The [Journeyline documentation](https://ingotkit.com/journeyline/docs/) covers e
 
 == Screenshots ==
 
-1. A trip page in Twenty Twenty-Five: facts, highlights and the day-by-day plan, made ready by Journeyline.
+1. A trip page in Twenty Twenty-Five: the summary, key facts and highlights, made ready by Journeyline.
 2. Dates and prices, with statuses that keep themselves up to date.
-3. Trip search: where, when and how long, with the matching trips below.
+3. Trip search: where, when, budget and length, with the matching trips below.
 4. The printable itinerary, ready to save as a PDF.
 5. Adding a trip: the facts and lists in one box, with the days, questions, photos and map further down.
-6. Settings: your words for trips, your web addresses and your currency.
+6. The enquiry inbox: status, where each enquiry came from, who is handling it and when to follow up.
+7. The departure calendar block, month by month.
+8. On a phone: the day-by-day plan, with the Talk to us bar at the bottom of the screen.
 
 == External services ==
 
@@ -151,6 +153,9 @@ WhatsApp: if you add your WhatsApp number in Trips, then Messaging, the WhatsApp
 Exchange rates: only when you change your currency with "Convert my prices" ticked, Journeyline asks the free ExchangeRate-API service for today's rates against the US dollar, from your site's server, at https://open.er-api.com/v6/latest/USD. Nothing about your site, your team or your guests is sent, beyond the request itself. Terms: https://www.exchangerate-api.com/terms. Privacy: https://www.exchangerate-api.com/privacy.
 
 == Upgrade Notice ==
+
+= 0.19.3 =
+Small fixes: the printable itinerary keeps the trip's paragraphs apart, and the enquiry list reads more clearly.
 
 = 0.19.2 =
 The floating WhatsApp button is styled on every page again, not only on trip pages.
@@ -198,6 +203,11 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.19.3 =
+* Fixed: the printable itinerary ran a trip's paragraphs together when they were saved without line breaks between them (for example by an import).
+* Fixed: in the trip's details box, the "Price on request" tick box stretched across its column and repeated its explanation.
+* Changed: lists of enquiries, bookings and other always-private records no longer say "Private" after every name, and the enquiry list's dates are labelled "Received".
 
 = 0.19.2 =
 * Fixed: on pages without Journeyline blocks, the floating WhatsApp button appeared unstyled at the bottom of the page, because its style and script were only loaded alongside those blocks.

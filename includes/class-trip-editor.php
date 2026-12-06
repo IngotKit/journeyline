@@ -120,7 +120,7 @@ final class Trip_Editor {
 			'jrnl_nights'     => array( __( 'Nights', 'journeyline' ), 'number', '' ),
 			/* translators: %s: currency label */
 			'jrnl_from_price' => array( sprintf( __( 'From price per person (%s)', 'journeyline' ), (string) Settings::get( 'currency_label' ) ), 'number', __( 'Leave empty to use the lowest upcoming departure price.', 'journeyline' ) ),
-			'jrnl_price_on_request' => array( __( 'Price on request', 'journeyline' ), 'checkbox', __( 'Hide this trip\'s prices everywhere and show "Price on request" instead. Departures keep their prices for your own records.', 'journeyline' ) ),
+			'jrnl_price_on_request' => array( __( 'Price on request', 'journeyline' ), 'checkbox', __( 'Hide this trip\'s prices everywhere and show "Price on request" instead. Departures keep their prices for your own records.', 'journeyline' ), __( 'Show "Price on request" instead of prices', 'journeyline' ) ),
 			'jrnl_activity'   => array( __( 'Activity level (1 gentle to 5 demanding)', 'journeyline' ), 'number', '' ),
 			'jrnl_min_age'    => array( __( 'Minimum age', 'journeyline' ), 'number', '' ),
 			'jrnl_trip_type'  => array( __( 'Trip type', 'journeyline' ), 'text', __( 'For example: Small group, or private on request.', 'journeyline' ) ),
@@ -144,7 +144,7 @@ final class Trip_Editor {
 			$val = (string) get_post_meta( $post->ID, $key, true );
 			echo '<p class="jl-field' . ( 'textarea' === $f[1] || 'jrnl_hook' === $key ? ' jl-wide' : '' ) . '"><label for="' . esc_attr( $key ) . '">' . esc_html( $f[0] ) . '</label>';
 			if ( 'checkbox' === $f[1] ) {
-				echo '<label class="jl-check"><input type="checkbox" id="' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" value="1"' . checked( $val, '1', false ) . '> ' . esc_html( $f[2] ) . '</label>';
+				echo '<label class="jl-check"><input type="checkbox" id="' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" value="1"' . checked( $val, '1', false ) . '> ' . esc_html( $f[3] ?? $f[0] ) . '</label>';
 			} elseif ( 'textarea' === $f[1] ) {
 				echo '<textarea id="' . esc_attr( $key ) . '" name="' . esc_attr( $key ) . '" rows="2">' . esc_textarea( $val ) . '</textarea>';
 			} else {
