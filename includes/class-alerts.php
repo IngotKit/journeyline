@@ -190,7 +190,7 @@ final class Alerts {
 			sprintf( __( 'To stop these emails: %s', 'journeyline' ), self::stop_url( $id ) ),
 		);
 		/* translators: %s: site name */
-		wp_mail( $email, sprintf( __( 'Date alerts from %s', 'journeyline' ), $site ), implode( "\n", $lines ) );
+		Email::send( $email, sprintf( __( 'Date alerts from %s', 'journeyline' ), $site ), implode( "\n", $lines ) );
 		/**
 		 * After someone asks for date alerts.
 		 *
@@ -348,7 +348,7 @@ final class Alerts {
 			$id,
 			$deps
 		);
-		if ( wp_mail( (string) get_post_meta( $id, 'jrnl_email', true ), (string) $mail['subject'], implode( "\n", (array) $mail['lines'] ), array( 'List-Unsubscribe: <' . self::stop_url( $id ) . '>' ) ) ) {
+		if ( Email::send( (string) get_post_meta( $id, 'jrnl_email', true ), (string) $mail['subject'], implode( "\n", (array) $mail['lines'] ), array( 'List-Unsubscribe: <' . self::stop_url( $id ) . '>' ) ) ) {
 			update_post_meta( $id, 'jrnl_alert_last', time() );
 		}
 	}

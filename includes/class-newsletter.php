@@ -273,7 +273,7 @@ final class Newsletter {
 			),
 			$id
 		);
-		wp_mail( (string) get_post_meta( $id, 'jrnl_email', true ), (string) $mail['subject'], implode( "\n", (array) $mail['lines'] ) );
+		Email::send( (string) get_post_meta( $id, 'jrnl_email', true ), (string) $mail['subject'], implode( "\n", (array) $mail['lines'] ), array(), array(), array( 'button' => array( __( 'Yes, sign me up', 'journeyline' ), self::link( $id, 'confirm' ) ) ) );
 		update_post_meta( $id, 'jrnl_nl_asked', time() );
 	}
 

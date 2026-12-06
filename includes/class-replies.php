@@ -175,7 +175,7 @@ final class Replies {
 		$site    = wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES );
 		$to      = (string) Settings::get( 'enquiry_email' );
 		$to      = is_email( $to ) ? $to : (string) get_option( 'admin_email' );
-		$ok      = wp_mail( (string) $data['email'], $subject, $text, array( 'Reply-To: ' . $site . ' <' . $to . '>' ) );
+		$ok      = Email::send( (string) $data['email'], $subject, $text, array( 'Reply-To: ' . $site . ' <' . $to . '>' ) );
 		if ( ! $ok ) {
 			set_transient( 'journeyline_reply_' . get_current_user_id(), array( $id, __( 'WordPress couldn\'t send it. Your host may not send email from websites. Your message is still below.', 'journeyline' ), $text ), 300 );
 			return;

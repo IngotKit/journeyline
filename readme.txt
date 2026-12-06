@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.19.3
+Stable tag: 0.20.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,8 +154,8 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
-= 0.19.3 =
-Small fixes: the printable itinerary keeps the trip's paragraphs apart, and the enquiry list reads more clearly.
+= 0.20.0 =
+New Brand screen (Trips, then Brand): your logo, colours, fonts and corners, set once for the blocks, the printable itinerary, guest pages and emails. Emails are now designed in your brand; choose "Plain text" there to keep them as before.
 
 = 0.19.2 =
 The floating WhatsApp button is styled on every page again, not only on trip pages.
@@ -204,7 +204,9 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 
 == Changelog ==
 
-= 0.19.3 =
+= 0.20.0 =
+* New: Trips, then Brand. Your logo (and a light version for dark backgrounds), colours, heading and body fonts, and corners, set once. The trip blocks, the printable itinerary, guest pages (bookings, proposals) and emails all follow it, with a live preview. Anything left empty comes from your theme (theme.json, or settings.custom.journeyline in it), so block themes usually need nothing set.
+* New: designed emails. Every email to guests and your team has your logo, colours and fonts, a clear button for the main link, and a plain-text copy inside for mail apps that prefer it. "Plain text" on the Brand screen sends them as before. Developers: \Journeyline\Email::send() and the filter journeyline_email_html.
 * Fixed: the printable itinerary ran a trip's paragraphs together when they were saved without line breaks between them (for example by an import).
 * Fixed: in the trip's details box, the "Price on request" tick box stretched across its column and repeated its explanation.
 * Changed: lists of enquiries, bookings and other always-private records no longer say "Private" after every name or "Last Modified" above every date; the enquiry list's dates are labelled "Received".

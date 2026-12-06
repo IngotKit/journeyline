@@ -169,7 +169,7 @@ final class Enquiries {
 	 */
 	private static function send( $to, $subject, $body, $headers = array() ) {
 		self::$mail_error = '';
-		$ok = wp_mail( $to, $subject, $body, $headers );
+		$ok = Email::send( $to, $subject, $body, $headers );
 		if ( $ok ) {
 			return true;
 		}

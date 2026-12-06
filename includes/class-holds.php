@@ -220,7 +220,7 @@ final class Holds {
 			),
 			$id
 		);
-		wp_mail( (string) $data['email'], (string) $mail['subject'], implode( "\n", (array) $mail['lines'] ), array( 'Reply-To: ' . $site . ' <' . $to . '>' ) );
+		Email::send( (string) $data['email'], (string) $mail['subject'], implode( "\n", (array) $mail['lines'] ), array( 'Reply-To: ' . $site . ' <' . $to . '>' ) );
 	}
 
 	/**

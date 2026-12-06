@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T08:38:07+00:00\n"
-"Project-Id-Version: Journeyline 0.19.3\n"
+"POT-Creation-Date: 2026-12-06T10:01:58+00:00\n"
+"Project-Id-Version: Journeyline 0.20.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/journeyline\n"
 "X-Domain: journeyline\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -463,6 +463,235 @@ msgstr ""
 msgid "Next: %1$s · %2$s"
 msgstr ""
 
+#: includes/class-brand.php:50
+msgid "Logo"
+msgstr ""
+
+#: includes/class-brand.php:50
+msgid "For the printable itinerary, guest pages and emails. A wide logo about 400 pixels across works best."
+msgstr ""
+
+#: includes/class-brand.php:51
+msgid "Logo on dark backgrounds"
+msgstr ""
+
+#: includes/class-brand.php:51
+msgid "Optional: a light version, used where the background is dark."
+msgstr ""
+
+#: includes/class-brand.php:52
+msgid "Text"
+msgstr ""
+
+#: includes/class-brand.php:53
+msgid "Background"
+msgstr ""
+
+#: includes/class-brand.php:54
+msgid "Soft background"
+msgstr ""
+
+#: includes/class-brand.php:54
+msgid "For panels and highlighted boxes."
+msgstr ""
+
+#: includes/class-brand.php:55
+msgid "Buttons and links"
+msgstr ""
+
+#: includes/class-brand.php:56
+msgid "Text on buttons"
+msgstr ""
+
+#: includes/class-brand.php:56
+msgid "Leave empty and Journeyline picks white or your text colour, whichever reads better."
+msgstr ""
+
+#: includes/class-brand.php:57
+msgid "Small touches"
+msgstr ""
+
+#: includes/class-brand.php:57
+msgid "Day numbers, rules and small labels. Leave empty to use the button colour."
+msgstr ""
+
+#: includes/class-brand.php:58
+msgid "Headings font"
+msgstr ""
+
+#: includes/class-brand.php:59
+msgid "Text font"
+msgstr ""
+
+#: includes/class-brand.php:60
+msgid "Corners"
+msgstr ""
+
+#: includes/class-brand.php:61
+msgid "Emails"
+msgstr ""
+
+#: includes/class-brand.php:61
+msgid "Designed emails carry your logo and colours, with a plain-text copy inside for mail apps that prefer it."
+msgstr ""
+
+#: includes/class-brand.php:84
+msgid "Square"
+msgstr ""
+
+#: includes/class-brand.php:85
+msgid "Softly rounded"
+msgstr ""
+
+#: includes/class-brand.php:86
+msgid "Round"
+msgstr ""
+
+#: includes/class-brand.php:106
+msgid "System sans-serif (the device's own)"
+msgstr ""
+
+#: includes/class-brand.php:107
+msgid "Georgia (serif)"
+msgstr ""
+
+#: includes/class-brand.php:445
+#: includes/class-brand.php:531
+msgid "Brand"
+msgstr ""
+
+#: includes/class-brand.php:504
+msgid "Choose a logo"
+msgstr ""
+
+#: includes/class-brand.php:505
+msgid "Use this logo"
+msgstr ""
+
+#: includes/class-brand.php:532
+msgid "Your logo, colours and fonts, set once for everything Journeyline makes: the blocks on your pages, the printable itinerary, guest pages and emails. Anything left empty comes from your theme, so on most sites there is nothing to change."
+msgstr ""
+
+#: includes/class-brand.php:546
+msgid "Choose"
+msgstr ""
+
+#: includes/class-brand.php:547
+#: includes/class-term-images.php:80
+#: includes/class-trip-editor.php:49
+#: includes/class-trip-editor.php:298
+msgid "Remove"
+msgstr ""
+
+#: includes/class-brand.php:549
+msgid "Now using your theme's logo."
+msgstr ""
+
+#. translators: %s: colour code
+#: includes/class-brand.php:557
+#, php-format
+msgid "Your theme's: %s. Leave empty to keep it."
+msgstr ""
+
+#. translators: %s: font name
+#: includes/class-brand.php:569
+#, php-format
+msgid "Your theme's (%s)"
+msgstr ""
+
+#: includes/class-brand.php:569
+msgid "Your theme's"
+msgstr ""
+
+#: includes/class-brand.php:577
+msgid "Softly rounded (standard)"
+msgstr ""
+
+#: includes/class-brand.php:584
+msgid "Designed, with your logo and colours (recommended)"
+msgstr ""
+
+#: includes/class-brand.php:584
+msgid "Plain text"
+msgstr ""
+
+#: includes/class-brand.php:597
+msgid "Preview"
+msgstr ""
+
+#: includes/class-brand.php:600
+msgid "12 days · Small group"
+msgstr ""
+
+#: includes/class-brand.php:600
+msgid "Your trip's name"
+msgstr ""
+
+#: includes/class-brand.php:601
+msgid "A short summary of the journey, the way guests see it on the itinerary and in emails."
+msgstr ""
+
+#: includes/class-brand.php:601
+msgid "A link"
+msgstr ""
+
+#: includes/class-brand.php:602
+msgid "DAY 1"
+msgstr ""
+
+#: includes/class-brand.php:602
+msgid "Arrive"
+msgstr ""
+
+#: includes/class-brand.php:602
+msgid "DAY 2"
+msgstr ""
+
+#: includes/class-brand.php:602
+msgid "Into the old city"
+msgstr ""
+
+#: includes/class-brand.php:603
+msgid "A soft panel, for notes and key details."
+msgstr ""
+
+#: includes/class-brand.php:604
+#: templates/talk-bar.php:20
+msgid "Talk to us"
+msgstr ""
+
+#: includes/class-brand.php:606
+msgid "See a printable itinerary (opens in a new tab)"
+msgstr ""
+
+#: includes/class-brand.php:609
+msgid "Hello Sam,"
+msgstr ""
+
+#: includes/class-brand.php:609
+msgid "Thank you for asking about the trip. Here is the full itinerary, to read later or print:"
+msgstr ""
+
+#: includes/class-brand.php:609
+msgid "Any questions, just reply to this email."
+msgstr ""
+
+#: includes/class-brand.php:610
+msgid "An email"
+msgstr ""
+
+#: includes/class-brand.php:610
+msgid "An email, as guests see it"
+msgstr ""
+
+#: includes/class-brand.php:610
+msgid "Your itinerary"
+msgstr ""
+
+#: includes/class-brand.php:610
+msgid "Open the itinerary"
+msgstr ""
+
 #: includes/class-builders.php:120
 msgid "Only this destination"
 msgstr ""
@@ -569,9 +798,9 @@ msgstr ""
 #: includes/class-builders.php:152
 #: includes/class-trip-editor.php:162
 #: templates/print-itinerary.php:69
-#: templates/print-itinerary.php:169
-#: templates/print-itinerary.php:170
-#: templates/print-itinerary.php:171
+#: templates/print-itinerary.php:174
+#: templates/print-itinerary.php:175
+#: templates/print-itinerary.php:176
 #: templates/trip-details.php:28
 #: assets/editor.js:31
 msgid "Highlights"
@@ -587,7 +816,7 @@ msgstr ""
 #: includes/class-builders.php:154
 #: includes/class-trip-editor.php:164
 #: templates/print-itinerary.php:71
-#: templates/print-itinerary.php:206
+#: templates/print-itinerary.php:211
 #: templates/trip-details.php:33
 #: templates/trip-key-info.php:50
 #: assets/editor.js:31
@@ -1480,7 +1709,7 @@ msgstr ""
 
 #: includes/class-departures.php:328
 #: includes/class-import.php:483
-#: templates/print-itinerary.php:216
+#: templates/print-itinerary.php:221
 msgid "Dates"
 msgstr ""
 
@@ -1692,35 +1921,35 @@ msgid "Copy to guest"
 msgstr ""
 
 #: includes/class-enquiries.php:600
-#: includes/class-inbox.php:235
-#: includes/class-inbox.php:494
+#: includes/class-inbox.php:239
+#: includes/class-inbox.php:498
 #: includes/class-newsletter.php:363
 #: includes/class-reports.php:234
-#: templates/print-itinerary.php:216
+#: templates/print-itinerary.php:221
 msgid "Status"
 msgstr ""
 
 #: includes/class-enquiries.php:602
-#: includes/class-inbox.php:261
-#: includes/class-inbox.php:494
+#: includes/class-inbox.php:265
+#: includes/class-inbox.php:498
 #: includes/class-privacy.php:145
 msgid "Came from"
 msgstr ""
 
 #: includes/class-enquiries.php:603
-#: includes/class-inbox.php:241
-#: includes/class-inbox.php:494
+#: includes/class-inbox.php:245
+#: includes/class-inbox.php:498
 msgid "Handled by"
 msgstr ""
 
 #: includes/class-enquiries.php:604
-#: includes/class-inbox.php:494
+#: includes/class-inbox.php:498
 msgid "Form"
 msgstr ""
 
 #: includes/class-enquiries.php:605
-#: includes/class-inbox.php:68
-#: includes/class-inbox.php:494
+#: includes/class-inbox.php:70
+#: includes/class-inbox.php:498
 msgid "Received"
 msgstr ""
 
@@ -2296,92 +2525,92 @@ msgstr ""
 msgid "See draft trips"
 msgstr ""
 
-#: includes/class-inbox.php:85
+#: includes/class-inbox.php:89
 msgid "New"
 msgstr ""
 
-#: includes/class-inbox.php:86
+#: includes/class-inbox.php:90
 msgid "Replied"
 msgstr ""
 
-#: includes/class-inbox.php:87
+#: includes/class-inbox.php:91
 #: includes/class-reports.php:398
 #: includes/class-reports.php:439
 msgid "Booked"
 msgstr ""
 
-#: includes/class-inbox.php:88
+#: includes/class-inbox.php:92
 msgid "Lost"
 msgstr ""
 
 #. translators: 1: source, 2: campaign
-#: includes/class-inbox.php:175
+#: includes/class-inbox.php:179
 #, php-format
 msgid "%1$s (%2$s)"
 msgstr ""
 
-#: includes/class-inbox.php:178
+#: includes/class-inbox.php:182
 msgid "Google Ads"
 msgstr ""
 
-#: includes/class-inbox.php:178
+#: includes/class-inbox.php:182
 msgid "Facebook or Instagram ads"
 msgstr ""
 
-#: includes/class-inbox.php:178
+#: includes/class-inbox.php:182
 msgid "Microsoft Ads"
 msgstr ""
 
-#: includes/class-inbox.php:183
+#: includes/class-inbox.php:187
 msgid "Direct or unknown"
 msgstr ""
 
 #. translators: %s: name of an AI assistant
-#: includes/class-inbox.php:187
+#: includes/class-inbox.php:191
 #, php-format
 msgid "AI assistant: %s"
 msgstr ""
 
 #. translators: %s: name of a search engine
-#: includes/class-inbox.php:189
+#: includes/class-inbox.php:193
 #, php-format
 msgid "Search: %s"
 msgstr ""
 
 #. translators: %s: name of a social network
-#: includes/class-inbox.php:191
+#: includes/class-inbox.php:195
 #, php-format
 msgid "Social: %s"
 msgstr ""
 
 #. translators: %s: website name
-#: includes/class-inbox.php:203
+#: includes/class-inbox.php:207
 #, php-format
 msgid "Website: %s"
 msgstr ""
 
-#: includes/class-inbox.php:224
+#: includes/class-inbox.php:228
 msgid "Follow-up"
 msgstr ""
 
-#: includes/class-inbox.php:249
+#: includes/class-inbox.php:253
 msgid "Nobody yet"
 msgstr ""
 
-#: includes/class-inbox.php:259
+#: includes/class-inbox.php:263
 msgid "Remind me on"
 msgstr ""
 
-#: includes/class-inbox.php:259
+#: includes/class-inbox.php:263
 msgid "On this day the enquiry shows under \"Follow up due\", and whoever handles it gets an email, unless it is marked booked or lost by then."
 msgstr ""
 
-#: includes/class-inbox.php:263
+#: includes/class-inbox.php:267
 msgid "First page:"
 msgstr ""
 
 #. translators: %d: minutes
-#: includes/class-inbox.php:269
+#: includes/class-inbox.php:273
 #, php-format
 msgid "%d minute"
 msgid_plural "%d minutes"
@@ -2389,7 +2618,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: minutes
-#: includes/class-inbox.php:269
+#: includes/class-inbox.php:273
 #, php-format
 msgid "%d hour"
 msgid_plural "%d hours"
@@ -2397,46 +2626,46 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: how long
-#: includes/class-inbox.php:271
+#: includes/class-inbox.php:275
 #, php-format
 msgid "First answered after %s."
 msgstr ""
 
-#: includes/class-inbox.php:279
+#: includes/class-inbox.php:283
 msgid "Add a private note"
 msgstr ""
 
-#: includes/class-inbox.php:279
+#: includes/class-inbox.php:283
 msgid "Only your team sees notes. They are saved when you press Update."
 msgstr ""
 
-#: includes/class-inbox.php:343
+#: includes/class-inbox.php:347
 msgid "Follow up due"
 msgstr ""
 
 #. translators: %s: status
-#: includes/class-inbox.php:439
+#: includes/class-inbox.php:443
 #, php-format
 msgid "Mark as %s"
 msgstr ""
 
-#: includes/class-inbox.php:477
+#: includes/class-inbox.php:481
 #: includes/class-reports.php:364
 msgid "Download CSV"
 msgstr ""
 
-#: includes/class-inbox.php:486
+#: includes/class-inbox.php:490
 #: includes/class-newsletter.php:339
 #: includes/class-reports.php:416
 #: includes/class-reports.php:541
 msgid "Sorry, you are not allowed to do that."
 msgstr ""
 
-#: includes/class-inbox.php:494
+#: includes/class-inbox.php:498
 msgid "First page"
 msgstr ""
 
-#: includes/class-inbox.php:498
+#: includes/class-inbox.php:502
 msgid "Other details"
 msgstr ""
 
@@ -2609,6 +2838,10 @@ msgstr ""
 #: includes/class-newsletter.php:271
 #, php-format
 msgid "Please confirm: %s newsletter"
+msgstr ""
+
+#: includes/class-newsletter.php:276
+msgid "Yes, sign me up"
 msgstr ""
 
 #: includes/class-newsletter.php:295
@@ -2873,7 +3106,7 @@ msgid "Minimum reached"
 msgstr ""
 
 #: includes/class-reports.php:234
-#: templates/print-itinerary.php:216
+#: templates/print-itinerary.php:221
 msgid "Price per person"
 msgstr ""
 
@@ -2968,7 +3201,7 @@ msgstr ""
 
 #: includes/class-reports.php:388
 #: templates/print-itinerary.php:34
-#: templates/print-itinerary.php:226
+#: templates/print-itinerary.php:231
 #: templates/trip-facts.php:24
 #: templates/trip-key-info.php:48
 msgid "On request"
@@ -3307,7 +3540,7 @@ msgstr ""
 
 #. translators: 1: start date, 2: end date
 #: includes/class-search.php:122
-#: templates/print-itinerary.php:225
+#: templates/print-itinerary.php:230
 #, php-format
 msgid "%1$s to %2$s"
 msgstr ""
@@ -3644,12 +3877,6 @@ msgstr ""
 msgid "Choose a photo"
 msgstr ""
 
-#: includes/class-term-images.php:80
-#: includes/class-trip-editor.php:49
-#: includes/class-trip-editor.php:298
-msgid "Remove"
-msgstr ""
-
 #: includes/class-term-images.php:81
 msgid "Shown on cards and at the top of its page. Remember to fill in the photo’s alt text in the media library."
 msgstr ""
@@ -3792,7 +4019,7 @@ msgstr ""
 
 #: includes/class-trip-editor.php:81
 #: templates/print-itinerary.php:70
-#: templates/print-itinerary.php:206
+#: templates/print-itinerary.php:211
 #: templates/trip-details.php:32
 msgid "What's included"
 msgstr ""
@@ -3909,7 +4136,7 @@ msgid "The moment guests remember"
 msgstr ""
 
 #: includes/class-trip-editor.php:172
-#: templates/print-itinerary.php:175
+#: templates/print-itinerary.php:180
 #: templates/trip-details.php:29
 msgid "Day by day"
 msgstr ""
@@ -4183,21 +4410,21 @@ msgstr ""
 
 #. translators: %d: day number
 #: templates/itinerary.php:22
-#: templates/print-itinerary.php:180
+#: templates/print-itinerary.php:185
 #, php-format
 msgid "Day %d"
 msgstr ""
 
 #. translators: %s: meals, e.g. B, L, D
 #: templates/itinerary.php:30
-#: templates/print-itinerary.php:186
+#: templates/print-itinerary.php:191
 #, php-format
 msgid "Meals: %s"
 msgstr ""
 
 #. translators: %s: place
 #: templates/itinerary.php:34
-#: templates/print-itinerary.php:190
+#: templates/print-itinerary.php:195
 #, php-format
 msgid "Overnight: %s"
 msgstr ""
@@ -4279,52 +4506,48 @@ msgid "%1$d to %2$d guests"
 msgstr ""
 
 #. translators: 1: trip name, 2: site name
-#: templates/print-itinerary.php:86
+#: templates/print-itinerary.php:85
 #, php-format
 msgid "%1$s: itinerary · %2$s"
 msgstr ""
 
-#: templates/print-itinerary.php:136
+#: templates/print-itinerary.php:141
 msgid "To keep a copy, press \"Download or print\" and choose \"Save as PDF\" as the printer."
 msgstr ""
 
-#: templates/print-itinerary.php:137
+#: templates/print-itinerary.php:142
 msgid "Download or print"
 msgstr ""
 
 #. translators: %s: trip name
-#: templates/print-itinerary.php:139
+#: templates/print-itinerary.php:144
 #, php-format
 msgid "Back to %s"
 msgstr ""
 
-#: templates/print-itinerary.php:165
+#: templates/print-itinerary.php:170
 msgid "About the trip"
 msgstr ""
 
-#: templates/print-itinerary.php:202
+#: templates/print-itinerary.php:207
 #: templates/trip-details.php:31
 msgid "The route"
 msgstr ""
 
-#: templates/print-itinerary.php:214
+#: templates/print-itinerary.php:219
 #: templates/trip-details.php:36
 msgid "Dates and prices"
 msgstr ""
 
-#: templates/print-itinerary.php:234
+#: templates/print-itinerary.php:239
 #: templates/trip-details.php:37
 msgid "Questions"
 msgstr ""
 
 #. translators: 1: date, 2: web address of the trip
-#: templates/print-itinerary.php:244
+#: templates/print-itinerary.php:249
 #, php-format
 msgid "Dates, prices and places as of %1$s. For the latest, and to ask or book: %2$s"
-msgstr ""
-
-#: templates/talk-bar.php:20
-msgid "Talk to us"
 msgstr ""
 
 #: templates/talk-bar.php:26

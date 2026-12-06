@@ -605,6 +605,10 @@ final class Brand {
 		if ( $trip ) {
 			echo '<p style="padding:0 20px 16px;margin:0"><a href="' . esc_url( Blocks::print_url( $trip[0] ) ) . '" target="_blank">' . esc_html__( 'See a printable itinerary (opens in a new tab)', 'journeyline' ) . '</a></p>';
 		}
+		if ( 'plain' !== $b['emails'] ) {
+			$sample = __( 'Hello Sam,', 'journeyline' ) . "\n\n" . __( 'Thank you for asking about the trip. Here is the full itinerary, to read later or print:', 'journeyline' ) . "\n" . home_url( '/' ) . "\n\n" . __( 'Any questions, just reply to this email.', 'journeyline' );
+			echo '<h2>' . esc_html__( 'An email', 'journeyline' ) . '</h2><iframe title="' . esc_attr__( 'An email, as guests see it', 'journeyline' ) . '" srcdoc="' . esc_attr( Email::html( __( 'Your itinerary', 'journeyline' ), $sample, array( 'button' => array( __( 'Open the itinerary', 'journeyline' ), home_url( '/' ) ) ) ) ) . '" style="display:block;width:100%;height:460px;border:0" sandbox></iframe>';
+		}
 		echo '</div></div></div>';
 	}
 }
