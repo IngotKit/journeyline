@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.19.0
+Stable tag: 0.19.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,6 +152,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.19.1 =
+The WhatsApp button in the Talk to us bar now mentions the date a guest picks, like the other WhatsApp buttons.
+
 = 0.19.0 =
 Hold my seat, new-dates alerts, a departure calendar, feeds, destination guides, newsletter sign-up, and importing trips.
 
@@ -192,6 +195,9 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.19.1 =
+* Fixed: the WhatsApp button in the Talk to us bar kept the trip's general message after a guest picked a date in the enquiry form; it now mentions the date, like the floating button.
 
 = 0.19.0 =
 * Hold my seat: an optional box on the enquiry form holds seats for the days you choose; the seats come back when the hold ends or the enquiry is marked lost. Off by default.

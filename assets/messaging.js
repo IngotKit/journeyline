@@ -5,7 +5,7 @@
 	if (!C || !C.base) return;
 	function url(text) { return C.base + (text ? '?text=' + encodeURIComponent(text) : ''); }
 	function follow(text) {
-		document.querySelectorAll('[data-jlm="float"], [data-jlm="follow"]').forEach(function (a) { a.href = url(text); });
+		document.querySelectorAll('[data-jlm="float"], [data-jlm="follow"], [data-jlm="bar"]').forEach(function (a) { a.href = url(text); });
 	}
 	/* On trip pages, the enquiry form's date choice updates the message. */
 	function fromSelect(sel) { var t = sel && C.deps && C.deps[sel.value]; follow(t || C['default']); }
