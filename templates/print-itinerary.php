@@ -74,7 +74,6 @@ $days_list = array_values( array_filter( (array) $m( 'jrnl_itinerary' ) ) );
 $faqs      = array_values( array_filter( (array) $m( 'jrnl_faqs' ) ) );
 $deps      = Departures::upcoming( array( 'trip' => $trip ) );
 $map_img   = absint( $m( 'jrnl_map_image' ) );
-$logo_id   = (int) get_theme_mod( 'custom_logo' );
 $back      = get_permalink( $trip );
 ?><!doctype html>
 <html <?php language_attributes(); ?>>
@@ -84,50 +83,56 @@ $back      = get_permalink( $trip );
 <meta name="robots" content="noindex, follow">
 <?php /* translators: 1: trip name, 2: site name */ ?>
 <title><?php echo esc_html( sprintf( __( '%1$s: itinerary · %2$s', 'journeyline' ), $title, $site ) ); ?></title>
+<?php \Journeyline\Brand::print_fonts(); ?>
 <style>
+	<?php echo \Journeyline\Brand::css(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Every value checked in Brand::css(): hex colours, font names, a number. ?>
 	:root { color-scheme: light; }
 	* { box-sizing: border-box; }
-	body { margin: 0; font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1d1d1b; background: #fff; }
-	.jl-p { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; }
-	.jl-p-bar { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 20px; background: #f4f2ee; border-bottom: 1px solid #ddd8cf; }
-	.jl-p-bar p { margin: 0; font-size: 14px; color: #555; flex: 1 1 260px; }
-	.jl-p-btn { min-height: 44px; padding: 10px 18px; border: 0; border-radius: 999px; background: #1d1d1b; color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
-	.jl-p-btn:focus-visible, .jl-p-bar a:focus-visible { outline: 3px solid #1d1d1b; outline-offset: 2px; }
+	body { margin: 0; font: 15px/1.6 var(--jl-brand-body-font); color: var(--jl-brand-ink); background: var(--jl-brand-bg); }
+	.jl-p { max-width: 780px; margin: 0 auto; padding: 28px 22px 56px; }
+	.jl-p-bar { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 12px 20px; background: var(--jl-brand-soft); border-bottom: 1px solid var(--jl-brand-line); }
+	.jl-p-bar p { margin: 0; font-size: 14px; color: var(--jl-brand-muted); flex: 1 1 260px; }
+	.jl-p-btn { min-height: 44px; padding: 10px 20px; border: 0; border-radius: var(--jl-brand-radius); background: var(--jl-brand-accent); color: var(--jl-brand-accent-text); font: inherit; font-weight: 600; cursor: pointer; }
+	.jl-p-btn:focus-visible, .jl-p-bar a:focus-visible { outline: 3px solid var(--jl-brand-accent); outline-offset: 2px; }
 	.jl-p-bar a { color: inherit; }
-	header.jl-p-head { display: flex; gap: 16px; align-items: center; justify-content: space-between; border-bottom: 2px solid #1d1d1b; padding-bottom: 12px; margin-bottom: 20px; }
-	.jl-p-brand { display: flex; gap: 12px; align-items: center; font-weight: 700; font-size: 18px; }
-	.jl-p-brand img { max-height: 56px; width: auto; }
-	.jl-p-site { font-size: 13px; color: #555; text-align: right; }
-	h1 { font-size: 30px; line-height: 1.15; margin: 0 0 6px; }
-	.jl-p-hook { font-size: 17px; color: #444; margin: 0 0 16px; }
-	h2 { font-size: 19px; margin: 28px 0 10px; padding-bottom: 4px; border-bottom: 1px solid #ddd8cf; break-after: avoid; }
-	.jl-p-photo { width: 100%; height: auto; max-height: 320px; object-fit: cover; border-radius: 6px; margin: 4px 0 8px; }
-	dl.jl-p-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px 20px; margin: 0; }
+	header.jl-p-head { display: flex; gap: 16px; align-items: center; justify-content: space-between; border-bottom: 2px solid var(--jl-brand-highlight); padding-bottom: 14px; margin-bottom: 26px; }
+	.jl-p-brand { display: flex; gap: 12px; align-items: center; }
+	.jl-p-brand img { max-height: 56px; max-width: 240px; width: auto; height: auto; display: block; }
+	.jl-p-brand .jl-brand-wordmark { font: 400 24px/1.1 var(--jl-brand-heading-font); }
+	.jl-p-site { font-size: 13px; color: var(--jl-brand-muted); text-align: right; }
+	h1, h2, h3 { font-family: var(--jl-brand-heading-font); color: var(--jl-brand-ink); }
+	h1 { font-size: 40px; line-height: 1.08; font-weight: 400; margin: 0 0 8px; letter-spacing: -.01em; }
+	.jl-p-hook { font-size: 18px; color: var(--jl-brand-muted); margin: 0 0 18px; }
+	h2 { font-size: 24px; font-weight: 400; line-height: 1.2; margin: 34px 0 12px; padding-bottom: 6px; border-bottom: 1px solid var(--jl-brand-line); break-after: avoid; }
+	.jl-p-photo { width: 100%; height: auto; max-height: 340px; object-fit: cover; border-radius: var(--jl-brand-radius); margin: 4px 0 14px; }
+	dl.jl-p-facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px 20px; margin: 0; padding: 14px 16px; background: var(--jl-brand-soft); border-radius: var(--jl-brand-radius); }
 	.jl-p-facts div { break-inside: avoid; }
-	.jl-p-facts dt { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #666; }
+	.jl-p-facts dt { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--jl-brand-highlight); font-weight: 600; }
 	.jl-p-facts dd { margin: 0; font-weight: 600; }
 	ul.jl-p-list { margin: 0; padding-left: 20px; }
-	ul.jl-p-list li { margin: 2px 0; }
+	ul.jl-p-list li { margin: 3px 0; }
+	ul.jl-p-list li::marker { color: var(--jl-brand-highlight); }
 	ol.jl-p-days { list-style: none; margin: 0; padding: 0; }
-	.jl-p-day { padding: 10px 0; border-bottom: 1px solid #eee; break-inside: avoid; }
-	.jl-p-day h3 { font-size: 16px; margin: 0 0 4px; }
-	.jl-p-day h3 span { color: #666; font-weight: 600; margin-right: 6px; }
+	.jl-p-day { padding: 12px 0; border-bottom: 1px solid var(--jl-brand-line); break-inside: avoid; }
+	.jl-p-day h3 { font-size: 19px; font-weight: 400; margin: 0 0 4px; }
+	.jl-p-day h3 span { display: inline-block; min-width: 64px; font: 600 11px/1 var(--jl-brand-body-font); letter-spacing: .1em; text-transform: uppercase; color: var(--jl-brand-highlight); margin-right: 8px; vertical-align: 3px; }
 	.jl-p-day p { margin: 0 0 6px; }
-	.jl-p-meta { font-size: 13px; color: #555; }
-	.jl-p-map { width: 100%; height: auto; border-radius: 6px; }
+	.jl-p-meta { font-size: 13px; color: var(--jl-brand-muted); }
+	.jl-p-map { width: 100%; height: auto; border-radius: var(--jl-brand-radius); }
 	table.jl-p-deps { width: 100%; border-collapse: collapse; font-size: 14px; }
-	.jl-p-deps th, .jl-p-deps td { text-align: left; padding: 6px 8px 6px 0; border-bottom: 1px solid #eee; vertical-align: top; }
-	.jl-p-deps th { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #666; }
-	.jl-p-faq { break-inside: avoid; margin: 0 0 10px; }
-	.jl-p-faq h3 { font-size: 15px; margin: 0 0 2px; }
+	.jl-p-deps th, .jl-p-deps td { text-align: left; padding: 7px 8px 7px 0; border-bottom: 1px solid var(--jl-brand-line); vertical-align: top; }
+	.jl-p-deps th { font-size: 11px; text-transform: uppercase; letter-spacing: .1em; color: var(--jl-brand-highlight); }
+	.jl-p-faq { break-inside: avoid; margin: 0 0 12px; }
+	.jl-p-faq h3 { font-size: 17px; font-weight: 400; margin: 0 0 2px; }
 	.jl-p-faq p { margin: 0 0 4px; }
-	footer.jl-p-foot { margin-top: 32px; padding-top: 10px; border-top: 1px solid #ddd8cf; font-size: 13px; color: #555; }
+	footer.jl-p-foot { margin-top: 36px; padding-top: 12px; border-top: 2px solid var(--jl-brand-highlight); font-size: 13px; color: var(--jl-brand-muted); }
 	@media print {
 		@page { margin: 16mm 14mm; }
-		body { font-size: 11pt; }
+		body { font-size: 11pt; background: #fff; }
 		.jl-p-bar { display: none; }
 		.jl-p { max-width: none; padding: 0; }
 		a { color: inherit; text-decoration: none; }
+		* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 	}
 </style>
 </head>
@@ -140,7 +145,7 @@ $back      = get_permalink( $trip );
 </div>
 <main class="jl-p">
 	<header class="jl-p-head">
-		<div class="jl-p-brand"><?php echo wp_kses( $logo_id ? wp_get_attachment_image( $logo_id, 'medium', false, array( 'alt' => $site ) ) : esc_html( $site ), \Journeyline\Blocks::allowed_html() ); ?></div>
+		<div class="jl-p-brand"><?php echo wp_kses( \Journeyline\Brand::logo_html(), \Journeyline\Blocks::allowed_html() ); ?></div>
 		<div class="jl-p-site"><?php echo esc_html( wp_parse_url( home_url(), PHP_URL_HOST ) ); ?></div>
 	</header>
 
