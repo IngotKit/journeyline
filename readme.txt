@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.18.0
+Stable tag: 0.19.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,12 +37,18 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 * A waiting list on full dates: guests ask for a place, and one button emails everyone waiting when seats free up.
 * Departures at risk: dates that still need more guests close to their book-by date are flagged in the dashboard.
 * "Dates and prices checked" with the date, so guests know the list is current.
+* Hold my seat: guests can ask you to hold seats while they decide, for a few days you choose. Off until you switch it on.
+* New-dates alerts: guests leave their email on a trip and hear when you add dates.
+* A departure calendar, month by month, with each date's status and price.
+* A calendar feed of your departures for your team's calendar, and a trips feed for partners and search tools.
 
 = Helping guests find the right trip =
 
 * Trip search: where, when, budget and length. Guests only see choices that exist on your site: your destinations, the months you have dates in, and budget bands set from your own prices.
 * Destinations (countries and regions) and trip styles (the kinds of journey you offer), each with its own page and photo.
 * A trip grid with filters.
+* Destination guides: an introduction, good months to go, when to go, and questions, on each destination and trip style page.
+* A newsletter sign-up block with confirmation by email, an optional box on the enquiry form, and a list of subscribers to download.
 
 = Enquiries =
 
@@ -74,10 +80,12 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 * Sample trips at the press of a button, so you can see everything working before your own trips are in. One more press removes them.
 * Clean removal: an option to delete all of Journeyline's data when you delete the plugin. Off unless you choose it.
 * Translation ready.
+* Import your trips from a spreadsheet, WP Travel Engine or WP Travel. You see a preview first, and trips arrive as drafts for you to check.
+* Choose which AI crawlers may read your site, and work alongside Yoast SEO, Rank Math or SEOPress.
 
 = Add-ons =
 
-Journeyline is complete on its own. IngotKit also makes paid add-ons for companies that want more: online bookings and deposits, a step-by-step trip designer for private journeys, guest reviews, and a trip costing calculator. See [the add-ons and prices](https://ingotkit.com/journeyline/pricing).
+Journeyline is complete on its own. IngotKit also makes paid add-ons for companies that want more: online bookings and deposits, a step-by-step trip designer for private journeys, guest reviews, a trip costing calculator, tailor-made proposals, and automated emails along each trip. See [the add-ons and prices](https://ingotkit.com/journeyline/pricing).
 
 Guides for every feature: [Journeyline documentation](https://ingotkit.com/journeyline/docs/).
 
@@ -144,6 +152,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.19.0 =
+Hold my seat, new-dates alerts, a departure calendar, feeds, destination guides, newsletter sign-up, and importing trips.
+
 = 0.18.0 =
 Replies and saved replies, waiting lists, departures at risk, hosts and guides, reports, a weekly summary email, follow-up reminders and a Talk to us bar.
 
@@ -181,6 +192,18 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.19.0 =
+* Hold my seat: an optional box on the enquiry form holds seats for the days you choose; the seats come back when the hold ends or the enquiry is marked lost. Off by default.
+* New-dates alerts: a Date alerts block (also shown when a trip has no dates); subscribers are emailed once new departures are published, gathered for 15 minutes. List under Trips, then Date alerts.
+* Departure calendar block: coming dates month by month, with status and price.
+* A private calendar feed of departures for your team, and a public trips feed.
+* AI crawler choices in robots.txt, and integration with Yoast SEO, Rank Math and SEOPress.
+* Destination guides: introduction, good months to go, when to go and questions for destinations and trip styles, with a Destination guide block.
+* Newsletter sign-up block, with confirmation by email, an optional unticked box on the enquiry form, and a list under Trips, then Newsletter (CSV of confirmed subscribers). Hooks: journeyline_newsletter_subscribed, journeyline_newsletter_unsubscribed.
+* Import: trips from a CSV spreadsheet (template provided), WP Travel Engine or WP Travel, with a preview and a list of anything left out. Trips arrive as drafts; their dates go live when you publish the trip. A second import skips trips already brought in.
+* For add-ons: the journeyline_report_tabs filter, and the "Email me this itinerary" widget in the page builder lists.
+* Fixed: changing an enquiry's status fired journeyline_enquiry_status twice.
 
 = 0.18.0 =
 * Waitlist: on full dates guests can ask for a place; the departure's screen lists them with a button to email everyone waiting (BCC).
