@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.19.1
+Stable tag: 0.19.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -152,6 +152,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.19.2 =
+The floating WhatsApp button is styled on every page again, not only on trip pages.
+
 = 0.19.1 =
 The WhatsApp button in the Talk to us bar now mentions the date a guest picks, like the other WhatsApp buttons.
 
@@ -195,6 +198,9 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.19.2 =
+* Fixed: on pages without Journeyline blocks, the floating WhatsApp button appeared unstyled at the bottom of the page, because its style and script were only loaded alongside those blocks.
 
 = 0.19.1 =
 * Fixed: the WhatsApp button in the Talk to us bar kept the trip's general message after a guest picked a date in the enquiry form; it now mentions the date, like the floating button.

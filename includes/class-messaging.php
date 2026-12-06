@@ -208,6 +208,9 @@ final class Messaging {
 		}
 		wp_enqueue_style( 'journeyline' );
 		wp_enqueue_script( 'journeyline' );
+		// The button's own style and script, on every page it shows (not only pages with Journeyline blocks).
+		wp_enqueue_style( 'journeyline-messaging' );
+		wp_enqueue_script( 'journeyline-messaging' );
 		list( $which, $trip ) = self::context();
 		$deps = array();
 		if ( $trip ) {
