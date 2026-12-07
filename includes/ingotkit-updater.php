@@ -191,6 +191,14 @@ final class Updater {
 				$known = true;
 				break;
 			}
+			// After a repository moves, GitHub forwards the old address and gives the zip at the new
+			// owner's address. Trust exactly the zip its latest release named, and nothing else.
+			// Read the saved copy only: fetching here would start a request inside a request.
+			$rel = get_site_transient( 'journeyline_rel_' . md5( $p['repo'] ) );
+			if ( is_array( $rel ) && ! empty( $rel['zip'] ) && $url === $rel['zip'] ) {
+				$known = true;
+				break;
+			}
 		}
 		if ( ! $known ) {
 			return $args;

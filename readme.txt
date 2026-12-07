@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.21.1
+Stable tag: 0.21.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -155,6 +155,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.21.2 =
+Updates now come from Journeyline's new home on GitHub, IngotKit/journeyline.
+
 = 0.21.1 =
 Emails come from your business name, and from an address you choose.
 
@@ -219,6 +222,10 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.21.2 =
+* Journeyline moved to github.com/IngotKit/journeyline. Updates now come from there.
+* Updates keep installing if the repository moves again: the updater now trusts the zip address GitHub gives for the latest release, even when it is under a new owner. (Versions 0.21.1 and earlier find the update but can't download it after the move, so they need one update by hand.)
 
 = 0.21.1 =
 * Journeyline's emails (and the add-ons') now show your business name as the sender, in place of "WordPress".

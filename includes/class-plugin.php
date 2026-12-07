@@ -57,7 +57,7 @@ final class Plugin {
 			if ( ! class_exists( __NAMESPACE__ . '\\Updater' ) ) {
 				class_alias( 'IngotKit\\Updater', __NAMESPACE__ . '\\Updater' ); // Add-ons from before 0.10.0 call it by this name.
 			}
-			\IngotKit\Updater::register( FILE, 'cosmicmarkhor/journeyline', VERSION );
+			\IngotKit\Updater::register( FILE, 'IngotKit/journeyline', VERSION );
 		}
 	}
 
