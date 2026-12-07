@@ -90,7 +90,8 @@ foreach ( $rows as $month => $list ) {
 		}
 		if ( $price ) {
 			/* translators: %s: price */
-			echo '<span class="jl-dep-price">' . esc_html( sprintf( __( 'From %s per person', 'journeyline' ), Departures::price( $price ) ) ) . '</span>';
+			$was = Departures::was_of( $r['id'] );
+			echo '<span class="jl-dep-price">' . ( $was ? '<s class="jl-was"><span class="screen-reader-text">' . esc_html__( 'Was', 'journeyline' ) . ' </span>' . esc_html( Departures::price( $was ) ) . '</s> ' : '' ) . esc_html( sprintf( __( 'From %s per person', 'journeyline' ), Departures::price( $price ) ) ) . ( $was ? ' <span class="jl-save">' . esc_html( sprintf( __( 'Save %s', 'journeyline' ), Departures::price( $was - $price ) ) ) . '</span>' : '' ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts.
 		} elseif ( Departures::on_request( $r['tid'] ) ) {
 			echo '<span class="jl-dep-price">' . esc_html__( 'Price on request', 'journeyline' ) . '</span>';
 		}

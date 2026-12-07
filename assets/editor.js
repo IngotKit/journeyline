@@ -25,9 +25,21 @@
 		showFacts: __( 'Show the trip facts at the top', 'journeyline' ),
 		showForm: __( 'Show the enquiry form at the end', 'journeyline' ),
 		showAll: __( 'Show every trip before a search', 'journeyline' ),
+		featuredOnly: __( 'Featured trips only', 'journeyline' ),
+		showMore: __( 'Show more button (How many is the first batch)', 'journeyline' ),
+		sort: __( 'Order', 'journeyline' ),
+		showSort: __( 'Let visitors sort', 'journeyline' ),
+		layout: __( 'Layout', 'journeyline' ),
+		showGroup: __( 'Show the group size', 'journeyline' ),
+		allDestinations: __( 'Show every destination', 'journeyline' ),
+		nextDates: __( 'Next dates to show (0 to 3)', 'journeyline' ),
+		showMonths: __( 'Show the months it runs', 'journeyline' ),
+		showKeyword: __( 'Add a search box for words', 'journeyline' ),
 	};
 	var choices = {
 		scope: [ { label: __( 'This trip on trip pages, otherwise all', 'journeyline' ), value: 'auto' }, { label: __( 'All trips', 'journeyline' ), value: 'all' } ],
+		sort: [ { label: __( 'Recommended (featured first)', 'journeyline' ), value: 'recommended' }, { label: __( 'Soonest departure', 'journeyline' ), value: 'soonest' }, { label: __( 'Price, low to high', 'journeyline' ), value: 'price' }, { label: __( 'Price, high to low', 'journeyline' ), value: 'price-desc' }, { label: __( 'Shortest first', 'journeyline' ), value: 'length' }, { label: __( 'Longest first', 'journeyline' ), value: 'length-desc' }, { label: __( 'Top rated (with Reviews)', 'journeyline' ), value: 'rating' }, { label: __( 'Name, A to Z', 'journeyline' ), value: 'name' } ],
+		layout: [ { label: __( 'Grid', 'journeyline' ), value: 'grid' }, { label: __( 'List', 'journeyline' ), value: 'list' } ],
 		which: [ { label: __( 'Highlights', 'journeyline' ), value: 'highlights' }, { label: __( 'Included', 'journeyline' ), value: 'included' }, { label: __( 'Not included', 'journeyline' ), value: 'excluded' } ],
 	};
 

@@ -55,6 +55,18 @@ final class Departures {
 	}
 
 	/**
+	 * A departure's "was" price, for an offer: 0 unless it is higher than the price shown.
+	 *
+	 * @param int $id Departure.
+	 * @return float
+	 */
+	public static function was_of( $id ) {
+		$price = self::price_of( $id );
+		$was   = (float) get_post_meta( $id, 'jrnl_price_was', true );
+		return $price > 0 && $was > $price ? $was : 0.0;
+	}
+
+	/**
 	 * At risk: an upcoming departure, not cancelled, with fewer confirmed guests than the minimum
 	 * to run, whose book-by date (or start, if none) is within the warning period from today.
 	 *

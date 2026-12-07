@@ -121,6 +121,7 @@ final class Trip_Editor {
 			/* translators: %s: currency label */
 			'jrnl_from_price' => array( sprintf( __( 'From price per person (%s)', 'journeyline' ), (string) Settings::get( 'currency_label' ) ), 'number', __( 'Leave empty to use the lowest upcoming departure price.', 'journeyline' ) ),
 			'jrnl_price_on_request' => array( __( 'Price on request', 'journeyline' ), 'checkbox', __( 'Hide this trip\'s prices everywhere and show "Price on request" instead. Departures keep their prices for your own records.', 'journeyline' ), __( 'Show "Price on request" instead of prices', 'journeyline' ) ),
+			'jrnl_featured'   => array( __( 'Featured', 'journeyline' ), 'checkbox', __( 'Featured trips come first in trip lists and carry a small Featured label.', 'journeyline' ), __( 'Feature this trip', 'journeyline' ) ),
 			'jrnl_activity'   => array( __( 'Activity level (1 gentle to 5 demanding)', 'journeyline' ), 'number', '' ),
 			'jrnl_min_age'    => array( __( 'Minimum age', 'journeyline' ), 'number', '' ),
 			'jrnl_trip_type'  => array( __( 'Trip type', 'journeyline' ), 'text', __( 'For example: Small group, or private on request.', 'journeyline' ) ),

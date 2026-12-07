@@ -153,27 +153,138 @@
 		show( 0 );
 	}
 
-	function initTrips( scope ) {
-		var buttons = scope.querySelectorAll( '.jl-filter' );
-		var cards = scope.querySelectorAll( '.jl-card' );
-		var count = scope.querySelector( '.jl-count' );
+	/* Trip cards (Trips and Trip search blocks): filters that combine across groups (one choice
+	   per group), sorting and "Show more", all on the page. Without this script the sort menu and
+	   Show more work through the address, and the filters stay hidden. */
+	function initCards( list ) {
+		var scope = list.closest( '[data-jl-filter-scope]' );
+		var buttons = scope ? Array.prototype.slice.call( scope.querySelectorAll( '.jl-filter' ) ) : [];
+		var bar = scope ? scope.querySelector( '.jl-filters' ) : null;
+		var count = scope ? scope.querySelector( '.jl-count' ) : null;
+		var cards = Array.prototype.slice.call( list.children );
+		var per = parseInt( list.getAttribute( 'data-jl-per' ), 10 ) || 0;
+		var quota = per || Infinity;
+		var more = document.querySelector( '[data-jl-more="' + list.id + '"]' );
+		var form = list.previousElementSibling && list.previousElementSibling.classList.contains( 'jl-sort' ) ? list.previousElementSibling : null;
+		var select = form ? form.querySelector( '[data-jl-sort]' ) : null;
+		var state = {};
+		var num = function ( c, k ) {
+			return parseFloat( c.getAttribute( 'data-jl-' + k ) ) || 0;
+		};
+		var pos = function ( c ) {
+			return num( c, 'pos' );
+		};
+		var lastOf = function ( a, b ) {
+			return ( a ? 0 : 1 ) - ( b ? 0 : 1 );
+		};
+		var compare = {
+			recommended: function ( a, b ) {
+				return num( b, 'featured' ) - num( a, 'featured' );
+			},
+			soonest: function ( a, b ) {
+				return a.getAttribute( 'data-jl-next' ).localeCompare( b.getAttribute( 'data-jl-next' ) );
+			},
+			price: function ( a, b ) {
+				return lastOf( num( a, 'price' ), num( b, 'price' ) ) || num( a, 'price' ) - num( b, 'price' );
+			},
+			'price-desc': function ( a, b ) {
+				return lastOf( num( a, 'price' ), num( b, 'price' ) ) || num( b, 'price' ) - num( a, 'price' );
+			},
+			length: function ( a, b ) {
+				return lastOf( num( a, 'days' ), num( b, 'days' ) ) || num( a, 'days' ) - num( b, 'days' );
+			},
+			'length-desc': function ( a, b ) {
+				return lastOf( num( a, 'days' ), num( b, 'days' ) ) || num( b, 'days' ) - num( a, 'days' );
+			},
+			rating: function ( a, b ) {
+				return num( b, 'rating' ) - num( a, 'rating' );
+			},
+			name: function ( a, b ) {
+				return a.getAttribute( 'data-jl-name' ).localeCompare( b.getAttribute( 'data-jl-name' ), undefined, { numeric: true } );
+			},
+		};
+		function matches( c ) {
+			var keys = ' ' + c.getAttribute( 'data-jl-keys' ) + ' ';
+			return Object.keys( state ).every( function ( g ) {
+				return keys.indexOf( ' ' + state[ g ] + ' ' ) > -1;
+			} );
+		}
+		function apply() {
+			var hits = cards.filter( matches );
+			cards.forEach( function ( c ) {
+				c.hidden = true;
+			} );
+			hits.forEach( function ( c, i ) {
+				c.hidden = i >= quota;
+			} );
+			if ( more ) {
+				more.parentNode.hidden = hits.length <= quota;
+			}
+			if ( count ) {
+				count.textContent = Object.keys( state ).length ? ( cfg.showing || '%1$s of %2$s' ).replace( '%1$s', hits.length ).replace( '%2$s', cards.length ) : '';
+			}
+		}
+		if ( bar ) {
+			bar.hidden = false;
+		}
 		buttons.forEach( function ( b ) {
 			b.addEventListener( 'click', function () {
+				var group = b.getAttribute( 'data-jl-group' );
 				var key = b.getAttribute( 'data-jl-key' );
-				var shown = 0;
-				buttons.forEach( function ( x ) {
-					x.setAttribute( 'aria-pressed', x === b );
-				} );
-				cards.forEach( function ( c ) {
-					var ok = ! key || ( ' ' + c.getAttribute( 'data-jl-keys' ) + ' ' ).indexOf( ' ' + key + ' ' ) > -1;
-					c.hidden = ! ok;
-					shown += ok ? 1 : 0;
-				} );
-				if ( count ) {
-					count.textContent = ( cfg.showing || '%1$s of %2$s' ).replace( '%1$s', shown ).replace( '%2$s', cards.length );
+				if ( ! key ) {
+					state = {};
+				} else if ( state[ group ] === key ) {
+					delete state[ group ];
+				} else {
+					state[ group ] = key;
 				}
+				buttons.forEach( function ( x ) {
+					var g = x.getAttribute( 'data-jl-group' );
+					var k = x.getAttribute( 'data-jl-key' );
+					x.setAttribute( 'aria-pressed', k ? state[ g ] === k : ! Object.keys( state ).length );
+				} );
+				quota = per || Infinity;
+				apply();
 			} );
 		} );
+		if ( more ) {
+			more.addEventListener( 'click', function ( e ) {
+				e.preventDefault();
+				var before = cards.filter( function ( c ) {
+					return ! c.hidden;
+				} ).length;
+				quota += per;
+				apply();
+				var next = cards.filter( function ( c ) {
+					return ! c.hidden;
+				} )[ before ];
+				if ( next && next.querySelector( 'a' ) ) {
+					next.querySelector( 'a' ).focus();
+				}
+			} );
+		}
+		if ( select ) {
+			var go = form.querySelector( '.jl-sort-go' );
+			if ( go ) {
+				go.hidden = true;
+			}
+			select.addEventListener( 'change', function () {
+				var how = compare[ select.value ] ? select.value : 'recommended';
+				cards.sort( function ( a, b ) {
+					return compare[ how ]( a, b ) || pos( a ) - pos( b );
+				} );
+				cards.forEach( function ( c ) {
+					list.appendChild( c );
+				} );
+				apply();
+				if ( window.history && window.history.replaceState && window.URL ) {
+					var url = new window.URL( window.location.href );
+					url.searchParams.set( 'journeyline_sort', how );
+					window.history.replaceState( null, '', url.toString() );
+				}
+			} );
+		}
+		apply();
 	}
 
 	function initDeps( scope ) {
@@ -305,7 +416,7 @@
 	function boot() {
 		document.querySelectorAll( 'form[data-jl-enquiry]' ).forEach( initForm );
 		document.querySelectorAll( '[data-jl-cal]' ).forEach( initCalendar );
-		document.querySelectorAll( '[data-jl-filter-scope]' ).forEach( initTrips );
+		document.querySelectorAll( '.jl-cards[data-jl-per]' ).forEach( initCards );
 		document.querySelectorAll( '[data-jl-deps]' ).forEach( initDeps );
 		document.querySelectorAll( '[data-jl-gallery]' ).forEach( initGallery );
 		document.querySelectorAll( '[data-jl-map]' ).forEach( initMap );

@@ -3,7 +3,7 @@
  * Trip search: the choices offered (built from the trips and departures that exist), and the
  * trips that match what a visitor picked. The Trip search block shows the form and the results.
  *
- * The form sends its choices in the address (journeyline_where, journeyline_when, journeyline_budget, journeyline_length), so a search
+ * The form sends its choices in the address (journeyline_where, journeyline_when, journeyline_budget, journeyline_length, journeyline_q), so a search
  * can be shared or bookmarked, and works without JavaScript.
  *
  * @package Journeyline
@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Search {
 
-	const PARAMS = array( 'journeyline_where', 'journeyline_when', 'journeyline_budget', 'journeyline_length' );
+	const PARAMS = array( 'journeyline_where', 'journeyline_when', 'journeyline_budget', 'journeyline_length', 'journeyline_q' );
 
 	/**
 	 * Every published trip with what search needs: id, destination ids, days, prices by month.
@@ -45,7 +45,12 @@ final class Search {
 		);
 		$by_original = array(); // Departures belong to the main-language trip; find the visitor's copy.
 		foreach ( $ids as $id ) {
+			$words = array( get_the_title( $id ), (string) get_post_meta( $id, 'jrnl_hook', true ), (string) get_post_meta( $id, 'jrnl_summary', true ) );
+			foreach ( array( Content_Types::DESTINATION, Content_Types::STYLE ) as $taxonomy ) {
+				$words = array_merge( $words, wp_get_post_terms( $id, $taxonomy, array( 'fields' => 'names' ) ) );
+			}
 			$out[ $id ] = array(
+				'text'   => self::fold( implode( ' ', $words ) ),
 				'dest'   => wp_get_post_terms( $id, Content_Types::DESTINATION, array( 'fields' => 'ids' ) ),
 				'days'   => (int) get_post_meta( $id, 'jrnl_days', true ),
 				'price'  => (float) Blocks::from_price( $id ),
@@ -66,6 +71,17 @@ final class Search {
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * Text for matching words: lower case and without accents, so "sami" finds "Sámi".
+	 *
+	 * @param string $text Text.
+	 * @return string
+	 */
+	private static function fold( $text ) {
+		$text = remove_accents( wp_strip_all_tags( html_entity_decode( (string) $text, ENT_QUOTES, 'UTF-8' ) ) );
+		return function_exists( 'mb_strtolower' ) ? mb_strtolower( $text ) : strtolower( $text );
 	}
 
 	/**
@@ -189,7 +205,7 @@ final class Search {
 	/**
 	 * What the visitor picked, checked against the choices on offer.
 	 *
-	 * @return array where, when, budget, length (empty strings for "any").
+	 * @return array where, when, budget, length, q (empty strings for "any").
 	 */
 	public static function picked() {
 		$choices = self::choices();
@@ -198,6 +214,8 @@ final class Search {
 			$v         = isset( $_GET[ 'journeyline_' . $k ] ) ? sanitize_text_field( wp_unslash( $_GET[ 'journeyline_' . $k ] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a public search.
 			$out[ $k ] = isset( $choices[ $k ][ $v ] ) ? $v : '';
 		}
+		$q        = isset( $_GET['journeyline_q'] ) ? sanitize_text_field( wp_unslash( $_GET['journeyline_q'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a public search.
+		$out['q'] = function_exists( 'mb_substr' ) ? mb_substr( $q, 0, 100 ) : substr( $q, 0, 100 );
 		return $out;
 	}
 
@@ -227,7 +245,13 @@ final class Search {
 		$within = $where ? array_merge( array( (int) $where->term_id ), array_map( 'intval', get_term_children( $where->term_id, Content_Types::DESTINATION ) ) ) : array();
 		$budget = self::budget_bands()[ $picked['budget'] ] ?? null;
 		$length = self::length_bands()[ $picked['length'] ] ?? null;
+		$words  = array_filter( preg_split( '/\s+/u', self::fold( (string) ( $picked['q'] ?? '' ) ) ), static fn( $w ) => '' !== $w );
 		foreach ( self::trips() as $id => $t ) {
+			foreach ( $words as $w ) {
+				if ( false === strpos( $t['text'], $w ) ) {
+					continue 2;
+				}
+			}
 			if ( $within && ! array_intersect( $within, array_map( 'intval', $t['dest'] ) ) ) {
 				continue;
 			}

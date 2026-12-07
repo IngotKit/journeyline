@@ -26,9 +26,9 @@ final class Blocks {
 		return array(
 			'trips'        => array(
 				'title' => __( 'Trips', 'journeyline' ),
-				'desc'  => __( 'A grid of trips, optionally filtered by destination or trip style.', 'journeyline' ),
+				'desc'  => __( 'Trips as a grid or a list, optionally for one destination or trip style, with filters, sorting and a Show more button.', 'journeyline' ),
 				'icon'  => 'palmtree',
-				'attrs' => array( 'destination' => array( 'string', '' ), 'style' => array( 'string', '' ), 'limit' => array( 'number', 12 ), 'showFilters' => array( 'boolean', false ) ),
+				'attrs' => array( 'destination' => array( 'string', '' ), 'style' => array( 'string', '' ), 'featuredOnly' => array( 'boolean', false ), 'limit' => array( 'number', 12 ), 'showMore' => array( 'boolean', false ), 'showFilters' => array( 'boolean', false ), 'sort' => array( 'string', 'recommended' ), 'showSort' => array( 'boolean', false ), 'layout' => array( 'string', 'grid' ), 'showGroup' => array( 'boolean', false ), 'allDestinations' => array( 'boolean', false ), 'nextDates' => array( 'number', 1 ), 'showMonths' => array( 'boolean', false ) ),
 			),
 			'departures'   => array(
 				'title' => __( 'Departures', 'journeyline' ),
@@ -64,7 +64,7 @@ final class Blocks {
 				'title' => __( 'Trip search', 'journeyline' ),
 				'desc'  => __( 'Search by where, when, budget and length, with the matching trips below. The choices come from your trips and departures.', 'journeyline' ),
 				'icon'  => 'search',
-				'attrs' => array( 'showAll' => array( 'boolean', true ) ),
+				'attrs' => array( 'showAll' => array( 'boolean', true ), 'showKeyword' => array( 'boolean', false ), 'showSort' => array( 'boolean', true ), 'sort' => array( 'string', 'recommended' ), 'limit' => array( 'number', 0 ), 'layout' => array( 'string', 'grid' ), 'showGroup' => array( 'boolean', false ), 'allDestinations' => array( 'boolean', false ), 'nextDates' => array( 'number', 1 ), 'showMonths' => array( 'boolean', false ) ),
 			),
 			'trip-download' => array(
 				'title' => __( 'Itinerary download', 'journeyline' ),
@@ -601,7 +601,7 @@ final class Blocks {
 	 * @return bool
 	 */
 	public static function is_filtered() {
-		foreach ( Search::PARAMS as $p ) {
+		foreach ( array_merge( Search::PARAMS, array( 'journeyline_sort', 'journeyline_more' ) ) as $p ) {
 			if ( isset( $_GET[ $p ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only reads whether a public search is shown.
 				return true;
 			}
@@ -644,17 +644,34 @@ final class Blocks {
 	}
 
 	/**
-	 * One trip as a card: photo, style, destination, name, hook, length, price and next date.
+	 * Card options from a block's settings.
+	 *
+	 * @param array $attrs Block attributes.
+	 * @return array
+	 */
+	public static function card_options( $attrs ) {
+		return array(
+			'group'  => ! empty( $attrs['showGroup'] ),
+			'dests'  => ! empty( $attrs['allDestinations'] ),
+			'next'   => max( 0, min( 3, (int) ( $attrs['nextDates'] ?? 1 ) ) ),
+			'months' => ! empty( $attrs['showMonths'] ),
+		);
+	}
+
+	/**
+	 * One trip as a card: photo, labels, destination, name, hook, length, price and next dates.
 	 * Used by the Trips and Trip search blocks.
 	 *
-	 * @param \WP_Post|int $t Trip.
+	 * @param \WP_Post|int $t    Trip.
+	 * @param array        $opts From card_options(): group, dests, next (0 to 3), months.
 	 * @return string
 	 */
-	public static function card( $t ) {
+	public static function card( $t, $opts = array() ) {
 		$t = get_post( $t );
 		if ( ! $t ) {
 			return '';
 		}
+		$opts   = array_merge( array( 'group' => false, 'dests' => false, 'next' => 1, 'months' => false ), (array) $opts );
 		$o      = '';
 		$dest   = wp_get_post_terms( $t->ID, Content_Types::DESTINATION, array( 'parent' => 0 ) );
 		$styles = wp_get_post_terms( $t->ID, Content_Types::STYLE );
@@ -663,21 +680,59 @@ final class Blocks {
 			$keys[] = $term->taxonomy . ':' . $term->slug;
 		}
 		$days  = (int) get_post_meta( $t->ID, 'jrnl_days', true );
-		$price = Blocks::from_price( $t->ID );
-		$next  = Departures::upcoming( array( 'trip' => $t->ID, 'limit' => 1 ) );
-		$o .= '<li class="jl-card" data-jl-keys="' . esc_attr( implode( ' ', $keys ) ) . '"><a class="jl-card-link" href="' . esc_url( get_permalink( $t ) ) . '">';
+		$price = self::from_price( $t->ID );
+		$was   = self::from_was( $t->ID );
+		$sort  = self::sort_keys( $t->ID );
+		$deps  = Departures::upcoming( array( 'trip' => I18n::original( $t->ID ) ) );
+		$o .= '<li class="jl-card' . ( $sort['featured'] ? ' is-featured' : '' ) . '" data-jl-keys="' . esc_attr( implode( ' ', $keys ) ) . '" data-jl-price="' . esc_attr( (string) $sort['price'] ) . '" data-jl-days="' . esc_attr( (string) $sort['days'] ) . '" data-jl-next="' . esc_attr( $sort['next'] ) . '" data-jl-rating="' . esc_attr( (string) $sort['rating'] ) . '" data-jl-name="' . esc_attr( $sort['name'] ) . '" data-jl-featured="' . ( $sort['featured'] ? '1' : '0' ) . '"><a class="jl-card-link" href="' . esc_url( get_permalink( $t ) ) . '">';
 		$o .= '<span class="jl-card-media">' . ( has_post_thumbnail( $t ) ? get_the_post_thumbnail( $t, 'large', array( 'loading' => 'lazy', 'sizes' => '(max-width: 700px) 100vw, 33vw' ) ) : '' );
-		if ( $styles ) {
-			$o .= '<span class="jl-chip">' . esc_html( $styles[0]->name ) . '</span>';
+		$chips = '';
+		if ( $sort['featured'] ) {
+			$chips .= '<span class="jl-chip jl-chip-featured">' . esc_html__( 'Featured', 'journeyline' ) . '</span>';
 		}
+		if ( $was ) {
+			/* translators: %s: amount saved */
+			$chips .= '<span class="jl-chip jl-chip-offer">' . esc_html( sprintf( __( 'Save %s', 'journeyline' ), Departures::price( $was - $price ) ) ) . '</span>';
+		}
+		if ( $styles ) {
+			$chips .= '<span class="jl-chip">' . esc_html( $styles[0]->name ) . '</span>';
+		}
+		$o .= $chips ? '<span class="jl-chips">' . $chips . '</span>' : '';
 		$o .= '</span><span class="jl-card-body">';
 		if ( $dest ) {
-			$o .= '<span class="jl-kicker">' . esc_html( $dest[0]->name ) . '</span>';
+			$o .= '<span class="jl-kicker">' . esc_html( $opts['dests'] ? implode( ', ', wp_list_pluck( $dest, 'name' ) ) : $dest[0]->name ) . '</span>';
 		}
 		$o .= '<span class="jl-card-title">' . esc_html( get_the_title( $t ) ) . '</span>';
 		$hook = (string) get_post_meta( $t->ID, 'jrnl_hook', true );
 		if ( $hook ) {
 			$o .= '<span class="jl-card-hook">' . esc_html( $hook ) . '</span>';
+		}
+		$facts = array();
+		if ( $opts['group'] ) {
+			$min = (int) get_post_meta( $t->ID, 'jrnl_group_min', true );
+			$max = (int) get_post_meta( $t->ID, 'jrnl_group_max', true );
+			if ( $max ) {
+				/* translators: 1: fewest guests, 2: most guests */
+				$facts[] = $min && $min < $max ? sprintf( __( '%1$d to %2$d guests', 'journeyline' ), $min, $max ) : sprintf( _n( 'Up to %d guest', 'Up to %d guests', $max, 'journeyline' ), $max );
+			}
+		}
+		if ( $opts['months'] && $deps ) {
+			$months = array();
+			foreach ( $deps as $d ) {
+				$months[] = (int) substr( (string) get_post_meta( $d, 'jrnl_start', true ), 5, 2 );
+			}
+			$runs = self::month_ranges( $months );
+			if ( $runs ) {
+				/* translators: %s: months, such as "Feb to Mar, May to Sep" */
+				$facts[] = sprintf( __( 'Runs %s', 'journeyline' ), $runs );
+			}
+		}
+		if ( $facts ) {
+			$o .= '<span class="jl-card-facts">';
+			foreach ( $facts as $f ) {
+				$o .= '<span>' . esc_html( $f ) . '</span>';
+			}
+			$o .= '</span>';
 		}
 		$o .= '<span class="jl-card-meta">';
 		if ( $days ) {
@@ -685,16 +740,28 @@ final class Blocks {
 			$o .= '<span>' . esc_html( sprintf( _n( '%d day', '%d days', $days, 'journeyline' ), $days ) ) . '</span>';
 		}
 		if ( $price ) {
+			$o .= '<span class="jl-price">';
+			if ( $was ) {
+				$o .= '<s class="jl-was"><span class="screen-reader-text">' . esc_html__( 'Was', 'journeyline' ) . ' </span>' . esc_html( Departures::price( $was ) ) . '</s> ';
+			}
 			/* translators: %s: price */
-			$o .= '<span class="jl-price">' . esc_html( sprintf( __( 'From %s', 'journeyline' ), Departures::price( $price ) ) ) . '</span>';
+			$o .= esc_html( sprintf( __( 'From %s', 'journeyline' ), Departures::price( $price ) ) ) . '</span>';
 		} elseif ( Departures::on_request( $t->ID ) ) {
 			$o .= '<span class="jl-price">' . esc_html__( 'Price on request', 'journeyline' ) . '</span>';
 		}
 		$o .= '</span>';
-		if ( $next ) {
-			$st = Departures::status( $next[0] );
+		$show = array_slice( $deps, 0, $opts['next'] );
+		if ( 1 === count( $show ) && 1 === $opts['next'] ) {
+			$st = Departures::status( $show[0] );
 			/* translators: 1: date, 2: status note */
-			$o .= '<span class="jl-card-next">' . esc_html( sprintf( __( 'Next: %1$s · %2$s', 'journeyline' ), wp_date( 'j M Y', strtotime( (string) get_post_meta( $next[0], 'jrnl_start', true ) ) ), 'guaranteed' === $st['key'] ? $st['label'] : $st['note'] ) ) . '</span>';
+			$o .= '<span class="jl-card-next">' . esc_html( sprintf( __( 'Next: %1$s · %2$s', 'journeyline' ), wp_date( 'j M Y', strtotime( (string) get_post_meta( $show[0], 'jrnl_start', true ) ) ), 'guaranteed' === $st['key'] ? $st['label'] : $st['note'] ) ) . '</span>';
+		} elseif ( $show ) {
+			$o .= '<span class="jl-card-dates"><span class="jl-card-dates-title">' . esc_html( _n( 'Next date', 'Next dates', count( $show ), 'journeyline' ) ) . '</span>';
+			foreach ( $show as $d ) {
+				$st = Departures::status( $d );
+				$o .= '<span class="jl-card-date jl-is-' . esc_attr( $st['key'] ) . '">' . esc_html( wp_date( 'j M Y', strtotime( (string) get_post_meta( $d, 'jrnl_start', true ) ) ) . ' · ' . ( 'open' === $st['key'] && $st['note'] ? $st['note'] : $st['label'] ) ) . '</span>';
+			}
+			$o .= '</span>';
 		}
 		/**
 		 * Add to a trip card, after its date line (the Reviews add-on adds the rating).
@@ -706,6 +773,216 @@ final class Blocks {
 		$o .= (string) apply_filters( 'journeyline_card_extra', '', $t->ID );
 		$o .= '</span></a></li>';
 
+		return $o;
+	}
+
+	/**
+	 * Months as short ranges: [2, 3, 5, 6, 7, 8, 9] => "Feb to Mar, May to Sep". A range running
+	 * over the new year joins up ("Dec to Mar").
+	 *
+	 * @param int[] $months Month numbers, 1 to 12, in any order, repeats allowed.
+	 * @return string
+	 */
+	public static function month_ranges( $months ) {
+		$set = array_values( array_unique( array_filter( array_map( 'intval', (array) $months ), static fn( $m ) => $m >= 1 && $m <= 12 ) ) );
+		sort( $set );
+		if ( ! $set ) {
+			return '';
+		}
+		if ( 12 === count( $set ) ) {
+			return __( 'all year', 'journeyline' );
+		}
+		$runs = array();
+		foreach ( $set as $m ) {
+			$last = count( $runs ) - 1;
+			if ( $last >= 0 && $runs[ $last ][1] === $m - 1 ) {
+				$runs[ $last ][1] = $m;
+			} else {
+				$runs[] = array( $m, $m );
+			}
+		}
+		if ( count( $runs ) > 1 && 1 === $runs[0][0] && 12 === $runs[ count( $runs ) - 1 ][1] ) {
+			$first = array_shift( $runs );
+			$runs[ count( $runs ) - 1 ][1] = $first[1];
+		}
+		$name = static fn( $m ) => wp_date( 'M', (int) gmmktime( 12, 0, 0, $m, 15, 2001 ), new \DateTimeZone( 'UTC' ) );
+		$out  = array();
+		foreach ( $runs as $r ) {
+			/* translators: 1: first month, 2: last month, both short, such as Feb and Mar */
+			$out[] = $r[0] === $r[1] ? $name( $r[0] ) : sprintf( __( '%1$s to %2$s', 'journeyline' ), $name( $r[0] ), $name( $r[1] ) );
+		}
+		return implode( ', ', $out );
+	}
+
+	/**
+	 * What a trip is sorted by: featured, from price, days, next start (Ymd), rating, name.
+	 *
+	 * @param int $trip Trip ID.
+	 * @return array
+	 */
+	public static function sort_keys( $trip ) {
+		static $seen = array();
+		if ( isset( $seen[ $trip ] ) ) {
+			return $seen[ $trip ];
+		}
+		$next = Departures::upcoming( array( 'trip' => I18n::original( $trip ), 'limit' => 1 ) );
+		$name = (string) get_the_title( $trip );
+		/**
+		 * A trip's average rating out of 5, for sorting by "Top rated" (the Reviews add-on gives it).
+		 *
+		 * @param float $rating 0 when there is none.
+		 * @param int   $trip   Trip ID.
+		 */
+		$rating = (float) apply_filters( 'journeyline_trip_rating', 0.0, (int) $trip );
+		$seen[ $trip ] = array(
+			'featured' => (bool) get_post_meta( $trip, 'jrnl_featured', true ),
+			'price'    => (float) self::from_price( $trip ),
+			'days'     => (int) get_post_meta( $trip, 'jrnl_days', true ),
+			'next'     => $next ? str_replace( '-', '', (string) get_post_meta( $next[0], 'jrnl_start', true ) ) : '99999999',
+			'rating'   => round( $rating, 2 ),
+			'name'     => function_exists( 'mb_strtolower' ) ? mb_strtolower( $name ) : strtolower( $name ),
+		);
+		return $seen[ $trip ];
+	}
+
+	/**
+	 * The ways trips can be sorted: key => label. "Top rated" only when something gives ratings.
+	 *
+	 * @return array
+	 */
+	public static function sorts() {
+		$out = array(
+			'recommended' => __( 'Recommended', 'journeyline' ),
+			'soonest'     => __( 'Soonest departure', 'journeyline' ),
+			'price'       => __( 'Price, low to high', 'journeyline' ),
+			'price-desc'  => __( 'Price, high to low', 'journeyline' ),
+			'length'      => __( 'Shortest first', 'journeyline' ),
+			'length-desc' => __( 'Longest first', 'journeyline' ),
+		);
+		if ( has_filter( 'journeyline_trip_rating' ) ) {
+			$out['rating'] = __( 'Top rated', 'journeyline' );
+		}
+		$out['name'] = __( 'Name, A to Z', 'journeyline' );
+		return $out;
+	}
+
+	/**
+	 * The sort in use: the visitor's choice from the address, or the block's.
+	 *
+	 * @param array $attrs Block attributes.
+	 * @return string
+	 */
+	public static function current_sort( $attrs ) {
+		$sorts = self::sorts();
+		$asked = ! empty( $attrs['showSort'] ) && isset( $_GET['journeyline_sort'] ) ? sanitize_key( wp_unslash( $_GET['journeyline_sort'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a public list order.
+		if ( isset( $sorts[ $asked ] ) ) {
+			return $asked;
+		}
+		$own = (string) ( $attrs['sort'] ?? 'recommended' );
+		return isset( $sorts[ $own ] ) ? $own : 'recommended';
+	}
+
+	/**
+	 * Sort trip IDs. "Recommended" keeps the given order with featured trips first. Ties keep the
+	 * given order; trips with no price, date or rating go last.
+	 *
+	 * @param int[]  $ids Trip IDs, in their own order.
+	 * @param string $how A key of sorts().
+	 * @return int[]
+	 */
+	public static function sort_trips( $ids, $how ) {
+		$rows = array();
+		foreach ( array_values( array_map( 'intval', (array) $ids ) ) as $i => $id ) {
+			$rows[] = array( $id, $i, self::sort_keys( $id ) );
+		}
+		usort(
+			$rows,
+			static function ( $a, $b ) use ( $how ) {
+				$x = $a[2];
+				$y = $b[2];
+				switch ( $how ) {
+					case 'soonest':
+						$c = strcmp( $x['next'], $y['next'] );
+						break;
+					case 'price':
+					case 'price-desc':
+						if ( ! $x['price'] || ! $y['price'] ) {
+							$c = (int) ! $x['price'] - (int) ! $y['price'];
+							break;
+						}
+						$c = ( $x['price'] <=> $y['price'] ) * ( 'price' === $how ? 1 : -1 );
+						break;
+					case 'length':
+					case 'length-desc':
+						if ( ! $x['days'] || ! $y['days'] ) {
+							$c = (int) ! $x['days'] - (int) ! $y['days'];
+							break;
+						}
+						$c = ( $x['days'] <=> $y['days'] ) * ( 'length' === $how ? 1 : -1 );
+						break;
+					case 'rating':
+						$c = $y['rating'] <=> $x['rating'];
+						break;
+					case 'name':
+						$c = strnatcasecmp( $x['name'], $y['name'] );
+						break;
+					default:
+						$c = (int) $y['featured'] - (int) $x['featured'];
+				}
+				return $c ? $c : $a[1] <=> $b[1];
+			}
+		);
+		return array_map( static fn( $r ) => $r[0], $rows );
+	}
+
+	/**
+	 * Trip cards with the parts the Trips and Trip search blocks share: the sort menu, the grid or
+	 * list, and the Show more button. Sorting and Show more work without JavaScript through the
+	 * address (journeyline_sort, journeyline_more); with it, they happen on the page.
+	 *
+	 * @param int[]  $ids   Trip IDs, in their own order.
+	 * @param array  $attrs Block attributes.
+	 * @param string $uid   ID for the list, unique on the page.
+	 * @param int    $per   Cards shown at first, and added by Show more; 0 for all.
+	 * @return string
+	 */
+	public static function trip_cards( $ids, $attrs, $uid, $per = 0 ) {
+		$how  = self::current_sort( $attrs );
+		$pos  = array_flip( array_values( array_map( 'intval', (array) $ids ) ) ); // Each trip's place in its own order, for sorting on the page.
+		$ids  = self::sort_trips( $ids, $how );
+		$opts = self::card_options( $attrs );
+		$all  = isset( $_GET['journeyline_more'] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- shows every card on a public list.
+		$per  = $all ? 0 : max( 0, (int) $per );
+		$o    = '';
+		if ( ! empty( $attrs['showSort'] ) && count( $ids ) > 1 ) {
+			$keep = array();
+			foreach ( $_GET as $k => $v ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only repeats the page's own address.
+				if ( 'journeyline_sort' !== $k && is_scalar( $v ) ) {
+					$keep[ sanitize_key( $k ) ] = sanitize_text_field( wp_unslash( (string) $v ) );
+				}
+			}
+			$o .= '<form class="jl-sort" method="get" action="' . esc_url( strtok( remove_query_arg( 'journeyline_sort' ), '?' ) . '#' . $uid ) . '">';
+			foreach ( $keep as $k => $v ) {
+				$o .= '<input type="hidden" name="' . esc_attr( $k ) . '" value="' . esc_attr( $v ) . '">';
+			}
+			$o .= '<label for="' . esc_attr( $uid . '-sort' ) . '">' . esc_html__( 'Sort by', 'journeyline' ) . '</label><select id="' . esc_attr( $uid . '-sort' ) . '" name="journeyline_sort" data-jl-sort>';
+			foreach ( self::sorts() as $k => $label ) {
+				$o .= '<option value="' . esc_attr( $k ) . '"' . selected( $how, $k, false ) . '>' . esc_html( $label ) . '</option>';
+			}
+			$o .= '</select><button type="submit" class="jl-sort-go">' . esc_html__( 'Sort', 'journeyline' ) . '</button></form>';
+		}
+		$list = 'list' === ( $attrs['layout'] ?? 'grid' );
+		$o   .= '<ul class="jl-cards' . ( $list ? ' is-list' : '' ) . '" id="' . esc_attr( $uid ) . '" role="list" data-jl-per="' . esc_attr( (string) $per ) . '">';
+		foreach ( $ids as $i => $id ) {
+			$card = preg_replace( '/^<li /', '<li data-jl-pos="' . (int) ( $pos[ $id ] ?? $i ) . '"' . ( $per && $i >= $per ? ' hidden' : '' ) . ' ', self::card( $id, $opts ), 1 );
+			$o .= $card;
+		}
+		$o .= '</ul>';
+		if ( $per && count( $ids ) > $per ) {
+			/* translators: %s: the site's word for several trips, in lower case */
+			$label = sprintf( __( 'Show more %s', 'journeyline' ), function_exists( 'mb_strtolower' ) ? mb_strtolower( (string) Settings::get( 'trips_label' ) ) : strtolower( (string) Settings::get( 'trips_label' ) ) );
+			$o    .= '<p class="jl-more-wrap"><a class="jl-more wp-element-button" href="' . esc_url( add_query_arg( 'journeyline_more', '1' ) . '#' . $uid ) . '" data-jl-more="' . esc_attr( $uid ) . '" rel="nofollow">' . esc_html( $label ) . '</a></p>';
+		}
 		return $o;
 	}
 
@@ -775,6 +1052,29 @@ final class Blocks {
 			}
 		}
 		return $low;
+	}
+
+	/**
+	 * The "was" price that goes with a trip's "from" price, for an offer: the cheapest upcoming
+	 * departure's, when it is the one the "from" price comes from. 0 when there is no offer.
+	 *
+	 * @param int $trip Trip ID.
+	 * @return float
+	 */
+	public static function from_was( $trip ) {
+		$from = self::from_price( $trip );
+		if ( ! $from ) {
+			return 0.0;
+		}
+		$best = 0.0;
+		foreach ( Departures::upcoming( array( 'trip' => I18n::original( (int) $trip ) ) ) as $d ) {
+			$p   = Departures::price_of( $d );
+			$was = Departures::was_of( $d );
+			if ( $was && abs( $p - $from ) < 0.005 && $was > $best ) {
+				$best = $was;
+			}
+		}
+		return $best;
 	}
 
 	/**

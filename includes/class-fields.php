@@ -52,6 +52,7 @@ final class Fields {
 			'jrnl_group_max'  => array( 'integer', null ),
 			'jrnl_from_price' => array( 'number', null ),
 			'jrnl_price_on_request' => array( 'integer', null ),
+			'jrnl_featured'   => array( 'integer', null ),
 			'jrnl_moment'     => array( 'string', null ),
 			'jrnl_season'     => array( 'string', null ),
 			'jrnl_stays'      => array( 'string', null ),
@@ -79,6 +80,7 @@ final class Fields {
 			'jrnl_start'        => 'string',
 			'jrnl_end'          => 'string',
 			'jrnl_price'        => 'number',
+			'jrnl_price_was'    => 'number',
 			'jrnl_seats_total'  => 'integer',
 			'jrnl_seats_booked' => 'integer',
 			'jrnl_book_by'      => 'string',
@@ -171,6 +173,8 @@ final class Fields {
 			'jrnl_book_by'      => array( __( 'Book by', 'journeyline' ), 'date', __( 'After this date the departure shows as Booking closed.', 'journeyline' ) ),
 			/* translators: %s: currency label, e.g. US$ */
 			'jrnl_price'        => array( sprintf( __( 'Price per person (%s)', 'journeyline' ), (string) Settings::get( 'currency_label' ) ), 'number', '' ),
+			/* translators: %s: currency label, e.g. US$ */
+			'jrnl_price_was'    => array( sprintf( __( 'Was price per person (%s)', 'journeyline' ), (string) Settings::get( 'currency_label' ) ), 'number', __( 'Optional, for an offer. When it is higher than the price, the site shows it crossed out with the saving. Guests pay the price above.', 'journeyline' ) ),
 			'jrnl_seats_total'  => array( __( 'Seats in total', 'journeyline' ), 'number', '' ),
 			'jrnl_seats_booked' => array( __( 'Seats booked', 'journeyline' ), 'number', '' ),
 		);
@@ -221,6 +225,12 @@ final class Fields {
 		update_post_meta( $post_id, 'jrnl_end', $date( 'jrnl_end' ) );
 		update_post_meta( $post_id, 'jrnl_book_by', $date( 'jrnl_book_by' ) );
 		update_post_meta( $post_id, 'jrnl_price', isset( $_POST['jrnl_price'] ) ? max( 0, (float) $_POST['jrnl_price'] ) : 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- verified above; cast to float.
+		$was = isset( $_POST['jrnl_price_was'] ) ? max( 0, (float) $_POST['jrnl_price_was'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- verified above; cast to float.
+		if ( $was > 0 ) {
+			update_post_meta( $post_id, 'jrnl_price_was', $was );
+		} else {
+			delete_post_meta( $post_id, 'jrnl_price_was' );
+		}
 		update_post_meta( $post_id, 'jrnl_seats_total', $int( 'jrnl_seats_total' ) );
 		update_post_meta( $post_id, 'jrnl_seats_booked', $int( 'jrnl_seats_booked' ) );
 		update_post_meta( $post_id, 'jrnl_closed', ! empty( $_POST['jrnl_closed'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.

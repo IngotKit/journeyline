@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.20.3
+Stable tag: 0.21.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -44,9 +44,10 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 
 = Helping guests find the right trip =
 
-* Trip search: where, when, budget and length. Guests only see choices that exist on your site: your destinations, the months you have dates in, and budget bands set from your own prices.
+* Trip search: where, when, budget and length, and words if you like. Guests only see choices that exist on your site: your destinations, the months you have dates in, and budget bands set from your own prices.
 * Destinations (countries and regions) and trip styles (the kinds of journey you offer), each with its own page and photo.
-* A trip grid with filters.
+* Trip lists as a grid or a list, with filters that combine (a destination and a trip style), a sort menu (soonest, price, length, rating, name) and a Show more button. Cards can show the group size, every destination, up to three next dates and the months a trip runs.
+* Featured trips, shown first with a label, and offers: a departure's "was" price shown crossed out with the saving.
 * Destination guides: an introduction, good months to go, when to go, and questions, on each destination and trip style page.
 * A newsletter sign-up block with confirmation by email, an optional box on the enquiry form, and a list of subscribers to download.
 
@@ -154,6 +155,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.21.0 =
+Trip lists gain combined filters, sorting, Show more, a list layout, featured trips, offer prices, a word search and more on each card.
+
 = 0.20.3 =
 Tidier blocks on any theme: even trip cards, select arrows clear of the border, the search button on the same row, and the dates list displays correctly.
 
@@ -212,6 +216,16 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.21.0 =
+* New: Trips block filters combine. Pick a destination and a trip style together; press a chosen filter again to drop it, or All to clear them. The filters appear once the page's script has loaded, since they only work with it.
+* New: sorting. The Trips and Trip search blocks have an Order setting (Recommended, Soonest departure, Price low to high or high to low, Shortest or Longest first, Top rated, Name), and "Let visitors sort" adds a Sort by menu. It works without JavaScript too, through the address.
+* New: Show more. Switch on "Show more button" in the Trips block (or set How many in Trip search) and the list starts with that many, adding the same number each time. Without JavaScript the button shows the rest.
+* New: featured trips. Tick "Feature this trip" on a trip: it comes first in the Recommended order and carries a Featured label. The Trips block can show featured trips only.
+* New: offers. A departure can have a "was" price. When it is higher than the price, dates and prices show it crossed out with the saving, and the trip's card shows "Save" when the offer is on its lowest price. Guests always pay the price itself.
+* New: Trip search can add a search box for words (a trip's name, hook, summary, destinations and trip styles), with "Add a search box for words".
+* New: card settings on the Trips and Trip search blocks: a List layout (photo beside the details), the group size, every destination, up to three next dates, and the months a trip runs ("Runs Feb to Mar, May to Sep").
+* For developers: Blocks::card() takes options, Blocks::trip_cards() draws a sorted list with its sort menu and Show more, Blocks::month_ranges(), Blocks::from_was() and Departures::was_of(). The journeyline_trip_rating filter gives a trip's rating for "Top rated" (the Reviews add-on fills it from 0.4.3). Sorted and Show more addresses are kept out of search engines like search results.
 
 = 0.20.3 =
 * Fixed: the Departures list and the month chips shared a class name, so the dates list could display wrongly next to the chips.

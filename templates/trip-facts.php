@@ -19,7 +19,9 @@ if ( ! $trip ) {
 $facts = array();
 $price = Blocks::from_price( $trip );
 if ( $price ) {
-	$facts[] = array( __( 'From', 'journeyline' ), Departures::price( $price ), __( 'per person', 'journeyline' ) );
+	$was     = Blocks::from_was( $trip );
+	/* translators: 1: old price, 2: amount saved */
+	$facts[] = array( __( 'From', 'journeyline' ), Departures::price( $price ), $was ? sprintf( __( 'per person, was %1$s (save %2$s)', 'journeyline' ), Departures::price( $was ), Departures::price( $was - $price ) ) : __( 'per person', 'journeyline' ) );
 } elseif ( Departures::on_request( $trip ) ) {
 	$facts[] = array( __( 'Price', 'journeyline' ), __( 'On request', 'journeyline' ), '' );
 }
