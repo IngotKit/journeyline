@@ -225,6 +225,8 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 * New: offers. A departure can have a "was" price. When it is higher than the price, dates and prices show it crossed out with the saving, and the trip's card shows "Save" when the offer is on its lowest price. Guests always pay the price itself.
 * New: Trip search can add a search box for words (a trip's name, hook, summary, destinations and trip styles), with "Add a search box for words".
 * New: card settings on the Trips and Trip search blocks: a List layout (photo beside the details), the group size, every destination, up to three next dates, and the months a trip runs ("Runs Feb to Mar, May to Sep").
+* Fixed: in the Departures block, the dates, statuses and buttons line up in columns down the whole list, whatever each row holds. Without month groups the dates are one list.
+* Fixed: the Your hosts block lets one or two hosts use the full width, instead of a narrow column.
 * For developers: Blocks::card() takes options, Blocks::trip_cards() draws a sorted list with its sort menu and Show more, Blocks::month_ranges(), Blocks::from_was() and Departures::was_of(). The journeyline_trip_rating filter gives a trip's rating for "Top rated" (the Reviews add-on fills it from 0.4.3). Sorted and Show more addresses are kept out of search engines like search results.
 
 = 0.20.3 =

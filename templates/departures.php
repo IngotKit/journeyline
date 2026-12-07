@@ -64,11 +64,16 @@ if ( ! empty( $attrs['showFilters'] ) && ! $only ) {
 	echo '<p class="jl-count" aria-live="polite"></p></div>';
 }
 
+// One list, or one per month: all in one frame, so the columns line up from the first date to the last.
+echo '<div class="jl-dep-list">';
+if ( ! $group ) {
+	echo '<ul class="jl-deps" role="list">';
+}
 foreach ( $rows as $month => $list ) {
 	if ( $group ) {
 		echo '<section class="jl-month" data-jl-month="' . esc_attr( $month ) . '"><h3 class="jl-month-title">' . esc_html( wp_date( 'F Y', strtotime( $month . '-01' ) ) ) . '</h3>';
+		echo '<ul class="jl-deps" role="list">';
 	}
-	echo '<ul class="jl-deps" role="list">';
 	foreach ( $list as $r ) {
 		$price = Departures::price_of( $r['id'] );
 		$by    = (string) get_post_meta( $r['id'], 'jrnl_book_by', true );
@@ -117,11 +122,14 @@ foreach ( $rows as $month => $list ) {
 		echo '</div>';
 		echo '</li>';
 	}
-	echo '</ul>';
 	if ( $group ) {
-		echo '</section>';
+		echo '</ul></section>';
 	}
 }
+if ( ! $group ) {
+	echo '</ul>';
+}
+echo '</div>';
 echo '<p class="jl-empty" hidden>' . esc_html__( 'No dates match those filters.', 'journeyline' ) . '</p>';
 if ( $only ) {
 	// When these dates and prices were last checked: the latest change to any of them.

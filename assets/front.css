@@ -69,6 +69,12 @@
 .jl-month:first-of-type .jl-month-title { margin-top: 1rem; }
 .jl-deps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--jl-line); }
 .jl-dep { display: grid; grid-template-columns: minmax(7rem, auto) minmax(0, 1fr) minmax(10rem, auto) auto; gap: .5rem 1.25rem; align-items: center; padding: 1rem .25rem; border-bottom: 1px solid var(--jl-line); }
+/* Every row of a list shares its columns, so dates, statuses and buttons line up down the list. */
+@supports (grid-template-columns: subgrid) {
+	.jl-dep-list { display: grid; grid-template-columns: minmax(7rem, max-content) minmax(0, 1fr) minmax(10rem, max-content) max-content; column-gap: 1.25rem; }
+	.jl-dep-list > .jl-month, .jl-dep-list .jl-deps, .jl-dep-list .jl-dep { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; }
+	.jl-dep-list .jl-month-title { grid-column: 1 / -1; }
+}
 .jl-dep-date { margin: 0; display: grid; }
 .jl-dep-day { font-size: 1.8rem; line-height: 1; font-weight: 600; }
 .jl-dep-range { font-size: .82rem; color: var(--jl-soft); }
@@ -86,7 +92,8 @@
 .jl-dep-actions:has(.wp-element-button) .jl-dep-action { font-size: .88rem; font-weight: 500; }
 .jl-is-closed .jl-dep-day, .jl-is-closed .jl-dep-name { color: var(--jl-soft); }
 @media (max-width: 760px) {
-	.jl-dep { grid-template-columns: 5rem minmax(0, 1fr); }
+	.jl-dep-list, .jl-dep-list > .jl-month, .jl-dep-list .jl-deps { display: block; }
+	.jl-dep, .jl-dep-list .jl-dep { grid-template-columns: 5rem minmax(0, 1fr); }
 	.jl-dep-status, .jl-dep-actions { grid-column: 2; }
 	.jl-dep-actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
 }
@@ -94,7 +101,8 @@
    reading width), however wide the screen is. */
 .jl-departures { container-type: inline-size; }
 @container (max-width: 44rem) {
-	.jl-dep { grid-template-columns: 5rem minmax(0, 1fr); }
+	.jl-dep-list, .jl-dep-list > .jl-month, .jl-dep-list .jl-deps { display: block; }
+	.jl-dep, .jl-dep-list .jl-dep { grid-template-columns: 5rem minmax(0, 1fr); }
 	.jl-dep-status, .jl-dep-actions { grid-column: 2; }
 	.jl-dep-actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
 }
@@ -279,8 +287,9 @@
 
 /* Trip summary, hosts, key information, last checked */
 .jl-trip-summary { font-size: 1.125em; line-height: 1.6; margin: 0 0 1.5em; }
-.jl-trip-hosts { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5em; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+.jl-trip-hosts { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5em 2em; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .jl-host { display: flex; gap: 1em; align-items: flex-start; }
+.jl-host-body { flex: 1; min-width: 0; max-width: 40rem; }
 .jl-host-photo { width: 88px; height: 88px; border-radius: calc(var(--jl-radius) * 100); object-fit: cover; flex: none; }
 .jl-host-initials { display: grid; place-items: center; background: var(--jl-chip-bg); font-size: 1.6rem; font-weight: 600; letter-spacing: .02em; }
 .jl-host-name { font-size: 1.1em; margin: 0 0 .2em; }
