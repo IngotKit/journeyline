@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.20.1
+Stable tag: 0.20.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.20.2 =
+Clicking Journeyline in the menu now opens a new Overview screen (it opened a "page not found" screen in 0.20.0 and 0.20.1).
+
 = 0.20.1 =
 The add-ons' Account screens move to one Licences tab in Settings, and the report bars line up.
 
@@ -206,6 +209,10 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.20.2 =
+* New: Journeyline, then Overview, the first screen when you click Journeyline in the menu: the week's figures (new enquiries, ones still waiting, follow-ups due, upcoming departures, departures at risk), the next departures with how full they are, the latest enquiries, quick links, a link to the guides at ingotkit.com/journeyline/docs, and a getting-started list on a new site. Add-ons can add to it (filters journeyline_overview_cards and journeyline_overview_links, action journeyline_overview).
+* Fixed: clicking Journeyline in the menu opened a "page not found" screen.
 
 = 0.20.1 =
 * New: Journeyline, then Settings, then Licences. Each paid add-on's Account screen is listed there instead of in the menu.

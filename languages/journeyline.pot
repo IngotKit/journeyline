@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T01:54:41+00:00\n"
-"Project-Id-Version: Journeyline 0.20.0\n"
+"POT-Creation-Date: 2026-12-07T03:24:58+00:00\n"
+"Project-Id-Version: Journeyline 0.20.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/journeyline\n"
 "X-Domain: journeyline\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -803,6 +803,7 @@ msgid "This trip on trip pages, otherwise all"
 msgstr ""
 
 #: includes/class-builders.php:148
+#: includes/class-overview.php:152
 #: assets/editor.js:30
 msgid "All trips"
 msgstr ""
@@ -853,7 +854,8 @@ msgid "No"
 msgstr ""
 
 #: includes/class-builders.php:290
-#: includes/class-menu.php:166
+#: includes/class-menu.php:170
+#: includes/class-overview.php:153
 #: includes/class-settings.php:145
 #: integrations/elementor.php:83
 msgid "Settings"
@@ -2716,28 +2718,28 @@ msgid "Trip Designer"
 msgstr ""
 
 #: includes/class-menu.php:95
-#: includes/class-menu.php:187
-#: includes/class-menu.php:236
+#: includes/class-menu.php:191
+#: includes/class-menu.php:240
 msgid "Licences"
 msgstr ""
 
-#: includes/class-menu.php:158
+#: includes/class-menu.php:162
 msgid "More"
 msgstr ""
 
-#: includes/class-menu.php:238
+#: includes/class-menu.php:242
 msgid "No add-ons with a licence are switched on."
 msgstr ""
 
-#: includes/class-menu.php:241
+#: includes/class-menu.php:245
 msgid "Each paid add-on has its own licence screen, where you can see your plan, change the key or download invoices. A Journeyline Pro key entered in one add-on switches on the others."
 msgstr ""
 
-#: includes/class-menu.php:244
+#: includes/class-menu.php:248
 msgid "Manage licence"
 msgstr ""
 
-#: includes/class-menu.php:324
+#: includes/class-menu.php:331
 #: includes/class-settings.php:144
 #: includes/class-settings.php:297
 msgid "Journeyline settings"
@@ -2951,6 +2953,135 @@ msgstr ""
 msgid "Journeyline newsletter"
 msgstr ""
 
+#: includes/class-overview.php:32
+#: includes/class-overview.php:62
+msgid "Overview"
+msgstr ""
+
+#. translators: %s: first name
+#: includes/class-overview.php:64
+#, php-format
+msgid "Hello %s. Here is how things stand today."
+msgstr ""
+
+#: includes/class-overview.php:70
+msgid "Choose your word for a trip, your currency and where enquiries go"
+msgstr ""
+
+#: includes/class-overview.php:71
+msgid "Set your logo, colours and fonts"
+msgstr ""
+
+#: includes/class-overview.php:72
+msgid "Add your first trip"
+msgstr ""
+
+#: includes/class-overview.php:73
+msgid "Add its dates and prices"
+msgstr ""
+
+#: includes/class-overview.php:75
+msgid "Getting started"
+msgstr ""
+
+#: includes/class-overview.php:85
+msgid "New enquiries, last 7 days"
+msgstr ""
+
+#: includes/class-overview.php:86
+msgid "Still new after a day"
+msgstr ""
+
+#: includes/class-overview.php:87
+msgid "Follow-ups due"
+msgstr ""
+
+#: includes/class-overview.php:88
+#: includes/class-reports.php:348
+msgid "Upcoming departures"
+msgstr ""
+
+#: includes/class-overview.php:89
+msgid "Departures at risk"
+msgstr ""
+
+#: includes/class-overview.php:106
+#: includes/class-reports.php:138
+#: includes/class-reports.php:516
+msgid "Next departures"
+msgstr ""
+
+#: includes/class-overview.php:115
+#: includes/class-reports.php:348
+msgid "All departures"
+msgstr ""
+
+#: includes/class-overview.php:117
+msgid "No upcoming departures."
+msgstr ""
+
+#: includes/class-overview.php:117
+msgid "Add one"
+msgstr ""
+
+#: includes/class-overview.php:123
+msgid "Latest enquiries"
+msgstr ""
+
+#. translators: %s: how long ago
+#: includes/class-overview.php:130
+#, php-format
+msgid "%s ago"
+msgstr ""
+
+#: includes/class-overview.php:133
+msgid "All enquiries"
+msgstr ""
+
+#: includes/class-overview.php:135
+msgid "No enquiries yet. They arrive here from the forms on your trip pages."
+msgstr ""
+
+#: includes/class-overview.php:140
+#: includes/class-reports.php:123
+#: includes/class-reports.php:510
+msgid "This week"
+msgstr ""
+
+#: includes/class-overview.php:146
+#: includes/class-reports.php:149
+#: includes/class-reports.php:530
+msgid "See the reports"
+msgstr ""
+
+#: includes/class-overview.php:148
+msgid "Quick links"
+msgstr ""
+
+#: includes/class-overview.php:150
+msgid "Add a trip"
+msgstr ""
+
+#: includes/class-overview.php:151
+msgid "Add a departure"
+msgstr ""
+
+#: includes/class-overview.php:167
+msgid "Guides and help"
+msgstr ""
+
+#: includes/class-overview.php:167
+msgid "Step-by-step guides for setting up trips, dates, enquiries, your brand and every add-on."
+msgstr ""
+
+#: includes/class-overview.php:168
+msgid "Read the guides"
+msgstr ""
+
+#: includes/class-overview.php:168
+msgid "(opens in a new tab)"
+msgstr ""
+
 #: includes/class-privacy.php:38
 #: includes/class-privacy.php:52
 msgid "Journeyline enquiries"
@@ -3133,21 +3264,6 @@ msgstr[1] ""
 msgid "%1$d of %2$d sold"
 msgstr ""
 
-#: includes/class-reports.php:123
-#: includes/class-reports.php:510
-msgid "This week"
-msgstr ""
-
-#: includes/class-reports.php:138
-#: includes/class-reports.php:516
-msgid "Next departures"
-msgstr ""
-
-#: includes/class-reports.php:149
-#: includes/class-reports.php:530
-msgid "See the reports"
-msgstr ""
-
 #: includes/class-reports.php:158
 #: includes/class-reports.php:333
 #: includes/class-reports.php:334
@@ -3235,15 +3351,7 @@ msgid "Show"
 msgstr ""
 
 #: includes/class-reports.php:348
-msgid "Upcoming departures"
-msgstr ""
-
-#: includes/class-reports.php:348
 msgid "Past departures"
-msgstr ""
-
-#: includes/class-reports.php:348
-msgid "All departures"
 msgstr ""
 
 #: includes/class-reports.php:357

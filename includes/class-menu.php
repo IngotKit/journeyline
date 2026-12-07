@@ -133,6 +133,10 @@ final class Menu {
 		$hidden = self::hidden();
 		$out    = array();
 		$used   = array();
+		if ( isset( $items[ Overview::PAGE ] ) ) {
+			$out[]                    = $items[ Overview::PAGE ]; // First, so clicking Journeyline opens it.
+			$used[ Overview::PAGE ] = true;
+		}
 		foreach ( self::groups() as $key => $g ) {
 			$in = array();
 			foreach ( (array) $g[1] as $slug ) {
@@ -258,6 +262,9 @@ final class Menu {
 			return $file;
 		}
 		$page = self::page();
+		if ( Overview::PAGE === $page ) {
+			return Overview::PAGE;
+		}
 		$tabs = self::settings_tabs();
 		if ( '' !== $page && ( isset( $tabs[ $page ] ) || isset( self::$accounts[ $page ] ) ) ) {
 			foreach ( $tabs as $slug => $label ) {

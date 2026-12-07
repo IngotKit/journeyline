@@ -79,7 +79,7 @@ final class Reports {
 	 * @param array $f Figures.
 	 * @return array
 	 */
-	private static function lines( $f ) {
+	public static function lines( $f ) {
 		$list = admin_url( 'edit.php?post_type=' . Enquiries::TYPE );
 		$deps = admin_url( 'edit.php?post_type=' . Content_Types::DEPARTURE );
 		return array(
@@ -102,7 +102,7 @@ final class Reports {
 	 * @param int $d Departure.
 	 * @return array [trip, date, seats text, status label]
 	 */
-	private static function departure_line( $d ) {
+	public static function departure_line( $d ) {
 		$total  = (int) get_post_meta( $d, 'jrnl_seats_total', true ) ?: (int) Settings::get( 'max_group' );
 		$booked = (int) get_post_meta( $d, 'jrnl_seats_booked', true );
 		$st     = Departures::status( $d );
