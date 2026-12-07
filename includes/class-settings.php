@@ -40,6 +40,7 @@ final class Settings {
 			'max_group'       => 12,
 			'guarantee_at'    => 8,
 			'enquiry_email'   => '',
+			'from_email'      => '',
 			'trip_label'      => __( 'Trip', 'journeyline' ),
 			'trips_label'     => __( 'Trips', 'journeyline' ),
 			'guest_copy'      => 1,
@@ -206,6 +207,7 @@ final class Settings {
 		$out['max_group']      = max( $out['min_group'], absint( $input['max_group'] ?? $d['max_group'] ) );
 		$out['guarantee_at']   = min( $out['max_group'], max( 1, absint( $input['guarantee_at'] ?? $d['guarantee_at'] ) ) );
 		$out['enquiry_email']  = sanitize_email( (string) ( $input['enquiry_email'] ?? '' ) );
+		$out['from_email']     = sanitize_email( (string) ( $input['from_email'] ?? '' ) );
 		$out['trip_label']     = sanitize_text_field( (string) ( $input['trip_label'] ?? $d['trip_label'] ) ) ?: $d['trip_label'];
 		$out['trips_label']    = sanitize_text_field( (string) ( $input['trips_label'] ?? $d['trips_label'] ) ) ?: $d['trips_label'];
 		$out['guest_copy']     = empty( $input['guest_copy'] ) ? 0 : 1; // An unticked box sends nothing.
@@ -268,6 +270,7 @@ final class Settings {
 			'newsletter_confirm'    => array( __( 'Newsletter: confirm by email', 'journeyline' ), 'checkbox', __( 'New subscribers get an email with a link to confirm before they join the list (double opt-in). Recommended: it keeps out mistyped and fake addresses, and is expected in the UK and EU.', 'journeyline' ) ),
 			'newsletter_on_enquiry' => array( __( 'Newsletter on the enquiry form', 'journeyline' ), 'checkbox', __( 'Add an optional tick box, "Send me the newsletter", to the enquiry form. It is never ticked for the guest.', 'journeyline' ) ),
 			'enquiry_email'  => array( __( 'Send enquiries to', 'journeyline' ), 'email', __( 'Leave empty to use the site\'s admin email.', 'journeyline' ) ),
+			'from_email'     => array( __( 'Send emails from', 'journeyline' ), 'email', __( 'The address guests see Journeyline\'s emails coming from, for example hello@yourdomain.com. Use an address on this website\'s domain that your host or email service is set up to send from, or emails may land in spam. Leave empty to keep WordPress\'s own (wordpress@ and your domain). Emails carry your business name as the sender either way, and replies always go to the address above. A mail plugin that sets its own sender (for example WP Mail SMTP) takes priority.', 'journeyline' ) ),
 			'terms_url'      => array( __( 'Booking terms page', 'journeyline' ), 'url', __( 'The web address of your booking terms. Linked from the Key information block.', 'journeyline' ) ),
 			'package_url'    => array( __( 'Package travel information', 'journeyline' ), 'url', __( 'If you sell package holidays to travellers in the EU or UK: the web address of the standard information form about their rights. Linked from the Key information block. Check your own country\'s rules.', 'journeyline' ) ),
 			'weekly_email'   => array( __( 'Weekly summary email', 'journeyline' ), 'checkbox', __( 'Every Monday at 8 in the morning, email the address above this week\'s figures: new enquiries, enquiries still waiting for a reply, follow-ups due, departures at risk, book-by dates coming up and the next departures. Reminders you set on enquiries are emailed on their day either way.', 'journeyline' ) ),

@@ -37,6 +37,63 @@ final class Email {
 	 * @return bool Whether WordPress handed it to the mail server.
 	 */
 	public static function send( $to, $subject, $text, $headers = array(), $files = array(), $args = array() ) {
+		self::sender( true );
+		$ok = self::deliver( $to, $subject, $text, $headers, $files, $args );
+		self::sender( false );
+		return $ok;
+	}
+
+	/**
+	 * While Journeyline sends, use the business name as the sender's name (in place of WordPress's
+	 * "WordPress") and the "Send emails from" address, if set. Low priority, so a mail plugin that
+	 * sets its own sender still wins.
+	 *
+	 * @param bool $on Add (true) or remove (false) the filters.
+	 */
+	public static function sender( $on ) {
+		$fn = $on ? 'add_filter' : 'remove_filter';
+		$fn( 'wp_mail_from_name', array( __CLASS__, 'from_name' ), 5 );
+		$fn( 'wp_mail_from', array( __CLASS__, 'from_address' ), 5 );
+	}
+
+	/**
+	 * The sender's name: the business name, or the site title, unless something else has set one.
+	 *
+	 * @param string $name Name so far.
+	 * @return string
+	 */
+	public static function from_name( $name ) {
+		if ( 'WordPress' !== $name ) {
+			return $name;
+		}
+		$own = trim( (string) Settings::get( 'company_name' ) );
+		$own = '' !== $own ? $own : Seo::plain( get_bloginfo( 'name' ) );
+		return '' !== $own ? $own : $name;
+	}
+
+	/**
+	 * The sender's address: "Send emails from", when set.
+	 *
+	 * @param string $address Address so far.
+	 * @return string
+	 */
+	public static function from_address( $address ) {
+		$own = (string) Settings::get( 'from_email' );
+		return is_email( $own ) ? $own : $address;
+	}
+
+	/**
+	 * Send, as HTML with a plain-text copy unless asked for plain text.
+	 *
+	 * @param string|string[] $to      Recipient(s).
+	 * @param string          $subject Subject.
+	 * @param string          $text    The message as plain text.
+	 * @param string|string[] $headers Headers.
+	 * @param string[]        $files   Attachments.
+	 * @param array           $args    See send().
+	 * @return bool
+	 */
+	private static function deliver( $to, $subject, $text, $headers, $files, $args ) {
 		$text    = (string) $text;
 		$headers = is_array( $headers ) ? $headers : array_filter( explode( "\n", str_replace( "\r\n", "\n", (string) $headers ) ) );
 		if ( ! empty( $args['plain'] ) || 'plain' === ( Brand::get()['emails'] ?? 'designed' ) || self::is_html( $headers ) ) {

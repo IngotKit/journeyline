@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.21.0
+Stable tag: 0.21.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -155,6 +155,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.21.1 =
+Emails come from your business name, and from an address you choose.
+
 = 0.21.0 =
 Trip lists gain combined filters, sorting, Show more, a list layout, featured trips, offer prices, a word search and more on each card.
 
@@ -216,6 +219,10 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.21.1 =
+* Journeyline's emails (and the add-ons') now show your business name as the sender, in place of "WordPress".
+* New setting: Send emails from (Journeyline, then Settings). Choose the address guests see emails coming from, for example hello@yourdomain.com. Leave it empty to keep WordPress's own. A mail plugin that sets its own sender still takes priority, and other WordPress emails are left alone.
 
 = 0.21.0 =
 * New: Trips block filters combine. Pick a destination and a trip style together; press a chosen filter again to drop it, or All to clear them. The filters appear once the page's script has loaded, since they only work with it.

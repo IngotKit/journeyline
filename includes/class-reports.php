@@ -493,7 +493,10 @@ final class Reports {
 		$html = '<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.5;color:#1e1e1e;max-width:600px">' . $body
 			/* translators: %s: site name */
 			. '<p style="color:#646970;font-size:13px;margin-top:24px">' . esc_html( sprintf( __( 'Sent by Journeyline on %s.', 'journeyline' ), Seo::plain( get_bloginfo( 'name' ) ) ) ) . '</p></div>';
-		return wp_mail( $to, $subject, $html, array( 'Content-Type: text/html; charset=UTF-8' ) );
+		Email::sender( true );
+		$ok = wp_mail( $to, $subject, $html, array( 'Content-Type: text/html; charset=UTF-8' ) );
+		Email::sender( false );
+		return $ok;
 	}
 
 	/**
