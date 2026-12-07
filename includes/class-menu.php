@@ -24,10 +24,24 @@ final class Menu {
 	const SETTINGS = 'journeyline-settings';
 
 	/**
+	 * The Licences tab: every add-on's licence (Account) screen in one place.
+	 */
+	const LICENCES = 'journeyline-licences';
+
+	/**
+	 * Add-ons' licence screens found in the menu: page => add-on name.
+	 *
+	 * @var array
+	 */
+	private static $accounts = array();
+
+	/**
 	 * Hooks.
 	 */
 	public static function init() {
+		add_action( 'admin_menu', array( __CLASS__, 'licences_page' ), 20 );
 		add_action( 'admin_menu', array( __CLASS__, 'arrange' ), 999 );
+		add_action( 'admin_menu', array( __CLASS__, 'accounts' ), PHP_INT_MAX ); // After the licence library adds its Account items.
 		add_filter( 'submenu_file', array( __CLASS__, 'current' ), 10, 2 );
 		add_action( 'admin_head', array( __CLASS__, 'style' ) );
 		add_action( 'all_admin_notices', array( __CLASS__, 'tabs' ), 1 );
@@ -78,6 +92,7 @@ final class Menu {
 			'journeyline-automations' => __( 'Automations', 'journeyline' ),
 			'journeyline-designer'    => __( 'Trip Designer', 'journeyline' ),
 			'journeyline-import'      => __( 'Import', 'journeyline' ),
+			self::LICENCES            => __( 'Licences', 'journeyline' ),
 		);
 		/**
 		 * The tabs on Journeyline, then Settings: screen (page) name => tab label. A screen listed
@@ -166,6 +181,72 @@ final class Menu {
 	}
 
 	/**
+	 * The Licences screen, registered under the menu (shown as a tab).
+	 */
+	public static function licences_page() {
+		add_submenu_page( self::parent(), __( 'Licences', 'journeyline' ), __( 'Licences', 'journeyline' ), 'manage_options', self::LICENCES, array( __CLASS__, 'licences' ) );
+	}
+
+	/**
+	 * The add-ons' Account items (one per add-on, from the licence library): out of the menu, listed
+	 * on the Licences tab instead.
+	 */
+	public static function accounts() {
+		global $submenu;
+		$parent = self::parent();
+		if ( empty( $submenu[ $parent ] ) ) {
+			return;
+		}
+		$names = array();
+		foreach ( $submenu[ $parent ] as $item ) {
+			$names[ (string) $item[2] ] = trim( wp_strip_all_tags( (string) $item[0] ) );
+		}
+		$known = array(
+			'journeyline-costing'     => 'Journeyline Costing',
+			'journeyline-bookings'    => 'Journeyline Bookings',
+			'journeyline-proposals'   => 'Journeyline Proposals',
+			'journeyline-automations' => 'Journeyline Automations',
+			'journeyline-designer'    => 'Journeyline Trip Designer',
+			'journeyline-reviews'     => 'Journeyline Reviews',
+		);
+		foreach ( $submenu[ $parent ] as $k => $item ) {
+			$slug = (string) $item[2];
+			if ( ! preg_match( '/^(journeyline[a-z0-9-]*)-account$/', $slug, $m ) ) {
+				continue;
+			}
+			self::$accounts[ $slug ]  = $known[ $m[1] ] ?? ( $names[ $m[1] ] ?? $m[1] );
+			$submenu[ $parent ][ $k ][4] = trim( ( $item[4] ?? '' ) . ' jl-menu-hidden' ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- This plugin's own menu.
+		}
+		if ( ! self::$accounts ) {
+			foreach ( $submenu[ $parent ] as $k => $item ) {
+				if ( self::LICENCES === $item[2] ) {
+					unset( $submenu[ $parent ][ $k ] ); // Nothing to manage: no tab, no screen in the menu.
+				}
+			}
+		}
+	}
+
+	/**
+	 * The Licences tab: one row per add-on, with a link to its licence screen.
+	 */
+	public static function licences() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		echo '<div class="wrap"><h1>' . esc_html__( 'Licences', 'journeyline' ) . '</h1>';
+		if ( ! self::$accounts ) {
+			echo '<p>' . esc_html__( 'No add-ons with a licence are switched on.', 'journeyline' ) . '</p></div>';
+			return;
+		}
+		echo '<p class="description" style="max-width:52rem">' . esc_html__( 'Each paid add-on has its own licence screen, where you can see your plan, change the key or download invoices. A Journeyline Pro key entered in one add-on switches on the others.', 'journeyline' ) . '</p>';
+		echo '<table class="widefat striped" style="max-width:40rem;margin-top:16px"><tbody>';
+		foreach ( self::$accounts as $slug => $name ) {
+			echo '<tr><th scope="row" style="vertical-align:middle">' . esc_html( $name ) . '</th><td style="text-align:right"><a class="button" href="' . esc_url( add_query_arg( array( 'post_type' => Content_Types::TRIP, 'page' => $slug ), admin_url( 'edit.php' ) ) ) . '">' . esc_html__( 'Manage licence', 'journeyline' ) . '<span class="screen-reader-text"> ' . esc_html( $name ) . '</span></a></td></tr>';
+		}
+		echo '</tbody></table></div>';
+	}
+
+	/**
 	 * On a tab or a hidden screen, highlight its menu item (Settings, or the list it belongs to).
 	 *
 	 * @param string|null $file   Highlighted item.
@@ -178,7 +259,7 @@ final class Menu {
 		}
 		$page = self::page();
 		$tabs = self::settings_tabs();
-		if ( '' !== $page && isset( $tabs[ $page ] ) ) {
+		if ( '' !== $page && ( isset( $tabs[ $page ] ) || isset( self::$accounts[ $page ] ) ) ) {
 			foreach ( $tabs as $slug => $label ) {
 				if ( self::can_open( $slug ) ) {
 					return $slug;
@@ -231,8 +312,14 @@ final class Menu {
 	public static function tabs() {
 		$page = self::page();
 		$tabs = self::settings_tabs();
+		if ( isset( self::$accounts[ $page ] ) ) {
+			$page = self::LICENCES;
+		}
 		if ( '' === $page || ! isset( $tabs[ $page ] ) ) {
 			return;
+		}
+		if ( ! self::$accounts ) {
+			unset( $tabs[ self::LICENCES ] );
 		}
 		echo '<nav class="nav-tab-wrapper jl-settings-tabs" aria-label="' . esc_attr__( 'Journeyline settings', 'journeyline' ) . '">';
 		foreach ( $tabs as $slug => $label ) {

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T10:15:21+00:00\n"
+"POT-Creation-Date: 2026-12-07T01:54:41+00:00\n"
 "Project-Id-Version: Journeyline 0.20.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/journeyline\n"
 "X-Domain: journeyline\n"
@@ -198,7 +198,7 @@ msgid "For"
 msgstr ""
 
 #: includes/class-blocks.php:28
-#: includes/class-menu.php:53
+#: includes/class-menu.php:67
 #: includes/class-settings.php:44
 msgid "Trips"
 msgstr ""
@@ -558,7 +558,7 @@ msgstr ""
 
 #: includes/class-brand.php:444
 #: includes/class-brand.php:576
-#: includes/class-menu.php:74
+#: includes/class-menu.php:88
 msgid "Brand"
 msgstr ""
 
@@ -853,7 +853,7 @@ msgid "No"
 msgstr ""
 
 #: includes/class-builders.php:290
-#: includes/class-menu.php:151
+#: includes/class-menu.php:166
 #: includes/class-settings.php:145
 #: integrations/elementor.php:83
 msgid "Settings"
@@ -2365,7 +2365,7 @@ msgid "Import trips"
 msgstr ""
 
 #: includes/class-import.php:40
-#: includes/class-menu.php:80
+#: includes/class-menu.php:94
 msgid "Import"
 msgstr ""
 
@@ -2676,50 +2676,68 @@ msgstr ""
 msgid "Other details"
 msgstr ""
 
-#: includes/class-menu.php:54
+#: includes/class-menu.php:68
 msgid "Sales"
 msgstr ""
 
-#: includes/class-menu.php:55
+#: includes/class-menu.php:69
 msgid "Guests"
 msgstr ""
 
-#: includes/class-menu.php:56
+#: includes/class-menu.php:70
 msgid "Planning"
 msgstr ""
 
-#: includes/class-menu.php:73
+#: includes/class-menu.php:87
 msgid "General"
 msgstr ""
 
-#: includes/class-menu.php:75
+#: includes/class-menu.php:89
 #: includes/class-messaging.php:315
 #: includes/class-messaging.php:371
 msgid "Messaging"
 msgstr ""
 
-#: includes/class-menu.php:76
+#: includes/class-menu.php:90
 msgid "Bookings"
 msgstr ""
 
-#: includes/class-menu.php:77
+#: includes/class-menu.php:91
 msgid "Proposals"
 msgstr ""
 
-#: includes/class-menu.php:78
+#: includes/class-menu.php:92
 msgid "Automations"
 msgstr ""
 
-#: includes/class-menu.php:79
+#: includes/class-menu.php:93
 #: includes/class-reports.php:285
 msgid "Trip Designer"
 msgstr ""
 
-#: includes/class-menu.php:143
+#: includes/class-menu.php:95
+#: includes/class-menu.php:187
+#: includes/class-menu.php:236
+msgid "Licences"
+msgstr ""
+
+#: includes/class-menu.php:158
 msgid "More"
 msgstr ""
 
-#: includes/class-menu.php:237
+#: includes/class-menu.php:238
+msgid "No add-ons with a licence are switched on."
+msgstr ""
+
+#: includes/class-menu.php:241
+msgid "Each paid add-on has its own licence screen, where you can see your plan, change the key or download invoices. A Journeyline Pro key entered in one add-on switches on the others."
+msgstr ""
+
+#: includes/class-menu.php:244
+msgid "Manage licence"
+msgstr ""
+
+#: includes/class-menu.php:324
 #: includes/class-settings.php:144
 #: includes/class-settings.php:297
 msgid "Journeyline settings"

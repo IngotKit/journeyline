@@ -87,6 +87,7 @@
 .jl-report .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .jl-report tfoot th, .jl-report tfoot td { font-weight: 600; }
 .jl-meter { display: inline-block; width: 48px; height: 6px; margin-right: 6px; vertical-align: middle; border-radius: 3px; background: linear-gradient(90deg, #2271b1 var(--jl-full), #dcdcde var(--jl-full)); }
+.jl-meter-pc { display: inline-block; min-width: 4.5ch; text-align: right; } /* Same width for 8% and 100%, so the bars line up. */
 .jl-report-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
 .jl-report-grid h2 { font-size: 1.1em; }
 .jl-report-cards { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr)); margin: 16px 0 24px; }
