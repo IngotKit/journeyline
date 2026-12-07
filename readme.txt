@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.20.0
+Stable tag: 0.20.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.20.1 =
+The add-ons' Account screens move to one Licences tab in Settings, and the report bars line up.
+
 = 0.20.0 =
 A tidier menu, called Journeyline, with one Settings screen in tabs. New Brand screen (Journeyline, then Settings, then Brand): Journeyline's standard design until you set your own logo, colours, fonts and corners, once, for the blocks, the printable itinerary, guest pages and emails. Emails are now designed in your brand; choose "Plain text" there to keep them as before.
 
@@ -204,11 +207,14 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 
 == Changelog ==
 
+= 0.20.1 =
+* New: Journeyline, then Settings, then Licences. Each paid add-on's Account screen is listed there instead of in the menu.
+* Fixed: in Reports, the "How full" bars line up whatever the percentage.
+
 = 0.20.0 =
 * New: Journeyline, then Settings, then Brand. Your logo (and a light version for dark backgrounds), colours, heading and body fonts, and corners, set once. The trip blocks, the printable itinerary, guest pages (bookings, proposals) and emails all follow it, with a live preview. Until you set your own, Journeyline's standard design is used (deep teal, terracotta and cream, the device's own font). "Use my theme's colours, fonts and logo" fills it in from your theme in one click (theme.json settings.custom.journeyline first, then the theme's styles).
 * New: designed emails. Every email to guests and your team has your logo, colours and fonts, a clear button for the main link, and a plain-text copy inside for mail apps that prefer it. "Plain text" on the Brand screen sends them as before. Developers: \Journeyline\Email::send() and the filter journeyline_email_html.
-* New: a tidier menu, now called Journeyline on every site. Small group labels (Trips, Sales, Guests, Planning), and one Settings item whose screens (General, Brand, Messaging, add-on settings, Import) are tabs. Old addresses still work. Each paid add-on's Account screen is listed on one Licences tab instead of in the menu. Add-ons can use the filters journeyline_menu_groups and journeyline_settings_tabs.
-* Fixed: in Reports, the "How full" bars line up whatever the percentage.
+* New: a tidier menu, now called Journeyline on every site. Small group labels (Trips, Sales, Guests, Planning), and one Settings item whose screens (General, Brand, Messaging, add-on settings, Import) are tabs. Old addresses still work. Add-ons can use the filters journeyline_menu_groups and journeyline_settings_tabs.
 * Fixed: the printable itinerary ran a trip's paragraphs together when they were saved without line breaks between them (for example by an import).
 * Fixed: in the trip's details box, the "Price on request" tick box stretched across its column and repeated its explanation.
 * Changed: lists of enquiries, bookings and other always-private records no longer say "Private" after every name or "Last Modified" above every date; the enquiry list's dates are labelled "Received".

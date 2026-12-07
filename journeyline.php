@@ -3,7 +3,7 @@
  * Plugin Name:       Journeyline
  * Plugin URI:        https://ingotkit.com/journeyline/
  * Description:       Trips, departures, destinations and trip styles for small travel companies. Works with any modern WordPress theme.
- * Version:           0.20.0
+ * Version:           0.20.1
  * Requires at least: 6.7
  * Requires PHP:      8.2
  * Author:            IngotKit
@@ -21,7 +21,7 @@ namespace Journeyline;
 
 defined( 'ABSPATH' ) || exit;
 
-const VERSION = '0.20.0';
+const VERSION = '0.20.1';
 const FILE    = __FILE__;
 define( __NAMESPACE__ . '\DIR', plugin_dir_path( __FILE__ ) );
 define( __NAMESPACE__ . '\URL', plugin_dir_url( __FILE__ ) );
