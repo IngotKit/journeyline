@@ -25,6 +25,11 @@ foreach ( $ids as $id ) {
 	echo '<li class="jl-host">';
 	if ( has_post_thumbnail( $id ) ) {
 		echo wp_kses( get_the_post_thumbnail( $id, 'medium', array( 'class' => 'jl-host-photo', 'loading' => 'lazy' ) ), \Journeyline\Blocks::allowed_html() );
+	} else {
+		// No photo yet: their initials, so the list still lines up.
+		$words    = preg_split( '/\s+/u', trim( (string) get_the_title( $id ) ) );
+		$initials = mb_substr( (string) $words[0], 0, 1 ) . ( count( $words ) > 1 ? mb_substr( (string) end( $words ), 0, 1 ) : '' );
+		echo '<span class="jl-host-photo jl-host-initials" aria-hidden="true">' . esc_html( $initials ) . '</span>';
 	}
 	echo '<div class="jl-host-body"><h3 class="jl-host-name"><a href="' . esc_url( get_permalink( $id ) ) . '">' . esc_html( get_the_title( $id ) ) . '</a></h3>';
 	if ( $role ) {

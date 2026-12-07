@@ -51,14 +51,25 @@ echo '</ul>';
 $cards = (string) ob_get_clean();
 
 if ( ! empty( $attrs['showFilters'] ) && $filters ) {
-	echo '<div class="jl-filters" role="group" aria-label="' . esc_attr__( 'Filter trips', 'journeyline' ) . '"><button type="button" class="jl-filter" aria-pressed="true" data-jl-key="">' . esc_html__( 'All', 'journeyline' ) . '</button>';
+	$groups  = 0;
+	$buttons = '';
 	foreach ( $filters as $taxonomy => $terms ) {
+		// No choices for what the block is already limited to, nor for a group with one choice.
+		$fixed = ( Content_Types::DESTINATION === $taxonomy && ! empty( $attrs['destination'] ) ) || ( Content_Types::STYLE === $taxonomy && ! empty( $attrs['style'] ) );
+		if ( $fixed || count( $terms ) < 2 ) {
+			continue;
+		}
+		if ( $groups++ ) {
+			$buttons .= '<span class="jl-filter-sep" aria-hidden="true"></span>';
+		}
 		asort( $terms );
 		foreach ( $terms as $slug => $name ) {
-			echo '<button type="button" class="jl-filter" aria-pressed="false" data-jl-key="' . esc_attr( $taxonomy . ':' . $slug ) . '">' . esc_html( $name ) . '</button>';
+			$buttons .= '<button type="button" class="jl-filter" aria-pressed="false" data-jl-key="' . esc_attr( $taxonomy . ':' . $slug ) . '">' . esc_html( $name ) . '</button>';
 		}
 	}
-	echo '</div><p class="jl-count" aria-live="polite"></p>';
+	if ( $groups ) {
+		echo '<div class="jl-filters" role="group" aria-label="' . esc_attr__( 'Filter trips', 'journeyline' ) . '"><button type="button" class="jl-filter" aria-pressed="true" data-jl-key="">' . esc_html__( 'All', 'journeyline' ) . '</button>' . $buttons . '</div><p class="jl-count" aria-live="polite"></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts above.
+	}
 }
 echo wp_kses( $cards, \Journeyline\Blocks::allowed_html() );
 echo '</div>';

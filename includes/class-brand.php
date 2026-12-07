@@ -406,7 +406,9 @@ final class Brand {
 		$own  = function ( $key ) use ( $from ) {
 			return 'yours' === ( $from[ $key ] ?? '' );
 		};
-		$css = ':root{--jl-radius:' . absint( $b['radius'] ) . 'px;--jl-accent:' . self::hex( $b['accent'] ) . ';}';
+		// On .jl too: the blocks' stylesheet sets its own defaults there, which would hide :root.
+		$radius = absint( $b['radius'] );
+		$css    = ':root,.jl,.jla-dialog{--jl-radius:' . $radius . 'px;--jl-pill:' . ( $radius ? '999px' : '0' ) . ';--jl-accent:' . self::hex( $b['accent'] ) . ';}';
 		if ( $own( 'accent' ) || $own( 'accent_text' ) ) {
 			$css .= '.jl .wp-element-button,.jl .jl-submit,.jl-bar-talk,.jla-dialog .jl-submit{background-color:' . self::hex( $b['accent'] ) . ';color:' . self::hex( $b['accent_text'] ) . ';}';
 		}

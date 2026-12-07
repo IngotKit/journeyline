@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.20.2
+Stable tag: 0.20.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -154,6 +154,9 @@ Exchange rates: only when you change your currency with "Convert my prices" tick
 
 == Upgrade Notice ==
 
+= 0.20.3 =
+Tidier blocks on any theme: even trip cards, select arrows clear of the border, the search button on the same row, and the dates list displays correctly.
+
 = 0.20.2 =
 Clicking Journeyline in the menu now opens a new Overview screen (it opened a "page not found" screen in 0.20.0 and 0.20.1).
 
@@ -209,6 +212,16 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.20.3 =
+* Fixed: the Departures list and the month chips shared a class name, so the dates list could display wrongly next to the chips.
+* Fixed: the Brand screen's corner setting now reaches the blocks too, not only the emails and itineraries. Square corners keep buttons and chips square.
+* Fixed: drop-down arrows no longer touch the edge of the box.
+* Fixed: the Trip Search button stays on the same row as the fields on wide screens, and takes the full width on phones.
+* Improved: trip cards in a row are the same height, with the price and length at the bottom.
+* Improved: the Trips block hides a filter group when the block already fixes it or when it has only one choice, and draws a line between groups.
+* Improved: Departures put the main button first, with more room between dates in each month.
+* Improved: guides without a photo show their initials in the Trip Hosts block.
 
 = 0.20.2 =
 * New: Journeyline, then Overview, the first screen when you click Journeyline in the menu: the week's figures (new enquiries, ones still waiting, follow-ups due, upcoming departures, departures at risk), the next departures with how full they are, the latest enquiries, quick links, a link to the guides at ingotkit.com/journeyline/docs, and a getting-started list on a new site. Add-ons can add to it (filters journeyline_overview_cards and journeyline_overview_links, action journeyline_overview).
