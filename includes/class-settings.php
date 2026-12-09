@@ -311,10 +311,10 @@ final class Settings {
 				}
 				echo '</select><p class="description">' . esc_html( $row[2] ) . '</p>';
 				printf(
-					'<p><label for="journeyline-convert"><input type="checkbox" id="journeyline-convert" name="%1$s[convert_prices]" value="1" checked> %2$s</label></p><p class="description">%3$s</p></td></tr>',
+					'<p><label for="journeyline-convert"><input type="checkbox" id="journeyline-convert" name="%1$s[convert_prices]" value="1"> %2$s</label></p><p class="description">%3$s</p></td></tr>',
 					esc_attr( $name ),
 					esc_html__( 'Convert my prices at today\'s rate when I change the currency', 'journeyline' ),
-					esc_html__( 'Every trip\'s "from" price and every departure\'s price are converted and rounded to whole numbers, using today\'s rate from the free ExchangeRate-API service. Untick to keep the numbers as they are.', 'journeyline' )
+					esc_html__( 'Off unless you tick it, and only for the save you tick it on. When ticked, Journeyline asks the free ExchangeRate-API service (open.er-api.com, an outside service) for today\'s rates as you save, then converts every trip\'s "from" price and every departure\'s price and rounds them to whole numbers. Nothing about your site, your team or your guests is sent. Left unticked, no outside service is contacted and your numbers stay as they are.', 'journeyline' )
 				);
 				continue;
 			}

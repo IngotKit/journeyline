@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.21.2
+Stable tag: 0.21.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -151,9 +151,12 @@ Interactive maps: if you add a map link to a trip, the map service you chose (Go
 
 WhatsApp: if you add your WhatsApp number in Journeyline, then Settings, then Messaging, the WhatsApp buttons and links open WhatsApp's click-to-chat address (https://wa.me) with your number and a ready-written message, only when a visitor presses one. Nothing is loaded from WhatsApp before that. WhatsApp's terms: https://www.whatsapp.com/legal/terms-of-service. Privacy: https://www.whatsapp.com/legal/privacy-policy.
 
-Exchange rates: only when you change your currency with "Convert my prices" ticked, Journeyline asks the free ExchangeRate-API service for today's rates against the US dollar, from your site's server, at https://open.er-api.com/v6/latest/USD. Nothing about your site, your team or your guests is sent, beyond the request itself. Terms: https://www.exchangerate-api.com/terms. Privacy: https://www.exchangerate-api.com/privacy.
+Exchange rates: off by default. Only when you change your currency and tick "Convert my prices" yourself (it is unticked every time the screen opens), Journeyline asks the free ExchangeRate-API service for today's rates against the US dollar, from your site's server, at https://open.er-api.com/v6/latest/USD. Nothing about your site, your team or your guests is sent, beyond the request itself. Terms: https://www.exchangerate-api.com/terms. Privacy: https://www.exchangerate-api.com/privacy.
 
 == Upgrade Notice ==
+
+= 0.21.3 =
+"Convert my prices" is now unticked by default: no outside service is contacted unless you tick it.
 
 = 0.21.2 =
 Updates now come from Journeyline's new home on GitHub, IngotKit/journeyline.
@@ -222,6 +225,9 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.21.3 =
+* "Convert my prices" (Settings, General, under Currency) is now unticked by default. ExchangeRate-API is asked for rates only when you tick it and save a new currency, and the screen says so.
 
 = 0.21.2 =
 * Journeyline moved to github.com/IngotKit/journeyline. Updates now come from there.
