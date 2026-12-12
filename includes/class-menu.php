@@ -87,7 +87,9 @@ final class Menu {
 			self::SETTINGS            => __( 'General', 'journeyline' ),
 			'journeyline-brand'       => __( 'Brand', 'journeyline' ),
 			'journeyline-messaging'   => __( 'Messaging', 'journeyline' ),
-			'journeyline-bookings'    => __( 'Bookings', 'journeyline' ),
+			'journeyline-booking-settings' => __( 'Bookings', 'journeyline' ),
+			// The Bookings add-on's screen: its extras from 0.6.0, all of bookings before that.
+			'journeyline-bookings'    => ( defined( 'Journeyline\\Bookings\\VERSION' ) && version_compare( (string) constant( 'Journeyline\\Bookings\\VERSION' ), '0.6.0', '>=' ) ) ? __( 'Booking extras', 'journeyline' ) : __( 'Bookings', 'journeyline' ),
 			'journeyline-proposals'   => __( 'Proposals', 'journeyline' ),
 			'journeyline-automations' => __( 'Automations', 'journeyline' ),
 			'journeyline-designer'    => __( 'Trip Designer', 'journeyline' ),

@@ -1,0 +1,52 @@
+/* Journeyline Bookings. Neutral; themes change colours through currentColor and their own buttons. */
+.jlb { display: grid; gap: 1.5rem; --jlb-line: color-mix(in srgb, currentColor 16%, transparent); --jlb-soft: color-mix(in srgb, currentColor 70%, transparent); }
+.jlb-head { display: grid; gap: .25rem; }
+.jlb-kicker { margin: 0; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; color: var(--jlb-soft); }
+.jlb-title { margin: 0; }
+.jlb-meta { margin: 0; color: var(--jlb-soft); }
+.jlb-form { display: grid; gap: 1.5rem; }
+.jlb-part { border: 1px solid var(--jlb-line); border-radius: var(--jl-radius, 8px); padding: 1rem 1.25rem 1.25rem; margin: 0; display: grid; gap: .9rem; min-width: 0; }
+.jlb-part legend, .jlb-part h3 { font-weight: 700; padding: 0 .35rem; margin: 0; font-size: 1.05rem; }
+.jlb-field { display: grid; gap: .35rem; margin: 0; align-content: start; }
+.jlb-field label, .jlb-label { font-weight: 600; font-size: .92rem; margin: 0; }
+.jlb-field input, .jlb-field select, .jlb-field textarea, .jlb-names input { font: inherit; width: 100%; box-sizing: border-box; min-height: 48px; padding: .7em .9em; line-height: 1.25; border-radius: var(--jl-radius, 8px); border: 1.5px solid var(--jlb-line); background: transparent; color: inherit; }
+.jlb-field input[type="date"] { height: 48px; }
+.jlb-names { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+.jlb-names input[hidden] { display: none; }
+.jlb-check { margin: 0; }
+.jlb-check label { display: flex; gap: .6rem; align-items: flex-start; min-height: 32px; cursor: pointer; }
+.jlb-check input { width: 20px; height: 20px; margin-top: .15em; flex: none; }
+.jlb-hint { margin: 0; font-size: .9rem; color: var(--jlb-soft); }
+small.jlb-hint { display: block; font-size: .85rem; line-height: 1.4; }
+/* Traveller details: each traveller in its own box, fields in two columns on wider screens. */
+.jlb-traveller { border: 1px solid var(--jlb-line); border-radius: var(--jl-radius, 8px); margin: 0; padding: 1rem 1.25rem 1.25rem; min-width: 0; display: grid; gap: 1rem 1.25rem; grid-template-columns: minmax(0, 1fr); }
+.jlb-traveller legend { font-weight: 700; padding: 0 .35rem; }
+.jlb-traveller input[type="date"] { min-width: 0; }
+@media (min-width: 640px) { .jlb-traveller { grid-template-columns: repeat(2, minmax(0, 1fr)); } .jlb-traveller .jlb-f-name { grid-column: 1 / -1; } }
+.jlb-err, .jlb-error { margin: 0; color: #b3261e; font-weight: 600; }
+.jlb [aria-invalid="true"] { border-color: #b3261e; }
+.jlb-ok { margin: 0; padding: .75rem 1rem; border-radius: 8px; background: color-mix(in srgb, #1e7a46 12%, transparent); font-weight: 600; }
+.jlb-note { margin: 0; padding: .75rem 1rem; border-radius: 8px; background: color-mix(in srgb, currentColor 7%, transparent); }
+table.jlb-sum { width: 100%; border-collapse: collapse; }
+.jlb-sum caption { text-align: left; font-weight: 700; padding: .5rem 0; }
+.jlb-sum th, .jlb-sum td { text-align: left; font-weight: 400; padding: .5rem 0; border-bottom: 1px solid var(--jlb-line); vertical-align: top; }
+.jlb-sum td { text-align: right; white-space: nowrap; padding-left: 1rem; }
+.jlb-sum .jlb-total th, .jlb-sum .jlb-total td, .jlb-sum .jlb-now th, .jlb-sum .jlb-now td { font-weight: 700; }
+.jlb-sum-box[aria-busy="true"] { opacity: .6; }
+.jlb-go { margin: 0; }
+.jlb-submit { min-height: 48px; cursor: pointer; }
+.jlb-submit[aria-busy="true"] { opacity: .6; cursor: progress; }
+.jlb-status { font-weight: 700; }
+.jlb-hp { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.jlb-reserve { display: inline-flex; align-items: center; min-height: 44px; margin-top: .4rem; text-decoration: none; }
+.jlb-inline { display: flex; flex-wrap: wrap; gap: .5rem; align-items: stretch; }
+.jlb-inline input { flex: 1 1 10rem; width: auto; }
+.jlb-inline button { min-height: 48px; cursor: pointer; }
+.jlb-hold { display: grid; gap: .5rem; }
+.jlb-hold label { display: flex; gap: .5rem; align-items: flex-start; }
+.jlb-hold input { margin-top: .3em; }
+.jlb-hold[hidden], .jlb-apply[hidden] { display: none; }
+.jlb-insurance { background: color-mix(in srgb, currentColor 4%, transparent); }
+.jlb-insurance p { margin: 0; }
+.jlb-insurance a { display: inline-flex; align-items: center; min-height: 44px; }
+.jlb-voucher { display: grid; gap: 1.25rem; }

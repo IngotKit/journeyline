@@ -21,6 +21,7 @@ final class Plugin {
 		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'brand', 'menu', 'overview', 'email', 'content-types', 'fields', 'departures', 'trip-editor', 'enquiries', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images', 'term-pages', 'messaging', 'inbox', 'replies', 'holds', 'alerts', 'newsletter', 'feeds', 'hosts', 'seo', 'seo-plugins', 'events', 'reports', 'import-sources', 'import' ) as $part ) {
 			require_once DIR . 'includes/class-' . $part . '.php';
 		}
+		add_action( 'plugins_loaded', array( __CLASS__, 'bookings' ), 1 );
 		add_action( 'init', array( __CLASS__, 'upgrade' ), 0 );
 		Settings::init();
 		Brand::init();
@@ -59,6 +60,39 @@ final class Plugin {
 			}
 			\IngotKit\Updater::register( FILE, 'IngotKit/journeyline', VERSION );
 		}
+	}
+
+	/**
+	 * Bookings: guests reserve seats and pay a deposit or in full, by bank transfer, Stripe or
+	 * PayPal. Loaded once every plugin is in, because an older Journeyline Bookings add-on (before
+	 * 0.6.0) carries its own copy: while that one is switched on, it keeps doing the bookings.
+	 */
+	public static function bookings() {
+		// Without its licence the old add-on does nothing, so Journeyline takes the bookings then.
+		$old = defined( 'Journeyline\\Bookings\\VERSION' ) && version_compare( (string) constant( 'Journeyline\\Bookings\\VERSION' ), '0.6.0', '<' )
+			&& ( ! class_exists( 'IngotKit\\Licence' ) || \IngotKit\Licence::ready( 'journeyline-bookings' ) );
+		if ( $old ) {
+			add_action(
+				'admin_notices',
+				function () {
+					if ( current_user_can( 'activate_plugins' ) ) {
+						echo '<div class="notice notice-warning"><p>' . esc_html__( 'Journeyline now takes bookings itself. Please update Journeyline Bookings to 0.6.0 or newer: until then, the add-on keeps doing the bookings as before.', 'journeyline' ) . '</p></div>';
+					}
+				}
+			);
+			return;
+		}
+		foreach ( array( 'bookings', 'pricing', 'connectors', 'emails', 'form', 'admin' ) as $part ) {
+			require_once DIR . 'includes/bookings/class-' . $part . '.php';
+		}
+		foreach ( array( 'bank', 'stripe', 'paypal' ) as $connector ) {
+			require_once DIR . 'includes/bookings/connectors/class-' . $connector . '.php';
+		}
+		Bookings\Bookings::init();
+		Bookings\Connectors::init();
+		Bookings\Emails::init();
+		Bookings\Form::init();
+		Bookings\Admin::init();
 	}
 
 	/**
@@ -102,6 +136,9 @@ final class Plugin {
 		wp_clear_scheduled_hook( 'journeyline_weekly_summary' );
 		wp_clear_scheduled_hook( 'journeyline_follow_up_reminders' );
 		wp_clear_scheduled_hook( 'journeyline_send_date_alerts' );
+		if ( ! defined( 'Journeyline\\Bookings\\VERSION' ) ) {
+			wp_clear_scheduled_hook( 'journeyline_bookings_daily' );
+		}
 		flush_rewrite_rules();
 	}
 }

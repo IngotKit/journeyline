@@ -4,11 +4,11 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.21.4
+Stable tag: 0.22.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Trips, departures and enquiries for small travel companies and tour operators. Itineraries, dates and prices, search, and a ready-made trip page.
+Trips, departures, enquiries and bookings for small travel companies and tour operators. Itineraries, dates and prices, search and online deposits.
 
 == Description ==
 
@@ -64,6 +64,16 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 * A This week panel on the dashboard, departures and enquiries reports with spreadsheet downloads, and an optional weekly summary email.
 * A WhatsApp button that opens with the trip already written, and the date once a guest picks one. Also a WhatsApp link beside every departure, and a WhatsApp button block for any page. Nothing shows until you add your number.
 
+= Bookings and payments =
+
+* Guests book a date online: how many are travelling, their details, and the deposit or the full price, by bank transfer, Stripe or PayPal.
+* The deposit follows your rules: a smaller share when booking well ahead, the full price once the balance would be due.
+* Seats are held while a guest pays, confirmed when the first payment arrives, and released if it doesn't come in time.
+* A booking page for each guest, showing what's paid and what's owed, with a way to pay the balance.
+* Booking records in the dashboard: record payments and refunds, cancel, and see every change.
+* Emails to the guest (how to pay, payment received, cancelled) and to you for each booking and payment.
+* Card details are only ever entered on Stripe's or PayPal's own pages. Each one is off until you switch it on and add your own keys.
+
 = Works with your site =
 
 * A ready-made trip page: on a block theme without its own, Journeyline supplies one you can change in the Site Editor; on a classic theme, the trip's details follow its story.
@@ -86,7 +96,7 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 
 = Add-ons =
 
-Journeyline is complete on its own. IngotKit also makes paid add-ons for companies that want more: online bookings and deposits, a step-by-step trip designer for private journeys, guest reviews, a trip costing calculator, tailor-made proposals, and automated emails along each trip. See [the add-ons and prices](https://ingotkit.com/journeyline/pricing).
+Journeyline is complete on its own. IngotKit also makes paid add-ons for companies that want more: booking extras (group discounts, single rooms, extras, promo codes, gift vouchers, payment plans, reminders, WooCommerce and WooPayments), a step-by-step trip designer for private journeys, guest reviews, a trip costing calculator, tailor-made proposals, and automated emails along each trip. See [the add-ons and prices](https://ingotkit.com/journeyline/pricing).
 
 Guides for every feature: [Journeyline documentation](https://ingotkit.com/journeyline/docs/).
 
@@ -97,6 +107,7 @@ Guides for every feature: [Journeyline documentation](https://ingotkit.com/journ
 3. In Journeyline, then Settings, choose your word for a trip, your currency and where enquiries go. Press "Send a test email" to check your site can send email.
 4. Add your trips under Journeyline, then All Trips, then Add new, and their dates under Journeyline, then Departures.
 5. Put the Trips, Departures or Trip search block on any page. Trip pages are ready-made.
+6. To take bookings: in Journeyline, then Settings, then Bookings, press "Make the booking page", then switch on a way to pay (bank transfer, Stripe or PayPal).
 
 When your own trips are in, remove the samples in Journeyline, then Settings.
 
@@ -112,7 +123,7 @@ Elementor and Beaver Builder: yes, with widgets in a Journeyline group. Other bu
 
 = Can guests book and pay online? =
 
-Not with Journeyline on its own: guests send an enquiry, and you reply. Online bookings with deposits are a paid add-on.
+Yes. Guests choose a date and pay the deposit or the full price by bank transfer, Stripe or PayPal; card details are entered on Stripe's or PayPal's own pages, never on your site. Set it up in Journeyline, then Settings, then Bookings. The Journeyline Bookings add-on adds group discounts, extras, promo codes, gift vouchers, payment plans, reminders, WooCommerce and WooPayments.
 
 = Can I sell private, tailor-made trips too? =
 
@@ -153,7 +164,14 @@ WhatsApp: if you add your WhatsApp number in Journeyline, then Settings, then Me
 
 Exchange rates: off by default. Only when you change your currency and tick "Convert my prices" yourself (it is unticked every time the screen opens), Journeyline asks the free ExchangeRate-API service for today's rates against the US dollar, from your site's server, at https://open.er-api.com/v6/latest/USD. Nothing about your site, your team or your guests is sent, beyond the request itself. Terms: https://www.exchangerate-api.com/terms. Privacy: https://www.exchangerate-api.com/privacy.
 
+Stripe: off by default. If you switch Stripe on in Journeyline, then Settings, then Bookings, and add your own Stripe secret key, then when a guest chooses to pay by card your site asks Stripe (https://api.stripe.com) to make a payment page, sending the amount and currency, a description (the booking reference, trip and date), the guest's email address for the receipt, the booking's reference and number, and the addresses to return to. The guest then pays on Stripe's own page. When they come back, your site asks Stripe whether the payment went through, and Stripe can also tell your site directly (a webhook) at the address shown in the settings. Nothing is sent to Stripe until a guest chooses to pay that way. Terms: https://stripe.com/legal/ssa. Privacy: https://stripe.com/privacy.
+
+PayPal: off by default. If you switch PayPal on in Journeyline, then Settings, then Bookings, and add your own PayPal Client ID and Secret, then when a guest chooses PayPal your site signs in to PayPal (https://api-m.paypal.com, or https://api-m.sandbox.paypal.com while testing) with your Client ID and Secret, and asks for an order, sending the amount and currency, a description (the booking reference, trip and date), the booking's reference and number, your site's name and the addresses to return to. The guest then pays on PayPal's own page, and when they come back your site asks PayPal to complete the payment. Nothing is sent to PayPal until a guest chooses to pay that way. Terms: https://www.paypal.com/us/legalhub/paypal/useragreement-full. Privacy: https://www.paypal.com/us/legalhub/paypal/privacy-full.
+
 == Upgrade Notice ==
+
+= 0.22.0 =
+Journeyline now takes bookings: deposits or the full price, by bank transfer, Stripe or PayPal. If you use Journeyline Bookings, update it to 0.6.0 too.
 
 = 0.21.4 =
 Tested with WordPress 7.2.
@@ -228,6 +246,11 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.22.0 =
+* Bookings are now part of Journeyline: a Booking form block, the deposit or the full price, seats held while a guest pays, a booking page for each guest, booking records with payments, refunds and cancelling, and booking emails. Set it up in Journeyline, then Settings, then Bookings.
+* Three ways to pay: bank transfer (or pay later), Stripe and PayPal. Each is off until you switch it on.
+* Sites with the Journeyline Bookings add-on keep their bookings, prices and payment settings. Update the add-on to 0.6.0, which now adds its extras to Journeyline's bookings; while an older version is switched on, it carries on as before.
 
 = 0.21.4 =
 * Tested with WordPress 7.2.
