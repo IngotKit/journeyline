@@ -2,9 +2,9 @@
 Contributors: cosmicm
 Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.21.3
+Stable tag: 0.21.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -155,6 +155,9 @@ Exchange rates: off by default. Only when you change your currency and tick "Con
 
 == Upgrade Notice ==
 
+= 0.21.4 =
+Tested with WordPress 7.2.
+
 = 0.21.3 =
 "Convert my prices" is now unticked by default: no outside service is contacted unless you tick it.
 
@@ -225,6 +228,9 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.21.4 =
+* Tested with WordPress 7.2.
 
 = 0.21.3 =
 * "Convert my prices" (Settings, General, under Currency) is now unticked by default. ExchangeRate-API is asked for rates only when you tick it and save a new currency, and the screen says so.
