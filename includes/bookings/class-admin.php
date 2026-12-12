@@ -169,7 +169,8 @@ final class Admin {
 		settings_errors();
 		if ( ! (int) $s['page'] || ! get_post( (int) $s['page'] ) ) {
 			echo '<div class="notice notice-info inline"><p>' . esc_html__( 'Guests book on a page with the Booking form block. Make one now, or add the block to a page of your own and choose it below.', 'journeyline' ) . '</p>';
-			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="journeyline_booking_page">' . wp_nonce_field( 'journeyline_booking_page', '_wpnonce', true, false );
+			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="journeyline_booking_page">';
+			wp_nonce_field( 'journeyline_booking_page' );
 			echo '<p><button type="submit" class="button button-primary">' . esc_html__( 'Make the booking page', 'journeyline' ) . '</button></p></form></div>';
 		}
 		echo '<form method="post" action="options.php">';
