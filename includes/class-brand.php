@@ -543,6 +543,10 @@ final class Brand {
 		}
 		wp_enqueue_media();
 		wp_enqueue_style( 'wp-color-picker' );
+		// The preview's look: the same custom properties as the real pages.
+		wp_register_style( 'journeyline-brand-preview', false, array(), VERSION );
+		wp_enqueue_style( 'journeyline-brand-preview' );
+		wp_add_inline_style( 'journeyline-brand-preview', self::css( '.jl-brand-sample' ) . '.jl-brand-sample{background:var(--jl-brand-bg);color:var(--jl-brand-ink);font:15px/1.55 var(--jl-brand-body-font);padding:20px}.jl-brand-sample .jl-brand-logo{max-height:44px;width:auto;display:block;margin-bottom:16px}.jl-brand-sample .jl-brand-wordmark{font:600 20px/1.2 var(--jl-brand-heading-font)}.jl-brand-sample .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--jl-brand-highlight);font-weight:600;margin:0 0 4px}.jl-brand-sample h3{font:400 28px/1.1 var(--jl-brand-heading-font);margin:0 0 8px;color:var(--jl-brand-ink)}.jl-brand-sample p{margin:0 0 12px}.jl-brand-sample .m{color:var(--jl-brand-muted);font-size:13px}.jl-brand-sample .box{background:var(--jl-brand-soft);border-radius:var(--jl-brand-radius);padding:12px 14px;margin:14px 0;border:1px solid var(--jl-brand-line)}.jl-brand-sample .day{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--jl-brand-line)}.jl-brand-sample .day b{color:var(--jl-brand-highlight);font-size:12px;letter-spacing:.08em}.jl-brand-sample .day span{font-family:var(--jl-brand-heading-font);font-size:18px}.jl-brand-sample .btn{display:inline-block;background:var(--jl-brand-accent);color:var(--jl-brand-accent-text);border-radius:var(--jl-brand-radius);padding:10px 18px;font-weight:600;text-decoration:none}.jl-brand-sample a.l{color:var(--jl-brand-accent)}' );
 		wp_enqueue_script( 'journeyline-brand', URL . 'assets/brand-admin.js', array( 'jquery', 'wp-color-picker' ), VERSION, true );
 		wp_localize_script(
 			'journeyline-brand',
@@ -644,9 +648,8 @@ final class Brand {
 		submit_button();
 		echo '</form>';
 
-		// Preview: drawn with the same custom properties as the real pages, updated as you change things.
+		// Preview: drawn with the same custom properties as the real pages (styles added in admin_assets), updated as you change things.
 		echo '<div class="jl-brand-preview"><h2>' . esc_html__( 'Preview', 'journeyline' ) . '</h2>';
-		echo '<style>' . self::css( '.jl-brand-sample' ) . '.jl-brand-sample{background:var(--jl-brand-bg);color:var(--jl-brand-ink);font:15px/1.55 var(--jl-brand-body-font);padding:20px}.jl-brand-sample .jl-brand-logo{max-height:44px;width:auto;display:block;margin-bottom:16px}.jl-brand-sample .jl-brand-wordmark{font:600 20px/1.2 var(--jl-brand-heading-font)}.jl-brand-sample .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--jl-brand-highlight);font-weight:600;margin:0 0 4px}.jl-brand-sample h3{font:400 28px/1.1 var(--jl-brand-heading-font);margin:0 0 8px;color:var(--jl-brand-ink)}.jl-brand-sample p{margin:0 0 12px}.jl-brand-sample .m{color:var(--jl-brand-muted);font-size:13px}.jl-brand-sample .box{background:var(--jl-brand-soft);border-radius:var(--jl-brand-radius);padding:12px 14px;margin:14px 0;border:1px solid var(--jl-brand-line)}.jl-brand-sample .day{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--jl-brand-line)}.jl-brand-sample .day b{color:var(--jl-brand-highlight);font-size:12px;letter-spacing:.08em}.jl-brand-sample .day span{font-family:var(--jl-brand-heading-font);font-size:18px}.jl-brand-sample .btn{display:inline-block;background:var(--jl-brand-accent);color:var(--jl-brand-accent-text);border-radius:var(--jl-brand-radius);padding:10px 18px;font-weight:600;text-decoration:none}.jl-brand-sample a.l{color:var(--jl-brand-accent)}</style>';
 		echo '<div class="jl-brand-sample">' . wp_kses_post( self::logo_html() );
 		echo '<p class="k">' . esc_html__( '12 days · Small group', 'journeyline' ) . '</p><h3>' . esc_html__( 'Your trip\'s name', 'journeyline' ) . '</h3>';
 		echo '<p>' . esc_html__( 'A short summary of the journey, the way guests see it on the itinerary and in emails.', 'journeyline' ) . ' <a class="l" href="#">' . esc_html__( 'A link', 'journeyline' ) . '</a></p>';
@@ -658,7 +661,7 @@ final class Brand {
 		}
 		if ( 'plain' !== $b['emails'] ) {
 			$sample = __( 'Hello Sam,', 'journeyline' ) . "\n\n" . __( 'Thank you for asking about the trip. Here is the full itinerary, to read later or print:', 'journeyline' ) . "\n" . home_url( '/' ) . "\n\n" . __( 'Any questions, just reply to this email.', 'journeyline' );
-			echo '<h2>' . esc_html__( 'An email', 'journeyline' ) . '</h2><iframe title="' . esc_attr__( 'An email, as guests see it', 'journeyline' ) . '" srcdoc="' . htmlspecialchars( Email::html( __( 'Your itinerary', 'journeyline' ), $sample, array( 'button' => array( __( 'Open the itinerary', 'journeyline' ), home_url( '/' ) ) ) ), ENT_QUOTES, 'UTF-8', true ) . '" style="display:block;width:100%;height:460px;border:0" sandbox></iframe>';
+			echo '<h2>' . esc_html__( 'An email', 'journeyline' ) . '</h2><iframe title="' . esc_attr__( 'An email, as guests see it', 'journeyline' ) . '" srcdoc="' . esc_attr( Email::html( __( 'Your itinerary', 'journeyline' ), $sample, array( 'button' => array( __( 'Open the itinerary', 'journeyline' ), home_url( '/' ) ) ) ) ) . '" style="display:block;width:100%;height:460px;border:0" sandbox></iframe>';
 		}
 		echo '</div></div></div>';
 	}

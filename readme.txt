@@ -180,7 +180,7 @@ Clicking Journeyline in the menu now opens a new Overview screen (it opened a "p
 The add-ons' Account screens move to one Licences tab in Settings, and the report bars line up.
 
 = 0.20.0 =
-A tidier menu, called Journeyline, with one Settings screen in tabs. New Brand screen (Journeyline, then Settings, then Brand): Journeyline's standard design until you set your own logo, colours, fonts and corners, once, for the blocks, the printable itinerary, guest pages and emails. Emails are now designed in your brand; choose "Plain text" there to keep them as before.
+A tidier Journeyline menu with one Settings screen in tabs, and a new Brand screen: your logo, colours, fonts and corners, set once for blocks, itineraries, guest pages and designed emails.
 
 = 0.19.2 =
 The floating WhatsApp button is styled on every page again, not only on trip pages.

@@ -94,9 +94,20 @@ foreach ( $rows as $month => $list ) {
 			}
 		}
 		if ( $price ) {
-			/* translators: %s: price */
 			$was = Departures::was_of( $r['id'] );
-			echo '<span class="jl-dep-price">' . ( $was ? '<s class="jl-was"><span class="screen-reader-text">' . esc_html__( 'Was', 'journeyline' ) . ' </span>' . esc_html( Departures::price( $was ) ) . '</s> ' : '' ) . esc_html( sprintf( __( 'From %s per person', 'journeyline' ), Departures::price( $price ) ) ) . ( $was ? ' <span class="jl-save">' . esc_html( sprintf( __( 'Save %s', 'journeyline' ), Departures::price( $was - $price ) ) ) . '</span>' : '' ) . '</span>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts.
+			/* translators: %s: price */
+			$from_text = sprintf( __( 'From %s per person', 'journeyline' ), Departures::price( $price ) );
+			/* translators: %s: amount saved */
+			$save_text = $was ? sprintf( __( 'Save %s', 'journeyline' ), Departures::price( $was - $price ) ) : '';
+			echo '<span class="jl-dep-price">';
+			if ( $was ) {
+				echo '<s class="jl-was"><span class="screen-reader-text">' . esc_html__( 'Was', 'journeyline' ) . ' </span>' . esc_html( Departures::price( $was ) ) . '</s> ';
+			}
+			echo esc_html( $from_text );
+			if ( $was ) {
+				echo ' <span class="jl-save">' . esc_html( $save_text ) . '</span>';
+			}
+			echo '</span>';
 		} elseif ( Departures::on_request( $r['tid'] ) ) {
 			echo '<span class="jl-dep-price">' . esc_html__( 'Price on request', 'journeyline' ) . '</span>';
 		}
