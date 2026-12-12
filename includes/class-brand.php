@@ -661,7 +661,8 @@ final class Brand {
 		}
 		if ( 'plain' !== $b['emails'] ) {
 			$sample = __( 'Hello Sam,', 'journeyline' ) . "\n\n" . __( 'Thank you for asking about the trip. Here is the full itinerary, to read later or print:', 'journeyline' ) . "\n" . home_url( '/' ) . "\n\n" . __( 'Any questions, just reply to this email.', 'journeyline' );
-			echo '<h2>' . esc_html__( 'An email', 'journeyline' ) . '</h2><iframe title="' . esc_attr__( 'An email, as guests see it', 'journeyline' ) . '" srcdoc="' . esc_attr( Email::html( __( 'Your itinerary', 'journeyline' ), $sample, array( 'button' => array( __( 'Open the itinerary', 'journeyline' ), home_url( '/' ) ) ) ) ) . '" style="display:block;width:100%;height:460px;border:0" sandbox></iframe>';
+			// The email's own entities are encoded once more, so the srcdoc attribute gives back exactly its HTML.
+			echo '<h2>' . esc_html__( 'An email', 'journeyline' ) . '</h2><iframe title="' . esc_attr__( 'An email, as guests see it', 'journeyline' ) . '" srcdoc="' . esc_attr( str_replace( '&', '&amp;', Email::html( __( 'Your itinerary', 'journeyline' ), $sample, array( 'button' => array( __( 'Open the itinerary', 'journeyline' ), home_url( '/' ) ) ) ) ) ) . '" style="display:block;width:100%;height:460px;border:0" sandbox></iframe>';
 		}
 		echo '</div></div></div>';
 	}
