@@ -1,6 +1,6 @@
 <?php
 /**
- * Privacy: guests' enquiries in WordPress's "Export personal data" and "Erase personal data" tools
+ * Privacy: guests' enquiries and bookings in WordPress's "Export personal data" and "Erase personal data" tools
  * (Tools menu), and a suggested paragraph for the site's privacy policy (Settings > Privacy).
  * Add-ons that keep guests' details use the same helpers for their own records.
  *
@@ -28,7 +28,7 @@ final class Privacy {
 	}
 
 	/**
-	 * Register the enquiries exporter.
+	 * Register the exporters.
 	 *
 	 * @param array $list Exporters.
 	 * @return array
@@ -38,11 +38,18 @@ final class Privacy {
 			'exporter_friendly_name' => __( 'Journeyline enquiries', 'journeyline' ),
 			'callback'               => array( __CLASS__, 'export_enquiries' ),
 		);
+		if ( ! class_exists( Bookings\Bookings::class ) ) {
+			return $list; // An add-on older than Journeyline Bookings 0.6 takes the bookings, and has its own exporter.
+		}
+		$list['journeyline-bookings'] = array(
+			'exporter_friendly_name' => __( 'Journeyline bookings', 'journeyline' ),
+			'callback'               => array( __CLASS__, 'export_bookings' ),
+		);
 		return $list;
 	}
 
 	/**
-	 * Register the enquiries eraser.
+	 * Register the erasers.
 	 *
 	 * @param array $list Erasers.
 	 * @return array
@@ -51,6 +58,13 @@ final class Privacy {
 		$list['journeyline-enquiries'] = array(
 			'eraser_friendly_name' => __( 'Journeyline enquiries', 'journeyline' ),
 			'callback'             => array( __CLASS__, 'erase_enquiries' ),
+		);
+		if ( ! class_exists( Bookings\Bookings::class ) ) {
+			return $list; // An add-on older than Journeyline Bookings 0.6 takes the bookings, and has its own eraser.
+		}
+		$list['journeyline-bookings'] = array(
+			'eraser_friendly_name' => __( 'Journeyline bookings', 'journeyline' ),
+			'callback'             => array( __CLASS__, 'erase_bookings' ),
 		);
 		return $list;
 	}
@@ -188,6 +202,89 @@ final class Privacy {
 	}
 
 	/**
+	 * Export: every booking made with this address (gift vouchers bought included).
+	 *
+	 * @param string $email Address.
+	 * @param int    $page  Page.
+	 * @return array
+	 */
+	public static function export_bookings( $email, $page = 1 ) {
+		$ids   = self::find( Bookings\Bookings::TYPE, 'jrnl_email', $email, $page );
+		$items = array();
+		foreach ( $ids as $id ) {
+			$b = Bookings\Bookings::get( $id );
+			if ( ! $b ) {
+				continue;
+			}
+			$rows = array(
+				array( 'name' => __( 'Reference', 'journeyline' ), 'value' => (string) ( $b['ref'] ?? '' ) ),
+				array( 'name' => __( 'Made', 'journeyline' ), 'value' => get_the_date( 'j F Y, H:i', $id ) ),
+				array( 'name' => __( 'Trip', 'journeyline' ), 'value' => Bookings\Bookings::trip_name( $b ) ),
+				array( 'name' => __( 'Starts', 'journeyline' ), 'value' => (string) ( $b['start'] ?? '' ) ),
+				array( 'name' => __( 'Status', 'journeyline' ), 'value' => (string) $b['status'] ),
+				array( 'name' => __( 'Name', 'journeyline' ), 'value' => (string) ( $b['name'] ?? '' ) ),
+				array( 'name' => __( 'Email', 'journeyline' ), 'value' => (string) ( $b['email'] ?? '' ) ),
+				array( 'name' => __( 'Phone', 'journeyline' ), 'value' => (string) ( $b['phone'] ?? '' ) ),
+				array( 'name' => __( 'Travelling', 'journeyline' ), 'value' => implode( ', ', array_map( 'strval', (array) ( $b['names'] ?? array() ) ) ) ),
+				array( 'name' => __( 'Needs and notes', 'journeyline' ), 'value' => (string) ( $b['needs'] ?? '' ) ),
+				array( 'name' => __( 'Total', 'journeyline' ), 'value' => Bookings\Connectors::money( (float) ( $b['total'] ?? 0 ) ) ),
+			);
+			foreach ( $b['payments'] as $p ) {
+				$rows[] = array(
+					'name'  => 'refund' === ( $p['kind'] ?? '' ) ? __( 'Refund', 'journeyline' ) : __( 'Payment', 'journeyline' ),
+					'value' => wp_date( 'j F Y', (int) ( $p['at'] ?? 0 ) ) . ': ' . Bookings\Connectors::money( (float) ( $p['amount'] ?? 0 ) ) . ( empty( $p['method'] ) ? '' : ' (' . $p['method'] . ')' ),
+				);
+			}
+			/**
+			 * Add rows to a booking in the personal data export (an add-on's traveller details, say).
+			 *
+			 * @param array $rows Rows of name and value.
+			 * @param array $b    The booking.
+			 */
+			$rows    = (array) apply_filters( 'journeyline_privacy_booking_rows', $rows, $b );
+			$items[] = array(
+				'group_id'    => 'journeyline-bookings',
+				'group_label' => __( 'Bookings', 'journeyline' ),
+				'item_id'     => 'booking-' . $id,
+				'data'        => array_values( array_filter( $rows, static fn( $r ) => '' !== (string) $r['value'] ) ),
+			);
+		}
+		return array( 'data' => $items, 'done' => count( $ids ) < self::PER_PAGE );
+	}
+
+	/**
+	 * Erase: a booking's phone number, travellers and notes go. The booking itself (who paid what,
+	 * and when) stays, as businesses must keep financial records; the person is told so.
+	 *
+	 * @param string $email Address.
+	 * @param int    $page  Page.
+	 * @return array
+	 */
+	public static function erase_bookings( $email, $page = 1 ) {
+		$ids = self::find( Bookings\Bookings::TYPE, 'jrnl_email', $email, $page );
+		foreach ( $ids as $id ) {
+			$data = (array) get_post_meta( $id, 'jrnl_booking', true );
+			foreach ( array( 'phone', 'needs' ) as $k ) {
+				$data[ $k ] = '';
+			}
+			$data['names'] = array();
+			update_post_meta( $id, 'jrnl_booking', $data );
+			/**
+			 * A booking's personal details are being erased: add-ons remove their own.
+			 *
+			 * @param int $id Booking ID.
+			 */
+			do_action( 'journeyline_privacy_erase_booking', $id );
+		}
+		return array(
+			'items_removed'  => (bool) $ids,
+			'items_retained' => (bool) $ids,
+			'messages'       => $ids ? array( __( 'Bookings were kept (name, email, trip and payments), as financial records must be kept for accounting. Phone numbers, travellers\' details and notes were removed.', 'journeyline' ) ) : array(),
+			'done'           => count( $ids ) < self::PER_PAGE,
+		);
+	}
+
+	/**
 	 * A suggested paragraph for the site's privacy policy (Settings > Privacy > Policy guide).
 	 */
 	public static function policy() {
@@ -197,6 +294,22 @@ final class Privacy {
 		$text  = '<p class="privacy-policy-tutorial">' . esc_html__( 'Journeyline suggests the text below. Change it to match how you work, for example how long you keep enquiries.', 'journeyline' ) . '</p>';
 		$text .= '<h3>' . esc_html__( 'Enquiries', 'journeyline' ) . '</h3>';
 		$text .= '<p>' . esc_html__( 'When you send us an enquiry, we keep what you write in the form (your name, email address and any other details you give) so we can reply and plan your trip. It is stored privately on this website and emailed to our team.', 'journeyline' ) . ( Settings::get( 'guest_copy' ) ? ' ' . esc_html__( 'We also email you a copy of what you sent.', 'journeyline' ) : '' ) . ' ' . esc_html__( 'We keep enquiries until you ask us to delete them, or until we no longer need them.', 'journeyline' ) . '</p>';
+		if ( class_exists( Bookings\Bookings::class ) ) {
+			$text .= '<h3>' . esc_html__( 'Bookings', 'journeyline' ) . '</h3>';
+			$text .= '<p>' . esc_html__( 'When you book a trip, we keep your name, email address, phone number, the names of those travelling with you, any needs you tell us about (such as diet or health), and a record of what you paid and when. We use them to run your trip and email you about it. We keep the booking and payment record as long as the law requires for accounts, even if you ask us to delete your details; the rest we delete on request.', 'journeyline' ) . '</p>';
+			$online = array();
+			foreach ( Bookings\Connectors::enabled() as $id => $c ) {
+				if ( 'bank' !== $id ) {
+					$online[] = $c->label();
+				}
+			}
+			if ( $online ) {
+				/* translators: %s: payment services, e.g. "Stripe, PayPal" */
+				$text .= '<p>' . esc_html( sprintf( __( 'Online payments are taken by %s, on its own secure page. We never see or keep your card number; the payment service tells us only that you paid, and how much. It handles your payment under its own privacy policy.', 'journeyline' ), implode( ', ', $online ) ) ) . '</p>';
+			}
+		}
+		$text .= '<h3>' . esc_html__( 'Newsletter and date alerts', 'journeyline' ) . '</h3>';
+		$text .= '<p>' . esc_html__( 'If you sign up for our newsletter or ask to hear when new dates are added, we keep your email address (and your name, if you give it), when you signed up and when you confirmed. Every email has a link to unsubscribe, which removes you at once.', 'journeyline' ) . '</p>';
 		$text .= '<h3>' . esc_html__( 'Maps', 'journeyline' ) . '</h3>';
 		$text .= '<p>' . esc_html__( 'Some trip pages offer an interactive map from Google Maps or OpenStreetMap. It only loads when you press "Show the map"; that service then receives your visit, under its own privacy policy.', 'journeyline' ) . '</p>';
 		/**

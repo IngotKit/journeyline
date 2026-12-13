@@ -55,7 +55,7 @@ final class Newsletter {
 				'show_in_rest'    => false,
 				'supports'        => array( 'title' ),
 				'capability_type' => 'post',
-				'capabilities'    => array( 'create_posts' => 'do_not_allow' ),
+				'capabilities'    => \Journeyline\Plugin::staff_caps(), // Team only: needs journeyline_manage.
 				'map_meta_cap'    => true,
 				'rewrite'         => false,
 			)
@@ -335,7 +335,7 @@ final class Newsletter {
 	 * Download the confirmed subscribers.
 	 */
 	public static function csv() {
-		if ( ! current_user_can( 'edit_posts' ) ) {
+		if ( ! current_user_can( Plugin::CAP ) ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'journeyline' ) );
 		}
 		check_admin_referer( 'journeyline_newsletter_csv' );

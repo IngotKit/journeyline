@@ -29,7 +29,7 @@ final class Overview {
 	 * First item under Journeyline.
 	 */
 	public static function menu() {
-		$hook = add_submenu_page( Menu::parent(), __( 'Overview', 'journeyline' ), __( 'Overview', 'journeyline' ), 'edit_posts', self::PAGE, array( __CLASS__, 'render' ), 0 );
+		$hook = add_submenu_page( Menu::parent(), __( 'Overview', 'journeyline' ), __( 'Overview', 'journeyline' ), Plugin::CAP, self::PAGE, array( __CLASS__, 'render' ), 0 );
 		add_action( 'admin_print_styles-' . $hook, static fn() => wp_enqueue_style( 'journeyline-admin', URL . 'assets/admin.css', array(), VERSION ) );
 	}
 
@@ -46,7 +46,7 @@ final class Overview {
 	 * The screen.
 	 */
 	public static function render() {
-		if ( ! current_user_can( 'edit_posts' ) ) {
+		if ( ! current_user_can( Plugin::CAP ) ) {
 			return;
 		}
 		$f     = Reports::figures();

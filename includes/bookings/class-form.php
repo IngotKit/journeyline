@@ -163,21 +163,49 @@ final class Form {
 				'methods'             => 'GET',
 				'permission_callback' => '__return_true', // Prices are public.
 				'callback'            => function ( $req ) {
+					$dep = absint( $req['departure'] );
+					if ( ! self::bookable( $dep ) ) { // Sold out, closed or not for sale online: no price to show.
+						return new \WP_Error( 'jlb_closed', __( 'This date can\'t be booked online. Please ask us about it.', 'journeyline' ), array( 'status' => 409 ) );
+					}
 					$args  = self::args( $req->get_params() );
 					$extra = array_map( 'sanitize_key', array_filter( (array) $req['extras'], 'is_scalar' ) );
-					$q     = Pricing::quote( absint( $req['departure'] ), absint( $req['guests'] ), absint( $req['singles'] ), $extra, 0, $args );
 					$promo = '';
+					if ( '' !== (string) ( $args['code'] ?? '' ) && ! self::promo_try() ) { // Too many codes tried: price it without one.
+						$promo        = __( 'Too many codes tried. Please wait a few minutes, then try again.', 'journeyline' );
+						$args['code'] = '';
+					}
+					$q = Pricing::quote( $dep, absint( $req['guests'] ), absint( $req['singles'] ), $extra, 0, $args );
 					if ( is_wp_error( $q ) && 'jlb_promo' === $q->get_error_code() ) { // Show the price without the code, and why.
 						$promo = $q->get_error_message();
-						$q     = Pricing::quote( absint( $req['departure'] ), absint( $req['guests'] ), absint( $req['singles'] ), $extra, 0, array_merge( $args, array( 'code' => '' ) ) );
+						$q     = Pricing::quote( $dep, absint( $req['guests'] ), absint( $req['singles'] ), $extra, 0, array_merge( $args, array( 'code' => '' ) ) );
 					}
 					if ( is_wp_error( $q ) ) {
+						if ( ! $q->get_error_data() ) {
+							$q->add_data( array( 'status' => 400 ) ); // The guest's choice can't be priced: not a fault on the site.
+						}
 						return $q;
 					}
 					return new \WP_REST_Response( array( 'html' => self::summary_html( $q ), 'promo' => $promo, 'hold' => Pricing::hold_offered( (int) $q['guests'], (float) $q['deposit'], (bool) $q['in_full'], self::days( (string) $q['start'] ) ) ), 200 );
 				},
 			)
 		);
+	}
+
+	/**
+	 * Count a promo code tried from this visitor's address: up to 15 in 10 minutes, so codes can't
+	 * be found by guessing.
+	 *
+	 * @return bool Whether this try is allowed.
+	 */
+	private static function promo_try() {
+		$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+		$key = 'jlb_promo_tries_' . md5( $ip . wp_salt( 'nonce' ) ); // Not the address itself.
+		$n   = (int) get_transient( $key );
+		if ( $n >= 15 ) {
+			return false;
+		}
+		set_transient( $key, $n + 1, 10 * MINUTE_IN_SECONDS );
+		return true;
 	}
 
 	/**
@@ -314,6 +342,9 @@ final class Form {
 		}
 		if ( (int) Pricing::get( 'terms_page' ) && empty( $p['terms'] ) ) {
 			self::$errors['terms'] = __( 'Tick the box to accept the booking terms.', 'journeyline' );
+		}
+		if ( Pricing::get( 'adult' ) && empty( $p['adult'] ) ) {
+			self::$errors['adult'] = __( 'Tick the box to confirm you are 18 or over. If you are younger, please ask a parent or guardian to book.', 'journeyline' );
 		}
 		if ( self::$errors ) {
 			return;
@@ -566,6 +597,9 @@ final class Form {
 		$o .= self::err( 'connector', 'jlb-conn' );
 		$o .= self::part( 'payment', $ctx );
 		$o .= '</fieldset>';
+		if ( Pricing::get( 'adult' ) ) {
+			$o .= '<p class="jlb-check"><label><input type="checkbox" name="adult" value="1"' . checked( '' !== $val( 'adult' ), true, false ) . self::invalid( 'adult', 'jlb-adult' ) . '> ' . esc_html__( 'I am 18 or over.', 'journeyline' ) . '</label></p>' . self::err( 'adult', 'jlb-adult' );
+		}
 		if ( $terms ) {
 			/* translators: %s: link to the booking terms */
 			$o .= '<p class="jlb-check"><label><input type="checkbox" name="terms" value="1"' . checked( '' !== $val( 'terms' ), true, false ) . self::invalid( 'terms', 'jlb-terms' ) . '> ' . sprintf( esc_html__( 'I have read and accept the %s.', 'journeyline' ), '<a href="' . esc_url( get_permalink( $terms ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'booking terms', 'journeyline' ) . '</a>' ) . '</label></p>' . self::err( 'terms', 'jlb-terms' );

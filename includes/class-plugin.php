@@ -15,9 +15,47 @@ defined( 'ABSPATH' ) || exit;
 final class Plugin {
 
 	/**
+	 * The permission for the team's private records and screens: enquiries, bookings, subscribers,
+	 * reports and the add-ons' own (costings, proposals, vouchers...). Anyone who can edit other
+	 * people's posts (Editors and Administrators) has it; a site can give it to another role with
+	 * a role editor. Contributors and Authors don't, so they can't see guests' details.
+	 */
+	const CAP = 'journeyline_manage';
+
+	/**
+	 * Give CAP to everyone who can edit other people's posts.
+	 *
+	 * @param array $allcaps The user's capabilities.
+	 * @return array
+	 */
+	public static function grant( $allcaps ) {
+		if ( ! empty( $allcaps['edit_others_posts'] ) ) {
+			$allcaps[ self::CAP ] = true;
+		}
+		return $allcaps;
+	}
+
+	/**
+	 * The capabilities for a private team post type: every one of them needs CAP, and nobody makes
+	 * one from the "Add new" screen unless $create is true.
+	 *
+	 * @param bool $create Whether the team adds these by hand.
+	 * @return array
+	 */
+	public static function staff_caps( $create = false ) {
+		$caps = array();
+		foreach ( array( 'edit_posts', 'edit_others_posts', 'edit_private_posts', 'edit_published_posts', 'publish_posts', 'read_private_posts', 'delete_posts', 'delete_others_posts', 'delete_private_posts', 'delete_published_posts' ) as $cap ) {
+			$caps[ $cap ] = self::CAP;
+		}
+		$caps['create_posts'] = $create ? self::CAP : 'do_not_allow';
+		return $caps;
+	}
+
+	/**
 	 * Load every part and hook it up. Runs once, when the plugin file loads.
 	 */
 	public static function boot() {
+		add_filter( 'user_has_cap', array( __CLASS__, 'grant' ) );
 		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'brand', 'menu', 'overview', 'email', 'content-types', 'fields', 'departures', 'trip-editor', 'enquiries', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images', 'term-pages', 'messaging', 'inbox', 'replies', 'holds', 'alerts', 'newsletter', 'feeds', 'hosts', 'seo', 'seo-plugins', 'events', 'reports', 'import-sources', 'import' ) as $part ) {
 			require_once DIR . 'includes/class-' . $part . '.php';
 		}

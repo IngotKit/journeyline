@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.22.0
+Stable tag: 0.23.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -170,6 +170,9 @@ PayPal: off by default. If you switch PayPal on in Journeyline, then Settings, t
 
 == Upgrade Notice ==
 
+= 0.23.0 =
+Guests' details are now for Editors and Administrators only. Bookings are in WordPress's privacy tools, and Stripe refunds are recorded by themselves. Update your add-ons too.
+
 = 0.22.0 =
 Journeyline now takes bookings: deposits or the full price, by bank transfer, Stripe or PayPal. If you use Journeyline Bookings, update it to 0.6.0 too.
 
@@ -246,6 +249,17 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.23.0 =
+* Security: guests' details (enquiries, bookings, subscribers, date alerts, reports and the CSV downloads) are now for Editors and Administrators only. Before, Contributors and Authors could open them. The new permission, journeyline_manage, can be given to another role with a role editor.
+* Privacy: WordPress's Export and Erase Personal Data tools now include bookings (before, only with the Bookings add-on). Erasing keeps the booking and its payments for your accounts, and removes phone numbers, travellers and notes.
+* Privacy: the suggested privacy policy text now covers bookings, online payments, the newsletter and date alerts.
+* Bookings: the person booking ticks a box to confirm they are 18 or over. You can turn this off under Bookings settings (Age check).
+* Bookings: a payment, a refund or a cancellation is recorded one at a time per booking, and seat counts one at a time per date, so two arriving together (a Stripe message and a team member, say) can't overwrite each other. The last-seats check when booking is now reliable on every host.
+* Stripe: refunds made in Stripe's dashboard are recorded on the booking. Add the charge.refunded event to your Stripe webhook.
+* Bookings: "Cancel booking" asks before it emails the guest.
+* The live price on the booking form gives nothing for a date that can't be booked, and allows 15 promo code tries in 10 minutes.
+* On phones, the WhatsApp button steps aside while a visitor types in a form.
 
 = 0.22.0 =
 * Bookings are now part of Journeyline: a Booking form block, the deposit or the full price, seats held while a guest pays, a booking page for each guest, booking records with payments, refunds and cancelling, and booking emails. Set it up in Journeyline, then Settings, then Bookings.

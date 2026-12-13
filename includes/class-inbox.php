@@ -252,7 +252,7 @@ final class Inbox {
 					'selected'         => $owner,
 					'show_option_none' => __( 'Nobody yet', 'journeyline' ),
 					'option_none_value' => 0,
-					'capability'       => 'edit_posts',
+					'capability'       => 'edit_others_posts', // Who has journeyline_manage by default; the user query can't see filtered capabilities.
 					'echo'             => false,
 				)
 			),
@@ -307,7 +307,7 @@ final class Inbox {
 		}
 		if ( isset( $_POST['jrnl_owner'] ) ) {
 			$owner = absint( $_POST['jrnl_owner'] );
-			update_post_meta( $id, 'jrnl_owner', $owner && user_can( $owner, 'edit_posts' ) ? $owner : 0 );
+			update_post_meta( $id, 'jrnl_owner', $owner && user_can( $owner, Plugin::CAP ) ? $owner : 0 );
 		}
 		if ( isset( $_POST['jrnl_follow_up'] ) ) {
 			$due = sanitize_text_field( wp_unslash( $_POST['jrnl_follow_up'] ) );
@@ -486,7 +486,7 @@ final class Inbox {
 	 */
 	public static function csv() {
 		check_admin_referer( 'journeyline_enquiries_csv' );
-		if ( ! current_user_can( 'edit_posts' ) ) {
+		if ( ! current_user_can( Plugin::CAP ) ) {
 			wp_die( esc_html__( 'Sorry, you are not allowed to do that.', 'journeyline' ) );
 		}
 		$status = isset( $_GET['journeyline_status'] ) ? sanitize_key( wp_unslash( $_GET['journeyline_status'] ) ) : '';
@@ -556,7 +556,7 @@ final class Inbox {
 	public static function bubble() {
 		global $submenu;
 		$parent = 'edit.php?post_type=' . Content_Types::TRIP;
-		if ( empty( $submenu[ $parent ] ) || ! current_user_can( 'edit_posts' ) ) {
+		if ( empty( $submenu[ $parent ] ) || ! current_user_can( Plugin::CAP ) ) {
 			return;
 		}
 		$n = self::count( 'new' );

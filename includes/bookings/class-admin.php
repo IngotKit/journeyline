@@ -112,6 +112,7 @@ final class Admin {
 					'bal_days'       => absint( $in['bal_days'] ?? $d['bal_days'] ),
 					'hold_hours'     => max( 1, absint( $in['hold_hours'] ?? $d['hold_hours'] ) ),
 					'terms_page'     => absint( $in['terms_page'] ?? 0 ),
+					'adult'          => empty( $in['adult'] ) ? 0 : 1,
 					'connectors'     => array_values( array_intersect( array_map( 'sanitize_key', (array) ( $in['connectors'] ?? array() ) ), array_keys( Connectors::all() ) ) ),
 					'insurance_url'  => esc_url_raw( trim( (string) ( $in['insurance_url'] ?? '' ) ) ),
 					'insurance_text' => sanitize_textarea_field( (string) ( $in['insurance_text'] ?? '' ) ),
@@ -187,6 +188,7 @@ final class Admin {
 			echo wp_kses( (string) wp_dropdown_pages( array( 'name' => esc_attr( $opt ) . '[' . esc_attr( $key ) . ']', 'id' => 'jlb-' . esc_attr( $key ), 'selected' => (int) $s[ $key ], 'show_option_none' => esc_html__( 'None', 'journeyline' ), 'option_none_value' => '0', 'echo' => false ) ), \Journeyline\Blocks::allowed_html() );
 			echo '<p class="description">' . esc_html( 'page' === $key ? __( 'The page with the Booking form block.', 'journeyline' ) : __( 'If chosen, guests tick a box to accept these terms before booking.', 'journeyline' ) ) . '</p></td></tr>';
 		}
+		printf( '<tr><th scope="row">%1$s</th><td><label><input type="checkbox" name="%2$s[adult]" value="1"%3$s> %4$s</label></td></tr>', esc_html__( 'Age check', 'journeyline' ), esc_attr( $opt ), checked( ! empty( $s['adult'] ), true, false ), esc_html__( 'The person booking ticks a box to confirm they are 18 or over', 'journeyline' ) );
 		$text( 'dep_days', __( 'Booking this many days ahead or more…', 'journeyline' ), '', 'number', ' min="0" step="1"' );
 		$text( 'dep_early', __( '…pays this deposit %', 'journeyline' ), '', 'number', ' min="0" max="100" step="1"' );
 		$text( 'dep_late', __( 'Booking later pays this deposit %', 'journeyline' ), '', 'number', ' min="0" max="100" step="1"' );
@@ -374,7 +376,7 @@ final class Admin {
 		// These fields belong to WordPress's own form for this screen (forms can't sit inside forms);
 		// each button says what to do, and save() below does it.
 		wp_nonce_field( 'jlb_admin_' . $post->ID, 'jlb_admin_nonce' );
-		$part = function ( $what, $label, $button, $amount = true, $class = 'button' ) {
+		$part = function ( $what, $label, $button, $amount = true, $class = 'button', $ask = '' ) {
 			echo '<div style="margin:0 0 16px"><p><strong>' . esc_html( $label ) . '</strong></p>';
 			if ( $amount ) {
 				echo '<p><label>' . esc_html__( 'Amount', 'journeyline' ) . ' (' . esc_html( (string) Core::get( 'currency' ) ) . ')<br><input type="number" name="jlb_amount_' . esc_attr( $what ) . '" min="0.01" step="0.01" class="widefat"></label></p>';
@@ -382,17 +384,18 @@ final class Admin {
 			} else {
 				echo '<p><label>' . esc_html__( 'Why (optional)', 'journeyline' ) . '<br><input type="text" name="jlb_note_' . esc_attr( $what ) . '" class="widefat"></label></p>';
 			}
-			echo '<p><button type="submit" name="jlb_what" value="' . esc_attr( $what ) . '" class="' . esc_attr( $class ) . '">' . esc_html( $button ) . '</button></p></div>';
+			$confirm = $ask ? ' onclick="return window.confirm(\'' . esc_js( $ask ) . '\')"' : '';
+			echo '<p><button type="submit" name="jlb_what" value="' . esc_attr( $what ) . '" class="' . esc_attr( $class ) . '"' . $confirm . '>' . esc_html( $button ) . '</button></p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $confirm is built from esc_js().
 		};
 		if ( 'cancelled' !== $b['status'] ) {
 			$part( 'payment', __( 'Payment received', 'journeyline' ), __( 'Record payment', 'journeyline' ), true, 'button button-primary' );
 		}
 		if ( $b['paid'] > $b['refunded'] ) {
 			$part( 'refund', __( 'Refund made', 'journeyline' ), __( 'Record refund', 'journeyline' ) );
-			echo '<p class="description">' . esc_html__( 'Make the refund in your payment service first, then record it here.', 'journeyline' ) . '</p>';
+			echo '<p class="description">' . esc_html__( 'Make the refund in your payment service first, then record it here. Refunds made in Stripe are recorded by themselves.', 'journeyline' ) . '</p>';
 		}
 		if ( 'cancelled' !== $b['status'] ) {
-			$part( 'cancel', __( 'Cancel the booking', 'journeyline' ), __( 'Cancel booking', 'journeyline' ), false, 'button button-link-delete' );
+			$part( 'cancel', __( 'Cancel the booking', 'journeyline' ), __( 'Cancel booking', 'journeyline' ), false, 'button button-link-delete', __( 'Cancel this booking? The guest is emailed straight away and the seats go back on sale. This can\'t be undone.', 'journeyline' ) );
 			echo '<p class="description">' . esc_html__( 'Its seats go back on sale and the guest is emailed. Money already paid isn\'t refunded automatically.', 'journeyline' ) . '</p>';
 		}
 	}

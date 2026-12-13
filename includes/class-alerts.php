@@ -55,7 +55,7 @@ final class Alerts {
 				'show_in_rest'    => false,
 				'supports'        => array( 'title' ),
 				'capability_type' => 'post',
-				'capabilities'    => array( 'create_posts' => 'do_not_allow' ),
+				'capabilities'    => \Journeyline\Plugin::staff_caps(), // Team only: needs journeyline_manage.
 				'map_meta_cap'    => true,
 				'rewrite'         => false,
 			)

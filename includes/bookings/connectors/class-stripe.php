@@ -2,8 +2,8 @@
 /**
  * Stripe: cards, Apple Pay and Google Pay on Stripe's own Checkout page. The payment is confirmed
  * with Stripe when the guest comes back, and again by Stripe's signed message to this site (the
- * webhook), so a guest who closes the window before coming back is still recorded. Refunds are
- * made in Stripe's dashboard and recorded on the booking.
+ * webhook), so a guest who closes the window before coming back is still recorded. Refunds made
+ * in Stripe's dashboard are recorded on the booking too (charge.refunded).
  *
  * Built from Stripe's API reference (Checkout Sessions, webhooks); test with your own Stripe test keys.
  *
@@ -53,7 +53,7 @@ final class Connector_Stripe extends Connector {
 		return array(
 			'label'  => array( __( 'Choice shown to guests', 'journeyline' ), 'text', __( 'For example: Pay by card.', 'journeyline' ) ),
 			'secret' => array( __( 'Secret key', 'journeyline' ), 'secret', __( 'From Stripe\'s dashboard: Developers, then API keys. It starts with sk_test_ (for trying it out) or sk_live_.', 'journeyline' ) ),
-			'whsec'  => array( __( 'Webhook signing secret', 'journeyline' ), 'secret', __( 'In Stripe: Developers, then Webhooks, then add an endpoint with the address below and the event checkout.session.completed. Then paste its signing secret (whsec_...) here.', 'journeyline' ) ),
+			'whsec'  => array( __( 'Webhook signing secret', 'journeyline' ), 'secret', __( 'In Stripe: Developers, then Webhooks, then add an endpoint with the address below and the events checkout.session.completed and charge.refunded (so refunds made in Stripe show on the booking). Then paste its signing secret (whsec_...) here.', 'journeyline' ) ),
 		);
 	}
 
@@ -152,12 +152,50 @@ final class Connector_Stripe extends Connector {
 	 * Record a paid Checkout Session for its booking.
 	 *
 	 * @param array $session Checkout Session.
+	 * @return mixed The booking, a WP_Error, or null when there was nothing to record.
 	 */
 	private function settle( $session ) {
 		$id = (int) ( $session['metadata']['booking'] ?? $session['client_reference_id'] ?? 0 );
 		if ( $id && 'paid' === ( $session['payment_status'] ?? '' ) && strtoupper( (string) ( $session['currency'] ?? '' ) ) === strtoupper( $this->currency() ) ) {
-			Bookings::record( $id, $this->major( (int) $session['amount_total'] ), $this->id(), (string) ( $session['payment_intent'] ?? $session['id'] ), 'payment', 'Stripe' );
+			return Bookings::record( $id, $this->major( (int) $session['amount_total'] ), $this->id(), (string) ( $session['payment_intent'] ?? $session['id'] ), 'payment', 'Stripe' );
 		}
+		return null;
+	}
+
+	/**
+	 * A refund made in Stripe's dashboard: recorded on the booking that the payment belongs to.
+	 * Stripe sends the charge's total refunded so far, so only the part not yet recorded is added,
+	 * and each total is recorded once however often Stripe sends it.
+	 *
+	 * @param array $charge Charge.
+	 * @return mixed The booking, a WP_Error, or null when there was nothing to record.
+	 */
+	private function refunded( $charge ) {
+		global $wpdb;
+		$intent = preg_replace( '/[^A-Za-z0-9_]/', '', (string) ( $charge['payment_intent'] ?? '' ) );
+		if ( '' === $intent || strtoupper( (string) ( $charge['currency'] ?? '' ) ) !== strtoupper( $this->currency() ) ) {
+			return null;
+		}
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'jrnl_payments' AND meta_value LIKE %s", '%' . $wpdb->esc_like( '"' . $intent . '"' ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- only when Stripe reports a refund.
+		foreach ( array_map( 'intval', $ids ) as $id ) {
+			$b = Bookings::get( $id );
+			if ( ! $b || ! in_array( $intent, array_column( $b['payments'], 'reference' ), true ) ) {
+				continue;
+			}
+			$done = 0.0;
+			foreach ( $b['payments'] as $p ) {
+				if ( 'refund' === ( $p['kind'] ?? '' ) && 0 === strpos( (string) ( $p['reference'] ?? '' ), 'refund-' . $intent . '-' ) ) {
+					$done += (float) $p['amount'];
+				}
+			}
+			$total = $this->major( (int) ( $charge['amount_refunded'] ?? 0 ) );
+			$new   = round( $total - $done, 2 );
+			if ( $new <= 0 ) {
+				return null;
+			}
+			return Bookings::record( $id, $new, $this->id(), 'refund-' . $intent . '-' . (int) ( $charge['amount_refunded'] ?? 0 ), 'refund', __( 'Refunded in Stripe', 'journeyline' ) );
+		}
+		return null;
 	}
 
 	/**
@@ -191,7 +229,15 @@ final class Connector_Stripe extends Connector {
 		}
 		$event = json_decode( $payload, true );
 		if ( is_array( $event ) && in_array( $event['type'] ?? '', array( 'checkout.session.completed', 'checkout.session.async_payment_succeeded' ), true ) ) {
-			$this->settle( (array) ( $event['data']['object'] ?? array() ) );
+			$res = $this->settle( (array) ( $event['data']['object'] ?? array() ) );
+			if ( is_wp_error( $res ) && 'jlb_busy' === $res->get_error_code() ) {
+				return $res; // 409: Stripe tries again shortly, so the payment isn't lost.
+			}
+		} elseif ( is_array( $event ) && 'charge.refunded' === ( $event['type'] ?? '' ) ) {
+			$res = $this->refunded( (array) ( $event['data']['object'] ?? array() ) );
+			if ( is_wp_error( $res ) && 'jlb_busy' === $res->get_error_code() ) {
+				return $res;
+			}
 		}
 		return new \WP_REST_Response( array( 'received' => true ), 200 );
 	}

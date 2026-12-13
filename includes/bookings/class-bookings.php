@@ -71,7 +71,7 @@ final class Bookings {
 				'show_in_rest'    => false,
 				'supports'        => array( 'title' ),
 				'capability_type' => 'post',
-				'capabilities'    => array( 'create_posts' => 'do_not_allow' ), // Made by guests booking, or from a departure.
+				'capabilities'    => \Journeyline\Plugin::staff_caps(), // Team only (journeyline_manage). Made by guests booking, or from a departure.
 				'map_meta_cap'    => true,
 			)
 		);
@@ -195,20 +195,53 @@ final class Bookings {
 	 */
 	public static function create( $quote, $guest ) {
 		// One booking at a time per date, so two guests can't both take the last seats.
-		$lock = 'journeyline_bookings_lock_' . (int) $quote['departure'];
-		if ( ! add_option( $lock, time(), '', false ) ) { // Adding an option either succeeds or finds it there: a simple lock.
-			if ( (int) get_option( $lock ) < time() - 30 ) { // Left behind by a booking that stopped part-way.
-				delete_option( $lock );
-			}
-			if ( ! add_option( $lock, time(), '', false ) ) {
-				return new \WP_Error( 'jlb_busy', __( 'Someone else is booking this date right now. Please try again in a moment.', 'journeyline' ) );
+		return self::locked( 'departure_' . (int) $quote['departure'], fn() => self::create_locked( $quote, $guest ) );
+	}
+
+	/**
+	 * Locks this request holds, so a locked step can call another that takes the same lock.
+	 *
+	 * @var array
+	 */
+	private static $held = array();
+
+	/**
+	 * Run $fn while holding a lock, so two requests can't change the same record at once (a payment
+	 * service's webhook and a team member, say, or two guests taking the last seats). The lock is a
+	 * row in the options table: inserting it either works or finds it there, in one step, on any host.
+	 * (add_option() can't be used: it updates a row that is already there, so both requests "win".)
+	 *
+	 * @param string   $name What is locked, e.g. "booking_12".
+	 * @param callable $fn   The work.
+	 * @param int      $wait Seconds to wait for the lock; 0 gives up at once.
+	 * @return mixed What $fn returns, or a WP_Error if the lock stayed busy.
+	 */
+	public static function locked( $name, $fn, $wait = 0 ) {
+		global $wpdb;
+		if ( isset( self::$held[ $name ] ) ) {
+			return $fn();
+		}
+		$opt   = 'journeyline_lock_' . $name;
+		$tries = 0;
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- a lock must skip the options cache.
+		while ( 1 !== (int) $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO {$wpdb->options} (option_name, option_value, autoload) VALUES (%s, %s, 'off')", $opt, (string) time() ) ) ) {
+			$since = (int) $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM {$wpdb->options} WHERE option_name = %s", $opt ) );
+			if ( $since && $since < time() - 30 ) { // Left behind by a request that stopped part-way.
+				$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name = %s AND option_value = %s", $opt, (string) $since ) );
+			} elseif ( ++$tries > $wait * 5 ) {
+				return new \WP_Error( 'jlb_busy', __( 'Someone else is changing this booking or date right now. Please try again in a moment.', 'journeyline' ), array( 'status' => 409 ) );
+			} else {
+				usleep( 200000 );
 			}
 		}
+		self::$held[ $name ] = true;
 		try {
-			return self::create_locked( $quote, $guest );
+			return $fn();
 		} finally {
-			delete_option( $lock );
+			unset( self::$held[ $name ] );
+			$wpdb->delete( $wpdb->options, array( 'option_name' => $opt ) );
 		}
+		// phpcs:enable
 	}
 
 	/**
@@ -399,6 +432,24 @@ final class Bookings {
 	 * @return array|\WP_Error Booking.
 	 */
 	public static function record( $id, $amount, $method, $reference = '', $kind = 'payment', $note = '' ) {
+		// A webhook and a return page (or a team member) can report payments at the same moment:
+		// one at a time per booking, so neither is lost. Waits a few seconds rather than failing.
+		return self::locked( 'booking_' . (int) $id, fn() => self::record_locked( $id, $amount, $method, $reference, $kind, $note ), 5 );
+	}
+
+	/**
+	 * Record a payment or refund, while holding the booking's lock.
+	 *
+	 * @param int    $id        Booking ID.
+	 * @param float  $amount    Amount.
+	 * @param string $method    Connector ID, or "manual".
+	 * @param string $reference The payment service's reference.
+	 * @param string $kind      payment or refund.
+	 * @param string $note      Note.
+	 * @return array|\WP_Error Booking.
+	 */
+	private static function record_locked( $id, $amount, $method, $reference, $kind, $note ) {
+		wp_cache_delete( (int) $id, 'post_meta' ); // Read it as saved, not as this request first saw it.
 		$b = self::get( $id );
 		if ( ! $b ) {
 			return new \WP_Error( 'jlb_missing', __( 'That booking doesn\'t exist.', 'journeyline' ) );
@@ -469,6 +520,18 @@ final class Bookings {
 	 * @return array|\WP_Error
 	 */
 	public static function cancel( $id, $note = '' ) {
+		return self::locked( 'booking_' . (int) $id, fn() => self::cancel_locked( $id, $note ), 5 );
+	}
+
+	/**
+	 * Cancel, while holding the booking's lock.
+	 *
+	 * @param int    $id   Booking ID.
+	 * @param string $note Why.
+	 * @return array|\WP_Error
+	 */
+	private static function cancel_locked( $id, $note ) {
+		wp_cache_delete( (int) $id, 'post_meta' ); // Read it as saved, not as this request first saw it.
 		$b = self::get( $id );
 		if ( ! $b ) {
 			return new \WP_Error( 'jlb_missing', __( 'That booking doesn\'t exist.', 'journeyline' ) );
@@ -502,8 +565,16 @@ final class Bookings {
 		if ( ! $dep ) { // A gift voucher sale has no seats.
 			return;
 		}
-		$booked = (int) get_post_meta( $dep, 'jrnl_seats_booked', true );
-		update_post_meta( $dep, 'jrnl_seats_booked', max( 0, $booked + $sign * (int) $b['guests'] ) );
+		// Other bookings on the same date change this count too: one at a time.
+		self::locked(
+			'departure_' . $dep,
+			function () use ( $dep, $sign, $b ) {
+				wp_cache_delete( $dep, 'post_meta' ); // Read the count as saved, not as this request first saw it.
+				$booked = (int) get_post_meta( $dep, 'jrnl_seats_booked', true );
+				update_post_meta( $dep, 'jrnl_seats_booked', max( 0, $booked + $sign * (int) $b['guests'] ) );
+			},
+			5
+		);
 	}
 
 	/**

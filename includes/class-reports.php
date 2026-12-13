@@ -40,7 +40,7 @@ final class Reports {
 	 * @return bool
 	 */
 	private static function allowed() {
-		return current_user_can( 'edit_posts' );
+		return current_user_can( Plugin::CAP );
 	}
 
 	/* ---------------------------------------------------------------- This week */
@@ -155,7 +155,7 @@ final class Reports {
 	 * Journeyline, then Reports.
 	 */
 	public static function menu() {
-		$hook = add_submenu_page( 'edit.php?post_type=' . Content_Types::TRIP, __( 'Reports', 'journeyline' ), __( 'Reports', 'journeyline' ), 'edit_posts', self::PAGE, array( __CLASS__, 'page' ) );
+		$hook = add_submenu_page( 'edit.php?post_type=' . Content_Types::TRIP, __( 'Reports', 'journeyline' ), __( 'Reports', 'journeyline' ), Plugin::CAP, self::PAGE, array( __CLASS__, 'page' ) );
 		add_action( 'admin_print_styles-' . $hook, static fn() => wp_enqueue_style( 'journeyline-admin', URL . 'assets/admin.css', array(), VERSION ) );
 	}
 

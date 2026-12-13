@@ -40,6 +40,7 @@ final class Pricing {
 			'hold_hours'      => 72,
 			'instalments'     => 0,
 			'terms_page'      => 0,
+			'adult'           => 1,
 			'connectors'      => array( 'bank' ),
 			'hold_pp'         => 0,
 			'hold_days'       => 7,

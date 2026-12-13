@@ -181,7 +181,7 @@ final class Enquiries {
 	 */
 	public static function mail_notice() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		if ( ! $screen || self::TYPE !== $screen->post_type || ! current_user_can( 'edit_posts' ) ) {
+		if ( ! $screen || self::TYPE !== $screen->post_type || ! current_user_can( Plugin::CAP ) ) {
 			return;
 		}
 		$last = get_option( 'journeyline_mail_failed' );
@@ -264,7 +264,7 @@ final class Enquiries {
 				'show_in_rest'    => false,
 				'supports'        => array( 'title' ),
 				'capability_type' => 'post',
-				'capabilities'    => array( 'create_posts' => 'do_not_allow' ),
+				'capabilities'    => \Journeyline\Plugin::staff_caps(), // Team only: needs journeyline_manage.
 				'map_meta_cap'    => true,
 				'rewrite'         => false,
 			)
