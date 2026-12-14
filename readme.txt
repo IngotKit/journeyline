@@ -255,6 +255,7 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 
 = 0.23.1 =
 * Fix: a departure is flagged "At risk" when it has fewer guests than its trip's minimum group size (or Smallest group on a departure, if the trip has none), within the warning period before its book-by date. Before, it was compared with the "guaranteed" number, so sites where the two differ saw dates flagged that already had enough guests to run.
+* For Journeyline Bookings 0.7.1: a default for its new Room sharing setting (on).
 
 = 0.23.0 =
 * Security: guests' details (enquiries, bookings, subscribers, date alerts, reports and the CSV downloads) are now for Editors and Administrators only. Before, Contributors and Authors could open them. The new permission, journeyline_manage, can be given to another role with a role editor.

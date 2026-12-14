@@ -46,6 +46,7 @@ final class Pricing {
 			'hold_days'       => 7,
 			'unpaid_hours'    => 24,
 			'waitlist_offers' => 1,
+			'room_share'      => 1,
 			'insurance_url'   => '',
 			'insurance_text'  => '',
 			'vouchers'        => 0,
