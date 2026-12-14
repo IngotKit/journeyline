@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.23.0
+Stable tag: 0.23.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -170,6 +170,9 @@ PayPal: off by default. If you switch PayPal on in Journeyline, then Settings, t
 
 == Upgrade Notice ==
 
+= 0.23.1 =
+Departures at risk now go by each trip's minimum group size, as the dashboard says.
+
 = 0.23.0 =
 Guests' details are now for Editors and Administrators only. Bookings are in WordPress's privacy tools, and Stripe refunds are recorded by themselves. Update your add-ons too.
 
@@ -249,6 +252,9 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.23.1 =
+* Fix: a departure is flagged "At risk" when it has fewer guests than its trip's minimum group size (or Smallest group on a departure, if the trip has none), within the warning period before its book-by date. Before, it was compared with the "guaranteed" number, so sites where the two differ saw dates flagged that already had enough guests to run.
 
 = 0.23.0 =
 * Security: guests' details (enquiries, bookings, subscribers, date alerts, reports and the CSV downloads) are now for Editors and Administrators only. Before, Contributors and Authors could open them. The new permission, journeyline_manage, can be given to another role with a role editor.

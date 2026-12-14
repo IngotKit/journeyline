@@ -68,7 +68,7 @@ final class Departures {
 
 	/**
 	 * At risk: an upcoming departure, not cancelled, with fewer confirmed guests than the minimum
-	 * to run, whose book-by date (or start, if none) is within the warning period from today.
+	 * to run (see min_of()), whose book-by date (or start, if none) is within the warning period from today.
 	 *
 	 * @param int $id Departure.
 	 * @return bool
@@ -86,7 +86,20 @@ final class Departures {
 		}
 		$booked = (int) get_post_meta( $id, 'jrnl_seats_booked', true );
 		$limit  = gmdate( 'Y-m-d', strtotime( $today . ' +' . max( 1, (int) Settings::get( 'risk_days' ) ) . ' days' ) );
-		return $booked < (int) Settings::get( 'guarantee_at' ) && $due <= $limit;
+		return $booked < self::min_of( $id ) && $due <= $limit;
+	}
+
+	/**
+	 * Fewest guests a departure needs to run: its trip's minimum group size, or the
+	 * "Smallest group on a departure" setting if the trip has none.
+	 *
+	 * @param int $id Departure.
+	 * @return int
+	 */
+	public static function min_of( $id ) {
+		$trip = (int) get_post_meta( $id, 'jrnl_trip_id', true );
+		$min  = $trip ? (int) get_post_meta( $trip, 'jrnl_group_min', true ) : 0;
+		return $min > 0 ? $min : (int) Settings::get( 'min_group' );
 	}
 
 	/**
