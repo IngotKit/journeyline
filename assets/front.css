@@ -299,6 +299,7 @@
 .jl-host-name a { color: inherit; }
 .jl-host-role, .jl-host-langs { margin: 0; font-size: .9em; opacity: .8; }
 .jl-host-line { margin: .4em 0; }
+.jl-exp-title { margin: 0 0 .5em; }
 .jl-exp-intro { margin: 0 0 1em; color: var(--jl-soft); }
 .jl-exp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25em; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
 .jl-exp-card { display: flex; flex-direction: column; border: 1px solid var(--jl-line); border-radius: var(--jl-radius); overflow: hidden; margin: 0; }

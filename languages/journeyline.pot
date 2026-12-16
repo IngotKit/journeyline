@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-16T01:28:41+00:00\n"
+"POT-Creation-Date: 2026-12-16T01:54:48+00:00\n"
 "Project-Id-Version: Journeyline 0.24.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/journeyline\n"
 "X-Domain: journeyline\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: journeyline.php:3
-#: includes/class-builders.php:227
+#: includes/class-builders.php:228
 #: integrations/beaver/modules.php:33
 #: integrations/beaver/modules.php:34
 msgid "Journeyline"
@@ -1598,6 +1598,7 @@ msgstr ""
 
 #: includes/class-blocks.php:112
 #: templates/trip-details.php:34
+#: templates/trip-experiences.php:29
 msgid "Add to your trip"
 msgstr ""
 
@@ -1818,27 +1819,27 @@ msgid "Recommended"
 msgstr ""
 
 #: includes/class-blocks.php:888
-#: assets/editor.js:43
+#: assets/editor.js:44
 msgid "Soonest departure"
 msgstr ""
 
 #: includes/class-blocks.php:889
-#: assets/editor.js:43
+#: assets/editor.js:44
 msgid "Price, low to high"
 msgstr ""
 
 #: includes/class-blocks.php:890
-#: assets/editor.js:43
+#: assets/editor.js:44
 msgid "Price, high to low"
 msgstr ""
 
 #: includes/class-blocks.php:891
-#: assets/editor.js:43
+#: assets/editor.js:44
 msgid "Shortest first"
 msgstr ""
 
 #: includes/class-blocks.php:892
-#: assets/editor.js:43
+#: assets/editor.js:44
 msgid "Longest first"
 msgstr ""
 
@@ -1847,7 +1848,7 @@ msgid "Top rated"
 msgstr ""
 
 #: includes/class-blocks.php:897
-#: assets/editor.js:43
+#: assets/editor.js:44
 msgid "Name, A to Z"
 msgstr ""
 
@@ -2178,75 +2179,80 @@ msgid "Heading (optional)"
 msgstr ""
 
 #: includes/class-builders.php:139
+#: assets/editor.js:31
+msgid "Show a heading"
+msgstr ""
+
+#: includes/class-builders.php:140
 msgid "Link text (optional)"
 msgstr ""
 
-#: includes/class-builders.php:139
+#: includes/class-builders.php:140
 #: includes/class-messaging.php:175
 msgid "Button text (empty uses the one in Settings)"
 msgstr ""
 
-#: includes/class-builders.php:140
+#: includes/class-builders.php:141
 msgid "Message (empty names the trip on trip pages)"
 msgstr ""
 
-#: includes/class-builders.php:150
-#: assets/editor.js:42
+#: includes/class-builders.php:151
+#: assets/editor.js:43
 msgid "This trip on trip pages, otherwise all"
 msgstr ""
 
-#: includes/class-builders.php:151
+#: includes/class-builders.php:152
 #: includes/class-overview.php:152
-#: assets/editor.js:42
+#: assets/editor.js:43
 msgid "All trips"
 msgstr ""
 
-#: includes/class-builders.php:155
+#: includes/class-builders.php:156
 #: includes/class-trip-editor.php:166
 #: templates/print-itinerary.php:69
 #: templates/print-itinerary.php:174
 #: templates/print-itinerary.php:175
 #: templates/print-itinerary.php:176
 #: templates/trip-details.php:28
-#: assets/editor.js:45
+#: assets/editor.js:46
 msgid "Highlights"
 msgstr ""
 
-#: includes/class-builders.php:156
+#: includes/class-builders.php:157
 #: includes/class-trip-editor.php:167
 #: templates/trip-key-info.php:50
-#: assets/editor.js:45
+#: assets/editor.js:46
 msgid "Included"
 msgstr ""
 
-#: includes/class-builders.php:157
+#: includes/class-builders.php:158
 #: includes/class-trip-editor.php:168
 #: templates/print-itinerary.php:71
 #: templates/print-itinerary.php:212
 #: templates/trip-details.php:33
 #: templates/trip-key-info.php:50
-#: assets/editor.js:45
+#: assets/editor.js:46
 msgid "Not included"
 msgstr ""
 
-#: includes/class-builders.php:160
+#: includes/class-builders.php:161
 #: includes/class-reports.php:409
 #: templates/trips.php:76
 msgid "All"
 msgstr ""
 
-#: includes/class-builders.php:276
+#: includes/class-builders.php:277
 #: includes/class-reports.php:452
 #: includes/class-reports.php:498
 msgid "Yes"
 msgstr ""
 
-#: includes/class-builders.php:276
+#: includes/class-builders.php:277
 #: includes/class-newsletter.php:433
 msgid "No"
 msgstr ""
 
-#: includes/class-builders.php:293
+#: includes/class-builders.php:294
 #: includes/class-menu.php:173
 #: includes/class-overview.php:153
 #: includes/class-settings.php:147
@@ -2254,7 +2260,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/class-builders.php:296
+#: includes/class-builders.php:297
 #: integrations/elementor.php:89
 msgid "This widget has no settings."
 msgstr ""
@@ -6393,11 +6399,11 @@ msgstr ""
 msgid "(PDF or print)"
 msgstr ""
 
-#: templates/trip-experiences.php:28
+#: templates/trip-experiences.php:31
 msgid "Optional, and not included in the price. Choose them when you book."
 msgstr ""
 
-#: templates/trip-experiences.php:28
+#: templates/trip-experiences.php:31
 msgid "Optional, and not included in the price. Ask us to add them."
 msgstr ""
 
@@ -6558,58 +6564,58 @@ msgstr ""
 msgid "Featured trips only"
 msgstr ""
 
-#: assets/editor.js:31
+#: assets/editor.js:32
 msgid "Show more button (How many is the first batch)"
 msgstr ""
 
-#: assets/editor.js:32
+#: assets/editor.js:33
 msgid "Order"
 msgstr ""
 
-#: assets/editor.js:33
+#: assets/editor.js:34
 msgid "Let visitors sort"
 msgstr ""
 
-#: assets/editor.js:34
+#: assets/editor.js:35
 msgid "Layout"
 msgstr ""
 
-#: assets/editor.js:35
+#: assets/editor.js:36
 msgid "Show the group size"
 msgstr ""
 
-#: assets/editor.js:36
+#: assets/editor.js:37
 msgid "Show every destination"
 msgstr ""
 
-#: assets/editor.js:37
+#: assets/editor.js:38
 msgid "Next dates to show (0 to 3)"
 msgstr ""
 
-#: assets/editor.js:38
+#: assets/editor.js:39
 msgid "Show the months it runs"
 msgstr ""
 
-#: assets/editor.js:39
+#: assets/editor.js:40
 msgid "Add a search box for words"
 msgstr ""
 
-#: assets/editor.js:43
+#: assets/editor.js:44
 msgid "Recommended (featured first)"
 msgstr ""
 
-#: assets/editor.js:43
+#: assets/editor.js:44
 msgid "Top rated (with Reviews)"
 msgstr ""
 
-#: assets/editor.js:44
+#: assets/editor.js:45
 msgid "Grid"
 msgstr ""
 
-#: assets/editor.js:44
+#: assets/editor.js:45
 msgid "List"
 msgstr ""
 
-#: assets/editor.js:85
+#: assets/editor.js:86
 msgid "Shows here on trip pages, or once there is something to show."
 msgstr ""

@@ -25,6 +25,9 @@ if ( ! $list ) {
  */
 $book = (bool) apply_filters( 'journeyline_experiences_bookable', false, $trip );
 echo wp_kses( '<div ' . $wrapper . '>', \Journeyline\Blocks::allowed_html() );
+if ( ! empty( $attrs['showHeading'] ) ) { // With the block, so a trip with nothing to add shows no empty heading.
+	echo '<h2 class="jl-exp-title">' . esc_html( '' !== (string) ( $attrs['heading'] ?? '' ) ? (string) $attrs['heading'] : __( 'Add to your trip', 'journeyline' ) ) . '</h2>';
+}
 echo '<p class="jl-exp-intro">' . esc_html( $book ? __( 'Optional, and not included in the price. Choose them when you book.', 'journeyline' ) : __( 'Optional, and not included in the price. Ask us to add them.', 'journeyline' ) ) . '</p>';
 echo '<ul class="jl-exp-list" role="list">';
 foreach ( $list as $e ) {

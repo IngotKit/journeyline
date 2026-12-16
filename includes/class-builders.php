@@ -136,6 +136,7 @@ final class Builders {
 			'showAll'        => __( 'Show every trip before a search', 'journeyline' ),
 			'showRating'     => __( 'Show star ratings', 'journeyline' ),
 			'heading'        => __( 'Heading (optional)', 'journeyline' ),
+			'showHeading'    => __( 'Show a heading', 'journeyline' ),
 			'label'          => 'journeyline/trip-download' === $block ? __( 'Link text (optional)', 'journeyline' ) : __( 'Button text (empty uses the one in Settings)', 'journeyline' ),
 			'message'        => __( 'Message (empty names the trip on trip pages)', 'journeyline' ),
 		);

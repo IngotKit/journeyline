@@ -31,7 +31,7 @@ $parts[] = array( '', 'trip-download', array() );
 $parts[] = array( __( 'The route', 'journeyline' ), 'trip-map', array() );
 $parts[] = array( __( 'What\'s included', 'journeyline' ), 'trip-list', array( 'which' => 'included' ) );
 $parts[] = array( __( 'Not included', 'journeyline' ), 'trip-list', array( 'which' => 'excluded' ) );
-$parts[] = array( __( 'Add to your trip', 'journeyline' ), 'trip-experiences', array() );
+$parts[] = array( __( 'Add to your trip', 'journeyline' ), 'trip-experiences', array( 'showHeading' => false ) );
 $parts[] = array( __( 'Your hosts', 'journeyline' ), 'trip-hosts', array() );
 $parts[] = array( __( 'Photos', 'journeyline' ), 'trip-gallery', array() );
 $parts[] = array( __( 'Dates and prices', 'journeyline' ), 'departures', array( 'scope' => 'trip' ) );

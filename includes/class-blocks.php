@@ -112,7 +112,7 @@ final class Blocks {
 				'title' => __( 'Add to your trip', 'journeyline' ),
 				'desc'  => __( 'The experiences guests can add to the current trip, as cards with a photo, description and price.', 'journeyline' ),
 				'icon'  => 'tickets-alt',
-				'attrs' => array(),
+				'attrs' => array( 'showHeading' => array( 'boolean', true ), 'heading' => array( 'string', '' ) ),
 			),
 			'trip-key-info' => array(
 				'title' => __( 'Key information', 'journeyline' ),
