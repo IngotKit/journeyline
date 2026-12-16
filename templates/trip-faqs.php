@@ -17,8 +17,9 @@ $faqs = $trip ? array_filter( (array) get_post_meta( $trip, 'jrnl_faqs', true ),
 if ( ! $faqs ) {
 	return;
 }
+$one = ! empty( $attrs['oneOpen'] ) ? ' name="' . esc_attr( wp_unique_id( 'jl-faqs-' ) ) . '"' : ''; // Panels that share a name close each other.
 echo wp_kses( '<div ' . $wrapper . '>', \Journeyline\Blocks::allowed_html() );
 foreach ( $faqs as $q ) {
-	echo wp_kses( '<details class="jl-faq"><summary class="jl-faq-q">' . esc_html( (string) $q['q'] ) . '</summary><div class="jl-faq-a">' . wpautop( esc_html( (string) $q['a'] ) ) . '</div></details>', \Journeyline\Blocks::allowed_html() );
+	echo wp_kses( '<details class="jl-faq"' . $one . '><summary class="jl-faq-q">' . esc_html( (string) $q['q'] ) . '</summary><div class="jl-faq-a">' . wpautop( esc_html( (string) $q['a'] ) ) . '</div></details>', \Journeyline\Blocks::allowed_html() );
 }
 echo '</div>';

@@ -170,6 +170,9 @@ final class Inbox {
 	 */
 	public static function source_label( $src ) {
 		$src = (array) $src;
+		if ( ! empty( $src['way'] ) ) { // Added by hand: how the person got in touch.
+			return (string) ( Add_Enquiry::ways()[ $src['way'] ] ?? __( 'Another way', 'journeyline' ) );
+		}
 		if ( ! empty( $src['utm_source'] ) ) {
 			$parts = array( $src['utm_source'] );
 			if ( ! empty( $src['utm_medium'] ) ) {

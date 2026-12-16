@@ -14,7 +14,8 @@ $days = $trip ? (array) get_post_meta( $trip, 'jrnl_itinerary', true ) : array()
 if ( ! $days ) {
 	return;
 }
-echo wp_kses( '<div ' . $wrapper . '><ol class="jl-days" role="list">', \Journeyline\Blocks::allowed_html() );
+$intro = trim( (string) get_post_meta( $trip, 'jrnl_itinerary_intro', true ) );
+echo wp_kses( '<div ' . $wrapper . '>' . ( '' !== $intro ? '<div class="jl-days-intro">' . wpautop( esc_html( $intro ) ) . '</div>' : '' ) . '<ol class="jl-days" role="list">', \Journeyline\Blocks::allowed_html() );
 foreach ( array_values( $days ) as $i => $d ) {
 	$open = ( 0 === $i && ! empty( $attrs['openFirst'] ) ) ? ' open' : '';
 	echo wp_kses( '<li class="jl-day" data-stop="' . esc_attr( (string) ( $d['stop'] ?? '' ) ) . '"><details' . $open . '><summary>', \Journeyline\Blocks::allowed_html() );

@@ -47,6 +47,7 @@ final class Pricing {
 			'unpaid_hours'    => 24,
 			'waitlist_offers' => 1,
 			'room_share'      => 1,
+			'ask_flights'     => 1,
 			'insurance_url'   => '',
 			'insurance_text'  => '',
 			'vouchers'        => 0,
@@ -70,7 +71,7 @@ final class Pricing {
 	 * A trip's booking options: single supplement and extras (kept on the main-language trip).
 	 *
 	 * @param int $trip Trip ID.
-	 * @return array single (amount), extras (list of id, label, price, per: guest|booking)
+	 * @return array single (amount), extras (list of id, label, price, per: guest|booking|night, max nights, desc, photo, must)
 	 */
 	public static function trip_options( $trip ) {
 		$trip   = I18n::original( (int) $trip );
@@ -83,6 +84,9 @@ final class Pricing {
 					'price' => (float) $x['price'],
 					'per'   => in_array( $x['per'] ?? '', array( 'booking', 'night' ), true ) ? $x['per'] : 'guest',
 					'max'   => 'night' === ( $x['per'] ?? '' ) ? max( 1, min( 14, (int) ( $x['max'] ?? 3 ) ) ) : 1,
+					'desc'  => (string) ( $x['desc'] ?? '' ),
+					'photo' => (int) ( $x['photo'] ?? 0 ),
+					'must'  => ! empty( $x['must'] ) && 'night' !== ( $x['per'] ?? '' ), // On every booking.
 				);
 			}
 		}

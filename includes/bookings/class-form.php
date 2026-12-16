@@ -342,6 +342,8 @@ final class Form {
 		}
 		if ( (int) Pricing::get( 'terms_page' ) && empty( $p['terms'] ) ) {
 			self::$errors['terms'] = __( 'Tick the box to accept the booking terms.', 'journeyline' );
+		} elseif ( (int) Pricing::get( 'terms_page' ) && $started && Terms::changed() > $started ) { // So the version recorded is the one they could read.
+			self::$errors['terms'] = __( 'The booking terms changed while this page was open. Please read them again, then tick the box.', 'journeyline' );
 		}
 		if ( Pricing::get( 'adult' ) && empty( $p['adult'] ) ) {
 			self::$errors['adult'] = __( 'Tick the box to confirm you are 18 or over. If you are younger, please ask a parent or guardian to book.', 'journeyline' );
@@ -356,6 +358,7 @@ final class Form {
 		 * @param array $p     Sent values (unslashed).
 		 */
 		$quote = (array) apply_filters( 'journeyline_booking_before_create', $quote, $p );
+		$guest['accepted'] = Terms::record( (int) Pricing::get( 'terms_page' ) > 0, (bool) Pricing::get( 'adult' ) ); // Both were checked above.
 		$b     = Bookings::create( $quote, $guest );
 		if ( is_wp_error( $b ) ) {
 			self::$errors['form'] = $b->get_error_message();
@@ -432,6 +435,9 @@ final class Form {
 			 * @param array $b Booking.
 			 */
 			do_action( 'journeyline_booking_created', Bookings::get( (int) $b['id'] ) );
+		}
+		if ( ! $is_new && ! is_wp_error( $res ) && ! empty( $res['instructions'] ) ) { // Paying a balance or an instalment by bank transfer: the details, to keep.
+			Emails::how_to_pay( Bookings::get( (int) $b['id'] ), (string) $res['instructions'], $amount );
 		}
 		if ( ! is_wp_error( $res ) && ! empty( $res['redirect'] ) && empty( $res['note'] ) ) {
 			wp_redirect( $res['redirect'] ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- the payment service's own page.
@@ -585,7 +591,7 @@ final class Form {
 
 		// Details and payment.
 		$o .= '<fieldset class="jlb-part"><legend>' . esc_html__( 'Your details', 'journeyline' ) . '</legend>';
-		foreach ( array( 'name' => array( __( 'Your name', 'journeyline' ), 'text', 'name' ), 'email' => array( __( 'Email', 'journeyline' ), 'email', 'email' ), 'phone' => array( __( 'Phone or WhatsApp (optional)', 'journeyline' ), 'tel', 'tel' ) ) as $k => $f ) {
+		foreach ( array( 'name' => array( __( 'Your name', 'journeyline' ), 'text', 'name' ), 'email' => array( __( 'Email', 'journeyline' ), 'email', 'email' ), 'phone' => array( __( 'Phone or WhatsApp, with country code (optional)', 'journeyline' ), 'tel', 'tel' ) ) as $k => $f ) {
 			$o .= '<p class="jlb-field"><label for="jlb-' . $k . '">' . esc_html( $f[0] ) . '</label><input id="jlb-' . $k . '" name="' . $k . '" type="' . $f[1] . '" autocomplete="' . $f[2] . '" value="' . esc_attr( $val( $k ) ) . '"' . ( 'phone' !== $k ? ' required aria-required="true"' : '' ) . self::invalid( $k, 'jlb-' . $k ) . '>' . self::err( $k, 'jlb-' . $k ) . '</p>';
 		}
 		$o .= '<p class="jlb-field"><label for="jlb-needs">' . esc_html__( 'Diet, health or anything else we should know (optional)', 'journeyline' ) . '</label><textarea id="jlb-needs" name="needs" rows="3">' . esc_textarea( $val( 'needs' ) ) . '</textarea></p></fieldset>';
@@ -602,7 +608,7 @@ final class Form {
 		}
 		if ( $terms ) {
 			/* translators: %s: link to the booking terms */
-			$o .= '<p class="jlb-check"><label><input type="checkbox" name="terms" value="1"' . checked( '' !== $val( 'terms' ), true, false ) . self::invalid( 'terms', 'jlb-terms' ) . '> ' . sprintf( esc_html__( 'I have read and accept the %s.', 'journeyline' ), '<a href="' . esc_url( get_permalink( $terms ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'booking terms', 'journeyline' ) . '</a>' ) . '</label></p>' . self::err( 'terms', 'jlb-terms' );
+			$o .= '<p class="jlb-check"><label><input type="checkbox" name="terms" value="1"' . checked( '' !== $val( 'terms' ) && ! isset( self::$errors['terms'] ), true, false ) . self::invalid( 'terms', 'jlb-terms' ) . '> ' . sprintf( esc_html__( 'I have read and accept the %s.', 'journeyline' ), '<a href="' . esc_url( get_permalink( $terms ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'booking terms', 'journeyline' ) . '</a>' ) . '</label></p>' . self::err( 'terms', 'jlb-terms' );
 		}
 		$labels = array( 'deposit' => __( 'Book and pay the deposit', 'journeyline' ), 'hold' => __( 'Book and hold my seats', 'journeyline' ) );
 		$o     .= '<p class="jlb-go"><button type="submit" class="wp-element-button jlb-submit" data-deposit="' . esc_attr( $labels['deposit'] ) . '" data-hold="' . esc_attr( $labels['hold'] ) . '">' . esc_html( $args['hold'] ? $labels['hold'] : $labels['deposit'] ) . '</button></p>';

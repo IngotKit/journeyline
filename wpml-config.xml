@@ -28,7 +28,9 @@
 		<custom-field action="translate">jrnl_highlights</custom-field>
 		<custom-field action="translate">jrnl_included</custom-field>
 		<custom-field action="translate">jrnl_excluded</custom-field>
+		<custom-field action="translate">jrnl_itinerary_intro</custom-field>
 		<custom-field action="translate">jrnl_itinerary</custom-field>
+		<custom-field action="translate">jrnl_label</custom-field>
 		<custom-field action="translate">jrnl_faqs</custom-field>
 		<!-- Numbers, photos and maps: the same in every language. -->
 		<custom-field action="copy">jrnl_days</custom-field>

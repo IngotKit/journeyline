@@ -54,6 +54,7 @@ final class Settings {
 			'newsletter_confirm'    => 1,
 			'newsletter_on_enquiry' => 0,
 			'trips_feed'      => 1,
+			'calendar_bookings' => 0,
 			'ai_crawlers'     => 'allow',
 			'terms_url'       => '',
 			'package_url'     => '',
@@ -229,6 +230,7 @@ final class Settings {
 		$out['newsletter_confirm']    = empty( $input['newsletter_confirm'] ) ? 0 : 1;
 		$out['newsletter_on_enquiry'] = empty( $input['newsletter_on_enquiry'] ) ? 0 : 1;
 		$out['trips_feed']          = empty( $input['trips_feed'] ) ? 0 : 1;
+		$out['calendar_bookings']   = empty( $input['calendar_bookings'] ) ? 0 : 1;
 		$out['ai_crawlers']         = in_array( $input['ai_crawlers'] ?? '', array( 'allow', 'training', 'all' ), true ) ? $input['ai_crawlers'] : ( $was['ai_crawlers'] ?? 'allow' );
 		$out['hold_hours']          = max( 1, min( 168, absint( $input['hold_hours'] ?? $was['hold_hours'] ?? 48 ) ) );
 		$out['risk_days']           = max( 1, min( 180, absint( $input['risk_days'] ?? $was['risk_days'] ?? 21 ) ) );
@@ -282,6 +284,7 @@ final class Settings {
 			'company_email'  => array( __( 'Public email address', 'journeyline' ), 'email', __( 'An address you are happy for anyone to see. Leave empty to leave it out.', 'journeyline' ) ),
 			'company_address' => array( __( 'Business address', 'journeyline' ), 'textarea', __( 'Leave empty if you work from home or don\'t want it shown.', 'journeyline' ) ),
 			'company_profiles' => array( __( 'Your profiles elsewhere', 'journeyline' ), 'textarea', __( 'The web addresses of your Instagram, Facebook, TripAdvisor or other profiles, one per line. They tell search engines and AI tools these profiles are yours.', 'journeyline' ) ),
+			'calendar_bookings' => array( __( 'Bookings in the calendar', 'journeyline' ), 'checkbox', __( 'Also put each booking in your team\'s calendar feed, on its trip\'s dates, with the guest\'s name and how many are travelling. The feed\'s address is at the bottom of this screen.', 'journeyline' ) ),
 			'trips_feed'     => array( __( 'Trips feed', 'journeyline' ), 'checkbox', __( 'Publish your trips and upcoming dates as data (JSON) and a spreadsheet (CSV) that partners, agents and AI tools can read. Only what your trip pages already show. The addresses are at the bottom of this screen.', 'journeyline' ) ),
 			'ai_crawlers'    => array(
 				__( 'AI crawlers', 'journeyline' ),

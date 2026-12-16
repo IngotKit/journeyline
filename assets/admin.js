@@ -35,11 +35,11 @@
 	}
 	var frames = {};
 	var onSelect = {};
-	function chooser( title, button, multiple, done ) {
+	function chooser( title, button, multiple, done, own ) {
 		if ( ! window.wp || ! wp.media ) {
 			return;
 		}
-		var key = multiple ? 'photos' : 'map';
+		var key = own || ( multiple ? 'photos' : 'map' );
 		onSelect[ key ] = done;
 		if ( ! frames[ key ] ) { // One window each, opened again and again.
 			frames[ key ] = wp.media( { title: title, button: { text: button }, multiple: multiple, library: { type: 'image' } } );
@@ -89,9 +89,40 @@
 			field.querySelector( '.jl-choose-map' ).focus();
 		}
 	} );
+	/* One small photo in a row (an extra's, for example). */
+	document.addEventListener( 'click', function ( e ) {
+		var b = e.target.closest( '.jl-pick-image, .jl-clear-image' );
+		if ( ! b ) {
+			return;
+		}
+		e.preventDefault();
+		var box = b.closest( '.jl-image' );
+		var put = function ( id, src, alt ) {
+			var view = box.querySelector( '.jl-image-preview' );
+			box.querySelector( 'input' ).value = id;
+			view.innerHTML = '';
+			if ( src ) {
+				var img = document.createElement( 'img' );
+				img.src = src;
+				img.alt = alt || '';
+				view.appendChild( img );
+			}
+			box.querySelector( '.jl-clear-image' ).hidden = ! src;
+			box.querySelector( '.jl-pick-image' ).focus();
+		};
+		if ( b.classList.contains( 'jl-clear-image' ) ) {
+			put( '', '' );
+			return;
+		}
+		chooser( L.photo, L.usePhoto, false, function ( items ) {
+			if ( items[ 0 ] ) {
+				put( items[ 0 ].id, ( ( items[ 0 ].sizes && items[ 0 ].sizes.thumbnail ) || items[ 0 ] ).url, items[ 0 ].alt );
+			}
+		}, 'one' );
+	} );
 	document.addEventListener( 'click', function ( e ) {
 		var btn = e.target.closest( '.jl-admin button' );
-		if ( ! btn || btn.matches( '.jl-choose-photos, .jl-choose-map, .jl-clear-map' ) ) {
+		if ( ! btn || ! btn.closest( '.jl-list' ) || btn.matches( '.jl-choose-photos, .jl-choose-map, .jl-clear-map, .jl-pick-image, .jl-clear-image' ) ) {
 			return;
 		}
 		var list = btn.closest( '.jl-list' );

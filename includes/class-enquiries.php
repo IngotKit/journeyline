@@ -615,7 +615,7 @@ final class Enquiries {
 	public static function column( $col, $id ) {
 		$data = (array) get_post_meta( $id, 'jrnl_data', true );
 		if ( 'jrnl_from' === $col ) {
-			echo esc_html( (string) ( $data['email'] ?? '' ) );
+			echo esc_html( (string) ( $data['email'] ?? $data['phone'] ?? '' ) );
 		} elseif ( 'jrnl_status' === $col ) {
 			$s = Inbox::status( $id );
 			echo '<span class="jl-status jl-status-' . esc_attr( $s ) . '">' . esc_html( Inbox::statuses()[ $s ] ) . '</span>';
@@ -630,7 +630,8 @@ final class Enquiries {
 			$u = get_userdata( (int) get_post_meta( $id, 'jrnl_owner', true ) );
 			echo $u ? esc_html( $u->display_name ) : '';
 		} elseif ( 'jrnl_form' === $col ) {
-			echo esc_html( (string) get_post_meta( $id, 'jrnl_form', true ) );
+			$form = (string) get_post_meta( $id, 'jrnl_form', true );
+			echo esc_html( 'by-hand' === $form ? __( 'Added by hand', 'journeyline' ) : $form );
 		}
 	}
 }

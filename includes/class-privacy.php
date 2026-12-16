@@ -229,6 +229,9 @@ final class Privacy {
 				array( 'name' => __( 'Needs and notes', 'journeyline' ), 'value' => (string) ( $b['needs'] ?? '' ) ),
 				array( 'name' => __( 'Total', 'journeyline' ), 'value' => Bookings\Connectors::money( (float) ( $b['total'] ?? 0 ) ) ),
 			);
+			foreach ( Bookings\Terms::lines( $b ) as $line ) {
+				$rows[] = array( 'name' => __( 'Booking terms', 'journeyline' ), 'value' => $line );
+			}
 			foreach ( $b['payments'] as $p ) {
 				$rows[] = array(
 					'name'  => 'refund' === ( $p['kind'] ?? '' ) ? __( 'Refund', 'journeyline' ) : __( 'Payment', 'journeyline' ),
@@ -279,7 +282,7 @@ final class Privacy {
 		return array(
 			'items_removed'  => (bool) $ids,
 			'items_retained' => (bool) $ids,
-			'messages'       => $ids ? array( __( 'Bookings were kept (name, email, trip and payments), as financial records must be kept for accounting. Phone numbers, travellers\' details and notes were removed.', 'journeyline' ) ) : array(),
+			'messages'       => $ids ? array( __( 'Bookings were kept (name, email, trip, payments and the booking terms accepted), as financial records must be kept for accounting. Phone numbers, travellers\' details and notes were removed.', 'journeyline' ) ) : array(),
 			'done'           => count( $ids ) < self::PER_PAGE,
 		);
 	}
@@ -296,7 +299,7 @@ final class Privacy {
 		$text .= '<p>' . esc_html__( 'When you send us an enquiry, we keep what you write in the form (your name, email address and any other details you give) so we can reply and plan your trip. It is stored privately on this website and emailed to our team.', 'journeyline' ) . ( Settings::get( 'guest_copy' ) ? ' ' . esc_html__( 'We also email you a copy of what you sent.', 'journeyline' ) : '' ) . ' ' . esc_html__( 'We keep enquiries until you ask us to delete them, or until we no longer need them.', 'journeyline' ) . '</p>';
 		if ( class_exists( Bookings\Bookings::class ) ) {
 			$text .= '<h3>' . esc_html__( 'Bookings', 'journeyline' ) . '</h3>';
-			$text .= '<p>' . esc_html__( 'When you book a trip, we keep your name, email address, phone number, the names of those travelling with you, any needs you tell us about (such as diet or health), and a record of what you paid and when. We use them to run your trip and email you about it. We keep the booking and payment record as long as the law requires for accounts, even if you ask us to delete your details; the rest we delete on request.', 'journeyline' ) . '</p>';
+			$text .= '<p>' . esc_html__( 'When you book a trip, we keep your name, email address, phone number, the names of those travelling with you, any needs you tell us about (such as diet or health), and a record of what you paid and when. We also keep a record of when you accepted our booking terms, and which version. We use them to run your trip and email you about it. We keep the booking, its payments and the terms you accepted as long as the law requires for accounts, even if you ask us to delete your details; the rest we delete on request.', 'journeyline' ) . '</p>';
 			$online = array();
 			foreach ( Bookings\Connectors::enabled() as $id => $c ) {
 				if ( 'bank' !== $id ) {

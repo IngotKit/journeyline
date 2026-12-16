@@ -46,6 +46,8 @@ final class Trip_Editor {
 				'addPhotos' => __( 'Add to the gallery', 'journeyline' ),
 				'map'       => __( 'Choose a map image', 'journeyline' ),
 				'useMap'    => __( 'Use this map', 'journeyline' ),
+				'photo'     => __( 'Choose a photo', 'journeyline' ),
+				'usePhoto'  => __( 'Use this photo', 'journeyline' ),
 				'remove'    => __( 'Remove', 'journeyline' ),
 				'up'        => __( 'Move up', 'journeyline' ),
 				'down'      => __( 'Move down', 'journeyline' ),
@@ -122,6 +124,7 @@ final class Trip_Editor {
 			'jrnl_from_price' => array( sprintf( __( 'From price per person (%s)', 'journeyline' ), (string) Settings::get( 'currency_label' ) ), 'number', __( 'Leave empty to use the lowest upcoming departure price.', 'journeyline' ) ),
 			'jrnl_price_on_request' => array( __( 'Price on request', 'journeyline' ), 'checkbox', __( 'Hide this trip\'s prices everywhere and show "Price on request" instead. Departures keep their prices for your own records.', 'journeyline' ), __( 'Show "Price on request" instead of prices', 'journeyline' ) ),
 			'jrnl_featured'   => array( __( 'Featured', 'journeyline' ), 'checkbox', __( 'Featured trips come first in trip lists and carry a small Featured label.', 'journeyline' ), __( 'Feature this trip', 'journeyline' ) ),
+			'jrnl_label'      => array( __( 'Label on the photo', 'journeyline' ), 'text', __( 'A few words of your own, shown on the trip\'s card: New for 2027, Women only, Last places. Leave empty for none.', 'journeyline' ) ),
 			'jrnl_activity'   => array( __( 'Activity level (1 gentle to 5 demanding)', 'journeyline' ), 'number', '' ),
 			'jrnl_min_age'    => array( __( 'Minimum age', 'journeyline' ), 'number', '' ),
 			'jrnl_trip_type'  => array( __( 'Trip type', 'journeyline' ), 'text', __( 'For example: Small group, or private on request.', 'journeyline' ) ),
@@ -170,7 +173,9 @@ final class Trip_Editor {
 		}
 
 		$days = (array) get_post_meta( $post->ID, 'jrnl_itinerary', true );
-		echo '<fieldset class="jl-list jl-days" data-name="jrnl_itinerary"><legend>' . esc_html__( 'Day by day', 'journeyline' ) . '</legend><ol class="jl-rows">';
+		echo '<fieldset class="jl-list jl-days" data-name="jrnl_itinerary"><legend>' . esc_html__( 'Day by day', 'journeyline' ) . '</legend>';
+		echo '<p class="jl-field"><label for="jrnl_itinerary_intro">' . esc_html__( 'Introduction (optional)', 'journeyline' ) . '</label><textarea id="jrnl_itinerary_intro" name="jrnl_itinerary_intro" rows="3">' . esc_textarea( (string) get_post_meta( $post->ID, 'jrnl_itinerary_intro', true ) ) . '</textarea><span class="description">' . esc_html__( 'Shown above the first day, on the trip page and on the printable itinerary.', 'journeyline' ) . '</span></p>';
+		echo '<ol class="jl-rows">';
 		foreach ( $days as $i => $d ) {
 			self::day_row( (int) $i, (array) $d );
 		}
@@ -354,6 +359,12 @@ final class Trip_Editor {
 			}
 		}
 		update_post_meta( $post_id, 'jrnl_itinerary', $days );
+		$intro = isset( $_POST['jrnl_itinerary_intro'] ) ? trim( sanitize_textarea_field( wp_unslash( $_POST['jrnl_itinerary_intro'] ) ) ) : '';
+		if ( '' === $intro ) {
+			delete_post_meta( $post_id, 'jrnl_itinerary_intro' );
+		} else {
+			update_post_meta( $post_id, 'jrnl_itinerary_intro', wp_slash( $intro ) );
+		}
 
 		$faqs = array();
 		if ( isset( $_POST['jrnl_faqs'] ) && is_array( $_POST['jrnl_faqs'] ) ) {

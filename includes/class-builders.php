@@ -124,6 +124,8 @@ final class Builders {
 			'scope'          => 'journeyline/reviews' === $block ? __( 'Which reviews', 'journeyline' ) : __( 'Which departures', 'journeyline' ),
 			'groupByMonth'   => __( 'Group by month', 'journeyline' ),
 			'openFirst'      => __( 'Open the first day', 'journeyline' ),
+			'offersOnly'     => __( 'Only trips on offer', 'journeyline' ),
+			'oneOpen'        => __( 'Only one question open at a time', 'journeyline' ),
 			'which'          => __( 'Which list', 'journeyline' ),
 			'showTopic'      => __( 'Ask what it is about', 'journeyline' ),
 			'showTravellers' => __( 'Ask how many are travelling', 'journeyline' ),

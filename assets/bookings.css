@@ -10,18 +10,25 @@
 .jlb-field { display: grid; gap: .35rem; margin: 0; align-content: start; }
 .jlb-field label, .jlb-label { font-weight: 600; font-size: .92rem; margin: 0; }
 .jlb-field input, .jlb-field select, .jlb-field textarea, .jlb-names input { font: inherit; width: 100%; box-sizing: border-box; min-height: 48px; padding: .7em .9em; line-height: 1.25; border-radius: var(--jl-radius, 8px); border: 1.5px solid var(--jlb-line); background: transparent; color: inherit; }
-.jlb-field input[type="date"] { height: 48px; }
+.jlb-field input[type="date"], .jlb-field input[type="datetime-local"] { height: 48px; }
 .jlb-names { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
 .jlb-names input[hidden] { display: none; }
 .jlb-check { margin: 0; }
 .jlb-check label { display: flex; gap: .6rem; align-items: flex-start; min-height: 32px; cursor: pointer; }
 .jlb-check input { width: 20px; height: 20px; margin-top: .15em; flex: none; }
 .jlb-hint { margin: 0; font-size: .9rem; color: var(--jlb-soft); }
+/* Extras: an optional small photo beside the name, price and a line about it. */
+.jlb-extra { display: flex; gap: .9rem; align-items: flex-start; min-width: 0; }
+.jlb-extra-photo { width: 56px; height: 56px; object-fit: cover; border-radius: var(--jl-radius, 8px); flex: none; margin: 0; }
+.jlb-extra-text { flex: 1; min-width: 0; margin: 0; }
+.jlb-extra-desc { display: block; font-size: .85rem; line-height: 1.4; }
+.jlb-check .jlb-extra-desc { padding-left: calc(20px + .6rem); }
+.jlb-legend { font-weight: 700; margin: 0; font-size: 1.05rem; }
 small.jlb-hint { display: block; font-size: .85rem; line-height: 1.4; }
 /* Traveller details: each traveller in its own box, fields in two columns on wider screens. */
 .jlb-traveller { border: 1px solid var(--jlb-line); border-radius: var(--jl-radius, 8px); margin: 0; padding: 1rem 1.25rem 1.25rem; min-width: 0; display: grid; gap: 1rem 1.25rem; grid-template-columns: minmax(0, 1fr); }
 .jlb-traveller legend { font-weight: 700; padding: 0 .35rem; }
-.jlb-traveller input[type="date"] { min-width: 0; }
+.jlb-traveller input[type="date"], .jlb-traveller input[type="datetime-local"] { min-width: 0; }
 @media (min-width: 640px) { .jlb-traveller { grid-template-columns: repeat(2, minmax(0, 1fr)); } .jlb-traveller .jlb-f-name { grid-column: 1 / -1; } }
 .jlb-err, .jlb-error { margin: 0; color: #b3261e; font-weight: 600; }
 .jlb [aria-invalid="true"] { border-color: #b3261e; }

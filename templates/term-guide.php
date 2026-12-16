@@ -47,8 +47,9 @@ if ( ! empty( $attrs['showWhen'] ) && ( $g['months'] || '' !== trim( (string) $g
 
 if ( ! empty( $attrs['showFaqs'] ) && $g['faqs'] ) {
 	$out .= '<section class="jl-guide-faqs"><h2>' . esc_html__( 'Questions travellers ask', 'journeyline' ) . '</h2>';
+	$one  = ! empty( $attrs['oneOpen'] ) ? ' name="' . esc_attr( wp_unique_id( 'jl-faqs-' ) ) . '"' : ''; // Panels that share a name close each other.
 	foreach ( $g['faqs'] as $q ) {
-		$out .= '<details class="jl-faq"><summary class="jl-faq-q">' . esc_html( (string) $q['q'] ) . '</summary><div class="jl-faq-a">' . wpautop( esc_html( (string) $q['a'] ) ) . '</div></details>';
+		$out .= '<details class="jl-faq"' . $one . '><summary class="jl-faq-q">' . esc_html( (string) $q['q'] ) . '</summary><div class="jl-faq-a">' . wpautop( esc_html( (string) $q['a'] ) ) . '</div></details>';
 	}
 	$out .= '</section>';
 }

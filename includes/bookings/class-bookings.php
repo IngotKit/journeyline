@@ -190,7 +190,7 @@ final class Bookings {
 	 * Make a booking from a quote and the guest's details.
 	 *
 	 * @param array $quote From Pricing::quote().
-	 * @param array $guest name, email, phone, names (list), needs, connector.
+	 * @param array $guest name, email, phone, names (list), needs, connector, source, accepted (Terms::record()).
 	 * @return array|\WP_Error Booking.
 	 */
 	public static function create( $quote, $guest ) {
@@ -289,6 +289,8 @@ final class Bookings {
 				'needs'     => $guest['needs'] ?? '',
 				'connector' => $guest['connector'] ?? 'bank',
 				'source'    => (array) ( $guest['source'] ?? array() ),
+				'accepted'  => (array) ( $guest['accepted'] ?? array() ), // From Terms::record(): the terms and age tick, with when.
+				'manual'    => empty( $guest['manual'] ) ? 0 : 1,
 				'created'   => time(),
 			)
 		);
@@ -304,6 +306,9 @@ final class Bookings {
 		}
 		update_post_meta( $id, 'jrnl_payments', array() );
 		self::log( $id, __( 'Booking made.', 'journeyline' ) );
+		if ( ! empty( $guest['accepted'] ) ) {
+			self::log( $id, Terms::log_text( (array) $guest['accepted'] ) );
+		}
 		return self::get( $id ); // The form announces it (journeyline_booking_created) once the payment has started.
 	}
 
@@ -315,7 +320,7 @@ final class Bookings {
 	 * @param array $args kind, trip, start (Y-m-d or ''), guests, title (shown in place of the
 	 *                    trip's name), lines (list of [label, amount]), deposit_pct (0 for the
 	 *                    settings'), meta (extra fields kept on the booking).
-	 * @param array $guest name, email, phone, connector, source.
+	 * @param array $guest name, email, phone, connector, source, accepted (Terms::record()).
 	 * @return array|\WP_Error Booking.
 	 */
 	public static function create_private( $args, $guest ) {
@@ -377,6 +382,8 @@ final class Bookings {
 				'needs'     => '',
 				'connector' => sanitize_key( $guest['connector'] ?? 'bank' ),
 				'source'    => (array) ( $guest['source'] ?? array() ),
+				'accepted'  => (array) ( $guest['accepted'] ?? array() ), // From Terms::record(): the terms and age tick, with when.
+				'manual'    => empty( $guest['manual'] ) ? 0 : 1,
 				'created'   => time(),
 			)
 		);
@@ -389,6 +396,9 @@ final class Bookings {
 		update_post_meta( $id, 'jrnl_hold_until', time() + max( 1, (int) Pricing::get( 'hold_hours' ) ) * HOUR_IN_SECONDS );
 		update_post_meta( $id, 'jrnl_payments', array() );
 		self::log( $id, __( 'Booking made.', 'journeyline' ) );
+		if ( ! empty( $guest['accepted'] ) ) {
+			self::log( $id, Terms::log_text( (array) $guest['accepted'] ) );
+		}
 		return self::get( $id );
 	}
 

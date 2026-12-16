@@ -186,7 +186,7 @@ final class Admin {
 		foreach ( array( 'page' => __( 'Booking page', 'journeyline' ), 'terms_page' => __( 'Booking terms page', 'journeyline' ) ) as $key => $label ) {
 			echo '<tr><th scope="row"><label for="jlb-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label></th><td>';
 			echo wp_kses( (string) wp_dropdown_pages( array( 'name' => esc_attr( $opt ) . '[' . esc_attr( $key ) . ']', 'id' => 'jlb-' . esc_attr( $key ), 'selected' => (int) $s[ $key ], 'show_option_none' => esc_html__( 'None', 'journeyline' ), 'option_none_value' => '0', 'echo' => false ) ), \Journeyline\Blocks::allowed_html() );
-			echo '<p class="description">' . esc_html( 'page' === $key ? __( 'The page with the Booking form block.', 'journeyline' ) : __( 'If chosen, guests tick a box to accept these terms before booking.', 'journeyline' ) ) . '</p></td></tr>';
+			echo '<p class="description">' . esc_html( 'page' === $key ? __( 'The page with the Booking form block.', 'journeyline' ) : __( 'If chosen, guests tick a box to accept these terms before booking. Each booking keeps a record of it, with a copy of the terms as they were.', 'journeyline' ) ) . '</p></td></tr>';
 		}
 		printf( '<tr><th scope="row">%1$s</th><td><label><input type="checkbox" name="%2$s[adult]" value="1"%3$s> %4$s</label></td></tr>', esc_html__( 'Age check', 'journeyline' ), esc_attr( $opt ), checked( ! empty( $s['adult'] ), true, false ), esc_html__( 'The person booking ticks a box to confirm they are 18 or over', 'journeyline' ) );
 		$text( 'dep_days', __( 'Booking this many days ahead or more…', 'journeyline' ), '', 'number', ' min="0" step="1"' );
@@ -335,6 +335,11 @@ final class Admin {
 			if ( '' !== (string) $v ) {
 				echo '<tr><th scope="row" style="width:160px">' . esc_html( $k ) . '</th><td>' . esc_html( (string) $v ) . '</td></tr>';
 			}
+		}
+		$agreed = Terms::lines( $b );
+		if ( $agreed ) {
+			$copy = Terms::copy_url( $b );
+			echo '<tr><th scope="row">' . esc_html__( 'Booking terms', 'journeyline' ) . '</th><td>' . implode( '<br>', array_map( 'esc_html', $agreed ) ) . ( $copy ? '<br><a href="' . esc_url( $copy ) . '" target="_blank" rel="noopener">' . esc_html__( 'Read the terms as they were', 'journeyline' ) . '</a>' : '' ) . '</td></tr>';
 		}
 		echo wp_kses( '</tbody></table><h3>' . esc_html__( 'Price', 'journeyline' ) . '</h3>' . Form::summary_html( $b ), \Journeyline\Blocks::allowed_html() );
 		/* translators: 1: paid, 2: refunded, 3: still owed */

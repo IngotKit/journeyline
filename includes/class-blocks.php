@@ -28,7 +28,7 @@ final class Blocks {
 				'title' => __( 'Trips', 'journeyline' ),
 				'desc'  => __( 'Trips as a grid or a list, optionally for one destination or trip style, with filters, sorting and a Show more button.', 'journeyline' ),
 				'icon'  => 'palmtree',
-				'attrs' => array( 'destination' => array( 'string', '' ), 'style' => array( 'string', '' ), 'featuredOnly' => array( 'boolean', false ), 'limit' => array( 'number', 12 ), 'showMore' => array( 'boolean', false ), 'showFilters' => array( 'boolean', false ), 'sort' => array( 'string', 'recommended' ), 'showSort' => array( 'boolean', false ), 'layout' => array( 'string', 'grid' ), 'showGroup' => array( 'boolean', false ), 'allDestinations' => array( 'boolean', false ), 'nextDates' => array( 'number', 1 ), 'showMonths' => array( 'boolean', false ) ),
+				'attrs' => array( 'destination' => array( 'string', '' ), 'style' => array( 'string', '' ), 'featuredOnly' => array( 'boolean', false ), 'offersOnly' => array( 'boolean', false ), 'limit' => array( 'number', 12 ), 'showMore' => array( 'boolean', false ), 'showFilters' => array( 'boolean', false ), 'sort' => array( 'string', 'recommended' ), 'showSort' => array( 'boolean', false ), 'layout' => array( 'string', 'grid' ), 'showGroup' => array( 'boolean', false ), 'allDestinations' => array( 'boolean', false ), 'nextDates' => array( 'number', 1 ), 'showMonths' => array( 'boolean', false ) ),
 			),
 			'departures'   => array(
 				'title' => __( 'Departures', 'journeyline' ),
@@ -88,7 +88,7 @@ final class Blocks {
 				'title' => __( 'Trip questions', 'journeyline' ),
 				'desc'  => __( 'The current trip\'s questions and answers.', 'journeyline' ),
 				'icon'  => 'editor-help',
-				'attrs' => array(),
+				'attrs' => array( 'oneOpen' => array( 'boolean', false ) ),
 			),
 			'breadcrumbs'  => array(
 				'title' => __( 'Breadcrumbs', 'journeyline' ),
@@ -130,7 +130,7 @@ final class Blocks {
 				'title' => __( 'Destination guide', 'journeyline' ),
 				'desc'  => __( 'A destination\'s or trip style\'s introduction, when to go and questions, from its edit screen. On its own page it shows that one; elsewhere, enter its slug.', 'journeyline' ),
 				'icon'  => 'location-alt',
-				'attrs' => array( 'term' => array( 'string', '' ), 'showIntro' => array( 'boolean', true ), 'showWhen' => array( 'boolean', true ), 'showFaqs' => array( 'boolean', true ) ),
+				'attrs' => array( 'term' => array( 'string', '' ), 'showIntro' => array( 'boolean', true ), 'showWhen' => array( 'boolean', true ), 'showFaqs' => array( 'boolean', true ), 'oneOpen' => array( 'boolean', false ) ),
 			),
 			'newsletter'   => array(
 				'title' => __( 'Newsletter sign-up', 'journeyline' ),
@@ -148,7 +148,7 @@ final class Blocks {
 				'title' => __( 'Trip details', 'journeyline' ),
 				'desc'  => __( 'Everything about the current trip, each part with its heading: facts, highlights, day by day, included and not, dates and prices, and an enquiry form. Empty parts are left out.', 'journeyline' ),
 				'icon'  => 'excerpt-view',
-				'attrs' => array( 'showFacts' => array( 'boolean', true ), 'showForm' => array( 'boolean', true ) ),
+				'attrs' => array( 'showFacts' => array( 'boolean', true ), 'showForm' => array( 'boolean', true ), 'oneOpen' => array( 'boolean', false ) ),
 			),
 		);
 	}
@@ -687,6 +687,13 @@ final class Blocks {
 		$o .= '<li class="jl-card' . ( $sort['featured'] ? ' is-featured' : '' ) . '" data-jl-keys="' . esc_attr( implode( ' ', $keys ) ) . '" data-jl-price="' . esc_attr( (string) $sort['price'] ) . '" data-jl-days="' . esc_attr( (string) $sort['days'] ) . '" data-jl-next="' . esc_attr( $sort['next'] ) . '" data-jl-rating="' . esc_attr( (string) $sort['rating'] ) . '" data-jl-name="' . esc_attr( $sort['name'] ) . '" data-jl-featured="' . ( $sort['featured'] ? '1' : '0' ) . '"><a class="jl-card-link" href="' . esc_url( get_permalink( $t ) ) . '">';
 		$o .= '<span class="jl-card-media">' . ( has_post_thumbnail( $t ) ? get_the_post_thumbnail( $t, 'large', array( 'loading' => 'lazy', 'sizes' => '(max-width: 700px) 100vw, 33vw' ) ) : '' );
 		$chips = '';
+		if ( self::sold_out( $deps ) ) {
+			$chips .= '<span class="jl-chip jl-chip-sold">' . esc_html__( 'Sold out', 'journeyline' ) . '</span>';
+		}
+		$label = trim( (string) get_post_meta( $t->ID, 'jrnl_label', true ) ); // The operator's own words.
+		if ( '' !== $label ) {
+			$chips .= '<span class="jl-chip jl-chip-label">' . esc_html( $label ) . '</span>';
+		}
 		if ( $sort['featured'] ) {
 			$chips .= '<span class="jl-chip jl-chip-featured">' . esc_html__( 'Featured', 'journeyline' ) . '</span>';
 		}
@@ -754,7 +761,7 @@ final class Blocks {
 		if ( 1 === count( $show ) && 1 === $opts['next'] ) {
 			$st = Departures::status( $show[0] );
 			/* translators: 1: date, 2: status note */
-			$o .= '<span class="jl-card-next">' . esc_html( sprintf( __( 'Next: %1$s · %2$s', 'journeyline' ), wp_date( 'j M Y', strtotime( (string) get_post_meta( $show[0], 'jrnl_start', true ) ) ), 'guaranteed' === $st['key'] ? $st['label'] : $st['note'] ) ) . '</span>';
+			$o .= '<span class="jl-card-next">' . esc_html( sprintf( __( 'Next: %1$s · %2$s', 'journeyline' ), wp_date( 'j M Y', strtotime( (string) get_post_meta( $show[0], 'jrnl_start', true ) ) ), 'guaranteed' === $st['key'] ? $st['label'] : ( 'sold-out' === $st['key'] ? $st['label'] . ' · ' . $st['note'] : $st['note'] ) ) ) . '</span>';
 		} elseif ( $show ) {
 			$o .= '<span class="jl-card-dates"><span class="jl-card-dates-title">' . esc_html( _n( 'Next date', 'Next dates', count( $show ), 'journeyline' ) ) . '</span>';
 			foreach ( $show as $d ) {
@@ -774,6 +781,25 @@ final class Blocks {
 		$o .= '</span></a></li>';
 
 		return $o;
+	}
+
+	/**
+	 * Whether a trip is sold out: it has upcoming dates, at least one of them is full, and none can
+	 * be booked.
+	 *
+	 * @param int[] $deps The trip's upcoming departures.
+	 * @return bool
+	 */
+	public static function sold_out( $deps ) {
+		$full = false;
+		foreach ( (array) $deps as $d ) {
+			$st = Departures::status( $d );
+			if ( ! empty( $st['bookable'] ) ) {
+				return false;
+			}
+			$full = $full || 'sold-out' === $st['key'];
+		}
+		return $full;
 	}
 
 	/**

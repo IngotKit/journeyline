@@ -23,6 +23,11 @@ final class Plugin {
 	const CAP = 'journeyline_manage';
 
 	/**
+	 * The ready-made role for people who run trips (see add_role()).
+	 */
+	const ROLE = 'journeyline_trip_manager';
+
+	/**
 	 * Give CAP to everyone who can edit other people's posts.
 	 *
 	 * @param array $allcaps The user's capabilities.
@@ -56,7 +61,7 @@ final class Plugin {
 	 */
 	public static function boot() {
 		add_filter( 'user_has_cap', array( __CLASS__, 'grant' ) );
-		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'brand', 'menu', 'overview', 'email', 'content-types', 'fields', 'departures', 'trip-editor', 'enquiries', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images', 'term-pages', 'messaging', 'inbox', 'replies', 'holds', 'alerts', 'newsletter', 'feeds', 'hosts', 'seo', 'seo-plugins', 'events', 'reports', 'import-sources', 'import' ) as $part ) {
+		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'brand', 'menu', 'overview', 'email', 'content-types', 'fields', 'departures', 'repeat', 'trip-editor', 'enquiries', 'add-enquiry', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images', 'term-pages', 'messaging', 'inbox', 'replies', 'holds', 'alerts', 'newsletter', 'feeds', 'hosts', 'seo', 'seo-plugins', 'events', 'reports', 'import-sources', 'import' ) as $part ) {
 			require_once DIR . 'includes/class-' . $part . '.php';
 		}
 		add_action( 'plugins_loaded', array( __CLASS__, 'bookings' ), 1 );
@@ -68,8 +73,10 @@ final class Plugin {
 		Content_Types::init();
 		Fields::init();
 		Departures::init();
+		Repeat::init();
 		Trip_Editor::init();
 		Enquiries::init();
+		Add_Enquiry::init();
 		Privacy::init();
 		Sample::init();
 		Blocks::init();
@@ -120,7 +127,7 @@ final class Plugin {
 			);
 			return;
 		}
-		foreach ( array( 'bookings', 'pricing', 'connectors', 'emails', 'form', 'admin' ) as $part ) {
+		foreach ( array( 'bookings', 'pricing', 'terms', 'connectors', 'emails', 'form', 'admin' ) as $part ) {
 			require_once DIR . 'includes/bookings/class-' . $part . '.php';
 		}
 		foreach ( array( 'bank', 'stripe', 'paypal' ) as $connector ) {
@@ -130,7 +137,19 @@ final class Plugin {
 		Bookings\Connectors::init();
 		Bookings\Emails::init();
 		Bookings\Form::init();
+		Bookings\Terms::init();
 		Bookings\Admin::init();
+	}
+
+	/**
+	 * The "Trip manager" role, for someone who runs trips, dates, enquiries and bookings but doesn't
+	 * look after the website: no pages, comments, settings, plugins or users. WordPress counts trips
+	 * as posts, so they can write blog posts too. A role that is already there is left as it is, so
+	 * a site's own changes to it stay.
+	 */
+	public static function add_role() {
+		$caps = array( 'read', 'upload_files', 'manage_categories', 'edit_posts', 'edit_others_posts', 'edit_published_posts', 'edit_private_posts', 'publish_posts', 'read_private_posts', 'delete_posts', 'delete_others_posts', 'delete_published_posts', 'delete_private_posts', self::CAP );
+		add_role( self::ROLE, __( 'Trip manager', 'journeyline' ), array_fill_keys( $caps, true ) );
 	}
 
 	/**
@@ -153,6 +172,7 @@ final class Plugin {
 				update_option( Settings::OPTION, $settings );
 			}
 		}
+		self::add_role();
 		update_option( 'journeyline_version', VERSION );
 		update_option( 'journeyline_flush_rewrite', 1 );
 	}

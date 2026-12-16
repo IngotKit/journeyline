@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.23.1
+Stable tag: 0.24.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,8 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 
 * A story, a one-line hook, highlights, a day-by-day itinerary (meals and overnights included), what's included and what isn't.
 * Facts guests look for: length, price from, activity level, group size, minimum age, best season, where you stay.
-* Questions and answers for each trip.
+* An introduction above the itinerary, and your own label on a trip's photo (New, Last few places, Women only).
+* Questions and answers for each trip, opening one at a time if you prefer.
 * A photo gallery that opens full screen, with captions for photo credits.
 * A route map image, an interactive map from Google Maps or OpenStreetMap, or both. The interactive map only loads when a visitor asks for it.
 * A printable itinerary for every trip, which guests can save as a PDF.
@@ -39,8 +40,10 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 * "Dates and prices checked" with the date, so guests know the list is current.
 * Hold my seat: guests can ask you to hold seats while they decide, for a few days you choose. Off until you switch it on.
 * New-dates alerts: guests leave their email on a trip and hear when you add dates.
+* Repeat a departure: add a season of dates in one go, every week, every month, or the first Saturday of each month.
+* A Sold out ribbon on trips with no places left, with an invitation to join the waiting list.
 * A departure calendar, month by month, with each date's status and price.
-* A calendar feed of your departures for your team's calendar, and a trips feed for partners and search tools.
+* A calendar feed of your departures (and bookings, if you like) for your team's calendar, and a trips feed for partners and search tools.
 
 = Helping guests find the right trip =
 
@@ -56,6 +59,7 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 * An enquiry form on every trip page, and anywhere else you place it.
 * Enquiries are saved in WordPress and emailed to you. Guests get a copy, starting with your own message.
 * An enquiry inbox: mark each enquiry new, replied, booked or lost, choose who is handling it, keep private notes, and download the list as a spreadsheet. The menu shows how many are new.
+* Add an enquiry by hand when someone phones, writes on WhatsApp or meets you at a fair, so every one is in the same list.
 * Reply to guests from the dashboard, starting from saved replies your team shares. Their first name and the trip are filled in for you.
 * See where each enquiry came from: a campaign, an advert, a search engine, a social network, an AI assistant such as ChatGPT or Perplexity, or another website.
 * Spam protection without puzzles or paid services.
@@ -71,6 +75,7 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 * Seats are held while a guest pays, confirmed when the first payment arrives, and released if it doesn't come in time.
 * A booking page for each guest, showing what's paid and what's owed, with a way to pay the balance.
 * Booking records in the dashboard: record payments and refunds, cancel, and see every change.
+* A record of the booking terms each guest accepted: when, and a copy of the terms as they were.
 * Emails to the guest (how to pay, payment received, cancelled) and to you for each booking and payment.
 * Card details are only ever entered on Stripe's or PayPal's own pages. Each one is off until you switch it on and add your own keys.
 
@@ -170,6 +175,9 @@ PayPal: off by default. If you switch PayPal on in Journeyline, then Settings, t
 
 == Upgrade Notice ==
 
+= 0.24.0 =
+Repeat a departure, add enquiries by hand, a Trip manager role, and a record of the booking terms each guest accepted. If you use Journeyline Bookings, update it to 0.9.0 too.
+
 = 0.23.1 =
 Departures at risk now go by each trip's minimum group size, as the dashboard says.
 
@@ -252,6 +260,20 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.24.0 =
+* New: repeat a departure. On a saved departure, choose every so many weeks or months, or a day such as the first Saturday of each month, see the dates, then add them with the same price, seats and length.
+* New: add an enquiry by hand, for guests who phone, write on WhatsApp or meet you in person (Enquiries, then Add an enquiry).
+* New: each booking keeps a record of the terms the guest accepted: the date and time, the page, and a copy of its words as they were then. It is on the booking, in the guest's email, and in WordPress's personal data export. If the terms change while a guest is filling in the form, they are asked to read them again.
+* New: a Trip manager role, for a team member who looks after trips, dates, enquiries and bookings without the rest of your site.
+* New: a Sold out ribbon on trips with no places left, and "Sold out · Join the waitlist" in place of the next date.
+* New: your own label on a trip's photo.
+* New: an introduction above the day-by-day itinerary.
+* New: the Trips block and shortcode can show only trips on offer; questions can open one at a time.
+* New: bookings in your team's calendar feed (off until you switch it on in Settings).
+* New: exact dates on the enquiries report.
+* Guests who pay a balance or an instalment by bank transfer are emailed the bank details, as they are for the deposit.
+* The booking form asks for the phone number with its country code.
 
 = 0.23.1 =
 * Fix: a departure is flagged "At risk" when it has fewer guests than its trip's minimum group size (or Smallest group on a departure, if the trip has none), within the warning period before its book-by date. Before, it was compared with the "guaranteed" number, so sites where the two differ saw dates flagged that already had enough guests to run.

@@ -115,6 +115,7 @@ final class Menu {
 		return array(
 			'post-new.php?post_type=' . Content_Types::TRIP => 'edit.php?post_type=' . Content_Types::TRIP,
 			'journeyline-add-booking'                        => 'edit.php?post_type=jrnl_booking',
+			Add_Enquiry::PAGE                                => 'edit.php?post_type=' . Enquiries::TYPE,
 		);
 	}
 

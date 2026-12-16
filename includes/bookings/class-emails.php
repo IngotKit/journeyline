@@ -149,6 +149,14 @@ final class Emails {
 		$lines[] = '';
 		/* translators: %s: link */
 		$lines[] = sprintf( __( 'Your booking, and a way to pay: %s', 'journeyline' ), Bookings::view_url( $b ) );
+		$agreed  = empty( $b['accepted'] ) ? array() : Terms::lines( $b );
+		if ( $agreed ) {
+			$lines = array_merge( $lines, array( '' ), $agreed );
+			if ( ! empty( $b['accepted']['terms']['url'] ) ) {
+				/* translators: %s: link to the booking terms */
+				$lines[] = sprintf( __( 'The booking terms: %s', 'journeyline' ), $b['accepted']['terms']['url'] );
+			}
+		}
 		/* translators: %s: booking reference */
 		self::send( (string) $b['email'], sprintf( __( 'Your booking %s', 'journeyline' ), $b['ref'] ), $lines, true, $b );
 
@@ -175,6 +183,40 @@ final class Emails {
 		$mine[] = admin_url( 'post.php?post=' . (int) $b['id'] . '&action=edit' );
 		/* translators: 1: reference, 2: name */
 		self::send( self::company(), sprintf( __( 'New booking %1$s: %2$s', 'journeyline' ), $b['ref'], $b['name'] ), $mine, false, $b );
+	}
+
+	/**
+	 * How to pay a balance or an instalment, when the guest chooses a way to pay with instructions
+	 * (a bank transfer) on their booking page. The same details go out once an hour at most, so
+	 * pressing the button again doesn't send them twice.
+	 *
+	 * @param array  $b            Booking.
+	 * @param string $instructions The payment instructions.
+	 * @param float  $amount       Amount to pay.
+	 */
+	public static function how_to_pay( $b, $instructions, $amount ) {
+		$key = 'journeyline_howto_' . (int) $b['id'];
+		if ( get_transient( $key ) === md5( $instructions ) ) {
+			return;
+		}
+		set_transient( $key, md5( $instructions ), HOUR_IN_SECONDS );
+		$lines   = array(
+			/* translators: %s: guest name */
+			sprintf( __( 'Hello %s,', 'journeyline' ), $b['name'] ),
+			'',
+			/* translators: %s: amount */
+			sprintf( __( 'Here are the details for your payment of %s.', 'journeyline' ), Connectors::money( $amount ) ),
+			'',
+			$instructions,
+			'',
+		);
+		$lines   = array_merge( $lines, self::summary( $b ) );
+		$lines[] = '';
+		$lines[] = Bookings::view_url( $b );
+		/* translators: %s: booking reference */
+		self::send( (string) $b['email'], sprintf( __( 'How to pay for booking %s', 'journeyline' ), $b['ref'] ), $lines, true, $b );
+		/* translators: %s: amount */
+		Bookings::log( (int) $b['id'], sprintf( __( 'Payment details for %s emailed to the guest.', 'journeyline' ), Connectors::money( $amount ) ) );
 	}
 
 	/**

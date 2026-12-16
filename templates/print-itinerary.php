@@ -178,6 +178,7 @@ $back      = get_permalink( $trip );
 
 	<?php if ( $days_list ) : ?>
 		<h2><?php esc_html_e( 'Day by day', 'journeyline' ); ?></h2>
+		<?php echo $m( 'jrnl_itinerary_intro' ) ? wp_kses_post( wpautop( esc_html( (string) $m( 'jrnl_itinerary_intro' ) ) ) ) : ''; ?>
 		<ol class="jl-p-days">
 			<?php foreach ( $days_list as $i => $d ) : ?>
 				<li class="jl-p-day">

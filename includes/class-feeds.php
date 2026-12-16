@@ -142,6 +142,17 @@ final class Feeds {
 			$out    .= self::line( 'STATUS', 'cancelled' === $st['key'] ? 'CANCELLED' : 'CONFIRMED', true );
 			$out    .= "TRANSP:TRANSPARENT\r\nEND:VEVENT\r\n";
 		}
+		foreach ( self::booking_events( $from ) as $e ) {
+			$out .= "BEGIN:VEVENT\r\n";
+			$out .= self::line( 'UID', $e['uid'] . '@' . $host );
+			$out .= self::line( 'DTSTAMP', gmdate( 'Ymd\THis\Z', (int) $e['changed'] ), true );
+			$out .= self::line( 'DTSTART;VALUE=DATE', str_replace( '-', '', $e['start'] ), true );
+			$out .= self::line( 'DTEND;VALUE=DATE', gmdate( 'Ymd', strtotime( $e['end'] . ' +1 day' ) ), true );
+			$out .= self::line( 'SUMMARY', $e['summary'] );
+			$out .= self::line( 'DESCRIPTION', $e['notes'] );
+			$out .= self::line( 'STATUS', $e['sure'] ? 'CONFIRMED' : 'TENTATIVE', true );
+			$out .= "TRANSP:TRANSPARENT\r\nEND:VEVENT\r\n";
+		}
 		$out .= "END:VCALENDAR\r\n";
 		nocache_headers();
 		header( 'Content-Type: text/calendar; charset=utf-8' );
@@ -149,6 +160,56 @@ final class Feeds {
 		header( 'X-Robots-Tag: noindex, nofollow' );
 		echo $out; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- an iCalendar file, not HTML; every text value is escaped for iCalendar above.
 		exit;
+	}
+
+	/**
+	 * Bookings for the calendar: one event each, on the trip's dates, with who booked and how many.
+	 * Off until switched on, as it puts guests' names in the calendar.
+	 *
+	 * @param string $from Earliest first day (Y-m-d).
+	 * @return array Events: uid, start, end, summary, notes, changed, sure.
+	 */
+	private static function booking_events( $from ) {
+		if ( ! Settings::get( 'calendar_bookings' ) || ! class_exists( Bookings\Bookings::class ) ) {
+			return array();
+		}
+		$ids = get_posts(
+			array(
+				'post_type'      => Bookings\Bookings::TYPE,
+				'post_status'    => 'private',
+				'posts_per_page' => 2000,
+				'fields'         => 'ids',
+				'meta_query'     => array( array( 'key' => 'jrnl_status', 'value' => array( 'pending', 'deposit', 'paid' ), 'compare' => 'IN' ) ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- calendars ask about once an hour.
+			)
+		);
+		$out = array();
+		foreach ( $ids as $id ) {
+			$b     = Bookings\Bookings::get( $id );
+			$start = (string) ( $b['start'] ?? '' );
+			if ( ! $b || 'voucher' === ( $b['kind'] ?? '' ) || ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $start ) || $start < $from ) {
+				continue;
+			}
+			if ( 'pending' === $b['status'] && (int) get_post_meta( $id, 'jrnl_hold_until', true ) < time() ) { // Its seats have been let go.
+				continue;
+			}
+			$end = (string) get_post_meta( (int) ( $b['departure'] ?? 0 ), 'jrnl_end', true );
+			if ( ! preg_match( '/^\d{4}-\d{2}-\d{2}$/', $end ) ) { // A private trip has no date of its own: use the trip's length.
+				$days = max( 1, (int) get_post_meta( (int) ( $b['trip'] ?? 0 ), 'jrnl_days', true ) );
+				$end  = gmdate( 'Y-m-d', strtotime( $start . ' +' . ( $days - 1 ) . ' days' ) );
+			}
+			$guests = (int) ( $b['guests'] ?? 1 );
+			$out[]  = array(
+				'uid'     => 'booking-' . $id,
+				'start'   => $start,
+				'end'     => max( $start, $end ),
+				/* translators: 1: guest, 2: number of travellers, 3: trip */
+				'summary' => sprintf( _n( '%1$s, %2$d traveller: %3$s', '%1$s, %2$d travellers: %3$s', $guests, 'journeyline' ), (string) $b['name'], $guests, Bookings\Bookings::trip_name( $b ) ),
+				'notes'   => (string) $b['ref'] . ' · ' . ( Bookings\Bookings::statuses()[ $b['status'] ] ?? '' ) . "\n" . admin_url( 'post.php?post=' . $id . '&action=edit' ),
+				'changed' => (int) get_post_modified_time( 'U', true, $id ),
+				'sure'    => 'pending' !== $b['status'],
+			);
+		}
+		return $out;
 	}
 
 	/**
@@ -175,6 +236,7 @@ final class Feeds {
 		}
 		echo '<p><label for="jl-cal-url"><b>' . esc_html__( 'Departures calendar for your team', 'journeyline' ) . '</b></label><br><input type="text" readonly id="jl-cal-url" class="large-text code" value="' . esc_attr( self::calendar_url() ) . '" onfocus="this.select()"></p>';
 		echo '<p class="description">' . esc_html__( 'Add this address to Google Calendar (Other calendars, then From URL), Outlook (Add calendar, then Subscribe from web) or Apple Calendar (File, then New Calendar Subscription). Every departure shows as an all-day event with its status and seats booked. Keep the address private: anyone who has it can see your departures.', 'journeyline' ) . '</p>';
+		echo '<p class="description">' . esc_html( Settings::get( 'calendar_bookings' ) ? __( 'Bookings are in it too, with guests\' names, so share the address only with your team. You can switch them off above ("Bookings in the calendar").', 'journeyline' ) : __( 'Want each booking in it as well? Tick "Bookings in the calendar" above and save.', 'journeyline' ) ) . '</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="journeyline_calendar_key">';
 		wp_nonce_field( 'journeyline_calendar_key' );
 		submit_button( __( 'Make a new address', 'journeyline' ), 'secondary', 'jl_new_key', false, array( 'onclick' => 'return confirm(' . wp_json_encode( __( 'The current address will stop working. Continue?', 'journeyline' ) ) . ');' ) );

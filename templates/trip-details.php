@@ -34,7 +34,7 @@ $parts[] = array( __( 'Not included', 'journeyline' ), 'trip-list', array( 'whic
 $parts[] = array( __( 'Your hosts', 'journeyline' ), 'trip-hosts', array() );
 $parts[] = array( __( 'Photos', 'journeyline' ), 'trip-gallery', array() );
 $parts[] = array( __( 'Dates and prices', 'journeyline' ), 'departures', array( 'scope' => 'trip' ) );
-$parts[] = array( __( 'Questions', 'journeyline' ), 'trip-faqs', array() );
+$parts[] = array( __( 'Questions', 'journeyline' ), 'trip-faqs', array( 'oneOpen' => ! empty( $attrs['oneOpen'] ) ) );
 $parts[] = array( __( 'Key information', 'journeyline' ), 'trip-key-info', array() );
 if ( ! empty( $attrs['showForm'] ) ) {
 	/* translators: %s: the site's word for a trip, in lower case, such as "trip" or "tour". */

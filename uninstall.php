@@ -21,7 +21,7 @@ if ( ! function_exists( 'journeyline_uninstall_site' ) ) {
 			return;
 		}
 		// Journeyline's own records, and its add-ons': reviews, saved costings and bookings.
-		$types = array( 'jrnl_trip', 'jrnl_departure', 'jrnl_enquiry', 'jrnl_review', 'jrnl_costing', 'jrnl_booking', 'jrnl_host', 'jrnl_alert', 'jrnl_subscriber' );
+		$types = array( 'jrnl_trip', 'jrnl_departure', 'jrnl_enquiry', 'jrnl_review', 'jrnl_costing', 'jrnl_booking', 'jrnl_host', 'jrnl_alert', 'jrnl_subscriber', 'jrnl_terms_copy' );
 		foreach ( $types as $type ) {
 			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT ID FROM {$wpdb->posts} WHERE post_type = %s", $type ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- uninstall; post types aren't registered now.
 			foreach ( $ids as $id ) {
@@ -41,6 +41,8 @@ if ( ! function_exists( 'journeyline_uninstall_site' ) ) {
 				}
 			}
 		}
+		// The Trip manager role; people who had it stay as users, with no role, for an administrator to choose another.
+		remove_role( 'journeyline_trip_manager' );
 		// Settings, from Journeyline and its add-ons.
 		foreach ( array( 'journeyline_settings', 'journeyline_saved_replies', 'journeyline_alert_queue', 'journeyline_calendar_key', 'journeyline_version', 'journeyline_flush_rewrite', 'journeyline_github_token', 'journeyline_last_conversion', 'journeyline_mail_failed', 'journeyline_rates', 'journeyline_designer', 'journeyline_messaging', 'journeyline_costing', 'jlc_rates', 'journeyline_costing_rates', 'journeyline_bookings', 'journeyline_bookings_bank', 'journeyline_bookings_link', 'journeyline_bookings_woocommerce', 'journeyline_bookings_stripe', 'journeyline_bookings_paypal' ) as $option ) {
 			delete_option( $option );

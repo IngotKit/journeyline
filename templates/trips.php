@@ -34,8 +34,11 @@ if ( ! empty( $attrs['featuredOnly'] ) ) {
 	$query['meta_query'] = array( array( 'key' => 'jrnl_featured', 'value' => '1' ) ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- small lists.
 }
 $ids = array_map( 'intval', get_posts( \Journeyline\I18n::in_language( $query ) ) );
+if ( ! empty( $attrs['offersOnly'] ) ) { // Those whose card shows an old price and a saving.
+	$ids = array_values( array_filter( $ids, static fn( $id ) => Blocks::from_was( $id ) > 0 ) );
+}
 if ( ! $ids ) {
-	echo wp_kses( '<div ' . $wrapper . '><p class="jl-empty">' . esc_html__( 'No trips to show yet.', 'journeyline' ) . '</p></div>', \Journeyline\Blocks::allowed_html() );
+	echo wp_kses( '<div ' . $wrapper . '><p class="jl-empty">' . ( empty( $attrs['offersOnly'] ) ? esc_html__( 'No trips to show yet.', 'journeyline' ) : esc_html__( 'No offers at the moment.', 'journeyline' ) ) . '</p></div>', \Journeyline\Blocks::allowed_html() );
 	return;
 }
 if ( ! $more ) {

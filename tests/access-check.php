@@ -38,6 +38,7 @@ $expect = array(
 	'contributor'   => false,
 	'author'        => false,
 	'editor'        => true,
+	Plugin::ROLE    => true,
 	'administrator' => true,
 );
 foreach ( $expect as $role => $allowed ) {

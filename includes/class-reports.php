@@ -186,13 +186,69 @@ final class Reports {
 		$when   = isset( $_GET['when'] ) ? sanitize_key( wp_unslash( $_GET['when'] ) ) : 'upcoming';
 		$trip   = isset( $_GET['trip'] ) ? absint( $_GET['trip'] ) : 0;
 		$months = isset( $_GET['months'] ) ? absint( $_GET['months'] ) : 12;
+		$date   = static function ( $k ) {
+			$raw = isset( $_GET[ $k ] ) ? sanitize_text_field( wp_unslash( $_GET[ $k ] ) ) : '';
+			return preg_match( '/^\d{4}-\d{2}-\d{2}$/', $raw ) && wp_checkdate( (int) substr( $raw, 5, 2 ), (int) substr( $raw, 8, 2 ), (int) substr( $raw, 0, 4 ), $raw ) ? $raw : '';
+		};
+		$from   = $date( 'from' );
+		$to     = $date( 'to' );
 		// phpcs:enable
 		return array(
 			'tab'    => $tab,
 			'when'   => in_array( $when, array( 'upcoming', 'past', 'all' ), true ) ? $when : 'upcoming',
 			'trip'   => $trip,
 			'months' => in_array( $months, array( 3, 6, 12, 24 ), true ) ? $months : 12,
+			'from'   => $from,
+			'to'     => $to,
 		);
+	}
+
+	/**
+	 * The report's first and last day: the exact dates if given, or whole months up to today. With
+	 * only a last day, the year before it.
+	 *
+	 * @param array $a Filters.
+	 * @return string[] Two dates, Y-m-d.
+	 */
+	public static function period( $a ) {
+		$from = (string) ( $a['from'] ?? '' );
+		$to   = (string) ( $a['to'] ?? '' );
+		if ( '' === $from && '' === $to ) {
+			$from = gmdate( 'Y-m-01', strtotime( '-' . ( max( 1, (int) ( $a['months'] ?? 12 ) ) - 1 ) . ' months', strtotime( wp_date( 'Y-m-15' ) ) ) );
+		}
+		$to   = '' === $to ? max( $from, wp_date( 'Y-m-d' ) ) : $to;
+		$from = '' === $from ? gmdate( 'Y-m-d', strtotime( $to . ' -1 year +1 day' ) ) : $from;
+		return $from <= $to ? array( $from, $to ) : array( $to, $from );
+	}
+
+	/**
+	 * The period as a date query for records made in it.
+	 *
+	 * @param array $a Filters.
+	 * @return array
+	 */
+	public static function date_query( $a ) {
+		list( $from, $to ) = self::period( $a );
+		return array( array( 'after' => $from . ' 00:00:00', 'before' => $to . ' 23:59:59', 'inclusive' => true ) );
+	}
+
+	/**
+	 * Every month in the period, oldest first, each starting empty, so months with nothing show too.
+	 *
+	 * @param array $a     Filters.
+	 * @param mixed $empty What each starts with.
+	 * @return array "M Y" => $empty
+	 */
+	public static function months( $a, $empty ) {
+		list( $from, $to ) = self::period( $a );
+		$out = array();
+		$m   = strtotime( substr( $from, 0, 7 ) . '-15' );
+		$end = substr( $to, 0, 7 );
+		for ( $i = 0; $i < 240 && gmdate( 'Y-m', $m ) <= $end; $i++ ) {
+			$out[ wp_date( 'M Y', $m ) ] = $empty;
+			$m                           = strtotime( '+1 month', $m );
+		}
+		return $out;
 	}
 
 	/**
@@ -275,14 +331,10 @@ final class Reports {
 	 * @return array section => [ label => [ enquiries, booked ] ]
 	 */
 	public static function enquiries( $a ) {
-		$since = gmdate( 'Y-m-01 00:00:00', strtotime( '-' . ( $a['months'] - 1 ) . ' months', time() ) );
-		$ids   = get_posts( array( 'post_type' => Enquiries::TYPE, 'post_status' => 'private', 'posts_per_page' => -1, 'fields' => 'ids', 'orderby' => 'date', 'order' => 'ASC', 'date_query' => array( array( 'after' => $since, 'inclusive' => true ) ) ) );
-		$out   = array( 'month' => array(), 'trip' => array(), 'form' => array(), 'source' => array(), 'status' => array() );
-		for ( $i = $a['months'] - 1; $i >= 0; $i-- ) { // Every month shows, even with no enquiries.
-			$out['month'][ wp_date( 'M Y', strtotime( '-' . $i . ' months', strtotime( wp_date( 'Y-m-15' ) ) ) ) ] = array( 0, 0 );
-		}
+		$ids   = get_posts( array( 'post_type' => Enquiries::TYPE, 'post_status' => 'private', 'posts_per_page' => -1, 'fields' => 'ids', 'orderby' => 'date', 'order' => 'ASC', 'date_query' => self::date_query( $a ) ) );
+		$out   = array( 'month' => self::months( $a, array( 0, 0 ) ), 'trip' => array(), 'form' => array(), 'source' => array(), 'status' => array() );
 		$statuses = Inbox::statuses();
-		$forms    = array( 'trip' => __( 'Form on a trip page', 'journeyline' ), 'enquiry' => __( 'General enquiry form', 'journeyline' ), 'designer' => __( 'Trip Designer', 'journeyline' ) );
+		$forms    = array( 'trip' => __( 'Form on a trip page', 'journeyline' ), 'enquiry' => __( 'General enquiry form', 'journeyline' ), 'designer' => __( 'Trip Designer', 'journeyline' ), 'by-hand' => __( 'Added by hand', 'journeyline' ) );
 		foreach ( $ids as $id ) {
 			$data   = (array) get_post_meta( $id, 'jrnl_data', true );
 			$status = Inbox::status( $id );
@@ -342,6 +394,12 @@ final class Reports {
 			echo '<div class="notice notice-' . ( $ok ? 'success' : 'error' ) . '"><p>' . esc_html( $ok ? sprintf( __( 'This week\'s summary is on its way to %s.', 'journeyline' ), self::team_email() ) : __( 'The summary could not be sent. Check that your site can send email.', 'journeyline' ) ) . '</p></div>';
 		}
 		$csv = wp_nonce_url( add_query_arg( array_merge( $a, array( 'action' => 'journeyline_report_csv' ) ), admin_url( 'admin-post.php' ) ), 'journeyline_report_csv' );
+		/**
+		 * Report tabs that look ahead or cover everything, so have no period to choose.
+		 *
+		 * @param array $tabs Tab keys.
+		 */
+		$no_period = (array) apply_filters( 'journeyline_report_no_period', array() );
 		echo '<form method="get" class="jl-report-filters"><input type="hidden" name="post_type" value="' . esc_attr( Content_Types::TRIP ) . '"><input type="hidden" name="page" value="' . esc_attr( self::PAGE ) . '"><input type="hidden" name="tab" value="' . esc_attr( $a['tab'] ) . '">';
 		if ( 'departures' === $a['tab'] ) {
 			echo '<label for="jl-when">' . esc_html__( 'Show', 'journeyline' ) . '</label> <select id="jl-when" name="when">';
@@ -353,21 +411,27 @@ final class Reports {
 				echo '<option value="' . esc_attr( (string) $t ) . '"' . selected( $a['trip'], $t, false ) . '>' . esc_html( get_the_title( $t ) ) . '</option>';
 			}
 			echo '</select>';
-		} else {
+		} elseif ( ! in_array( $a['tab'], $no_period, true ) ) {
 			echo '<label for="jl-months">' . esc_html__( 'Period', 'journeyline' ) . '</label> <select id="jl-months" name="months">';
 			foreach ( array( 3, 6, 12, 24 ) as $m ) {
 				/* translators: %d: months */
 				echo '<option value="' . esc_attr( (string) $m ) . '"' . selected( $a['months'], $m, false ) . '>' . esc_html( sprintf( __( 'Last %d months', 'journeyline' ), $m ) ) . '</option>';
 			}
-			echo '</select>';
+			echo '</select> <label for="jl-from">' . esc_html__( 'or exact dates, from', 'journeyline' ) . '</label> <input type="date" id="jl-from" name="from" value="' . esc_attr( $a['from'] ) . '"> <label for="jl-to">' . esc_html__( 'to', 'journeyline' ) . '</label> <input type="date" id="jl-to" name="to" value="' . esc_attr( $a['to'] ) . '">';
 		}
 		echo ' <button class="button">' . esc_html__( 'Show', 'journeyline' ) . '</button> <a class="button" href="' . esc_url( $csv ) . '">' . esc_html__( 'Download CSV', 'journeyline' ) . '</a> <a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=journeyline_send_summary' ), 'journeyline_send_summary' ) ) . '">' . esc_html__( 'Email me this week\'s summary now', 'journeyline' ) . '</a></form>';
+
+		if ( 'departures' !== $a['tab'] && ! in_array( $a['tab'], $no_period, true ) ) {
+			list( $from, $to ) = self::period( $a );
+			/* translators: 1: first day, 2: last day */
+			echo '<p>' . esc_html( sprintf( __( 'From %1$s to %2$s.', 'journeyline' ), wp_date( 'j F Y', strtotime( $from . ' 12:00' ) ), wp_date( 'j F Y', strtotime( $to . ' 12:00' ) ) ) ) . ( '' !== $a['from'] || '' !== $a['to'] ? ' <a href="' . esc_url( add_query_arg( 'tab', $a['tab'], $base ) ) . '">' . esc_html__( 'Clear the dates', 'journeyline' ) . '</a>' : '' ) . '</p>';
+		}
 
 		if ( ! in_array( $a['tab'], array( 'departures', 'enquiries' ), true ) ) {
 			/**
 			 * Draw an add-on's report tab.
 			 *
-			 * @param array $a Filters: tab, when, trip, months.
+			 * @param array $a Filters: tab, when, trip, months, from, to (see period()).
 			 */
 			do_action( 'journeyline_report_page_' . $a['tab'], $a );
 			echo '</div>';
