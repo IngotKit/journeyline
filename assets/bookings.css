@@ -23,6 +23,9 @@
 .jlb-extra-text { flex: 1; min-width: 0; margin: 0; }
 .jlb-extra-desc { display: block; font-size: .85rem; line-height: 1.4; }
 .jlb-check .jlb-extra-desc { padding-left: calc(20px + .6rem); }
+.jlb-extra .jlb-field select { max-width: 16rem; }
+.jlb-extra-picks { display: flex; flex-wrap: wrap; gap: .5rem; }
+.jlb-local { margin-top: 1rem; font-size: .95em; }
 .jlb-legend { font-weight: 700; margin: 0; font-size: 1.05rem; }
 small.jlb-hint { display: block; font-size: .85rem; line-height: 1.4; }
 /* Traveller details: each traveller in its own box, fields in two columns on wider screens. */

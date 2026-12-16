@@ -39,6 +39,7 @@ final class Builders {
 			'journeyline/breadcrumbs'   => 'Breadcrumbs',
 			'journeyline/talk-bar'      => 'Talk_Bar',
 			'journeyline/trip-hosts'    => 'Trip_Hosts',
+			'journeyline/trip-experiences' => 'Trip_Experiences',
 			'journeyline/trip-key-info' => 'Trip_Key_Info',
 			'journeyline/date-alerts'   => 'Date_Alerts',
 			'journeyline/departure-calendar' => 'Departure_Calendar',

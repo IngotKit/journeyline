@@ -15,6 +15,17 @@
 				el.hidden = parseInt( el.getAttribute( 'data-jlb-name' ), 10 ) > n;
 			} );
 		}
+		// Extras and experiences are for as many people as are travelling, at most.
+		function people( n ) {
+			form.querySelectorAll( 'select[name^="people["]' ).forEach( function ( s ) {
+				if ( parseInt( s.value, 10 ) > n ) {
+					s.value = String( n );
+				}
+				Array.prototype.forEach.call( s.options, function ( o ) {
+					o.hidden = o.disabled = parseInt( o.value, 10 ) > n;
+				} );
+			} );
+		}
 		function update() {
 			var guests = parseInt( ( form.querySelector( '[name="guests"]' ) || {} ).value || '1', 10 );
 			var singles = form.querySelector( '[name="singles"]' );
@@ -22,6 +33,7 @@
 				singles.value = String( guests );
 			}
 			names( guests );
+			people( guests );
 			var q = new URLSearchParams();
 			q.set( 'departure', form.querySelector( '[name="departure"]' ).value );
 			q.set( 'guests', String( guests ) );
@@ -29,7 +41,7 @@
 			form.querySelectorAll( '[name="extras[]"]:checked' ).forEach( function ( x ) {
 				q.append( 'extras[]', x.value );
 			} );
-			form.querySelectorAll( 'select[name^="qty["]' ).forEach( function ( x ) {
+			form.querySelectorAll( 'select[name^="qty["], select[name^="people["]' ).forEach( function ( x ) {
 				q.set( x.name, x.value );
 			} );
 			var promo = form.querySelector( '[name="promo"]' );
@@ -86,7 +98,7 @@
 			if ( e.target.matches( '[name="pay"]' ) ) {
 				label();
 			}
-			if ( e.target.matches( '[name="guests"], [name="singles"], [name="extras[]"], select[name^="qty["], [name="pay"], [name="promo"]' ) ) {
+			if ( e.target.matches( '[name="guests"], [name="singles"], [name="extras[]"], select[name^="qty["], select[name^="people["], [name="pay"], [name="promo"]' ) ) {
 				clearTimeout( timer );
 				timer = setTimeout( update, 150 );
 			}
@@ -115,6 +127,7 @@
 			}
 		} );
 		names( parseInt( ( form.querySelector( '[name="guests"]' ) || {} ).value || '1', 10 ) );
+		people( parseInt( ( form.querySelector( '[name="guests"]' ) || {} ).value || '1', 10 ) );
 	}
 	function boot() {
 		document.querySelectorAll( '[data-jlb]' ).forEach( init );

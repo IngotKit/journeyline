@@ -264,6 +264,17 @@ final class Bookings {
 			/* translators: %d: seats left */
 			return new \WP_Error( 'jlb_seats', sprintf( _n( 'Only %d seat is left on this date.', 'Only %d seats are left on this date.', (int) $st['seats_left'], 'journeyline' ), (int) $st['seats_left'] ) );
 		}
+		/**
+		 * Last check before a booking is made, while nobody else can book this date (an experience
+		 * with few places, for example). Return a WP_Error to refuse it.
+		 *
+		 * @param null|\WP_Error $no    Null to go ahead.
+		 * @param array          $quote The price and choices.
+		 */
+		$no = $over ? null : apply_filters( 'journeyline_booking_can_create', null, $quote );
+		if ( is_wp_error( $no ) ) {
+			return $no;
+		}
 		$id = wp_insert_post(
 			array(
 				'post_type'   => self::TYPE,

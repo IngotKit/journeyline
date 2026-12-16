@@ -268,6 +268,7 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 * New: a Trip manager role, for a team member who looks after trips, dates, enquiries and bookings without the rest of your site.
 * New: a Sold out ribbon on trips with no places left, and "Sold out · Join the waitlist" in place of the next date.
 * New: your own label on a trip's photo.
+* New: Experiences, such as a museum visit, a theatre show or a cooking class. Create each one once, then offer it on any trip, with its own price there if you like. Trips to the same destinations suggest it, and trip pages show it under "Add to your trip" (a new block and shortcode, also part of Trip details).
 * New: an introduction above the day-by-day itinerary.
 * New: the Trips block and shortcode can show only trips on offer; questions can open one at a time.
 * New: bookings in your team's calendar feed (off until you switch it on in Settings).

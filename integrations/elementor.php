@@ -137,6 +137,7 @@ final class Trip_Summary extends Widget { const BLOCK = 'journeyline/trip-summar
 final class Breadcrumbs extends Widget { const BLOCK = 'journeyline/breadcrumbs'; }
 final class Talk_Bar extends Widget { const BLOCK = 'journeyline/talk-bar'; }
 final class Trip_Hosts extends Widget { const BLOCK = 'journeyline/trip-hosts'; }
+final class Trip_Experiences extends Widget { const BLOCK = 'journeyline/trip-experiences'; }
 final class Trip_Key_Info extends Widget { const BLOCK = 'journeyline/trip-key-info'; }
 final class Date_Alerts extends Widget { const BLOCK = 'journeyline/date-alerts'; }
 final class Term_Guide extends Widget { const BLOCK = 'journeyline/term-guide'; }

@@ -10,6 +10,7 @@
 namespace Journeyline\Bookings;
 
 use Journeyline\Departures;
+use Journeyline\Experiences;
 use Journeyline\I18n;
 
 defined( 'ABSPATH' ) || exit;
@@ -71,7 +72,7 @@ final class Pricing {
 	 * A trip's booking options: single supplement and extras (kept on the main-language trip).
 	 *
 	 * @param int $trip Trip ID.
-	 * @return array single (amount), extras (list of id, label, price, per: guest|booking|night, max nights, desc, photo, must)
+	 * @return array single (amount), extras (list of id, label, price, per: guest|booking|night, max nights, desc, photo, must, local), experiences (Experiences::for_trip())
 	 */
 	public static function trip_options( $trip ) {
 		$trip   = I18n::original( (int) $trip );
@@ -86,13 +87,15 @@ final class Pricing {
 					'max'   => 'night' === ( $x['per'] ?? '' ) ? max( 1, min( 14, (int) ( $x['max'] ?? 3 ) ) ) : 1,
 					'desc'  => (string) ( $x['desc'] ?? '' ),
 					'photo' => (int) ( $x['photo'] ?? 0 ),
-					'must'  => ! empty( $x['must'] ) && 'night' !== ( $x['per'] ?? '' ), // On every booking.
+					'must'  => ! empty( $x['must'] ) && 'night' !== ( $x['per'] ?? '' ), // Required: on every booking.
+					'local' => ! empty( $x['must'] ) && ! empty( $x['local'] ) && 'night' !== ( $x['per'] ?? '' ), // Required, but paid locally: shown, not charged here.
 				);
 			}
 		}
 		return array(
 			'single' => max( 0, (float) get_post_meta( $trip, 'jrnl_single_supplement', true ) ),
 			'extras' => $extras,
+			'experiences' => Experiences::for_trip( $trip ),
 		);
 	}
 
@@ -104,7 +107,7 @@ final class Pricing {
 	 * @param int   $singles   Travellers who want their own room.
 	 * @param array $extras    Chosen extra IDs.
 	 * @param int   $today     Unix time to count from (for tests).
-	 * @param array $args      code (a promo code), qty (extra ID => nights), hold (true to hold the seats with a small deposit).
+	 * @param array $args      code (a promo code), qty (extra ID => nights), people (extra ID => how many it is for), hold (true to hold the seats with a small deposit).
 	 * @return array|\WP_Error
 	 */
 	public static function quote( $departure, $guests, $singles = 0, $extras = array(), $today = 0, $args = array() ) {
@@ -133,6 +136,8 @@ final class Pricing {
 			'singles' => 0,
 			'extras'  => array(),
 			'qty'     => array(),
+			'picked'  => array(),
+			'local'   => array(),
 			'promo'   => '',
 		);
 		/**
@@ -140,7 +145,9 @@ final class Pricing {
 		 * codes. Return a WP_Error to refuse the price (with the code jlb_promo for a promo code
 		 * that doesn't apply: the form then shows the price without it, and why).
 		 *
-		 * @param array|\WP_Error $q   lines (list of [label, amount]), singles, extras, qty, promo.
+		 * @param array|\WP_Error $q   lines (list of [label, amount]), singles, extras, qty, promo, picked
+		 *                             (list of id, label, people, nights), local (list of [label, amount]
+		 *                             paid locally, outside the total).
 		 * @param array           $ctx departure, trip, start, guests, price, base, days, now, singles
 		 *                             (asked for), extras (asked for), args (the form's choices).
 		 */
@@ -169,6 +176,8 @@ final class Pricing {
 		$chosen  = (array) ( $q['extras'] ?? array() );
 		$qty     = (array) ( $q['qty'] ?? array() );
 		$promo   = (string) ( $q['promo'] ?? '' );
+		$picked  = (array) ( $q['picked'] ?? array() );
+		$local   = (array) ( $q['local'] ?? array() );
 		$total   = round( max( 0, array_sum( array_column( $lines, 1 ) ) ), 2 );
 		$t        = self::terms( $total, $start, $now );
 		$in_full  = $t['in_full'];
@@ -196,6 +205,8 @@ final class Pricing {
 			'due'       => $due,
 			'qty'       => $qty,
 			'promo'     => $promo,
+			'picked'    => $picked,
+			'local'     => $local,
 			'hold'      => $hold,
 		);
 	}

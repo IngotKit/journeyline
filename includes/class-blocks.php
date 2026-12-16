@@ -108,6 +108,12 @@ final class Blocks {
 				'icon'  => 'groups',
 				'attrs' => array(),
 			),
+			'trip-experiences' => array(
+				'title' => __( 'Add to your trip', 'journeyline' ),
+				'desc'  => __( 'The experiences guests can add to the current trip, as cards with a photo, description and price.', 'journeyline' ),
+				'icon'  => 'tickets-alt',
+				'attrs' => array(),
+			),
 			'trip-key-info' => array(
 				'title' => __( 'Key information', 'journeyline' ),
 				'desc'  => __( 'Length, dates, group size, price, what is included and not, and links to your booking terms and package travel information.', 'journeyline' ),

@@ -61,7 +61,7 @@ final class Plugin {
 	 */
 	public static function boot() {
 		add_filter( 'user_has_cap', array( __CLASS__, 'grant' ) );
-		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'brand', 'menu', 'overview', 'email', 'content-types', 'fields', 'departures', 'repeat', 'trip-editor', 'enquiries', 'add-enquiry', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images', 'term-pages', 'messaging', 'inbox', 'replies', 'holds', 'alerts', 'newsletter', 'feeds', 'hosts', 'seo', 'seo-plugins', 'events', 'reports', 'import-sources', 'import' ) as $part ) {
+		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'brand', 'menu', 'overview', 'email', 'content-types', 'fields', 'departures', 'repeat', 'trip-editor', 'enquiries', 'add-enquiry', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images', 'term-pages', 'messaging', 'inbox', 'replies', 'holds', 'alerts', 'newsletter', 'feeds', 'hosts', 'experiences', 'seo', 'seo-plugins', 'events', 'reports', 'import-sources', 'import' ) as $part ) {
 			require_once DIR . 'includes/class-' . $part . '.php';
 		}
 		add_action( 'plugins_loaded', array( __CLASS__, 'bookings' ), 1 );
@@ -92,6 +92,7 @@ final class Plugin {
 		Alerts::init();
 		Feeds::init();
 		Hosts::init();
+		Experiences::init();
 		Seo::init();
 		Seo_Plugins::init();
 		Events::init();

@@ -299,6 +299,14 @@
 .jl-host-name a { color: inherit; }
 .jl-host-role, .jl-host-langs { margin: 0; font-size: .9em; opacity: .8; }
 .jl-host-line { margin: .4em 0; }
+.jl-exp-intro { margin: 0 0 1em; color: var(--jl-soft); }
+.jl-exp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.25em; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.jl-exp-card { display: flex; flex-direction: column; border: 1px solid var(--jl-line); border-radius: var(--jl-radius); overflow: hidden; margin: 0; }
+.jl-exp-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.jl-exp-body { display: flex; flex-direction: column; gap: .4em; padding: 1em 1.1em 1.1em; flex: 1; }
+.jl-exp-name { font-size: 1.1em; margin: 0; }
+.jl-exp-line { margin: 0; }
+.jl-exp-meta { margin: auto 0 0; padding-top: .3em; font-weight: 600; font-size: .95em; }
 .jl-keyinfo { margin: 0; display: grid; gap: 0; }
 .jl-keyinfo > div { display: grid; grid-template-columns: minmax(8em, 30%) 1fr; gap: 1em; padding: .7em 0; border-bottom: 1px solid currentColor; border-bottom-color: color-mix(in srgb, currentColor 18%, transparent); }
 .jl-keyinfo dt { font-weight: 600; }

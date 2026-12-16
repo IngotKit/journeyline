@@ -74,6 +74,7 @@ final class Trip_Summary extends Module { const BLOCK = 'journeyline/trip-summar
 final class Breadcrumbs extends Module { const BLOCK = 'journeyline/breadcrumbs'; }
 final class Talk_Bar extends Module { const BLOCK = 'journeyline/talk-bar'; }
 final class Trip_Hosts extends Module { const BLOCK = 'journeyline/trip-hosts'; }
+final class Trip_Experiences extends Module { const BLOCK = 'journeyline/trip-experiences'; }
 final class Trip_Key_Info extends Module { const BLOCK = 'journeyline/trip-key-info'; }
 final class Date_Alerts extends Module { const BLOCK = 'journeyline/date-alerts'; }
 final class Term_Guide extends Module { const BLOCK = 'journeyline/term-guide'; }

@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-16T00:17:46+00:00\n"
+"POT-Creation-Date: 2026-12-16T01:28:41+00:00\n"
 "Project-Id-Version: Journeyline 0.24.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/journeyline\n"
 "X-Domain: journeyline\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: journeyline.php:3
-#: includes/class-builders.php:226
+#: includes/class-builders.php:227
 #: integrations/beaver/modules.php:33
 #: integrations/beaver/modules.php:34
 msgid "Journeyline"
@@ -75,7 +75,7 @@ msgid "Show the booking button on departures that can be booked"
 msgstr ""
 
 #: includes/bookings/class-admin.php:185
-#: includes/class-builders.php:132
+#: includes/class-builders.php:133
 #: includes/class-messaging.php:378
 #: assets/editor.js:24
 msgid "Button text"
@@ -139,7 +139,7 @@ msgid "Unpaid bookings let their seats go after this; you can still record a lat
 msgstr ""
 
 #: includes/bookings/class-admin.php:199
-#: includes/bookings/class-form.php:652
+#: includes/bookings/class-form.php:664
 #: includes/class-sample.php:172
 msgid "Travel insurance"
 msgstr ""
@@ -207,7 +207,7 @@ msgstr ""
 
 #: includes/bookings/class-admin.php:251
 #: includes/bookings/class-admin.php:330
-#: includes/bookings/class-form.php:568
+#: includes/bookings/class-form.php:580
 #: includes/class-add-enquiry.php:125
 #: includes/class-enquiries.php:303
 #: templates/enquiry-form.php:68
@@ -215,7 +215,7 @@ msgid "Travellers"
 msgstr ""
 
 #: includes/bookings/class-admin.php:252
-#: includes/bookings/class-form.php:222
+#: includes/bookings/class-form.php:226
 #: includes/class-privacy.php:230
 #: includes/class-reports.php:454
 msgid "Total"
@@ -287,7 +287,7 @@ msgstr ""
 
 #: includes/bookings/class-admin.php:342
 #: includes/class-privacy.php:233
-#: templates/trip-key-info.php:64
+#: templates/trip-key-info.php:75
 msgid "Booking terms"
 msgstr ""
 
@@ -297,6 +297,7 @@ msgstr ""
 
 #. translators: %s: price
 #: includes/bookings/class-admin.php:344
+#: includes/class-experiences.php:197
 #: templates/print-itinerary.php:32
 #: templates/print-itinerary.php:34
 #: templates/trip-facts.php:26
@@ -458,74 +459,74 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: guest name, 2: trip, 3: date
-#: includes/bookings/class-bookings.php:272
-#: includes/bookings/class-bookings.php:350
+#: includes/bookings/class-bookings.php:283
+#: includes/bookings/class-bookings.php:361
 #, php-format
 msgid "%1$s · %2$s · %3$s"
 msgstr ""
 
-#: includes/bookings/class-bookings.php:308
-#: includes/bookings/class-bookings.php:398
+#: includes/bookings/class-bookings.php:319
+#: includes/bookings/class-bookings.php:409
 msgid "Booking made."
 msgstr ""
 
-#: includes/bookings/class-bookings.php:336
+#: includes/bookings/class-bookings.php:347
 msgid "There is nothing to pay on this booking."
 msgstr ""
 
-#: includes/bookings/class-bookings.php:339
-#: includes/bookings/class-form.php:338
+#: includes/bookings/class-bookings.php:350
+#: includes/bookings/class-form.php:350
 #: includes/class-alerts.php:131
-#: includes/class-blocks.php:335
+#: includes/class-blocks.php:341
 #: includes/class-enquiries.php:359
 #: includes/class-newsletter.php:112
 msgid "Enter an email address like name@example.com."
 msgstr ""
 
-#: includes/bookings/class-bookings.php:350
+#: includes/bookings/class-bookings.php:361
 msgid "dates to be agreed"
 msgstr ""
 
-#: includes/bookings/class-bookings.php:414
+#: includes/bookings/class-bookings.php:425
 msgid "Dates to be agreed"
 msgstr ""
 
-#: includes/bookings/class-bookings.php:425
+#: includes/bookings/class-bookings.php:436
 msgid "Gift voucher"
 msgstr ""
 
-#: includes/bookings/class-bookings.php:465
-#: includes/bookings/class-bookings.php:547
+#: includes/bookings/class-bookings.php:476
+#: includes/bookings/class-bookings.php:558
 msgid "That booking doesn't exist."
 msgstr ""
 
-#: includes/bookings/class-bookings.php:469
+#: includes/bookings/class-bookings.php:480
 msgid "Enter an amount above zero."
 msgstr ""
 
 #. translators: %s: date
-#: includes/bookings/class-bookings.php:502
+#: includes/bookings/class-bookings.php:513
 #, php-format
 msgid "Hold payment received; seats held until %s."
 msgstr ""
 
-#: includes/bookings/class-bookings.php:511
+#: includes/bookings/class-bookings.php:522
 msgid "Refund recorded."
 msgstr ""
 
-#: includes/bookings/class-bookings.php:511
+#: includes/bookings/class-bookings.php:522
 msgid "Payment recorded."
 msgstr ""
 
-#: includes/bookings/class-bookings.php:556
+#: includes/bookings/class-bookings.php:567
 msgid "Booking cancelled."
 msgstr ""
 
-#: includes/bookings/class-bookings.php:633
+#: includes/bookings/class-bookings.php:644
 msgid "Not paid in time; the seats went back on sale."
 msgstr ""
 
-#: includes/bookings/class-bookings.php:633
+#: includes/bookings/class-bookings.php:644
 msgid "Not paid in time."
 msgstr ""
 
@@ -605,7 +606,11 @@ msgstr ""
 msgid "Still to pay: %s"
 msgstr ""
 
-#: includes/bookings/class-emails.php:125
+#: includes/bookings/class-emails.php:105
+msgid "To pay locally, not in the total above:"
+msgstr ""
+
+#: includes/bookings/class-emails.php:132
 msgid "See your booking"
 msgstr ""
 
@@ -613,10 +618,10 @@ msgstr ""
 #. translators: %s: guest's name
 #. translators: %s: guest's first name
 #. translators: %s: name
-#: includes/bookings/class-emails.php:139
-#: includes/bookings/class-emails.php:205
-#: includes/bookings/class-emails.php:244
-#: includes/bookings/class-emails.php:270
+#: includes/bookings/class-emails.php:146
+#: includes/bookings/class-emails.php:212
+#: includes/bookings/class-emails.php:251
+#: includes/bookings/class-emails.php:277
 #: includes/class-enquiries.php:529
 #: includes/class-holds.php:198
 #: includes/class-newsletter.php:250
@@ -624,157 +629,157 @@ msgstr ""
 msgid "Hello %s,"
 msgstr ""
 
-#: includes/bookings/class-emails.php:141
+#: includes/bookings/class-emails.php:148
 msgid "Thank you for your order. We email the voucher code as soon as your payment is through."
 msgstr ""
 
-#: includes/bookings/class-emails.php:141
+#: includes/bookings/class-emails.php:148
 msgid "Thank you for booking. Your gift voucher has paid the deposit, so your seats are confirmed."
 msgstr ""
 
-#: includes/bookings/class-emails.php:141
+#: includes/bookings/class-emails.php:148
 msgid "Thank you for booking. Your seats are held while you pay; they are confirmed when your first payment arrives."
 msgstr ""
 
 #. translators: %s: link
-#: includes/bookings/class-emails.php:151
+#: includes/bookings/class-emails.php:158
 #, php-format
 msgid "Your booking, and a way to pay: %s"
 msgstr ""
 
 #. translators: %s: link to the booking terms
-#: includes/bookings/class-emails.php:157
+#: includes/bookings/class-emails.php:164
 #, php-format
 msgid "The booking terms: %s"
 msgstr ""
 
 #. translators: %s: booking reference
-#: includes/bookings/class-emails.php:161
+#: includes/bookings/class-emails.php:168
 #, php-format
 msgid "Your booking %s"
 msgstr ""
 
 #. translators: %s: where the guest came from
-#: includes/bookings/class-emails.php:166
+#: includes/bookings/class-emails.php:173
 #, php-format
 msgid "Came from: %s"
 msgstr ""
 
 #. translators: 1: name, 2: email, 3: phone
-#: includes/bookings/class-emails.php:170
+#: includes/bookings/class-emails.php:177
 #, php-format
 msgid "Guest: %1$s, %2$s %3$s"
 msgstr ""
 
 #. translators: %s: names
-#: includes/bookings/class-emails.php:173
+#: includes/bookings/class-emails.php:180
 #, php-format
 msgid "Travellers: %s"
 msgstr ""
 
 #. translators: %s: text
-#: includes/bookings/class-emails.php:177
+#: includes/bookings/class-emails.php:184
 #, php-format
 msgid "Needs: %s"
 msgstr ""
 
 #. translators: %s: payment method
-#: includes/bookings/class-emails.php:181
+#: includes/bookings/class-emails.php:188
 #, php-format
 msgid "Paying by: %s"
 msgstr ""
 
 #. translators: 1: reference, 2: name
-#: includes/bookings/class-emails.php:185
+#: includes/bookings/class-emails.php:192
 #, php-format
 msgid "New booking %1$s: %2$s"
 msgstr ""
 
 #. translators: %s: amount
-#: includes/bookings/class-emails.php:208
+#: includes/bookings/class-emails.php:215
 #, php-format
 msgid "Here are the details for your payment of %s."
 msgstr ""
 
 #. translators: %s: booking reference
-#: includes/bookings/class-emails.php:217
+#: includes/bookings/class-emails.php:224
 #, php-format
 msgid "How to pay for booking %s"
 msgstr ""
 
 #. translators: %s: amount
-#: includes/bookings/class-emails.php:219
+#: includes/bookings/class-emails.php:226
 #, php-format
 msgid "Payment details for %s emailed to the guest."
 msgstr ""
 
 #. translators: 1: amount, 2: reference
-#: includes/bookings/class-emails.php:231
+#: includes/bookings/class-emails.php:238
 #, php-format
 msgid "Gift voucher paid: %1$s, %2$s"
 msgstr ""
 
-#: includes/bookings/class-emails.php:238
+#: includes/bookings/class-emails.php:245
 msgid "Your trip is paid in full."
 msgstr ""
 
 #. translators: 1: date, 2: amount
-#: includes/bookings/class-emails.php:240
-#: includes/bookings/class-form.php:687
+#: includes/bookings/class-emails.php:247
+#: includes/bookings/class-form.php:699
 #, php-format
 msgid "Your seats are held until %1$s. Please pay the rest of the deposit, %2$s, by then."
 msgstr ""
 
-#: includes/bookings/class-emails.php:241
+#: includes/bookings/class-emails.php:248
 msgid "Your seats are confirmed."
 msgstr ""
 
-#: includes/bookings/class-emails.php:248
+#: includes/bookings/class-emails.php:255
 #, php-format
 msgid "We have refunded %s to you. It can take a few days to reach your account."
 msgstr ""
 
-#: includes/bookings/class-emails.php:250
+#: includes/bookings/class-emails.php:257
 #, php-format
 msgid "Thank you: we have received %s."
 msgstr ""
 
 #. translators: %s: reference
-#: includes/bookings/class-emails.php:257
+#: includes/bookings/class-emails.php:264
 #, php-format
 msgid "Refund for booking %s"
 msgstr ""
 
-#: includes/bookings/class-emails.php:257
+#: includes/bookings/class-emails.php:264
 #, php-format
 msgid "Payment received for booking %s"
 msgstr ""
 
 #. translators: 1: payment or refund, 2: amount, 3: reference
-#: includes/bookings/class-emails.php:259
+#: includes/bookings/class-emails.php:266
 #, php-format
 msgid "%1$s of %2$s on booking %3$s"
 msgstr ""
 
-#: includes/bookings/class-emails.php:259
-#: includes/bookings/class-form.php:713
+#: includes/bookings/class-emails.php:266
+#: includes/bookings/class-form.php:725
 #: includes/class-privacy.php:237
 msgid "Refund"
 msgstr ""
 
-#: includes/bookings/class-emails.php:259
+#: includes/bookings/class-emails.php:266
 #: includes/class-privacy.php:237
 msgid "Payment"
 msgstr ""
 
 #. translators: %s: reference
-#: includes/bookings/class-emails.php:273
+#: includes/bookings/class-emails.php:280
 #, php-format
 msgid "Your booking %s has been cancelled. If you have paid anything, we will be in touch about it."
 msgstr ""
 
 #. translators: %s: reference
-#: includes/bookings/class-emails.php:276
+#: includes/bookings/class-emails.php:283
 #, php-format
 msgid "Booking %s cancelled"
 msgstr ""
@@ -792,37 +797,37 @@ msgstr ""
 msgid "Guests book a date and pay their deposit. Shows their booking afterwards."
 msgstr ""
 
-#: includes/bookings/class-form.php:168
-#: includes/bookings/class-form.php:525
+#: includes/bookings/class-form.php:172
+#: includes/bookings/class-form.php:537
 msgid "This date can't be booked online. Please ask us about it."
 msgstr ""
 
-#: includes/bookings/class-form.php:174
+#: includes/bookings/class-form.php:178
 msgid "Too many codes tried. Please wait a few minutes, then try again."
 msgstr ""
 
-#: includes/bookings/class-form.php:225
+#: includes/bookings/class-form.php:229
 msgid "Paid in full on booking"
 msgstr ""
 
-#: includes/bookings/class-form.php:225
+#: includes/bookings/class-form.php:229
 msgid "To pay now (in full)"
 msgstr ""
 
-#: includes/bookings/class-form.php:225
+#: includes/bookings/class-form.php:229
 msgid "Paid in full on booking, as the trip was soon"
 msgstr ""
 
-#: includes/bookings/class-form.php:225
+#: includes/bookings/class-form.php:229
 msgid "To pay now (in full, as the trip is soon)"
 msgstr ""
 
-#: includes/bookings/class-form.php:227
+#: includes/bookings/class-form.php:231
 msgid "To pay now, to hold your seats"
 msgstr ""
 
 #. translators: 1: deposit percentage, 2: days
-#: includes/bookings/class-form.php:229
+#: includes/bookings/class-form.php:233
 #, php-format
 msgid "Rest of the deposit (%1$s%%), within %2$d day"
 msgid_plural "Rest of the deposit (%1$s%%), within %2$d days"
@@ -830,68 +835,72 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: date
-#: includes/bookings/class-form.php:231
-#: includes/bookings/class-form.php:241
+#: includes/bookings/class-form.php:235
+#: includes/bookings/class-form.php:245
 #, php-format
 msgid "Balance, due by %s"
 msgstr ""
 
-#: includes/bookings/class-form.php:236
+#: includes/bookings/class-form.php:240
 #, php-format
 msgid "Deposit (%s%%)"
 msgstr ""
 
-#: includes/bookings/class-form.php:238
+#: includes/bookings/class-form.php:242
 #, php-format
 msgid "Deposit to pay now (%s%%)"
 msgstr ""
 
 #. translators: %s: date
-#: includes/bookings/class-form.php:241
+#: includes/bookings/class-form.php:245
 msgid "Balance"
 msgstr ""
 
-#: includes/bookings/class-form.php:256
+#: includes/bookings/class-form.php:249
+msgid "To pay locally, not in the total above"
+msgstr ""
+
+#: includes/bookings/class-form.php:268
 msgid "This page was open for a long time. Please check your choices and send it again."
 msgstr ""
 
-#: includes/bookings/class-form.php:293
+#: includes/bookings/class-form.php:305
 msgid "Please try again."
 msgstr ""
 
-#: includes/bookings/class-form.php:298
+#: includes/bookings/class-form.php:310
 msgid "We have had several bookings from you in the last hour. Please message us instead."
 msgstr ""
 
-#: includes/bookings/class-form.php:335
+#: includes/bookings/class-form.php:347
 msgid "Enter your name."
 msgstr ""
 
-#: includes/bookings/class-form.php:341
+#: includes/bookings/class-form.php:353
 msgid "Choose how you would like to pay."
 msgstr ""
 
-#: includes/bookings/class-form.php:344
+#: includes/bookings/class-form.php:356
 msgid "Tick the box to accept the booking terms."
 msgstr ""
 
-#: includes/bookings/class-form.php:346
+#: includes/bookings/class-form.php:358
 msgid "The booking terms changed while this page was open. Please read them again, then tick the box."
 msgstr ""
 
-#: includes/bookings/class-form.php:349
+#: includes/bookings/class-form.php:361
 msgid "Tick the box to confirm you are 18 or over. If you are younger, please ask a parent or guardian to book."
 msgstr ""
 
-#: includes/bookings/class-form.php:467
+#: includes/bookings/class-form.php:479
 msgid "We couldn't find that booking. Please use the link in your booking email."
 msgstr ""
 
-#: includes/bookings/class-form.php:481
+#: includes/bookings/class-form.php:493
 msgid "Choose a date to book:"
 msgstr ""
 
-#: includes/bookings/class-form.php:553
+#: includes/bookings/class-form.php:565
 #: includes/class-departures.php:371
 #: includes/class-reports.php:420
 #: templates/departure-calendar.php:88
@@ -900,46 +909,46 @@ msgid "to"
 msgstr ""
 
 #. translators: 1: price per person, 2: seats left note
-#: includes/bookings/class-form.php:555
+#: includes/bookings/class-form.php:567
 #, php-format
 msgid "%1$s per person · %2$s"
 msgstr ""
 
-#: includes/bookings/class-form.php:559
+#: includes/bookings/class-form.php:571
 #: includes/class-alerts.php:137
 #: includes/class-enquiries.php:373
 #: includes/class-newsletter.php:118
 msgid "Some details need another look."
 msgstr ""
 
-#: includes/bookings/class-form.php:567
+#: includes/bookings/class-form.php:579
 msgid "Who's going"
 msgstr ""
 
-#: includes/bookings/class-form.php:574
+#: includes/bookings/class-form.php:586
 msgid "Travellers' names (optional)"
 msgstr ""
 
 #. translators: %d: traveller number
-#: includes/bookings/class-form.php:578
+#: includes/bookings/class-form.php:590
 #, php-format
 msgid "Traveller %d"
 msgstr ""
 
-#: includes/bookings/class-form.php:588
+#: includes/bookings/class-form.php:600
 msgid "Your price"
 msgstr ""
 
-#: includes/bookings/class-form.php:593
+#: includes/bookings/class-form.php:605
 msgid "Your details"
 msgstr ""
 
-#: includes/bookings/class-form.php:594
+#: includes/bookings/class-form.php:606
 #: templates/enquiry-form.php:40
 msgid "Your name"
 msgstr ""
 
-#: includes/bookings/class-form.php:594
+#: includes/bookings/class-form.php:606
 #: includes/class-add-enquiry.php:46
 #: includes/class-add-enquiry.php:102
 #: includes/class-alerts.php:446
@@ -954,128 +963,128 @@ msgstr ""
 msgid "Email"
 msgstr ""
 
-#: includes/bookings/class-form.php:594
+#: includes/bookings/class-form.php:606
 msgid "Phone or WhatsApp, with country code (optional)"
 msgstr ""
 
-#: includes/bookings/class-form.php:597
+#: includes/bookings/class-form.php:609
 msgid "Diet, health or anything else we should know (optional)"
 msgstr ""
 
-#: includes/bookings/class-form.php:599
+#: includes/bookings/class-form.php:611
 msgid "How would you like to pay?"
 msgstr ""
 
-#: includes/bookings/class-form.php:607
+#: includes/bookings/class-form.php:619
 msgid "I am 18 or over."
 msgstr ""
 
 #. translators: %s: link to the booking terms
-#: includes/bookings/class-form.php:611
+#: includes/bookings/class-form.php:623
 #, php-format
 msgid "I have read and accept the %s."
 msgstr ""
 
-#: includes/bookings/class-form.php:611
+#: includes/bookings/class-form.php:623
 msgid "booking terms"
 msgstr ""
 
-#: includes/bookings/class-form.php:613
+#: includes/bookings/class-form.php:625
 msgid "Book and pay the deposit"
 msgstr ""
 
-#: includes/bookings/class-form.php:613
+#: includes/bookings/class-form.php:625
 msgid "Book and hold my seats"
 msgstr ""
 
-#: includes/bookings/class-form.php:615
+#: includes/bookings/class-form.php:627
 msgid "Your seats are held while you pay, and confirmed when your first payment arrives. We email you the details."
 msgstr ""
 
-#: includes/bookings/class-form.php:657
+#: includes/bookings/class-form.php:669
 msgid "Get a quote"
 msgstr ""
 
-#: includes/bookings/class-form.php:657
+#: includes/bookings/class-form.php:669
 #: includes/class-overview.php:168
 msgid "(opens in a new tab)"
 msgstr ""
 
 #. translators: %s: booking reference
-#: includes/bookings/class-form.php:675
+#: includes/bookings/class-form.php:687
 #, php-format
 msgid "Booking %s"
 msgstr ""
 
-#: includes/bookings/class-form.php:678
+#: includes/bookings/class-form.php:690
 msgid "Thank you: the voucher is paid, and we have emailed it to you."
 msgstr ""
 
 #. translators: 1: amount, 2: amount, 3: days
-#: includes/bookings/class-form.php:684
+#: includes/bookings/class-form.php:696
 #, php-format
 msgid "To hold your seats, please pay %1$s now. The rest of the deposit, %2$s, is then due within %3$d day."
 msgid_plural "To hold your seats, please pay %1$s now. The rest of the deposit, %2$s, is then due within %3$d days."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/bookings/class-form.php:690
+#: includes/bookings/class-form.php:702
 msgid "Thank you: your payment is in, and your seats are confirmed."
 msgstr ""
 
-#: includes/bookings/class-form.php:692
+#: includes/bookings/class-form.php:704
 msgid "Thank you. We'll confirm your booking as soon as the payment service tells us the payment is through, usually within minutes."
 msgstr ""
 
-#: includes/bookings/class-form.php:695
+#: includes/bookings/class-form.php:707
 msgid "The payment couldn't start. Please try again below, or choose another way to pay."
 msgstr ""
 
-#: includes/bookings/class-form.php:698
-#: includes/bookings/class-form.php:703
+#: includes/bookings/class-form.php:710
+#: includes/bookings/class-form.php:715
 #: includes/bookings/connectors/class-bank.php:44
 msgid "How to pay"
 msgstr ""
 
 #. translators: %s: amount
-#: includes/bookings/class-form.php:700
+#: includes/bookings/class-form.php:712
 #, php-format
 msgid "Go to the payment page to pay %s"
 msgstr ""
 
-#: includes/bookings/class-form.php:705
+#: includes/bookings/class-form.php:717
 msgid "Your booking"
 msgstr ""
 
-#: includes/bookings/class-form.php:711
+#: includes/bookings/class-form.php:723
 msgid "Payments"
 msgstr ""
 
 #. translators: %s: amount
-#: includes/bookings/class-form.php:723
+#: includes/bookings/class-form.php:735
 #, php-format
 msgid "Pay %s now"
 msgstr ""
 
-#: includes/bookings/class-form.php:727
+#: includes/bookings/class-form.php:739
 msgid "Continue to pay"
 msgstr ""
 
-#: includes/bookings/class-pricing.php:32
+#: includes/bookings/class-pricing.php:33
 msgid "Reserve your seat"
 msgstr ""
 
-#: includes/bookings/class-pricing.php:114
-#: includes/bookings/class-pricing.php:121
+#: includes/bookings/class-pricing.php:117
+#: includes/bookings/class-pricing.php:124
 msgid "This date can't be booked online yet. Please ask us about it."
 msgstr ""
 
-#: includes/bookings/class-pricing.php:124
+#: includes/bookings/class-pricing.php:127
 msgid "Choose how many are travelling."
 msgstr ""
 
 #. translators: 1: number of travellers, 2: price per person
-#: includes/bookings/class-pricing.php:128
+#: includes/bookings/class-pricing.php:131
 #, php-format
 msgid "%1$d traveller × %2$s"
 msgid_plural "%1$d travellers × %2$s"
@@ -1346,7 +1355,7 @@ msgstr ""
 #: includes/class-alerts.php:49
 #: includes/class-alerts.php:227
 #: includes/class-alerts.php:443
-#: includes/class-blocks.php:124
+#: includes/class-blocks.php:130
 #: includes/class-settings.php:270
 msgid "Date alerts"
 msgstr ""
@@ -1579,7 +1588,7 @@ msgid "Two or three plain sentences saying what the current trip is."
 msgstr ""
 
 #: includes/class-blocks.php:106
-#: templates/trip-details.php:34
+#: templates/trip-details.php:35
 msgid "Your hosts"
 msgstr ""
 
@@ -1588,141 +1597,150 @@ msgid "The hosts and guides chosen for the current trip."
 msgstr ""
 
 #: includes/class-blocks.php:112
-#: templates/trip-details.php:38
-msgid "Key information"
+#: templates/trip-details.php:34
+msgid "Add to your trip"
 msgstr ""
 
 #: includes/class-blocks.php:113
-msgid "Length, dates, group size, price, what is included and not, and links to your booking terms and package travel information."
+msgid "The experiences guests can add to the current trip, as cards with a photo, description and price."
 msgstr ""
 
 #: includes/class-blocks.php:118
-msgid "Departure calendar"
+#: templates/trip-details.php:39
+msgid "Key information"
 msgstr ""
 
 #: includes/class-blocks.php:119
-msgid "Upcoming departures month by month, with their status and price. On a trip page it shows that trip's dates; elsewhere, every trip's, or one destination's."
+msgid "Length, dates, group size, price, what is included and not, and links to your booking terms and package travel information."
+msgstr ""
+
+#: includes/class-blocks.php:124
+msgid "Departure calendar"
 msgstr ""
 
 #: includes/class-blocks.php:125
-msgid "A small form: \"Tell me when new dates are published\", for the current trip or destination, the destination you choose, or any trip."
-msgstr ""
-
-#: includes/class-blocks.php:130
-msgid "Destination guide"
+msgid "Upcoming departures month by month, with their status and price. On a trip page it shows that trip's dates; elsewhere, every trip's, or one destination's."
 msgstr ""
 
 #: includes/class-blocks.php:131
-msgid "A destination's or trip style's introduction, when to go and questions, from its edit screen. On its own page it shows that one; elsewhere, enter its slug."
+msgid "A small form: \"Tell me when new dates are published\", for the current trip or destination, the destination you choose, or any trip."
 msgstr ""
 
 #: includes/class-blocks.php:136
-msgid "Newsletter sign-up"
+msgid "Destination guide"
 msgstr ""
 
 #: includes/class-blocks.php:137
-msgid "A short form to join your newsletter, with a consent box. Sign-ups are under Journeyline, then Newsletter."
+msgid "A destination's or trip style's introduction, when to go and questions, from its edit screen. On its own page it shows that one; elsewhere, enter its slug."
 msgstr ""
 
 #: includes/class-blocks.php:142
-msgid "Talk to us bar"
+msgid "Newsletter sign-up"
 msgstr ""
 
 #: includes/class-blocks.php:143
-msgid "A bar fixed to the bottom of the screen on phones and tablets: the trip's price, WhatsApp and a button to the enquiry form. Add it once to the trip page template."
+msgid "A short form to join your newsletter, with a consent box. Sign-ups are under Journeyline, then Newsletter."
 msgstr ""
 
 #: includes/class-blocks.php:148
+msgid "Talk to us bar"
+msgstr ""
+
+#: includes/class-blocks.php:149
+msgid "A bar fixed to the bottom of the screen on phones and tablets: the trip's price, WhatsApp and a button to the enquiry form. Add it once to the trip page template."
+msgstr ""
+
+#: includes/class-blocks.php:154
 #: includes/class-trip-editor.php:62
 msgid "Trip details"
 msgstr ""
 
-#: includes/class-blocks.php:149
+#: includes/class-blocks.php:155
 msgid "Everything about the current trip, each part with its heading: facts, highlights, day by day, included and not, dates and prices, and an enquiry form. Empty parts are left out."
 msgstr ""
 
 #. translators: %s: the site's word for a trip, such as "Trip" or "Tour".
-#: includes/class-blocks.php:286
+#: includes/class-blocks.php:292
 #, php-format
 msgid "Single %s"
 msgstr ""
 
-#: includes/class-blocks.php:287
+#: includes/class-blocks.php:293
 msgid "Journeyline's page for one trip: breadcrumbs, title, photo, story, the Trip details block and the Talk to us bar."
 msgstr ""
 
-#: includes/class-blocks.php:332
+#: includes/class-blocks.php:338
 msgid "Sending…"
 msgstr ""
 
-#: includes/class-blocks.php:333
+#: includes/class-blocks.php:339
 msgid "Sorry, that did not send. Please check your connection and try again."
 msgstr ""
 
-#: includes/class-blocks.php:334
+#: includes/class-blocks.php:340
 #: includes/class-enquiries.php:356
 msgid "Enter your name so we know who to reply to."
 msgstr ""
 
-#: includes/class-blocks.php:336
+#: includes/class-blocks.php:342
 #: includes/class-enquiries.php:362
 msgid "Tick the box so we can reply to you."
 msgstr ""
 
 #. translators: 1: number shown, 2: total
-#: includes/class-blocks.php:338
+#: includes/class-blocks.php:344
 #, php-format
 msgid "Showing %1$s of %2$s"
 msgstr ""
 
-#: includes/class-blocks.php:340
+#: includes/class-blocks.php:346
 msgid "Photo viewer"
 msgstr ""
 
-#: includes/class-blocks.php:341
+#: includes/class-blocks.php:347
 msgid "Previous photo"
 msgstr ""
 
-#: includes/class-blocks.php:342
+#: includes/class-blocks.php:348
 msgid "Next photo"
 msgstr ""
 
-#: includes/class-blocks.php:343
+#: includes/class-blocks.php:349
 msgid "Close"
 msgstr ""
 
 #. translators: 1: photo number, 2: number of photos
-#: includes/class-blocks.php:345
+#: includes/class-blocks.php:351
 #, php-format
 msgid "Photo %1$s of %2$s"
 msgstr ""
 
-#: includes/class-blocks.php:691
+#: includes/class-blocks.php:697
 #: includes/class-departures.php:263
 msgid "Sold out"
 msgstr ""
 
-#: includes/class-blocks.php:698
+#: includes/class-blocks.php:704
 #: includes/class-trip-editor.php:126
 msgid "Featured"
 msgstr ""
 
 #. translators: %s: amount saved
-#: includes/class-blocks.php:702
+#: includes/class-blocks.php:708
 #: templates/departures.php:101
 #, php-format
 msgid "Save %s"
 msgstr ""
 
 #. translators: 1: fewest guests, 2: most guests
-#: includes/class-blocks.php:723
+#: includes/class-blocks.php:729
 #: templates/print-itinerary.php:55
 #: templates/trip-key-info.php:41
 #, php-format
 msgid "%1$d to %2$d guests"
 msgstr ""
 
-#: includes/class-blocks.php:723
+#: includes/class-blocks.php:729
 #: templates/trip-key-info.php:41
 #, php-format
 msgid "Up to %d guest"
@@ -1731,14 +1749,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: months, such as "Feb to Mar, May to Sep"
-#: includes/class-blocks.php:734
+#: includes/class-blocks.php:740
 #, php-format
 msgid "Runs %s"
 msgstr ""
 
 #. translators: %d: number of days
 #. translators: %d: days
-#: includes/class-blocks.php:747
+#: includes/class-blocks.php:753
 #: includes/class-import.php:498
 #: includes/class-seo-plugins.php:104
 #: templates/print-itinerary.php:40
@@ -1750,19 +1768,19 @@ msgid_plural "%d days"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-blocks.php:752
+#: includes/class-blocks.php:758
 #: templates/departures.php:104
 msgid "Was"
 msgstr ""
 
 #. translators: %s: price
-#: includes/class-blocks.php:755
+#: includes/class-blocks.php:761
 #: templates/departure-calendar.php:94
 #, php-format
 msgid "From %s"
 msgstr ""
 
-#: includes/class-blocks.php:757
+#: includes/class-blocks.php:763
 #: includes/class-trip-editor.php:125
 #: templates/departure-calendar.php:96
 #: templates/departures.php:112
@@ -1771,78 +1789,78 @@ msgid "Price on request"
 msgstr ""
 
 #. translators: 1: date, 2: status note
-#: includes/class-blocks.php:764
+#: includes/class-blocks.php:770
 #, php-format
 msgid "Next: %1$s · %2$s"
 msgstr ""
 
-#: includes/class-blocks.php:766
+#: includes/class-blocks.php:772
 msgid "Next date"
 msgid_plural "Next dates"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/class-blocks.php:819
+#: includes/class-blocks.php:825
 msgid "all year"
 msgstr ""
 
 #. translators: 1: first month, 2: last month, both short, such as Feb and Mar
 #. translators: 1: start date, 2: end date
-#: includes/class-blocks.php:838
+#: includes/class-blocks.php:844
 #: includes/class-search.php:138
 #: templates/print-itinerary.php:231
 #, php-format
 msgid "%1$s to %2$s"
 msgstr ""
 
-#: includes/class-blocks.php:881
+#: includes/class-blocks.php:887
 msgid "Recommended"
 msgstr ""
 
-#: includes/class-blocks.php:882
+#: includes/class-blocks.php:888
 #: assets/editor.js:43
 msgid "Soonest departure"
 msgstr ""
 
-#: includes/class-blocks.php:883
+#: includes/class-blocks.php:889
 #: assets/editor.js:43
 msgid "Price, low to high"
 msgstr ""
 
-#: includes/class-blocks.php:884
+#: includes/class-blocks.php:890
 #: assets/editor.js:43
 msgid "Price, high to low"
 msgstr ""
 
-#: includes/class-blocks.php:885
+#: includes/class-blocks.php:891
 #: assets/editor.js:43
 msgid "Shortest first"
 msgstr ""
 
-#: includes/class-blocks.php:886
+#: includes/class-blocks.php:892
 #: assets/editor.js:43
 msgid "Longest first"
 msgstr ""
 
-#: includes/class-blocks.php:889
+#: includes/class-blocks.php:895
 msgid "Top rated"
 msgstr ""
 
-#: includes/class-blocks.php:891
+#: includes/class-blocks.php:897
 #: assets/editor.js:43
 msgid "Name, A to Z"
 msgstr ""
 
-#: includes/class-blocks.php:994
+#: includes/class-blocks.php:1000
 msgid "Sort by"
 msgstr ""
 
-#: includes/class-blocks.php:998
+#: includes/class-blocks.php:1004
 msgid "Sort"
 msgstr ""
 
 #. translators: %s: the site's word for several trips, in lower case
-#: includes/class-blocks.php:1009
+#: includes/class-blocks.php:1015
 #, php-format
 msgid "Show more %s"
 msgstr ""
@@ -2075,115 +2093,115 @@ msgstr ""
 msgid "Open the itinerary"
 msgstr ""
 
-#: includes/class-builders.php:120
+#: includes/class-builders.php:121
 msgid "Only this destination"
 msgstr ""
 
-#: includes/class-builders.php:121
+#: includes/class-builders.php:122
 msgid "Only this trip style"
 msgstr ""
 
-#: includes/class-builders.php:122
+#: includes/class-builders.php:123
 msgid "How many (0 for all)"
 msgstr ""
 
-#: includes/class-builders.php:123
+#: includes/class-builders.php:124
 #: assets/editor.js:17
 msgid "Show filters"
 msgstr ""
 
-#: includes/class-builders.php:124
+#: includes/class-builders.php:125
 msgid "Which reviews"
 msgstr ""
 
-#: includes/class-builders.php:124
+#: includes/class-builders.php:125
 #: assets/editor.js:18
 msgid "Which departures"
 msgstr ""
 
-#: includes/class-builders.php:125
+#: includes/class-builders.php:126
 #: assets/editor.js:19
 msgid "Group by month"
 msgstr ""
 
-#: includes/class-builders.php:126
+#: includes/class-builders.php:127
 #: assets/editor.js:20
 msgid "Open the first day"
 msgstr ""
 
-#: includes/class-builders.php:127
+#: includes/class-builders.php:128
 #: assets/editor.js:29
 msgid "Only trips on offer"
 msgstr ""
 
-#: includes/class-builders.php:128
+#: includes/class-builders.php:129
 #: assets/editor.js:30
 msgid "Only one question open at a time"
 msgstr ""
 
-#: includes/class-builders.php:129
+#: includes/class-builders.php:130
 #: assets/editor.js:21
 msgid "Which list"
 msgstr ""
 
-#: includes/class-builders.php:130
+#: includes/class-builders.php:131
 #: assets/editor.js:22
 msgid "Ask what it is about"
 msgstr ""
 
-#: includes/class-builders.php:131
+#: includes/class-builders.php:132
 #: assets/editor.js:23
 msgid "Ask how many are travelling"
 msgstr ""
 
-#: includes/class-builders.php:133
+#: includes/class-builders.php:134
 #: assets/editor.js:25
 msgid "Show the trip facts at the top"
 msgstr ""
 
-#: includes/class-builders.php:134
+#: includes/class-builders.php:135
 #: assets/editor.js:26
 msgid "Show the enquiry form at the end"
 msgstr ""
 
-#: includes/class-builders.php:135
+#: includes/class-builders.php:136
 #: assets/editor.js:27
 msgid "Show every trip before a search"
 msgstr ""
 
-#: includes/class-builders.php:136
+#: includes/class-builders.php:137
 msgid "Show star ratings"
 msgstr ""
 
-#: includes/class-builders.php:137
+#: includes/class-builders.php:138
 msgid "Heading (optional)"
 msgstr ""
 
-#: includes/class-builders.php:138
+#: includes/class-builders.php:139
 msgid "Link text (optional)"
 msgstr ""
 
-#: includes/class-builders.php:138
+#: includes/class-builders.php:139
 #: includes/class-messaging.php:175
 msgid "Button text (empty uses the one in Settings)"
 msgstr ""
 
-#: includes/class-builders.php:139
+#: includes/class-builders.php:140
 msgid "Message (empty names the trip on trip pages)"
 msgstr ""
 
-#: includes/class-builders.php:149
+#: includes/class-builders.php:150
 #: assets/editor.js:42
 msgid "This trip on trip pages, otherwise all"
 msgstr ""
 
-#: includes/class-builders.php:150
+#: includes/class-builders.php:151
 #: includes/class-overview.php:152
 #: assets/editor.js:42
 msgid "All trips"
 msgstr ""
 
-#: includes/class-builders.php:154
+#: includes/class-builders.php:155
 #: includes/class-trip-editor.php:166
 #: templates/print-itinerary.php:69
 #: templates/print-itinerary.php:174
@@ -2194,14 +2212,14 @@ msgstr ""
 msgid "Highlights"
 msgstr ""
 
-#: includes/class-builders.php:155
+#: includes/class-builders.php:156
 #: includes/class-trip-editor.php:167
 #: templates/trip-key-info.php:50
 #: assets/editor.js:45
 msgid "Included"
 msgstr ""
 
-#: includes/class-builders.php:156
+#: includes/class-builders.php:157
 #: includes/class-trip-editor.php:168
 #: templates/print-itinerary.php:71
 #: templates/print-itinerary.php:212
@@ -2211,24 +2229,24 @@ msgstr ""
 msgid "Not included"
 msgstr ""
 
-#: includes/class-builders.php:159
+#: includes/class-builders.php:160
 #: includes/class-reports.php:409
 #: templates/trips.php:76
 msgid "All"
 msgstr ""
 
-#: includes/class-builders.php:275
+#: includes/class-builders.php:276
 #: includes/class-reports.php:452
 #: includes/class-reports.php:498
 msgid "Yes"
 msgstr ""
 
-#: includes/class-builders.php:275
+#: includes/class-builders.php:276
 #: includes/class-newsletter.php:433
 msgid "No"
 msgstr ""
 
-#: includes/class-builders.php:292
+#: includes/class-builders.php:293
 #: includes/class-menu.php:173
 #: includes/class-overview.php:153
 #: includes/class-settings.php:147
@@ -2236,7 +2254,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: includes/class-builders.php:295
+#: includes/class-builders.php:296
 #: integrations/elementor.php:89
 msgid "This widget has no settings."
 msgstr ""
@@ -2298,6 +2316,8 @@ msgid "No departures yet."
 msgstr ""
 
 #: includes/class-content-types.php:99
+#: includes/class-experiences.php:150
+#: includes/class-experiences.php:198
 msgid "Destinations"
 msgstr ""
 
@@ -3272,6 +3292,161 @@ msgstr ""
 msgid "Added by hand"
 msgstr ""
 
+#: includes/class-experiences.php:45
+#: includes/class-experiences.php:49
+#: includes/class-experiences.php:235
+msgid "Experiences"
+msgstr ""
+
+#: includes/class-experiences.php:46
+msgid "Experience"
+msgstr ""
+
+#: includes/class-experiences.php:47
+#: includes/class-experiences.php:249
+msgid "Add an experience"
+msgstr ""
+
+#: includes/class-experiences.php:48
+msgid "Edit experience"
+msgstr ""
+
+#: includes/class-experiences.php:50
+msgid "Search experiences"
+msgstr ""
+
+#: includes/class-experiences.php:51
+msgid "No experiences yet. Add one, such as a museum visit or a theatre show, then offer it on your trips."
+msgstr ""
+
+#: includes/class-experiences.php:52
+#: includes/class-term-images.php:88
+#: includes/class-term-images.php:97
+msgid "Photo"
+msgstr ""
+
+#: includes/class-experiences.php:53
+#: includes/class-term-images.php:76
+#: includes/class-term-images.php:79
+#: includes/class-trip-editor.php:49
+msgid "Choose a photo"
+msgstr ""
+
+#: includes/class-experiences.php:120
+#, php-format
+msgid "%s per booking"
+msgstr ""
+
+#: includes/class-experiences.php:122
+#, php-format
+msgid "%s per person"
+msgstr ""
+
+#: includes/class-experiences.php:129
+msgid "About this experience"
+msgstr ""
+
+#: includes/class-experiences.php:142
+msgid "Short description"
+msgstr ""
+
+#: includes/class-experiences.php:142
+msgid "One or two sentences, shown on the trip page and the booking form."
+msgstr ""
+
+#: includes/class-experiences.php:143
+msgid "How long it takes (optional)"
+msgstr ""
+
+#: includes/class-experiences.php:143
+msgid "For example: 2 hours, or Evening"
+msgstr ""
+
+#. translators: %s: currency
+#: includes/class-experiences.php:145
+#, php-format
+msgid "Price (%s)"
+msgstr ""
+
+#: includes/class-experiences.php:145
+msgid "Charged"
+msgstr ""
+
+#: includes/class-experiences.php:145
+#: templates/trip-facts.php:24
+msgid "per person"
+msgstr ""
+
+#: includes/class-experiences.php:145
+msgid "per booking"
+msgstr ""
+
+#: includes/class-experiences.php:145
+msgid "You can set a different price on any trip. Without a price it still shows on the trip page, but guests can't add it when they book."
+msgstr ""
+
+#: includes/class-experiences.php:146
+msgid "Places on each departure (optional)"
+msgstr ""
+
+#: includes/class-experiences.php:146
+msgid "Leave empty for no limit. Once this many people on a date have added it, it shows as full for that date."
+msgstr ""
+
+#: includes/class-experiences.php:155
+msgid "Trips to these places suggest this experience when you edit them. You still choose which trips offer it."
+msgstr ""
+
+#: includes/class-experiences.php:157
+msgid "Add a photo on the right. Then open a trip and tick this experience in its Experiences box."
+msgstr ""
+
+#: includes/class-experiences.php:199
+msgid "Places on each departure"
+msgstr ""
+
+#: includes/class-experiences.php:215
+msgid "No price yet"
+msgstr ""
+
+#: includes/class-experiences.php:227
+msgid "No limit"
+msgstr ""
+
+#: includes/class-experiences.php:245
+msgid "Choose experiences on this trip in the site's main language. They are used in every language."
+msgstr ""
+
+#: includes/class-experiences.php:253
+msgid "Things guests can add to this trip, such as a museum visit or a theatre show. Create each one once, then offer it on any trip."
+msgstr ""
+
+#: includes/class-experiences.php:272
+msgid "Tick what guests can add to this trip. The trip page shows each with its photo, description and price."
+msgstr ""
+
+#: includes/class-experiences.php:272
+msgid "Guests choose them, and for how many people, on the booking form."
+msgstr ""
+
+#: includes/class-experiences.php:275
+msgid "(not published, so guests don't see it)"
+msgstr ""
+
+#: includes/class-experiences.php:275
+msgid "Suggested"
+msgstr ""
+
+#. translators: %s: currency
+#: includes/class-experiences.php:277
+#, php-format
+msgid "Price on this trip (%s)"
+msgstr ""
+
+#: includes/class-experiences.php:279
+msgid "Leave a price empty to use the experience's own."
+msgstr ""
+
 #. translators: %s: site name
 #: includes/class-feeds.php:111
 #, php-format
@@ -3806,7 +3981,7 @@ msgstr ""
 
 #: includes/class-import.php:483
 #: includes/class-trip-editor.php:198
-#: templates/trip-details.php:35
+#: templates/trip-details.php:36
 msgid "Photos"
 msgstr ""
 
@@ -4389,11 +4564,11 @@ msgstr ""
 msgid "Read the guides"
 msgstr ""
 
-#: includes/class-plugin.php:124
+#: includes/class-plugin.php:125
 msgid "Journeyline now takes bookings itself. Please update Journeyline Bookings to 0.6.0 or newer: until then, the add-on keeps doing the bookings as before."
 msgstr ""
 
-#: includes/class-plugin.php:152
+#: includes/class-plugin.php:153
 msgid "Trip manager"
 msgstr ""
 
@@ -5511,19 +5686,8 @@ msgstr ""
 msgid "Off unless you tick it, and only for the save you tick it on. When ticked, Journeyline asks the free ExchangeRate-API service (open.er-api.com, an outside service) for today's rates as you save, then converts every trip's \"from\" price and every departure's price and rounds them to whole numbers. Nothing about your site, your team or your guests is sent. Left unticked, no outside service is contacted and your numbers stay as they are."
 msgstr ""
 
-#: includes/class-term-images.php:76
-#: includes/class-term-images.php:79
-#: includes/class-trip-editor.php:49
-msgid "Choose a photo"
-msgstr ""
-
 #: includes/class-term-images.php:81
 msgid "Shown on cards and at the top of its page. Remember to fill in the photo’s alt text in the media library."
-msgstr ""
-
-#: includes/class-term-images.php:88
-#: includes/class-term-images.php:97
-msgid "Photo"
 msgstr ""
 
 #: includes/class-term-pages.php:126
@@ -5759,7 +5923,7 @@ msgstr ""
 #. translators: %d: age
 #: includes/class-trip-editor.php:129
 #: templates/print-itinerary.php:57
-#: templates/trip-key-info.php:59
+#: templates/trip-key-info.php:70
 msgid "Minimum age"
 msgstr ""
 
@@ -6184,12 +6348,12 @@ msgid "The route"
 msgstr ""
 
 #: templates/print-itinerary.php:220
-#: templates/trip-details.php:36
+#: templates/trip-details.php:37
 msgid "Dates and prices"
 msgstr ""
 
 #: templates/print-itinerary.php:240
-#: templates/trip-details.php:37
+#: templates/trip-details.php:38
 msgid "Questions"
 msgstr ""
 
@@ -6216,7 +6380,7 @@ msgid "(a good time to go)"
 msgstr ""
 
 #. translators: %s: the site's word for a trip, in lower case, such as "trip" or "tour".
-#: templates/trip-details.php:41
+#: templates/trip-details.php:42
 #, php-format
 msgid "Ask about this %s"
 msgstr ""
@@ -6229,13 +6393,17 @@ msgstr ""
 msgid "(PDF or print)"
 msgstr ""
 
-#: templates/trip-facts.php:24
-#, php-format
-msgid "per person, was %1$s (save %2$s)"
+#: templates/trip-experiences.php:28
+msgid "Optional, and not included in the price. Choose them when you book."
+msgstr ""
+
+#: templates/trip-experiences.php:28
+msgid "Optional, and not included in the price. Ask us to add them."
 msgstr ""
 
 #: templates/trip-facts.php:24
-msgid "per person"
+#, php-format
+msgid "per person, was %1$s (save %2$s)"
 msgstr ""
 
 #: templates/trip-facts.php:47
@@ -6267,12 +6435,16 @@ msgstr ""
 msgid "Next dates"
 msgstr ""
 
-#: templates/trip-key-info.php:59
+#: templates/trip-key-info.php:65
+msgid "Also to pay"
+msgstr ""
+
+#: templates/trip-key-info.php:70
 #, php-format
 msgid "%d years"
 msgstr ""
 
-#: templates/trip-key-info.php:68
+#: templates/trip-key-info.php:79
 msgid "Your rights as a package traveller"
 msgstr ""
 

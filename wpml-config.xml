@@ -4,6 +4,7 @@
 	<custom-types>
 		<custom-type translate="1">jrnl_trip</custom-type>
 		<custom-type translate="1">jrnl_host</custom-type>
+		<custom-type translate="1">jrnl_experience</custom-type>
 		<custom-type translate="0">jrnl_departure</custom-type>
 		<custom-type translate="0">jrnl_enquiry</custom-type>
 		<custom-type translate="0">jrnl_review</custom-type>
@@ -32,6 +33,8 @@
 		<custom-field action="translate">jrnl_itinerary</custom-field>
 		<custom-field action="translate">jrnl_label</custom-field>
 		<custom-field action="translate">jrnl_faqs</custom-field>
+		<custom-field action="translate">jrnl_line</custom-field>
+		<custom-field action="translate">jrnl_duration</custom-field>
 		<!-- Numbers, photos and maps: the same in every language. -->
 		<custom-field action="copy">jrnl_days</custom-field>
 		<custom-field action="copy">jrnl_price_on_request</custom-field>

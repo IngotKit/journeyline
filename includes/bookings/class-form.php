@@ -88,29 +88,33 @@ final class Form {
 	}
 
 	/**
-	 * The quote options from a form or request: promo code, nights for per-night extras, hold.
+	 * The quote options from a form or request: promo code, nights for per-night extras, how many people each extra is for, hold.
 	 *
 	 * @param array $p Sent values (unslashed).
 	 * @return array
 	 */
 	public static function args( $p ) {
-		$qty = array();
-		foreach ( (array) ( $p['qty'] ?? array() ) as $k => $v ) {
-			if ( is_scalar( $v ) ) {
-				$qty[ sanitize_key( (string) $k ) ] = absint( $v );
+		$numbers = static function ( $list ) {
+			$out = array();
+			foreach ( (array) $list as $k => $v ) {
+				if ( is_scalar( $v ) ) {
+					$out[ sanitize_key( (string) $k ) ] = absint( $v );
+				}
 			}
-		}
+			return $out;
+		};
 		/**
 		 * The booking form's choices that change the price (a promo code, for example).
 		 *
-		 * @param array $args code, qty (extra ID => nights), hold.
+		 * @param array $args code, qty (extra ID => nights), people (extra ID => how many it is for), hold.
 		 * @param array $p    Sent values (unslashed).
 		 */
 		return (array) apply_filters(
 			'journeyline_booking_args',
 			array(
 				'code' => '',
-				'qty'  => $qty,
+				'qty'  => $numbers( $p['qty'] ?? array() ),
+				'people' => $numbers( $p['people'] ?? array() ),
 				'hold' => 'hold' === ( $p['pay'] ?? '' ),
 			),
 			$p
@@ -240,7 +244,15 @@ final class Form {
 			/* translators: %s: date */
 			$o .= '<tr><th scope="row">' . esc_html( empty( $q['due'] ) ? __( 'Balance', 'journeyline' ) : sprintf( __( 'Balance, due by %s', 'journeyline' ), wp_date( 'j F Y', strtotime( $q['due'] ) ) ) ) . '</th><td>' . esc_html( Connectors::money( $q['balance'] ) ) . '</td></tr>';
 		}
-		return $o . '</tbody></table>';
+		$o .= '</tbody></table>';
+		if ( ! empty( $q['local'] ) ) { // Required, but not paid through the site.
+			$o .= '<table class="jlb-sum jlb-local"><caption>' . esc_html__( 'To pay locally, not in the total above', 'journeyline' ) . '</caption><tbody>';
+			foreach ( (array) $q['local'] as $l ) {
+				$o .= '<tr><th scope="row">' . esc_html( $l[0] ) . '</th><td>' . esc_html( Connectors::money( $l[1] ) ) . '</td></tr>';
+			}
+			$o .= '</tbody></table>';
+		}
+		return $o;
 	}
 
 	/**

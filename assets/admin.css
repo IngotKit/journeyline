@@ -99,3 +99,9 @@
 .jl-image-preview img { width: 44px; height: 44px; object-fit: cover; border-radius: 4px; display: block; }
 .jl-day-fields label.jl-tick { display: flex; align-items: center; gap: 6px; font-weight: 400; align-self: end; min-height: 30px; }
 .jl-row .jl-tick input { width: auto; flex: none; }
+
+/* Experiences on a trip */
+.jl-exps { margin: 12px 0; max-height: 360px; overflow: auto; }
+.jl-exp { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; justify-content: space-between; margin: 0; padding: 8px 4px; border-bottom: 1px solid #f0f0f1; }
+.jl-exp-price input { width: 7em; }
+.jl-exp-tag { display: inline-block; margin-left: 4px; padding: 0 8px; border-radius: 10px; background: #f0f6fc; color: #135e96; font-size: 12px; line-height: 20px; }

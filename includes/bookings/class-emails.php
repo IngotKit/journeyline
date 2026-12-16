@@ -100,6 +100,13 @@ final class Emails {
 				/* translators: %s: amount */
 				: sprintf( __( 'Still to pay: %s', 'journeyline' ), Connectors::money( $b['owing'] ) );
 		}
+		if ( ! empty( $b['local'] ) && 'cancelled' !== $b['status'] ) {
+			$lines[] = '';
+			$lines[] = __( 'To pay locally, not in the total above:', 'journeyline' );
+			foreach ( (array) $b['local'] as $l ) {
+				$lines[] = $l[0] . ': ' . Connectors::money( $l[1] );
+			}
+		}
 		return $lines;
 	}
 

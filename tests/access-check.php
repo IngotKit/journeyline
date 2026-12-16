@@ -28,7 +28,7 @@ function journeyline_access_check_as( $role ) {
 // Every private type the core plugin and any active add-on registers.
 $private = array();
 foreach ( get_post_types( array( 'public' => false ), 'objects' ) as $o ) {
-	if ( 0 === strpos( $o->name, 'jrnl_' ) && ! in_array( $o->name, array( 'jrnl_departure', 'jrnl_trip_email' ), true ) ) { // Departures are trip content; trip emails need edit_pages.
+	if ( 0 === strpos( $o->name, 'jrnl_' ) && ! in_array( $o->name, array( 'jrnl_departure', 'jrnl_experience', 'jrnl_trip_email' ), true ) ) { // Departures and experiences are trip content; trip emails need edit_pages.
 		$private[] = $o->name;
 	}
 }

@@ -64,7 +64,7 @@ final class Menu {
 	public static function groups() {
 		$t      = Content_Types::TRIP;
 		$groups = array(
-			'trips'    => array( __( 'Trips', 'journeyline' ), array( 'edit.php?post_type=' . $t, 'edit.php?post_type=jrnl_departure', 'edit-tags.php?taxonomy=jrnl_destination&amp;post_type=' . $t, 'edit-tags.php?taxonomy=jrnl_style&amp;post_type=' . $t, 'edit.php?post_type=jrnl_host' ) ),
+			'trips'    => array( __( 'Trips', 'journeyline' ), array( 'edit.php?post_type=' . $t, 'edit.php?post_type=jrnl_departure', 'edit-tags.php?taxonomy=jrnl_destination&amp;post_type=' . $t, 'edit-tags.php?taxonomy=jrnl_style&amp;post_type=' . $t, 'edit.php?post_type=jrnl_host', 'edit.php?post_type=jrnl_experience' ) ),
 			'sales'    => array( __( 'Sales', 'journeyline' ), array( 'edit.php?post_type=jrnl_enquiry', 'edit.php?post_type=jrnl_booking', 'edit.php?post_type=jrnl_proposal', 'edit.php?post_type=jrnl_promo', 'edit.php?post_type=jrnl_voucher' ) ),
 			'guests'   => array( __( 'Guests', 'journeyline' ), array( 'edit.php?post_type=jrnl_subscriber', 'edit.php?post_type=jrnl_alert', 'edit.php?post_type=jrnl_review', 'edit.php?post_type=jrnl_trip_email' ) ),
 			'planning' => array( __( 'Planning', 'journeyline' ), array( 'journeyline-costing', 'edit.php?post_type=jrnl_supplier', 'journeyline-reports' ) ),

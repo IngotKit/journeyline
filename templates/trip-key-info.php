@@ -53,6 +53,17 @@ foreach ( array( 'jrnl_included' => __( 'Included', 'journeyline' ), 'jrnl_exclu
 		$rows[ $label ] = implode( '; ', $items );
 	}
 }
+/**
+ * Costs every guest pays on top of the trip's price (a booking fee, a permit paid locally), one
+ * line each. The Bookings add-on lists the trip's required extras.
+ *
+ * @param string[] $fees Lines.
+ * @param int      $trip Trip ID.
+ */
+$fees = (array) apply_filters( 'journeyline_trip_fees', array(), $trip );
+if ( $fees ) {
+	$rows[ __( 'Also to pay', 'journeyline' ) ] = implode( '; ', $fees );
+}
 $age = (int) get_post_meta( $trip, 'jrnl_min_age', true );
 if ( $age ) {
 	/* translators: %d: age */
