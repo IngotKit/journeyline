@@ -1,7 +1,8 @@
 <?php
 /**
  * Visitor events: tells the analytics tool the site already uses (if any) when a visitor sends an
- * enquiry, taps WhatsApp, searches trips or downloads an itinerary. Adds no tracking of its own.
+ * enquiry, taps WhatsApp, searches trips or downloads an itinerary. Off until the site's owner ticks
+ * Visitor events in the settings; until then no script is loaded. Adds no tracking of its own.
  *
  * @package Journeyline
  */
@@ -27,7 +28,7 @@ final class Events {
 	 * The small script, on every page (the WhatsApp button can be on any page).
 	 */
 	public static function assets() {
-		if ( ! Settings::get( 'send_events' ) ) {
+		if ( ! Settings::get( 'share_events' ) ) {
 			return;
 		}
 		wp_enqueue_script( 'journeyline-events', URL . 'assets/events.js', array(), VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
@@ -37,7 +38,7 @@ final class Events {
 	 * On trip pages, the trip's name for the events.
 	 */
 	public static function trip_name() {
-		if ( Settings::get( 'send_events' ) && is_singular( Content_Types::TRIP ) ) {
+		if ( Settings::get( 'share_events' ) && is_singular( Content_Types::TRIP ) ) {
 			echo '<span hidden data-jl-trip-name="' . esc_attr( Seo::plain( get_the_title() ) ) . '"></span>';
 		}
 	}

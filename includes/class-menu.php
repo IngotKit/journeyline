@@ -43,7 +43,7 @@ final class Menu {
 		add_action( 'admin_menu', array( __CLASS__, 'arrange' ), 999 );
 		add_action( 'admin_menu', array( __CLASS__, 'accounts' ), PHP_INT_MAX ); // After the licence library adds its Account items.
 		add_filter( 'submenu_file', array( __CLASS__, 'current' ), 10, 2 );
-		add_action( 'admin_head', array( __CLASS__, 'style' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'style' ) );
 		add_action( 'all_admin_notices', array( __CLASS__, 'tabs' ), 1 );
 	}
 
@@ -311,9 +311,13 @@ final class Menu {
 	 * Group labels as small headings; hidden screens out of sight.
 	 */
 	public static function style() {
-		echo '<style>#adminmenu li.jl-menu-hidden{display:none}#adminmenu li.jl-menu-group{pointer-events:none}#adminmenu li.jl-menu-group > a,#adminmenu li.jl-menu-group > span{display:block;padding:10px 12px 2px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a7aaad;cursor:default}#adminmenu li.jl-menu-group:first-child > a,#adminmenu li.jl-menu-group:first-child > span{padding-top:4px}#adminmenu .wp-submenu li.jl-menu-settings{margin-top:8px;border-top:1px solid rgba(240,246,252,.1);padding-top:4px}.folded #adminmenu li.jl-menu-group{display:none}.jl-settings-tabs{margin:12px 20px 0 2px}.jl-settings-tabs + .wrap{margin-top:0}</style>';
+		wp_register_style( 'journeyline-menu', false, array(), VERSION );
+		wp_enqueue_style( 'journeyline-menu' );
+		wp_add_inline_style( 'journeyline-menu', '#adminmenu li.jl-menu-hidden{display:none}#adminmenu li.jl-menu-group{pointer-events:none}#adminmenu li.jl-menu-group > a,#adminmenu li.jl-menu-group > span{display:block;padding:10px 12px 2px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a7aaad;cursor:default}#adminmenu li.jl-menu-group:first-child > a,#adminmenu li.jl-menu-group:first-child > span{padding-top:4px}#adminmenu .wp-submenu li.jl-menu-settings{margin-top:8px;border-top:1px solid rgba(240,246,252,.1);padding-top:4px}.folded #adminmenu li.jl-menu-group{display:none}.jl-settings-tabs{margin:12px 20px 0 2px}.jl-settings-tabs + .wrap{margin-top:0}' );
 		// The labels as plain text, so they are not links in the keyboard order.
-		echo '<script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("#adminmenu li.jl-menu-group > a").forEach(function(a){var s=document.createElement("span");s.textContent=a.textContent;a.replaceWith(s);});});</script>';
+		wp_register_script( 'journeyline-menu', false, array(), VERSION, true );
+		wp_enqueue_script( 'journeyline-menu' );
+		wp_add_inline_script( 'journeyline-menu', 'document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("#adminmenu li.jl-menu-group > a").forEach(function(a){var s=document.createElement("span");s.textContent=a.textContent;a.replaceWith(s);});});' );
 	}
 
 	/**

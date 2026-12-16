@@ -111,8 +111,9 @@ final class Brand {
 		$fams = function_exists( 'wp_get_global_settings' ) ? (array) wp_get_global_settings( array( 'typography', 'fontFamilies' ) ) : array();
 		foreach ( array( 'theme', 'custom', 'default' ) as $origin ) {
 			foreach ( (array) ( $fams[ $origin ] ?? array() ) as $f ) {
-				if ( ! empty( $f['slug'] ) && ! empty( $f['fontFamily'] ) && ! isset( $out[ $f['slug'] ] ) ) {
-					$out[ (string) $f['slug'] ] = array( (string) ( $f['name'] ?? $f['slug'] ), (string) $f['fontFamily'] );
+				$list = self::font_list( $f['fontFamily'] ?? '' );
+				if ( ! empty( $f['slug'] ) && '' !== $list && ! isset( $out[ $f['slug'] ] ) ) {
+					$out[ (string) $f['slug'] ] = array( (string) ( $f['name'] ?? $f['slug'] ), $list );
 				}
 			}
 		}
@@ -271,9 +272,33 @@ final class Brand {
 		$v = trim( $v );
 		if ( preg_match( '/^var:preset\|font-family\|([a-z0-9-]+)$/i', $v, $m ) || preg_match( '/^var\(--wp--preset--font-family--([a-z0-9-]+)\)$/i', $v, $m ) ) {
 			$fonts = self::fonts();
-			return isset( $fonts[ $m[1] ] ) ? $fonts[ $m[1] ][1] : '';
+			return isset( $fonts[ $m[1] ] ) ? self::font_list( $fonts[ $m[1] ][1] ) : '';
 		}
-		return preg_match( '/^[\w\s",\'-]+$/', $v ) ? $v : ''; // A plain font-family list; anything else is ignored.
+		return self::font_list( $v );
+	}
+
+	/**
+	 * A font-family list that is safe in CSS: names, names in quotes, or custom properties, with
+	 * commas between. Anything else, from a theme as much as from a person, gives ''.
+	 *
+	 * @param mixed $v Value.
+	 * @return string
+	 */
+	public static function font_list( $v ) {
+		$v    = is_scalar( $v ) ? trim( (string) preg_replace( '/\s+/', ' ', (string) $v ) ) : '';
+		$name = '[\p{L}\p{N}_ .-]+';
+		$one  = '(?:"' . $name . '"|\'' . $name . '\'|' . $name . '|var\(--[A-Za-z0-9_-]+\))';
+		return preg_match( '/^' . $one . '(?: ?, ?' . $one . ')*$/u', $v ) ? $v : '';
+	}
+
+	/**
+	 * Add CSS to a stylesheet, without any markup that could close its style element.
+	 *
+	 * @param string $handle Stylesheet.
+	 * @param string $css    CSS, its values already checked.
+	 */
+	public static function add_css( $handle, $css ) {
+		wp_add_inline_style( $handle, wp_strip_all_tags( $css ) );
 	}
 
 	/**
@@ -412,13 +437,15 @@ final class Brand {
 		if ( $own( 'accent' ) || $own( 'accent_text' ) ) {
 			$css .= '.jl .wp-element-button,.jl .jl-submit,.jl-bar-talk,.jla-dialog .jl-submit{background-color:' . self::hex( $b['accent'] ) . ';color:' . self::hex( $b['accent_text'] ) . ';}';
 		}
-		if ( $own( 'body_font' ) ) {
-			$css .= '.jl,.jl :is(input,select,textarea,button),.jla-dialog{font-family:' . self::resolve_font( $b['body_font'] ) . ';}';
+		$body = self::resolve_font( (string) $b['body_font'] );
+		if ( $own( 'body_font' ) && '' !== $body ) {
+			$css .= '.jl,.jl :is(input,select,textarea,button),.jla-dialog{font-family:' . $body . ';}';
 		}
-		if ( $own( 'heading_font' ) ) {
-			$css .= '.jl :is(h2,h3,h4,.jl-alerts-title),.jla-dialog .jl-alerts-title{font-family:' . self::resolve_font( $b['heading_font'] ) . ';}';
+		$heading = self::resolve_font( (string) $b['heading_font'] );
+		if ( $own( 'heading_font' ) && '' !== $heading ) {
+			$css .= '.jl :is(h2,h3,h4,.jl-alerts-title),.jla-dialog .jl-alerts-title{font-family:' . $heading . ';}';
 		}
-		wp_add_inline_style( 'journeyline', $css );
+		self::add_css( 'journeyline', $css );
 	}
 
 	/**
@@ -546,7 +573,7 @@ final class Brand {
 		// The preview's look: the same custom properties as the real pages.
 		wp_register_style( 'journeyline-brand-preview', false, array(), VERSION );
 		wp_enqueue_style( 'journeyline-brand-preview' );
-		wp_add_inline_style( 'journeyline-brand-preview', self::css( '.jl-brand-sample' ) . '.jl-brand-sample{background:var(--jl-brand-bg);color:var(--jl-brand-ink);font:15px/1.55 var(--jl-brand-body-font);padding:20px}.jl-brand-sample .jl-brand-logo{max-height:44px;width:auto;display:block;margin-bottom:16px}.jl-brand-sample .jl-brand-wordmark{font:600 20px/1.2 var(--jl-brand-heading-font)}.jl-brand-sample .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--jl-brand-highlight);font-weight:600;margin:0 0 4px}.jl-brand-sample h3{font:400 28px/1.1 var(--jl-brand-heading-font);margin:0 0 8px;color:var(--jl-brand-ink)}.jl-brand-sample p{margin:0 0 12px}.jl-brand-sample .m{color:var(--jl-brand-muted);font-size:13px}.jl-brand-sample .box{background:var(--jl-brand-soft);border-radius:var(--jl-brand-radius);padding:12px 14px;margin:14px 0;border:1px solid var(--jl-brand-line)}.jl-brand-sample .day{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--jl-brand-line)}.jl-brand-sample .day b{color:var(--jl-brand-highlight);font-size:12px;letter-spacing:.08em}.jl-brand-sample .day span{font-family:var(--jl-brand-heading-font);font-size:18px}.jl-brand-sample .btn{display:inline-block;background:var(--jl-brand-accent);color:var(--jl-brand-accent-text);border-radius:var(--jl-brand-radius);padding:10px 18px;font-weight:600;text-decoration:none}.jl-brand-sample a.l{color:var(--jl-brand-accent)}' );
+		self::add_css( 'journeyline-brand-preview', self::css( '.jl-brand-sample' ) . '.jl-brand-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:2rem;align-items:start}@media (max-width:1100px){.jl-brand-cols{grid-template-columns:minmax(0,1fr)}}.jl-brand-theme{display:inline-flex;align-items:center;gap:6px;color:#50575e}.jl-brand-sw{display:inline-block;width:16px;height:16px;border-radius:3px;border:1px solid rgba(0,0,0,.2);vertical-align:-3px}.jl-logo-box img{max-height:56px;width:auto;display:block;margin-bottom:6px;background:#f6f7f7;padding:6px;border-radius:4px}.jl-logo-box[data-for="jl-brand-logo_light"] img{background:#1d2327}.jl-brand-preview{position:sticky;top:46px;border:1px solid #dcdcde;border-radius:6px;overflow:hidden;background:#fff}.jl-brand-preview h2{font-size:13px;margin:0;padding:10px 14px;border-bottom:1px solid #dcdcde;background:#f6f7f7}.jl-brand-sample{background:var(--jl-brand-bg);color:var(--jl-brand-ink);font:15px/1.55 var(--jl-brand-body-font);padding:20px}.jl-brand-sample .jl-brand-logo{max-height:44px;width:auto;display:block;margin-bottom:16px}.jl-brand-sample .jl-brand-wordmark{font:600 20px/1.2 var(--jl-brand-heading-font)}.jl-brand-sample .k{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--jl-brand-highlight);font-weight:600;margin:0 0 4px}.jl-brand-sample h3{font:400 28px/1.1 var(--jl-brand-heading-font);margin:0 0 8px;color:var(--jl-brand-ink)}.jl-brand-sample p{margin:0 0 12px}.jl-brand-sample .m{color:var(--jl-brand-muted);font-size:13px}.jl-brand-sample .box{background:var(--jl-brand-soft);border-radius:var(--jl-brand-radius);padding:12px 14px;margin:14px 0;border:1px solid var(--jl-brand-line)}.jl-brand-sample .day{display:grid;grid-template-columns:56px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--jl-brand-line)}.jl-brand-sample .day b{color:var(--jl-brand-highlight);font-size:12px;letter-spacing:.08em}.jl-brand-sample .day span{font-family:var(--jl-brand-heading-font);font-size:18px}.jl-brand-sample .btn{display:inline-block;background:var(--jl-brand-accent);color:var(--jl-brand-accent-text);border-radius:var(--jl-brand-radius);padding:10px 18px;font-weight:600;text-decoration:none}.jl-brand-sample a.l{color:var(--jl-brand-accent)}' );
 		wp_enqueue_script( 'journeyline-brand', URL . 'assets/brand-admin.js', array( 'jquery', 'wp-color-picker' ), VERSION, true );
 		wp_localize_script(
 			'journeyline-brand',
@@ -597,7 +624,6 @@ final class Brand {
 			wp_nonce_field( 'journeyline_brand_theme' );
 			echo '<p>' . wp_kses_post( $swatches ) . '<button type="submit" class="button">' . esc_html__( 'Use my theme\'s colours, fonts and logo', 'journeyline' ) . '</button> <span class="description">' . esc_html__( 'Fills in the choices below from your theme. You can change them afterwards.', 'journeyline' ) . '</span></p></form>';
 		}
-		echo '<style>.jl-brand-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:2rem;align-items:start}@media (max-width:1100px){.jl-brand-cols{grid-template-columns:minmax(0,1fr)}}.jl-brand-theme{display:inline-flex;align-items:center;gap:6px;color:#50575e}.jl-brand-sw{display:inline-block;width:16px;height:16px;border-radius:3px;border:1px solid rgba(0,0,0,.2);vertical-align:-3px}.jl-logo-box img{max-height:56px;width:auto;display:block;margin-bottom:6px;background:#f6f7f7;padding:6px;border-radius:4px}.jl-logo-box[data-for="jl-brand-logo_light"] img{background:#1d2327}.jl-brand-preview{position:sticky;top:46px;border:1px solid #dcdcde;border-radius:6px;overflow:hidden;background:#fff}.jl-brand-preview h2{font-size:13px;margin:0;padding:10px 14px;border-bottom:1px solid #dcdcde;background:#f6f7f7}</style>';
 		echo '<div class="jl-brand-cols"><form method="post" action="options.php">';
 		settings_fields( self::PAGE );
 		echo '<table class="form-table" role="presentation">';

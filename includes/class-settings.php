@@ -64,7 +64,7 @@ final class Settings {
 			'company_address' => '',
 			'company_profiles' => '',
 			'share_tags'      => 1,
-			'send_events'     => 1,
+			'share_events'    => 0, // Only when the site's owner ticks it.
 			'weekly_email'    => 0,
 			'guest_message'   => __( 'Thank you for getting in touch. We have your message and will reply as soon as we can. Here is a copy of what you sent.', 'journeyline' ),
 		);
@@ -222,7 +222,7 @@ final class Settings {
 		$out['company_address']     = sanitize_textarea_field( (string) ( $input['company_address'] ?? '' ) );
 		$out['company_profiles']    = implode( "\n", array_filter( array_map( 'esc_url_raw', preg_split( '/\s+/', (string) ( $input['company_profiles'] ?? '' ) ) ) ) );
 		$out['share_tags']          = empty( $input['share_tags'] ) ? 0 : 1;
-		$out['send_events']         = empty( $input['send_events'] ) ? 0 : 1;
+		$out['share_events']        = empty( $input['share_events'] ) ? 0 : 1;
 		$out['weekly_email']        = empty( $input['weekly_email'] ) ? 0 : 1;
 		$out['hold_seats']          = empty( $input['hold_seats'] ) ? 0 : 1;
 		$out['date_alerts']         = empty( $input['date_alerts'] ) ? 0 : 1;
@@ -297,7 +297,7 @@ final class Settings {
 				),
 			),
 			'share_tags'     => array( __( 'Descriptions and share cards', 'journeyline' ), 'checkbox', __( 'Give trip, destination, trip style and host pages a description for search results, and a title, summary and photo when shared on WhatsApp, Facebook, LinkedIn and the like. Added only when no SEO plugin (such as Yoast SEO or Rank Math) is active, as those do this themselves.', 'journeyline' ) ),
-			'send_events'    => array( __( 'Visitor events', 'journeyline' ), 'checkbox', __( 'Tell your analytics tool (Google Analytics, Tag Manager, Plausible, Fathom, Matomo or Umami) when a visitor sends an enquiry, taps WhatsApp, searches trips or downloads an itinerary, so you can see which trips and pages bring enquiries. Journeyline adds no tracking of its own: with no analytics tool on the site, nothing is sent. The events are named generate_lead, whatsapp_click, search, itinerary_download and review_sent.', 'journeyline' ) ),
+			'share_events'    => array( __( 'Visitor events', 'journeyline' ), 'checkbox', __( 'Off until you tick it. Tell your analytics tool (Google Analytics, Tag Manager, Plausible, Fathom, Matomo or Umami) when a visitor sends an enquiry, taps WhatsApp, searches trips or downloads an itinerary, so you can see which trips and pages bring enquiries. Journeyline adds no tracking of its own: with no analytics tool on the site, nothing is sent. The events are named generate_lead, whatsapp_click, search, itinerary_download and review_sent.', 'journeyline' ) ),
 			'delete_on_uninstall' => array( __( 'When the plugin is deleted', 'journeyline' ), 'checkbox', __( 'Delete all Journeyline data too: trips, departures, enquiries, reviews, destinations, trip styles and settings. Leave unticked to keep everything, so you can install it again later. Photos in the media library are always kept. Switching the plugin off never deletes anything.', 'journeyline' ) ),
 		);
 		echo '<div class="wrap"><h1>' . esc_html__( 'Journeyline settings', 'journeyline' ) . '</h1>';

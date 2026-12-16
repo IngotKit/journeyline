@@ -183,7 +183,10 @@ final class Add_Enquiry {
 		} else {
 			$dep = 0;
 		}
-		$trip = $trip && Content_Types::TRIP === get_post_type( $trip ) ? $trip : 0;
+		if ( ! Fields::can_use_trip( $trip ) ) { // Not a trip, or one this person can't see.
+			$trip = 0;
+			$dep  = 0;
+		}
 		$data = array_filter(
 			array(
 				'name'       => $p['name'],

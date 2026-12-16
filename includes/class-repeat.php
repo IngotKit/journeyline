@@ -220,6 +220,9 @@ final class Repeat {
 		$by    = $gap( (string) $get( 'jrnl_book_by' ) );
 		$taken = self::taken( $trip );
 		$out   = array( 'added' => array(), 'skipped' => 0 );
+		if ( ! Fields::can_use_trip( $trip ) ) { // The new dates carry the trip's name.
+			return $out;
+		}
 		// This press's fields belong to the departure being edited, not to the new ones.
 		remove_action( 'save_post_' . Content_Types::DEPARTURE, array( Fields::class, 'save_departure' ), 10 );
 		remove_action( 'save_post_' . Content_Types::DEPARTURE, array( __CLASS__, 'save' ), 20 );

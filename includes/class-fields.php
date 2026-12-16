@@ -23,6 +23,34 @@ final class Fields {
 		add_action( 'init', array( __CLASS__, 'register' ), 20 );
 		add_action( 'add_meta_boxes_' . Content_Types::DEPARTURE, array( __CLASS__, 'departure_box' ) );
 		add_action( 'save_post_' . Content_Types::DEPARTURE, array( __CLASS__, 'save_departure' ), 10, 2 );
+		add_filter( 'rest_pre_insert_' . Content_Types::DEPARTURE, array( __CLASS__, 'rest_departure' ), 10, 2 );
+	}
+
+	/**
+	 * Whether the person signed in may put a date on this trip: it is a trip, and one they can read
+	 * (somebody else's draft or private trip is not).
+	 *
+	 * @param int $trip Trip.
+	 * @return bool
+	 */
+	public static function can_use_trip( $trip ) {
+		return $trip && Content_Types::TRIP === get_post_type( $trip ) && ( 'publish' === get_post_status( $trip ) || current_user_can( 'read_post', $trip ) );
+	}
+
+	/**
+	 * The same check for departures sent through WordPress's REST API.
+	 *
+	 * @param \stdClass|\WP_Error $post    Departure about to be saved.
+	 * @param \WP_REST_Request    $request Request.
+	 * @return \stdClass|\WP_Error
+	 */
+	public static function rest_departure( $post, $request ) {
+		$meta = $request['meta'];
+		$trip = is_array( $meta ) ? absint( $meta['jrnl_trip_id'] ?? 0 ) : 0;
+		if ( is_wp_error( $post ) || ! $trip || self::can_use_trip( $trip ) || ( ! empty( $post->ID ) && (int) get_post_meta( $post->ID, 'jrnl_trip_id', true ) === $trip ) ) {
+			return $post;
+		}
+		return new \WP_Error( 'journeyline_trip', __( 'Choose a trip you can see.', 'journeyline' ), array( 'status' => rest_authorization_required_code() ) );
 	}
 
 	/**
@@ -162,11 +190,16 @@ final class Fields {
 			)
 		);
 		$trips = array_values( array_filter( $trips, array( I18n::class, 'is_original' ) ) ); // Departures go with the main-language trip.
+		$trips = array_values( array_filter( $trips, array( __CLASS__, 'can_use_trip' ) ) );
+		$now   = (int) $v( 'jrnl_trip_id' );
 		$max   = (int) Settings::get( 'max_group' );
 		echo '<table class="form-table" role="presentation"><tbody>';
 		echo '<tr><th scope="row"><label for="jrnl_trip_id">' . esc_html( (string) Settings::get( 'trip_label' ) ) . '</label></th><td><select id="jrnl_trip_id" name="jrnl_trip_id" required><option value="">' . esc_html__( 'Choose one', 'journeyline' ) . '</option>';
 		foreach ( $trips as $id ) {
 			printf( '<option value="%1$d"%2$s>%3$s</option>', (int) $id, selected( (int) $v( 'jrnl_trip_id' ), (int) $id, false ), esc_html( get_the_title( $id ) ) );
+		}
+		if ( $now && ! in_array( $now, $trips, true ) ) { // Keeps its trip when saved, without naming it.
+			echo '<option value="' . esc_attr( (string) $now ) . '" selected>' . esc_html__( 'The current one (you can\'t see its details)', 'journeyline' ) . '</option>';
 		}
 		echo '</select></td></tr>';
 		$rows = array(
@@ -222,7 +255,10 @@ final class Fields {
 		$int  = function ( $k ) {
 			return isset( $_POST[ $k ] ) ? absint( $_POST[ $k ] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
 		};
-		update_post_meta( $post_id, 'jrnl_trip_id', $int( 'jrnl_trip_id' ) );
+		$trip = $int( 'jrnl_trip_id' );
+		if ( ! $trip || self::can_use_trip( $trip ) ) { // Any other trip is ignored, and the date keeps the one it had.
+			update_post_meta( $post_id, 'jrnl_trip_id', $trip );
+		}
 		update_post_meta( $post_id, 'jrnl_start', $date( 'jrnl_start' ) );
 		update_post_meta( $post_id, 'jrnl_end', $date( 'jrnl_end' ) );
 		update_post_meta( $post_id, 'jrnl_book_by', $date( 'jrnl_book_by' ) );
@@ -240,6 +276,9 @@ final class Fields {
 
 		$trip  = (int) get_post_meta( $post_id, 'jrnl_trip_id', true );
 		$start = (string) get_post_meta( $post_id, 'jrnl_start', true );
+		if ( $trip && ! self::can_use_trip( $trip ) ) { // Never copies a title this person can't read.
+			return;
+		}
 		$title = trim( ( $trip ? get_the_title( $trip ) : '' ) . ( $start ? ' · ' . wp_date( get_option( 'date_format' ), strtotime( $start ) ) : '' ) );
 		if ( $title && $title !== $post->post_title ) {
 			remove_action( 'save_post_' . Content_Types::DEPARTURE, array( __CLASS__, 'save_departure' ), 10 );

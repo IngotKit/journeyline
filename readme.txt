@@ -173,6 +173,8 @@ Stripe: off by default. If you switch Stripe on in Journeyline, then Settings, t
 
 PayPal: off by default. If you switch PayPal on in Journeyline, then Settings, then Bookings, and add your own PayPal Client ID and Secret, then when a guest chooses PayPal your site signs in to PayPal (https://api-m.paypal.com, or https://api-m.sandbox.paypal.com while testing) with your Client ID and Secret, and asks for an order, sending the amount and currency, a description (the booking reference, trip and date), the booking's reference and number, your site's name and the addresses to return to. The guest then pays on PayPal's own page, and when they come back your site asks PayPal to complete the payment. Nothing is sent to PayPal until a guest chooses to pay that way. Terms: https://www.paypal.com/us/legalhub/paypal/useragreement-full. Privacy: https://www.paypal.com/us/legalhub/paypal/privacy-full.
 
+Analytics tools: off by default. Journeyline has no analytics of its own and sends nothing to IngotKit. If you tick "Visitor events" in Journeyline, then Settings, and your site already has Google Analytics, Google Tag Manager, Plausible, Fathom, Matomo or Umami on it, then Journeyline tells that tool, in the visitor's browser, when the visitor sends an enquiry or review, presses WhatsApp or Talk to us, searches trips or downloads an itinerary. It sends the event's name, the trip's name, which form or button it was, and the search filters chosen; never a name, email address, phone number or message. Until you tick it, Journeyline loads no script for this. With no analytics tool on your site, nothing is sent. Google's terms: https://marketingplatform.google.com/about/analytics/terms/us/, privacy: https://policies.google.com/privacy. Plausible: https://plausible.io/terms, https://plausible.io/privacy. Fathom: https://usefathom.com/legal/terms, https://usefathom.com/legal/privacy. Matomo: https://matomo.org/matomo-cloud-terms-of-service/, https://matomo.org/privacy-policy/. Umami: https://umami.is/terms, https://umami.is/privacy.
+
 == Upgrade Notice ==
 
 = 0.24.0 =
@@ -275,6 +277,8 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 * New: exact dates on the enquiries report.
 * Guests who pay a balance or an instalment by bank transfer are emailed the bank details, as they are for the deposit.
 * The booking form asks for the phone number with its country code.
+* Privacy: Visitor events (telling your own analytics tool about enquiries) are now off until you tick them under Settings. They were on before, so tick the box again if you use them.
+* Security: a departure can only be put on a trip you are allowed to see, and fonts from a theme are checked before they are used in the site's styles.
 
 = 0.23.1 =
 * Fix: a departure is flagged "At risk" when it has fewer guests than its trip's minimum group size (or Smallest group on a departure, if the trip has none), within the warning period before its book-by date. Before, it was compared with the "guaranteed" number, so sites where the two differ saw dates flagged that already had enough guests to run.

@@ -248,7 +248,7 @@ final class Experiences {
 		wp_nonce_field( 'journeyline_trip_experiences', 'journeyline_trip_experiences_nonce' );
 		$add = '<a href="' . esc_url( admin_url( 'post-new.php?post_type=' . self::TYPE ) ) . '">' . esc_html__( 'Add an experience', 'journeyline' ) . '</a>';
 		$all = get_posts( array( 'post_type' => self::TYPE, 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'posts_per_page' => 300, 'orderby' => 'title', 'order' => 'ASC', 'fields' => 'ids' ) );
-		$all = array_values( array_filter( $all, static fn( $id ) => I18n::original( $id, self::TYPE ) === (int) $id ) );
+		$all = array_values( array_filter( $all, static fn( $id ) => I18n::original( $id, self::TYPE ) === (int) $id && current_user_can( 'read_post', $id ) ) );
 		if ( ! $all ) {
 			echo '<p>' . esc_html__( 'Things guests can add to this trip, such as a museum visit or a theatre show. Create each one once, then offer it on any trip.', 'journeyline' ) . ' ' . wp_kses( $add, array( 'a' => array( 'href' => array() ) ) ) . '</p>';
 			return;
@@ -289,9 +289,14 @@ final class Experiences {
 			return;
 		}
 		$out = array();
+		foreach ( (array) get_post_meta( $id, self::META, true ) as $x ) { // Choices this person can't see stay as they were.
+			if ( is_array( $x ) && self::TYPE === get_post_type( absint( $x['id'] ?? 0 ) ) && ! current_user_can( 'read_post', absint( $x['id'] ) ) ) {
+				$out[] = $x;
+			}
+		}
 		$raw = isset( $_POST['jl_exp'] ) && is_array( $_POST['jl_exp'] ) ? wp_unslash( $_POST['jl_exp'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each part cleaned below.
 		foreach ( $raw as $exp => $x ) {
-			if ( ! is_array( $x ) || empty( $x['on'] ) || self::TYPE !== get_post_type( absint( $exp ) ) ) {
+			if ( ! is_array( $x ) || empty( $x['on'] ) || self::TYPE !== get_post_type( absint( $exp ) ) || ! current_user_can( 'read_post', absint( $exp ) ) ) {
 				continue;
 			}
 			$price = is_scalar( $x['price'] ?? '' ) ? trim( (string) ( $x['price'] ?? '' ) ) : '';
