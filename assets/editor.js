@@ -29,6 +29,7 @@
 		offersOnly: __( 'Only trips on offer', 'journeyline' ),
 		oneOpen: __( 'Only one question open at a time', 'journeyline' ),
 		showHeading: __( 'Show a heading', 'journeyline' ),
+		heading: __( 'Heading (optional)', 'journeyline' ),
 		showMore: __( 'Show more button (How many is the first batch)', 'journeyline' ),
 		sort: __( 'Order', 'journeyline' ),
 		showSort: __( 'Let visitors sort', 'journeyline' ),
