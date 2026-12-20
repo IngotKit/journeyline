@@ -64,7 +64,7 @@ final class Menu {
 	public static function groups() {
 		$t      = Content_Types::TRIP;
 		$groups = array(
-			'trips'    => array( __( 'Trips', 'journeyline' ), array( 'edit.php?post_type=' . $t, 'edit.php?post_type=jrnl_departure', 'edit-tags.php?taxonomy=jrnl_destination&amp;post_type=' . $t, 'edit-tags.php?taxonomy=jrnl_style&amp;post_type=' . $t, 'edit.php?post_type=jrnl_host', 'edit.php?post_type=jrnl_experience' ) ),
+			'trips'    => array( __( 'Trips', 'journeyline' ), array( 'edit.php?post_type=' . $t, 'edit.php?post_type=jrnl_departure', 'edit-tags.php?taxonomy=jrnl_destination&amp;post_type=' . $t, 'edit-tags.php?taxonomy=jrnl_style&amp;post_type=' . $t, 'edit.php?post_type=jrnl_host', 'edit.php?post_type=jrnl_experience', 'edit.php?post_type=jrnl_place' ) ),
 			'sales'    => array( __( 'Sales', 'journeyline' ), array( 'edit.php?post_type=jrnl_enquiry', 'edit.php?post_type=jrnl_booking', 'edit.php?post_type=jrnl_proposal', 'edit.php?post_type=jrnl_promo', 'edit.php?post_type=jrnl_voucher' ) ),
 			'guests'   => array( __( 'Guests', 'journeyline' ), array( 'edit.php?post_type=jrnl_subscriber', 'edit.php?post_type=jrnl_alert', 'edit.php?post_type=jrnl_review', 'edit.php?post_type=jrnl_trip_email' ) ),
 			'planning' => array( __( 'Planning', 'journeyline' ), array( 'journeyline-costing', 'edit.php?post_type=jrnl_supplier', 'journeyline-reports' ) ),
@@ -116,6 +116,7 @@ final class Menu {
 			'post-new.php?post_type=' . Content_Types::TRIP => 'edit.php?post_type=' . Content_Types::TRIP,
 			'journeyline-add-booking'                        => 'edit.php?post_type=jrnl_booking',
 			Add_Enquiry::PAGE                                => 'edit.php?post_type=' . Enquiries::TYPE,
+			Price_Sheet::PAGE                                => 'edit.php?post_type=' . Content_Types::DEPARTURE,
 		);
 	}
 
@@ -315,6 +316,11 @@ final class Menu {
 		wp_register_style( 'journeyline-menu', false, array(), VERSION );
 		wp_enqueue_style( 'journeyline-menu' );
 		wp_add_inline_style( 'journeyline-menu', '#adminmenu li.jl-menu-hidden{display:none}#adminmenu li.jl-menu-group{pointer-events:none}#adminmenu li.jl-menu-group > a,#adminmenu li.jl-menu-group > span{display:block;padding:10px 12px 2px;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#a7aaad;cursor:default}#adminmenu li.jl-menu-group:first-child > a,#adminmenu li.jl-menu-group:first-child > span{padding-top:4px}#adminmenu .wp-submenu li.jl-menu-settings{margin-top:8px;border-top:1px solid rgba(240,246,252,.1);padding-top:4px}.folded #adminmenu li.jl-menu-group{display:none}.jl-settings-tabs{margin:12px 20px 0 2px}.jl-settings-tabs + .wrap{margin-top:0}' );
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $screen && ( false !== strpos( (string) $screen->id, 'jrnl_' ) || false !== strpos( (string) $screen->id, 'journeyline' ) ) ) {
+			// Dropdowns on Journeyline's screens: the arrow sits inside the field, clear of its border.
+			wp_add_inline_style( 'journeyline-menu', '#wpbody-content select:not([multiple]){padding-right:32px;background-position:right 10px top 55%}' );
+		}
 		// The labels as plain text, so they are not links in the keyboard order.
 		wp_register_script( 'journeyline-menu', false, array(), VERSION, true );
 		wp_enqueue_script( 'journeyline-menu' );

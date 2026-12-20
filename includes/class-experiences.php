@@ -80,6 +80,8 @@ final class Experiences {
 			'per'      => 'booking' === get_post_meta( $id, 'jrnl_per', true ) ? 'booking' : 'guest',
 			'limit'    => absint( get_post_meta( $id, 'jrnl_limit', true ) ),
 			'photo'    => (int) get_post_thumbnail_id( $id ),
+			'photos'   => More_Details::clean( get_post_meta( $id, 'jrnl_photos', true ) ),
+			'more'     => (string) get_post_meta( (int) $show, 'jrnl_more', true ),
 		);
 	}
 
@@ -154,7 +156,8 @@ final class Experiences {
 			}
 			echo '</fieldset><p class="description">' . esc_html__( 'Trips to these places suggest this experience when you edit them. You still choose which trips offer it.', 'journeyline' ) . '</p></td></tr>';
 		}
-		echo '</tbody></table><p class="description">' . esc_html__( 'Add a photo on the right. Then open a trip and tick this experience in its Experiences box.', 'journeyline' ) . '</p>';
+		echo '<tr><th scope="row">' . esc_html__( 'More photos and details', 'journeyline' ) . '</th><td>' . More_Details::fields( 'jrnl', (array) get_post_meta( $post->ID, 'jrnl_photos', true ), (string) get_post_meta( $post->ID, 'jrnl_more', true ), false ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+		echo '</tbody></table><p class="description">' . esc_html__( 'Add the main photo on the right. Then open a trip and tick this experience in its Experiences box.', 'journeyline' ) . '</p>';
 	}
 
 	/**
@@ -172,6 +175,7 @@ final class Experiences {
 		update_post_meta( $id, 'jrnl_price', is_numeric( $price ) ? max( 0, round( (float) $price, 2 ) ) : '' );
 		update_post_meta( $id, 'jrnl_per', 'booking' === sanitize_key( wp_unslash( $_POST['jrnl_per'] ?? '' ) ) ? 'booking' : 'guest' );
 		update_post_meta( $id, 'jrnl_limit', absint( $_POST['jrnl_limit'] ?? 0 ) );
+		More_Details::save_post( $id );
 		update_post_meta( $id, 'jrnl_destinations', isset( $_POST['jrnl_destinations'] ) && is_array( $_POST['jrnl_destinations'] ) ? array_values( array_filter( array_map( 'absint', wp_unslash( $_POST['jrnl_destinations'] ) ) ) ) : array() );
 	}
 

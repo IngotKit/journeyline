@@ -67,6 +67,8 @@ final class Fields {
 				'meals'     => array( 'type' => 'string' ),
 				'overnight' => array( 'type' => 'string' ),
 				'stop'      => array( 'type' => 'integer' ),
+				'stay'      => array( 'type' => 'integer' ),
+				'eat'       => array( 'type' => 'array', 'items' => array( 'type' => 'integer' ) ),
 			),
 		);
 		return array(
@@ -229,6 +231,12 @@ final class Fields {
 				$row[2] ? '<p class="description">' . esc_html( $row[2] ) . '</p>' : ''
 			);
 		}
+		/**
+		 * Add rows to the departure's details (inside its table).
+		 *
+		 * @param \WP_Post $post Departure.
+		 */
+		do_action( 'journeyline_departure_fields', $post );
 		printf( '<tr><th scope="row">%1$s</th><td><label><input type="checkbox" name="jrnl_closed" value="1"%2$s> %3$s</label><br><label><input type="checkbox" name="jrnl_cancelled" value="1"%4$s> %5$s</label></td></tr>', esc_html__( 'Overrides', 'journeyline' ), checked( (bool) $v( 'jrnl_closed' ), true, false ), esc_html__( 'Close booking now', 'journeyline' ), checked( (bool) $v( 'jrnl_cancelled' ), true, false ), esc_html__( 'Cancelled (hidden from the site)', 'journeyline' ) );
 		echo '</tbody></table>';
 		$status = Departures::status( $post->ID );
@@ -277,6 +285,12 @@ final class Fields {
 		update_post_meta( $post_id, 'jrnl_seats_booked', $int( 'jrnl_seats_booked' ) );
 		update_post_meta( $post_id, 'jrnl_closed', ! empty( $_POST['jrnl_closed'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
 		update_post_meta( $post_id, 'jrnl_cancelled', ! empty( $_POST['jrnl_cancelled'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
+		/**
+		 * Save the rows added to the departure's details (the nonce has been checked).
+		 *
+		 * @param int $post_id Departure ID.
+		 */
+		do_action( 'journeyline_departure_save', $post_id );
 
 		$trip  = (int) get_post_meta( $post_id, 'jrnl_trip_id', true );
 		$start = (string) get_post_meta( $post_id, 'jrnl_start', true );

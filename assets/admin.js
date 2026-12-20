@@ -120,9 +120,53 @@
 			}
 		}, 'one' );
 	} );
+	// More photos for an extra, an experience or a hotel: add several, remove any.
+	document.addEventListener( 'click', function ( e ) {
+		var b = e.target.closest( '.jl-mp-add, .jl-mp-remove' );
+		if ( ! b ) {
+			return;
+		}
+		e.preventDefault();
+		var box = b.closest( '.jl-more-photos' );
+		var list = box.querySelector( '.jl-mp-list' );
+		if ( b.classList.contains( 'jl-mp-remove' ) ) {
+			var li = b.closest( '.jl-mp' );
+			var near = li.nextElementSibling || li.previousElementSibling;
+			li.remove();
+			( near ? near.querySelector( '.jl-mp-remove' ) : box.querySelector( '.jl-mp-add' ) ).focus();
+			return;
+		}
+		var sent = box.querySelector( '.jl-mp-sent' ).name;
+		var name = /_sent\]$/.test( sent ) ? sent.replace( /_sent\]$/, ']' ) + '[]' : sent.replace( /_sent$/, '' ) + '[]';
+		chooser( L.morePhotos || L.photos, L.addMore || L.addPhotos, 'add', function ( items ) {
+			var have = Array.prototype.map.call( list.querySelectorAll( 'input' ), function ( i ) { return i.value; } );
+			var max = 12;
+			items.forEach( function ( att ) {
+				if ( have.indexOf( String( att.id ) ) !== -1 ) {
+					return;
+				}
+				if ( list.children.length >= max ) {
+					if ( L.tooMany ) { window.alert( L.tooMany ); }
+					max = -1;
+					return;
+				}
+				var thumb = ( att.sizes && ( att.sizes.thumbnail || att.sizes.medium ) ) || att;
+				var item = document.createElement( 'li' );
+				item.className = 'jl-mp';
+				item.innerHTML = '<input type="hidden"><img alt=""><button type="button" class="button-link jl-mp-remove">×</button>';
+				item.querySelector( 'input' ).name = name;
+				item.querySelector( 'input' ).value = att.id;
+				item.querySelector( 'img' ).src = thumb.url;
+				item.querySelector( 'img' ).alt = att.alt || '';
+				item.querySelector( 'button' ).setAttribute( 'aria-label', L.removePhoto || '' );
+				list.appendChild( item );
+			} );
+			b.focus();
+		}, 'more' );
+	} );
 	document.addEventListener( 'click', function ( e ) {
 		var btn = e.target.closest( '.jl-admin button' );
-		if ( ! btn || ! btn.closest( '.jl-list' ) || btn.matches( '.jl-choose-photos, .jl-choose-map, .jl-clear-map, .jl-pick-image, .jl-clear-image' ) ) {
+		if ( ! btn || ! btn.closest( '.jl-list' ) || btn.matches( '.jl-choose-photos, .jl-choose-map, .jl-clear-map, .jl-pick-image, .jl-clear-image, .jl-mp-add, .jl-mp-remove' ) ) {
 			return;
 		}
 		var list = btn.closest( '.jl-list' );

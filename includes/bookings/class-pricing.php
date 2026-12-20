@@ -12,6 +12,7 @@ namespace Journeyline\Bookings;
 use Journeyline\Departures;
 use Journeyline\Experiences;
 use Journeyline\I18n;
+use Journeyline\More_Details;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -94,6 +95,9 @@ final class Pricing {
 					'local' => $must && ! empty( $x['local'] ) && ! $pct, // Required, but paid locally: shown, not charged here.
 					'pct'   => $pct,
 					'limit' => max( 0, (int) ( $x['limit'] ?? 0 ) ), // Places on each date; 0 for no limit.
+					'seasons' => array_values( array_filter( (array) ( $x['seasons'] ?? array() ), 'is_array' ) ), // Other prices for dates between two days.
+					'photos'  => More_Details::clean( $x['photos'] ?? array() ),
+					'more'    => (string) ( $x['more'] ?? '' ),
 				);
 			}
 		}

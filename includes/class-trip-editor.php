@@ -81,7 +81,7 @@ final class Trip_Editor {
 		wp_localize_script(
 			'journeyline-admin',
 			'JOURNEYLINE_ADMIN',
-			array(
+			array_merge( More_Details::strings(), array(
 				'photos'    => __( 'Choose photos for this trip', 'journeyline' ),
 				'addPhotos' => __( 'Add to the gallery', 'journeyline' ),
 				'map'       => __( 'Choose a map image', 'journeyline' ),
@@ -91,7 +91,7 @@ final class Trip_Editor {
 				'remove'    => __( 'Remove', 'journeyline' ),
 				'up'        => __( 'Move up', 'journeyline' ),
 				'down'      => __( 'Move down', 'journeyline' ),
-			)
+			) )
 		);
 	}
 
@@ -334,6 +334,7 @@ final class Trip_Editor {
 		printf( '<label>%1$s<input type="text" name="%2$s[meals]" value="%3$s" placeholder="B, L, D"></label>', esc_html__( 'Meals', 'journeyline' ), esc_attr( $n ), esc_attr( (string) ( $d['meals'] ?? '' ) ) );
 		printf( '<label>%1$s<input type="text" name="%2$s[overnight]" value="%3$s"></label>', esc_html__( 'Overnight', 'journeyline' ), esc_attr( $n ), esc_attr( (string) ( $d['overnight'] ?? '' ) ) );
 		printf( '<label>%1$s<input type="number" min="0" step="1" name="%2$s[stop]" value="%3$s"></label>', esc_html__( 'Map stop number', 'journeyline' ), esc_attr( $n ), esc_attr( (string) ( $d['stop'] ?? '' ) ) );
+		Places::day_fields( $n, $d );
 		echo '</div>';
 		self::row_tools();
 		echo '</li>';
@@ -405,6 +406,7 @@ final class Trip_Editor {
 					'overnight' => sanitize_text_field( (string) ( $d['overnight'] ?? '' ) ),
 					'stop'      => absint( $d['stop'] ?? 0 ),
 				);
+				$day += Places::clean_day( $d );
 				if ( $day['title'] || $day['body'] ) {
 					$days[] = $day;
 				}

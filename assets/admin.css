@@ -146,3 +146,29 @@
 .jl-why { padding: 8px 12px; background: #fcf9e8; border-left: 4px solid #dba617; }
 .jl-why.is-ok { background: #edfaef; border-left-color: #00a32a; }
 .jl-why-list { margin: 0; padding-left: 1.2em; list-style: disc; }
+
+/* Earlier versions of a trip (0.27). */
+.jl-history { margin: 0; }
+.jl-history > li { border-top: 1px solid #dcdcde; padding: 8px 0; margin: 0; }
+.jl-history summary { cursor: pointer; }
+.jl-history-body { padding: 6px 0 0 18px; }
+.jl-history-body ol { margin: 0 0 6px 18px; }
+
+/* More photos and details (0.27). */
+.jl-more-fields { display: grid; gap: 6px; grid-column: 1 / -1; }
+.jl-more-fields textarea { width: 100%; }
+.jl-more-photos-label { margin: 6px 0 0; font-weight: 600; }
+.jl-mp-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.jl-mp { position: relative; margin: 0; }
+.jl-mp img { width: 72px; height: 72px; object-fit: cover; border-radius: 4px; display: block; }
+.jl-mp-remove { position: absolute; top: 4px; right: 4px; display: flex !important; align-items: center; justify-content: center; width: 22px; height: 22px; min-height: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 50%; background: rgba(255,255,255,.95) !important; color: #b32d2e !important; font-size: 15px; line-height: 1; text-decoration: none !important; box-shadow: 0 0 0 1px #8c8f94; cursor: pointer; }
+.jl-more-photos .jl-mp-add { margin-top: 8px; }
+
+/* Seasons on an extra (0.27). */
+.jl-seasons { border: 1px solid #dcdcde; border-radius: 6px; padding: 8px 12px 12px; }
+.jl-seasons legend { font-weight: 600; padding: 0 4px; }
+.jl-season { display: grid; grid-template-columns: repeat(3, minmax(120px, 1fr)); gap: 8px 12px; margin-top: 8px; }
+.jl-season label { display: grid; gap: 4px; }
+
+/* Dropdowns in these boxes: the arrow sits inside the field, clear of its border (0.27). */
+.jl-admin select:not([multiple]) { -webkit-appearance: none; appearance: none; padding-right: 32px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23555' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 10px center; background-size: 12px auto; }

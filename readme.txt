@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.25.0
+Stable tag: 0.27.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,10 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 * A short summary for search engines and share previews, a key information panel (what to know before booking), and your hosts and guides with their photo, role and languages.
 * A "Ready to publish?" checklist beside each trip that shows what is still missing.
 * "Price on request" for trips you would rather quote for each guest.
+* Hotels and restaurants: list them once, then choose where guests stay and eat on each day. The trip page, the printable itinerary and the printable booking name them.
+* More photos and details for experiences, hotels and restaurants, which guests open with "More about ...".
+* Earlier versions of the days, questions, highlights and what's included, with who saved them, and a button to put one back.
+* Trip codes, found by the trips list search and matched by spreadsheet imports.
 
 = Dates and prices =
 
@@ -43,6 +47,8 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 * Repeat a departure: add a season of dates in one go, every week, every month, or the first Saturday of each month.
 * A Sold out ribbon on trips with no places left, with an invitation to join the waiting list.
 * A departure calendar, month by month, with each date's status and price.
+* Prices in a spreadsheet: download a trip's dates, change prices, seats or dates in Excel, Numbers or Google Sheets, upload, check every change, then save.
+* The departures list filters by trip and by start date.
 * A calendar feed of your departures (and bookings, if you like) for your team's calendar, and a trips feed for partners and search tools.
 
 = Helping guests find the right trip =
@@ -76,6 +82,9 @@ It works with any modern WordPress theme, in the block editor, Elementor and Bea
 * A booking page for each guest, showing what's paid and what's owed, with a way to pay the balance.
 * Booking records in the dashboard: record payments and refunds, cancel, and see every change.
 * A record of the booking terms each guest accepted: when, and a copy of the terms as they were.
+* A printable booking on each guest's booking page.
+* Phone numbers with a country code picker on the booking and enquiry forms.
+* A separate address for bookings, and "Also tell" on each trip for the person who runs it.
 * Emails to the guest (how to pay, payment received, cancelled) and to you for each booking and payment.
 * Card details are only ever entered on Stripe's or PayPal's own pages. Each one is off until you switch it on and add your own keys.
 
@@ -177,6 +186,9 @@ Analytics tools: off by default. Journeyline has no analytics of its own and sen
 
 == Upgrade Notice ==
 
+= 0.27.0 =
+Hotels and restaurants on each day, more photos and details, earlier versions of a trip, prices in a spreadsheet, a printable booking and phone country codes. If you use Journeyline Bookings, update it to 0.10.0 too.
+
 = 0.25.0 =
 A Setup check for what would stop guests booking or paying, the reason a date can't be booked (for your team only), and sending a booking's confirmation again.
 
@@ -265,6 +277,18 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.27.0 =
+* New: Hotels and restaurants (Journeyline, then Trips). Each day of a trip can choose where guests stay and where they eat; the trip page shows them on that day with a photo, and the printable itinerary and printable booking name them. The plain Overnight and Meals lines stay.
+* New: more photos and details. Experiences, hotels and restaurants (and, with Journeyline Bookings, extras) can each have a longer description and up to 12 more photos. Guests open them with "More about ...".
+* New: earlier versions of a trip. Each save that changes the days, their introduction, the questions, highlights or what's (not) included keeps the version before (the last 20), with who saved it and when. "Put this version back" keeps the one it replaces.
+* New: prices in a spreadsheet (Departures, then Prices in a spreadsheet). Download dates as a CSV, change prices, "was" prices, seats, book-by dates or the dates themselves, upload the file, see every change, then save.
+* New: Print your booking, on the guest's booking page.
+* New: phone numbers with a country code picker on the booking and enquiry forms (Settings: the country shown first).
+* New: a separate "Send bookings to" address, and "Also tell" on each trip: that address also gets the trip's enquiries and bookings.
+* New: trip codes, found by the trips list search and matched by spreadsheet imports. The departures list filters by trip and by start date.
+* Improved: the arrow on every dropdown now sits inside the field, clear of its border, on guests' forms and your team's screens.
+* For add-ons: the journeyline_departure_fields, journeyline_departure_save, journeyline_price_sheet_changed and journeyline_trip_connectors hooks.
 
 = 0.25.0 =
 * New: Setup check (Journeyline, then Settings, then Setup check, and in Tools, then Site Health). It lists what would stop a guest booking or paying, each with a link to where you fix it: online booking switched off, no booking page or an unpublished one, no way to pay, a payment service ticked but not ready, Stripe or PayPal in test mode, Stripe's payment messages never received, no booking terms page, and dates on sale with no price. The Overview shows a card while something stops bookings.

@@ -100,8 +100,12 @@ wp_print_styles( array( 'journeyline-print' ) );
 					$on    = '' !== $start ? wp_date( 'D j M', strtotime( $start . ' +' . $i . ' days' ) ) : '';
 					?>
 					<h3><span><?php echo esc_html( $label ); ?></span><?php echo esc_html( (string) ( $d['title'] ?? '' ) ); ?></h3>
-					<?php if ( '' !== $on ) : ?>
-						<p class="jl-p-meta"><?php echo esc_html( $on ); ?></p>
+					<?php
+					$places = \Journeyline\Places::for_day( $d );
+					$bits   = array_filter( array( $on, $places['stay'] ? sprintf( /* translators: %s: hotel or camp */ __( 'Where you stay: %s', 'journeyline' ), $places['stay']['name'] ) : ( ! empty( $d['overnight'] ) ? sprintf( /* translators: %s: place */ __( 'Overnight: %s', 'journeyline' ), $d['overnight'] ) : '' ) ) );
+					?>
+					<?php if ( $bits ) : ?>
+						<p class="jl-p-meta"><?php echo esc_html( implode( ' · ', $bits ) ); ?></p>
 					<?php endif; ?>
 				</li>
 			<?php endforeach; ?>

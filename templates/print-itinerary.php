@@ -149,6 +149,15 @@ wp_print_styles( array( 'journeyline-print' ) );
 						/* translators: %s: place */
 						$bits[] = sprintf( __( 'Overnight: %s', 'journeyline' ), $d['overnight'] );
 					}
+					$places = \Journeyline\Places::for_day( $d );
+					if ( $places['stay'] ) {
+						/* translators: %s: hotel or camp */
+						$bits[] = sprintf( __( 'Where you stay: %s', 'journeyline' ), $places['stay']['name'] . ( '' !== $places['stay']['where'] ? ', ' . $places['stay']['where'] : '' ) );
+					}
+					if ( $places['food'] ) {
+						/* translators: %s: restaurants */
+						$bits[] = sprintf( __( 'Where you eat: %s', 'journeyline' ), implode( ', ', wp_list_pluck( $places['food'], 'name' ) ) );
+					}
 					if ( $bits ) {
 						echo '<p class="jl-p-meta">' . esc_html( implode( ' · ', $bits ) ) . '</p>';
 					}
