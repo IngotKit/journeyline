@@ -380,11 +380,18 @@
 /* Dropdowns: the arrow sits inside the field, clear of its border (0.27). */
 .jl-field select:not([multiple]), .jlb-field select:not([multiple]), .jl-enquiry-form select:not([multiple]), .jl-search-form select:not([multiple]), .jl-dep-filters select:not([multiple]), .jl-sort select:not([multiple]) { -webkit-appearance: none; appearance: none; padding-right: 2.75em; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23666' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1em center; background-size: .75em auto; }
 
-/* More about it: details and photos (0.27). */
-.jl-more { margin-top: .6rem; }
-.jl-more summary { cursor: pointer; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; width: fit-content; }
-.jl-more summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+/* More about it: details and photos (0.27). Its own summary style, whatever the day by day around it does. */
+.jl-more-about { margin-top: .6rem; }
+.jl-more-about > summary,
+.jl-days .jl-day details.jl-more-about > summary { display: inline-flex; align-items: center; gap: .45em; grid-template-columns: none; width: auto; max-width: 100%; min-height: 0; margin: 0; padding: .2rem 0; border: 0; background: none; color: inherit; font-size: .95em; font-weight: 600; line-height: 1.4; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; list-style: none; }
+.jl-more-about > summary::-webkit-details-marker { display: none; }
+.jl-more-about > summary::after,
+.jl-days .jl-day details.jl-more-about > summary::after { content: ""; display: inline-block; flex: none; width: .7em; height: .7em; margin: 0; border: 0; border-radius: 0; box-shadow: none; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 1v12M1 7h12' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 1v12M1 7h12' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; transform: none; transition: transform .2s; }
+.jl-more-about[open] > summary::after,
+.jl-days .jl-day details.jl-more-about[open] > summary::after { transform: rotate(45deg); }
+.jl-more-about > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 .jl-more-body { padding-top: .5rem; }
 .jl-more-body p { margin: 0 0 .6rem; }
 .jl-more-photos-view { list-style: none; margin: .4rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .5rem; }
 .jl-more-photos-view img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--jl-radius); display: block; }
+.jl-more-photos-view .jl-photo-link { display: block; border-radius: var(--jl-radius); overflow: hidden; cursor: zoom-in; }

@@ -168,14 +168,19 @@ final class More_Details {
 			return '';
 		}
 		/* translators: %s: extra, experience, hotel or restaurant */
-		$o = '<details class="jl-more"><summary>' . esc_html( sprintf( __( 'More about %s', 'journeyline' ), $name ) ) . '</summary><div class="jl-more-body">';
+		$o = '<details class="jl-more-about"><summary>' . esc_html( sprintf( __( 'More about %s', 'journeyline' ), $name ) ) . '</summary><div class="jl-more-body">';
 		if ( '' !== $text ) {
 			$o .= wp_kses_post( wpautop( esc_html( $text ) ) );
 		}
 		if ( $photos ) {
-			$o .= '<ul class="jl-more-photos-view">';
+			// The trip gallery's viewer opens each photo full screen (front.js); without it a photo opens on its own.
+			wp_enqueue_style( 'journeyline' );
+			wp_enqueue_script( 'journeyline' );
+			$o .= '<ul class="jl-more-photos-view" data-jl-gallery>';
 			foreach ( $photos as $id ) {
-				$o .= '<li>' . wp_get_attachment_image( $id, 'medium_large', false, array( 'loading' => 'lazy', 'sizes' => '(min-width: 700px) 320px, 90vw' ) ) . '</li>';
+				$big = wp_get_attachment_image_url( $id, 'large' );
+				$cap = (string) wp_get_attachment_caption( $id );
+				$o  .= '<li><a class="jl-photo-link" href="' . esc_url( (string) $big ) . '"' . ( '' !== $cap ? ' data-caption="' . esc_attr( $cap ) . '"' : '' ) . '>' . wp_get_attachment_image( $id, 'medium_large', false, array( 'loading' => 'lazy', 'sizes' => '(min-width: 700px) 320px, 90vw' ) ) . '</a></li>';
 			}
 			$o .= '</ul>';
 		}

@@ -279,8 +279,8 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 == Changelog ==
 
 = 0.27.0 =
-* New: Hotels and restaurants (Journeyline, then Trips). Each day of a trip can choose where guests stay and where they eat; the trip page shows them on that day with a photo, and the printable itinerary and printable booking name them. The plain Overnight and Meals lines stay.
-* New: more photos and details. Experiences, hotels and restaurants (and, with Journeyline Bookings, extras) can each have a longer description and up to 12 more photos. Guests open them with "More about ...".
+* New: Hotels and restaurants (Journeyline, then Trips). Each day of a trip can choose where guests stay and any number of places to eat; the trip page shows them on that day with a photo, and the printable itinerary and printable booking name them. The plain Overnight and Meals lines stay.
+* New: more photos and details. Experiences, hotels and restaurants (and, with Journeyline Bookings, extras) can each have a longer description and up to 12 more photos. Guests open them with "More about ...", and each photo opens full screen.
 * New: earlier versions of a trip. Each save that changes the days, their introduction, the questions, highlights or what's (not) included keeps the version before (the last 20), with who saved it and when. "Put this version back" keeps the one it replaces.
 * New: prices in a spreadsheet (Departures, then Prices in a spreadsheet). Download dates as a CSV, change prices, "was" prices, seats, book-by dates or the dates themselves, upload the file, see every change, then save.
 * New: Print your booking, on the guest's booking page.
@@ -288,6 +288,7 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 * New: a separate "Send bookings to" address, and "Also tell" on each trip: that address also gets the trip's enquiries and bookings.
 * New: trip codes, found by the trips list search and matched by spreadsheet imports. The departures list filters by trip and by start date.
 * Improved: the arrow on every dropdown now sits inside the field, clear of its border, on guests' forms and your team's screens.
+* Improved: the trip details line up in neat rows, and checkboxes on Journeyline's screens are back to their normal size.
 * For add-ons: the journeyline_departure_fields, journeyline_departure_save, journeyline_price_sheet_changed and journeyline_trip_connectors hooks.
 
 = 0.25.0 =

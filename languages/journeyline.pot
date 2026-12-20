@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-20T16:27:59+00:00\n"
+"POT-Creation-Date: 2026-12-20T17:17:14+00:00\n"
 "Project-Id-Version: Journeyline 0.27.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/journeyline\n"
 "X-Domain: journeyline\n"
@@ -1677,7 +1677,7 @@ msgstr ""
 #: includes/class-add-enquiry.php:101
 #: includes/class-enquiries.php:296
 #: includes/class-newsletter.php:431
-#: includes/class-places.php:289
+#: includes/class-places.php:290
 #: includes/class-privacy.php:225
 msgid "Name"
 msgstr ""
@@ -3842,7 +3842,7 @@ msgid "Trips to these places suggest this experience when you edit them. You sti
 msgstr ""
 
 #: includes/class-experiences.php:159
-#: includes/class-places.php:249
+#: includes/class-places.php:250
 msgid "More photos and details"
 msgstr ""
 
@@ -5125,53 +5125,53 @@ msgstr ""
 msgid "None chosen"
 msgstr ""
 
-#: includes/class-places.php:193
-msgid "Where you eat (hold Ctrl or ⌘ to choose more than one)"
+#: includes/class-places.php:194
+msgid "Where you eat (tick all that apply)"
 msgstr ""
 
-#: includes/class-places.php:225
+#: includes/class-places.php:226
 msgid "About this place"
 msgstr ""
 
-#: includes/class-places.php:236
-#: includes/class-places.php:290
+#: includes/class-places.php:237
+#: includes/class-places.php:291
 msgid "What it is"
 msgstr ""
 
-#: includes/class-places.php:242
-#: includes/class-places.php:291
+#: includes/class-places.php:243
+#: includes/class-places.php:292
 msgid "Where it is"
 msgstr ""
 
-#: includes/class-places.php:242
+#: includes/class-places.php:243
 msgid "The town or valley, for example Karimabad, Hunza."
 msgstr ""
 
-#: includes/class-places.php:243
+#: includes/class-places.php:244
 msgid "A line about it"
 msgstr ""
 
-#: includes/class-places.php:243
+#: includes/class-places.php:244
 msgid "One sentence guests will read on the day, for example: a stone guesthouse with apricot trees and a view of Rakaposhi."
 msgstr ""
 
-#: includes/class-places.php:244
+#: includes/class-places.php:245
 msgid "Its website (optional)"
 msgstr ""
 
-#: includes/class-places.php:249
+#: includes/class-places.php:250
 msgid "Rooms, the view, the dining room: photos guests would like to see before they arrive."
 msgstr ""
 
-#: includes/class-places.php:250
+#: includes/class-places.php:251
 msgid "Choose it on any trip's days, under Itinerary. The main photo is set on the right."
 msgstr ""
 
-#: includes/class-places.php:303
+#: includes/class-places.php:304
 msgid "A place to eat"
 msgstr ""
 
-#: includes/class-places.php:303
+#: includes/class-places.php:304
 msgid "A place to stay"
 msgstr ""
 

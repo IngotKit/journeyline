@@ -190,11 +190,12 @@ final class Places {
 		}
 		if ( $foods ) {
 			$eat = array_map( 'intval', (array) ( $d['eat'] ?? array() ) );
-			echo '<label>' . esc_html__( 'Where you eat (hold Ctrl or ⌘ to choose more than one)', 'journeyline' ) . '<select multiple size="3" name="' . esc_attr( $n ) . '[eat][]">';
+			// Tick boxes, so a day can have as many places to eat as it needs.
+			echo '<fieldset class="jl-day-eat"><legend>' . esc_html__( 'Where you eat (tick all that apply)', 'journeyline' ) . '</legend><div class="jl-day-eat-list">';
 			foreach ( $foods as $id => $name ) {
-				echo '<option value="' . esc_attr( (string) $id ) . '"' . selected( in_array( (int) $id, $eat, true ), true, false ) . '>' . esc_html( $name ) . '</option>';
+				echo '<label class="jl-check"><input type="checkbox" name="' . esc_attr( $n ) . '[eat][]" value="' . esc_attr( (string) $id ) . '"' . checked( in_array( (int) $id, $eat, true ), true, false ) . '> ' . esc_html( $name ) . '</label>';
 			}
-			echo '</select></label>';
+			echo '</div></fieldset>';
 		}
 	}
 
