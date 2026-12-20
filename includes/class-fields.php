@@ -87,6 +87,7 @@ final class Fields {
 			'jrnl_stays'      => array( 'string', null ),
 			'jrnl_good_for'   => array( 'string', null ),
 			'jrnl_trip_type'  => array( 'string', null ),
+			'jrnl_code'       => array( 'string', null ),
 			'jrnl_highlights' => array( 'array', array( 'type' => 'string' ) ),
 			'jrnl_included'   => array( 'array', array( 'type' => 'string' ) ),
 			'jrnl_excluded'   => array( 'array', array( 'type' => 'string' ) ),

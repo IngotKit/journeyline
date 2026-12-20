@@ -42,6 +42,10 @@ $field( 'email', __( 'Email', 'journeyline' ), 'email', true, 'email' );
 if ( ! empty( $attrs['showTopic'] ) ) {
 	$field( 'topic', __( 'What is it about?', 'journeyline' ) );
 }
+if ( ! isset( $attrs['showPhone'] ) || ! empty( $attrs['showPhone'] ) ) {
+	$pid = $uid . '-phone';
+	echo '<p class="jl-field"><label for="' . esc_attr( $pid ) . '">' . esc_html__( 'Phone or WhatsApp', 'journeyline' ) . ' <span class="jl-optional">' . esc_html__( '(optional)', 'journeyline' ) . '</span></label>' . \Journeyline\Phone::field( 'phone', $pid ) . '<span class="jl-error" id="' . esc_attr( $pid ) . '-e" aria-live="polite"></span></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Phone::field() escapes each part.
+}
 $field( 'country', __( 'Where you live', 'journeyline' ), 'text', false, 'country-name' );
 if ( $deps ) {
 	$sid = $uid . '-departure';

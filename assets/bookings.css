@@ -60,3 +60,9 @@ table.jlb-sum { width: 100%; border-collapse: collapse; }
 .jlb-insurance p { margin: 0; }
 .jlb-insurance a { display: inline-flex; align-items: center; min-height: 44px; }
 .jlb-voucher { display: grid; gap: 1.25rem; }
+
+/* Phone with its country code, and the print link (0.26). */
+.jl-phone { display: flex; gap: 8px; width: 100%; }
+.jlb-field .jl-phone select { flex: 0 0 7.5em; width: 7.5em; min-width: 0; }
+.jlb-field .jl-phone input { flex: 1 1 auto; min-width: 0; }
+.jlb-print { color: inherit; text-underline-offset: 3px; white-space: nowrap; }

@@ -335,6 +335,9 @@ final class Enquiries {
 			return new \WP_Error( 'journeyline_busy', __( 'We have had several messages from you in the last hour. Please try again a little later, or message us on WhatsApp.', 'journeyline' ), array( 'status' => 429 ) );
 		}
 
+		if ( isset( $p['phone'] ) && is_scalar( $p['phone'] ) && '' !== trim( (string) $p['phone'] ) ) { // The number with the code chosen beside it.
+			$p['phone'] = Phone::join( (string) $p['phone'], is_scalar( $p['phone_cc'] ?? '' ) ? (string) ( $p['phone_cc'] ?? '' ) : '' );
+		}
 		$data = array();
 		foreach ( self::fields() as $k => $f ) {
 			if ( isset( $p[ $k ] ) && '' !== $p[ $k ] ) {
@@ -449,7 +452,7 @@ final class Enquiries {
 	 * @param string $form  Form name.
 	 */
 	private static function notify( $id, $data, $extra, $form ) {
-		$to      = self::company_email();
+		$to      = self::also_tell( self::company_email(), (int) ( $data['trip'] ?? 0 ) );
 		$lines   = self::summary( $data, $extra );
 		$lines[] = '';
 		$lines[] = __( 'Open in WordPress:', 'journeyline' ) . ' ' . admin_url( 'post.php?post=' . (int) $id . '&action=edit' );
@@ -473,6 +476,18 @@ final class Enquiries {
 	private static function company_email() {
 		$to = (string) Settings::get( 'enquiry_email' );
 		return is_email( $to ) ? $to : (string) get_option( 'admin_email' );
+	}
+
+	/**
+	 * Add a trip's own "Also tell" address to the team's address.
+	 *
+	 * @param string $to   The team's address.
+	 * @param int    $trip Trip ID (0 for none).
+	 * @return string One address, or two separated by a comma.
+	 */
+	public static function also_tell( $to, $trip ) {
+		$more = $trip ? sanitize_email( (string) get_post_meta( I18n::original( (int) $trip ), 'jrnl_notify_email', true ) ) : '';
+		return is_email( $more ) && strtolower( $more ) !== strtolower( $to ) ? $to . ', ' . $more : $to;
 	}
 
 	/**

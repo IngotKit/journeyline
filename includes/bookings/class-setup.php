@@ -400,6 +400,9 @@ final class Setup {
 		if ( ! Connectors::enabled() ) {
 			return __( 'No way to pay is ready in the booking settings.', 'journeyline' );
 		}
+		if ( ! Connectors::enabled( (int) get_post_meta( $dep, 'jrnl_trip_id', true ) ) ) {
+			return __( 'None of the ways to pay chosen for its trip is ready. Choose others on the trip, or fill in their details in the booking settings.', 'journeyline' );
+		}
 		$page = self::page_problem( (int) Pricing::get( 'page' ), 'journeyline/booking-form' );
 		if ( $page ) {
 			return 'missing' === $page ? __( 'No booking page is chosen in the booking settings.', 'journeyline' ) : ( 'unpublished' === $page ? __( 'The booking page isn\'t published.', 'journeyline' ) : __( 'The booking page has no Booking form block.', 'journeyline' ) );

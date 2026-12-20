@@ -183,6 +183,12 @@ final class Import {
 	 * @return int Trip, or 0.
 	 */
 	public static function existing( $key ) {
+		if ( str_starts_with( (string) $key, 'csv:code:' ) ) {
+			$hit = self::by_code( substr( (string) $key, 9 ) );
+			if ( $hit ) {
+				return $hit;
+			}
+		}
 		$ids = get_posts(
 			array(
 				'post_type'      => Content_Types::TRIP,
@@ -194,6 +200,22 @@ final class Import {
 			)
 		);
 		return $ids ? (int) $ids[0] : 0;
+	}
+
+	/**
+	 * The trip with this trip code, ignoring capitals.
+	 *
+	 * @param string $code Trip code.
+	 * @return int Trip, or 0.
+	 */
+	public static function by_code( $code ) {
+		$code = trim( (string) $code );
+		if ( '' === $code ) {
+			return 0;
+		}
+		global $wpdb;
+		$id = $wpdb->get_var( $wpdb->prepare( "SELECT pm.post_id FROM {$wpdb->postmeta} pm JOIN {$wpdb->posts} p ON p.ID = pm.post_id WHERE pm.meta_key = 'jrnl_code' AND LOWER(pm.meta_value) = %s AND p.post_type = %s AND p.post_status <> 'trash' LIMIT 1", strtolower( $code ), Content_Types::TRIP ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- one small lookup, on import only.
+		return (int) $id;
 	}
 
 	/**
@@ -217,6 +239,9 @@ final class Import {
 			return $id;
 		}
 		update_post_meta( $id, self::SOURCE, (string) $t['key'] );
+		if ( '' !== (string) ( $t['code'] ?? '' ) ) {
+			update_post_meta( $id, 'jrnl_code', sanitize_text_field( (string) $t['code'] ) );
+		}
 		foreach ( array( 'hook' => 'jrnl_hook', 'days' => 'jrnl_days', 'nights' => 'jrnl_nights', 'min_age' => 'jrnl_min_age', 'group_min' => 'jrnl_group_min', 'group_max' => 'jrnl_group_max' ) as $k => $meta ) {
 			if ( ! empty( $t[ $k ] ) ) {
 				update_post_meta( $id, $meta, 'hook' === $k ? (string) $t[ $k ] : absint( $t[ $k ] ) );

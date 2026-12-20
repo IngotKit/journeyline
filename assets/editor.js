@@ -20,6 +20,7 @@
 		openFirst: __( 'Open the first day', 'journeyline' ),
 		which: __( 'Which list', 'journeyline' ),
 		showTopic: __( 'Ask what it is about', 'journeyline' ),
+		showPhone: __( 'Ask for a phone or WhatsApp number', 'journeyline' ),
 		showTravellers: __( 'Ask how many are travelling', 'journeyline' ),
 		button: __( 'Button text', 'journeyline' ),
 		showFacts: __( 'Show the trip facts at the top', 'journeyline' ),

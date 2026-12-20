@@ -39,6 +39,7 @@ final class Form {
 	public static function init() {
 		add_action( 'init', array( __CLASS__, 'register' ) );
 		add_action( 'template_redirect', array( __CLASS__, 'handle' ) );
+		add_action( 'template_redirect', array( __CLASS__, 'print_page' ), 1 );
 		add_filter( 'request', array( __CLASS__, 'request' ) );
 		add_action( 'rest_api_init', array( __CLASS__, 'routes' ) );
 		add_action( 'journeyline_departure_after_action', array( __CLASS__, 'reserve_button' ), 10, 3 );
@@ -139,7 +140,18 @@ final class Form {
 	 */
 	public static function bookable( $dep ) {
 		$st = Departures::status( (int) $dep );
-		return Pricing::get( 'enabled' ) && ! empty( $st['bookable'] ) && ( method_exists( '\\Journeyline\\Departures', 'price_of' ) ? Departures::price_of( (int) $dep ) : (float) get_post_meta( (int) $dep, 'jrnl_price', true ) ) > 0 && Connectors::enabled() && '' !== self::url( $dep );
+		return Pricing::get( 'enabled' ) && ! empty( $st['bookable'] ) && ( method_exists( '\\Journeyline\\Departures', 'price_of' ) ? Departures::price_of( (int) $dep ) : (float) get_post_meta( (int) $dep, 'jrnl_price', true ) ) > 0 && Connectors::enabled( (int) get_post_meta( (int) $dep, 'jrnl_trip_id', true ) ) && '' !== self::url( $dep );
+	}
+
+	/**
+	 * The ways a booking can be paid: those its trip offers, or every way for a private trip,
+	 * an accepted proposal or a gift voucher.
+	 *
+	 * @param array $b Booking.
+	 * @return Connector[]
+	 */
+	public static function ways( $b ) {
+		return Connectors::enabled( empty( $b['kind'] ) ? (int) ( $b['trip'] ?? 0 ) : 0 );
 	}
 
 	/**
@@ -256,6 +268,38 @@ final class Form {
 	}
 
 	/**
+	 * The printable booking, from the guest's own link with jlb_print=1.
+	 */
+	public static function print_page() {
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- the booking's secret key is the check, as on the booking page.
+		if ( empty( $_GET['jlb_print'] ) || empty( $_GET['booking'] ) || ! is_page( (int) Pricing::get( 'page' ) ) ) {
+			return;
+		}
+		$b = Bookings::find( sanitize_text_field( wp_unslash( $_GET['booking'] ) ), sanitize_text_field( wp_unslash( $_GET['key'] ?? '' ) ) );
+		// phpcs:enable
+		if ( ! $b ) {
+			return; // The booking page then says it can't find the booking.
+		}
+		nocache_headers();
+		header( 'X-Robots-Tag: noindex, nofollow' );
+		$GLOBALS['journeyline_print_booking'] = $b; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- read once by the template.
+		$file = locate_template( 'journeyline/print-booking.php' );
+		include $file ? $file : \Journeyline\DIR . 'templates/print-booking.php';
+		unset( $GLOBALS['journeyline_print_booking'] );
+		exit;
+	}
+
+	/**
+	 * The printable booking's address.
+	 *
+	 * @param array $b Booking.
+	 * @return string
+	 */
+	public static function print_url( $b ) {
+		return add_query_arg( 'jlb_print', '1', Bookings::view_url( $b ) );
+	}
+
+	/**
 	 * Forms sent to the booking page: a new booking, or a payment on an existing one.
 	 */
 	public static function handle() {
@@ -316,7 +360,7 @@ final class Form {
 		$guest  = array(
 			'name'      => mb_substr( sanitize_text_field( (string) ( $p['name'] ?? '' ) ), 0, 100 ),
 			'email'     => sanitize_email( mb_substr( (string) ( $p['email'] ?? '' ), 0, 200 ) ),
-			'phone'     => mb_substr( sanitize_text_field( (string) ( $p['phone'] ?? '' ) ), 0, 40 ),
+			'phone'     => \Journeyline\Phone::join( is_scalar( $p['phone'] ?? '' ) ? (string) ( $p['phone'] ?? '' ) : '', is_scalar( $p['phone_cc'] ?? '' ) ? (string) ( $p['phone_cc'] ?? '' ) : '' ),
 			'names'     => array_map( fn( $n ) => mb_substr( sanitize_text_field( (string) $n ), 0, 100 ), array_slice( array_filter( (array) ( $p['names'] ?? array() ), 'is_scalar' ), 0, 20 ) ),
 			'needs'     => mb_substr( sanitize_textarea_field( (string) ( $p['needs'] ?? '' ) ), 0, 2000 ),
 			'connector' => sanitize_key( (string) ( $p['connector'] ?? '' ) ),
@@ -349,7 +393,7 @@ final class Form {
 		if ( ! is_email( $guest['email'] ) ) {
 			self::$errors['email'] = __( 'Enter an email address like name@example.com.', 'journeyline' );
 		}
-		if ( ! isset( Connectors::enabled()[ $guest['connector'] ] ) && ! $covered ) {
+		if ( ! isset( Connectors::enabled( (int) ( is_array( $quote ) ? $quote['trip'] : 0 ) )[ $guest['connector'] ] ) && ! $covered ) {
 			self::$errors['connector'] = __( 'Choose how you would like to pay.', 'journeyline' );
 		}
 		if ( (int) Pricing::get( 'terms_page' ) && empty( $p['terms'] ) ) {
@@ -418,7 +462,7 @@ final class Form {
 	 * @param bool   $is_new    Just booked (sends the booking emails).
 	 */
 	public static function start_payment( $b, $connector, $is_new = false ) {
-		$c      = Connectors::enabled()[ $connector ] ?? null;
+		$c      = self::ways( $b )[ $connector ] ?? null;
 		$amount = self::due_now( $b );
 		if ( ! $c || $amount <= 0 || ( $is_new && 'pending' !== $b['status'] ) ) { // A gift voucher may already have paid the deposit.
 			if ( $is_new ) {
@@ -549,7 +593,7 @@ final class Form {
 		$start  = (string) get_post_meta( $dep, 'jrnl_start', true );
 		$end    = (string) get_post_meta( $dep, 'jrnl_end', true );
 		$terms  = (int) Pricing::get( 'terms_page' );
-		$conns  = Connectors::enabled();
+		$conns  = Connectors::enabled( (int) get_post_meta( $dep, 'jrnl_trip_id', true ) );
 		$chosen = $val( 'connector', (string) array_key_first( $conns ) );
 		$ctx    = array(
 			'departure' => $dep,
@@ -603,9 +647,10 @@ final class Form {
 
 		// Details and payment.
 		$o .= '<fieldset class="jlb-part"><legend>' . esc_html__( 'Your details', 'journeyline' ) . '</legend>';
-		foreach ( array( 'name' => array( __( 'Your name', 'journeyline' ), 'text', 'name' ), 'email' => array( __( 'Email', 'journeyline' ), 'email', 'email' ), 'phone' => array( __( 'Phone or WhatsApp, with country code (optional)', 'journeyline' ), 'tel', 'tel' ) ) as $k => $f ) {
-			$o .= '<p class="jlb-field"><label for="jlb-' . $k . '">' . esc_html( $f[0] ) . '</label><input id="jlb-' . $k . '" name="' . $k . '" type="' . $f[1] . '" autocomplete="' . $f[2] . '" value="' . esc_attr( $val( $k ) ) . '"' . ( 'phone' !== $k ? ' required aria-required="true"' : '' ) . self::invalid( $k, 'jlb-' . $k ) . '>' . self::err( $k, 'jlb-' . $k ) . '</p>';
+		foreach ( array( 'name' => array( __( 'Your name', 'journeyline' ), 'text', 'name' ), 'email' => array( __( 'Email', 'journeyline' ), 'email', 'email' ) ) as $k => $f ) {
+			$o .= '<p class="jlb-field"><label for="jlb-' . $k . '">' . esc_html( $f[0] ) . '</label><input id="jlb-' . $k . '" name="' . $k . '" type="' . $f[1] . '" autocomplete="' . $f[2] . '" value="' . esc_attr( $val( $k ) ) . '" required aria-required="true"' . self::invalid( $k, 'jlb-' . $k ) . '>' . self::err( $k, 'jlb-' . $k ) . '</p>';
 		}
+		$o .= '<p class="jlb-field"><label for="jlb-phone">' . esc_html__( 'Phone or WhatsApp (optional)', 'journeyline' ) . '</label>' . \Journeyline\Phone::field( 'phone', 'jlb-phone', $val( 'phone' ), $val( 'phone_cc' ) ) . '</p>';
 		$o .= '<p class="jlb-field"><label for="jlb-needs">' . esc_html__( 'Diet, health or anything else we should know (optional)', 'journeyline' ) . '</label><textarea id="jlb-needs" name="needs" rows="3">' . esc_textarea( $val( 'needs' ) ) . '</textarea></p></fieldset>';
 
 		$o .= '<fieldset class="jlb-part"' . self::invalid( 'connector', 'jlb-conn' ) . '><legend>' . esc_html__( 'How would you like to pay?', 'journeyline' ) . '</legend>';
@@ -685,7 +730,11 @@ final class Form {
 		/* translators: %s: reference */
 		$gift = 'voucher' === ( $b['kind'] ?? '' );
 		$o   .= '<header class="jlb-head"><p class="jlb-kicker">' . esc_html( sprintf( /* translators: %s: booking reference */ __( 'Booking %s', 'journeyline' ), $b['ref'] ) ) . '</p><h2 class="jlb-title">' . esc_html( $gift || '' !== (string) ( $b['title'] ?? '' ) || ! $b['trip'] ? Bookings::trip_name( $b ) : get_the_title( \Journeyline\I18n::here( (int) $b['trip'] ) ) ) . '</h2>';
-		$o   .= '<p class="jlb-meta">' . ( $gift ? '' : esc_html( Bookings::date_text( $b ) ) . ' · ' ) . '<span class="jlb-status jlb-status-' . esc_attr( $b['status'] ) . '">' . esc_html( $labels[ $b['status'] ] ?? $b['status'] ) . '</span></p></header>';
+		$o   .= '<p class="jlb-meta">' . ( $gift ? '' : esc_html( Bookings::date_text( $b ) ) . ' · ' ) . '<span class="jlb-status jlb-status-' . esc_attr( $b['status'] ) . '">' . esc_html( $labels[ $b['status'] ] ?? $b['status'] ) . '</span>';
+		if ( ! in_array( $b['status'], array( 'expired' ), true ) ) {
+			$o .= ' · <a class="jlb-print" href="' . esc_url( self::print_url( $b ) ) . '" target="_blank" rel="noopener">' . esc_html__( 'Print your booking', 'journeyline' ) . '<span class="screen-reader-text"> ' . esc_html__( '(opens in a new tab)', 'journeyline' ) . '</span></a>';
+		}
+		$o   .= '</p></header>';
 		if ( $gift && 'paid' === $b['status'] ) {
 			$o .= '<p class="jlb-ok" role="status">' . esc_html__( 'Thank you: the voucher is paid, and we have emailed it to you.', 'journeyline' ) . '</p>';
 		}
@@ -728,12 +777,13 @@ final class Form {
 		}
 		$o .= '</section>';
 		$now = self::due_now( $b );
-		if ( $now > 0 && Connectors::enabled() ) {
+		$ways = self::ways( $b );
+		if ( $now > 0 && $ways ) {
 			$o .= '<form class="jlb-part jlb-form" method="post" action="' . esc_url( remove_query_arg( array( 'jlb_return', 'session_id', 'token', 'PayerID' ) ) ) . '">';
 			$o .= wp_nonce_field( 'jlb_pay', 'jlb_nonce', true, false ) . '<input type="hidden" name="jlb_action" value="pay"><input type="hidden" name="booking" value="' . esc_attr( $b['ref'] ) . '"><input type="hidden" name="key" value="' . esc_attr( $b['key'] ) . '">';
 			/* translators: %s: amount */
 			$o .= '<fieldset><legend>' . esc_html( sprintf( __( 'Pay %s now', 'journeyline' ), Connectors::money( $now ) ) ) . '</legend>';
-			foreach ( Connectors::enabled() as $id => $c ) {
+			foreach ( $ways as $id => $c ) {
 				$o .= '<p class="jlb-check"><label><input type="radio" name="connector" value="' . esc_attr( $id ) . '"' . checked( (string) $b['connector'], $id, false ) . '> ' . esc_html( $c->label() ) . '</label></p>';
 			}
 			$o .= '</fieldset><p class="jlb-go"><button type="submit" class="wp-element-button jlb-submit">' . esc_html__( 'Continue to pay', 'journeyline' ) . '</button></p></form>';

@@ -72,23 +72,28 @@ final class Pricing {
 	 * A trip's booking options: single supplement and extras (kept on the main-language trip).
 	 *
 	 * @param int $trip Trip ID.
-	 * @return array single (amount), extras (list of id, label, price, per: guest|booking|night, max nights, desc, photo, must, local), experiences (Experiences::for_trip())
+	 * @return array single (amount), extras (list of id, label, price, per: guest|booking|night, max nights, desc, photo, must, local, pct, limit), experiences (Experiences::for_trip())
 	 */
 	public static function trip_options( $trip ) {
 		$trip   = I18n::original( (int) $trip );
 		$extras = array();
 		foreach ( (array) get_post_meta( $trip, 'jrnl_extras', true ) as $i => $x ) {
-			if ( is_array( $x ) && '' !== (string) ( $x['label'] ?? '' ) && (float) ( $x['price'] ?? 0 ) > 0 ) {
+			$price = is_array( $x ) ? (float) ( $x['price'] ?? 0 ) : 0.0;
+			if ( is_array( $x ) && '' !== (string) ( $x['label'] ?? '' ) && 0.0 !== $price ) {
+				$pct  = ! empty( $x['pct'] ) && 'night' !== ( $x['per'] ?? '' ); // A percentage of the trip's price, not an amount.
+				$must = ! empty( $x['must'] ) && 'night' !== ( $x['per'] ?? '' ) && $price > 0; // Required: on every booking. Never a saving.
 				$extras[] = array(
-					'id'    => 'x' . $i,
+					'id'    => 'x' . ( isset( $x['key'] ) && preg_match( '/^[a-z0-9]{1,12}$/', (string) $x['key'] ) ? $x['key'] : $i ), // Its own key keeps it the same extra when the list is reordered.
 					'label' => (string) $x['label'],
-					'price' => (float) $x['price'],
+					'price' => $pct ? max( -100, min( 100, $price ) ) : $price, // Below 0: "opt out and save".
 					'per'   => in_array( $x['per'] ?? '', array( 'booking', 'night' ), true ) ? $x['per'] : 'guest',
 					'max'   => 'night' === ( $x['per'] ?? '' ) ? max( 1, min( 14, (int) ( $x['max'] ?? 3 ) ) ) : 1,
 					'desc'  => (string) ( $x['desc'] ?? '' ),
 					'photo' => (int) ( $x['photo'] ?? 0 ),
-					'must'  => ! empty( $x['must'] ) && 'night' !== ( $x['per'] ?? '' ), // Required: on every booking.
-					'local' => ! empty( $x['must'] ) && ! empty( $x['local'] ) && 'night' !== ( $x['per'] ?? '' ), // Required, but paid locally: shown, not charged here.
+					'must'  => $must,
+					'local' => $must && ! empty( $x['local'] ) && ! $pct, // Required, but paid locally: shown, not charged here.
+					'pct'   => $pct,
+					'limit' => max( 0, (int) ( $x['limit'] ?? 0 ) ), // Places on each date; 0 for no limit.
 				);
 			}
 		}

@@ -58,7 +58,7 @@ final class Blocks {
 				'title' => __( 'Enquiry form', 'journeyline' ),
 				'desc'  => __( 'A short form that saves enquiries in WordPress and emails you.', 'journeyline' ),
 				'icon'  => 'email-alt',
-				'attrs' => array( 'showTopic' => array( 'boolean', false ), 'showTravellers' => array( 'boolean', true ), 'button' => array( 'string', '' ) ),
+				'attrs' => array( 'showTopic' => array( 'boolean', false ), 'showPhone' => array( 'boolean', true ), 'showTravellers' => array( 'boolean', true ), 'button' => array( 'string', '' ) ),
 			),
 			'trip-search'  => array(
 				'title' => __( 'Trip search', 'journeyline' ),

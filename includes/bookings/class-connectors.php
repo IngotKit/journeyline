@@ -182,15 +182,25 @@ final class Connectors {
 	/**
 	 * The ones switched on in settings and ready to use, in the order chosen.
 	 *
+	 * @param int $trip Trip, for the ways to pay offered on it (0 for every way the site offers).
 	 * @return Connector[]
 	 */
-	public static function enabled() {
+	public static function enabled( $trip = 0 ) {
 		$all = self::all();
 		$out = array();
 		foreach ( (array) Pricing::get( 'connectors' ) as $id ) {
 			if ( isset( $all[ $id ] ) && $all[ $id ]->ready() ) {
 				$out[ $id ] = $all[ $id ];
 			}
+		}
+		if ( $trip ) {
+			/**
+			 * The ways to pay offered on one trip (the Bookings add-on lets a trip offer only some).
+			 *
+			 * @param Connector[] $out  ID => connector, ready to use.
+			 * @param int         $trip Trip ID, in the site's main language.
+			 */
+			$out = array_filter( (array) apply_filters( 'journeyline_trip_connectors', $out, \Journeyline\I18n::original( (int) $trip ) ), fn( $c ) => $c instanceof Connector );
 		}
 		return $out;
 	}

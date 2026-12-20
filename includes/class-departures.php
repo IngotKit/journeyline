@@ -31,6 +31,53 @@ final class Departures {
 		add_action( 'add_meta_boxes_' . Content_Types::DEPARTURE, array( __CLASS__, 'waitlist_box' ) );
 		add_filter( 'views_edit-' . Content_Types::DEPARTURE, array( __CLASS__, 'views' ) );
 		add_action( 'pre_get_posts', array( __CLASS__, 'filter_list' ) );
+		add_action( 'restrict_manage_posts', array( __CLASS__, 'date_jump' ) );
+		add_filter( 'manage_edit-' . Content_Types::DEPARTURE . '_sortable_columns', array( __CLASS__, 'sortable' ) );
+	}
+
+	/**
+	 * "From date" above the departures list: show dates starting on or after it, soonest first.
+	 *
+	 * @param string $type Post type of the list.
+	 */
+	public static function date_jump( $type ) {
+		if ( Content_Types::DEPARTURE !== $type ) {
+			return;
+		}
+		$from = self::from_date();
+		echo '<label for="journeyline-from" class="screen-reader-text">' . esc_html__( 'Starting from', 'journeyline' ) . '</label>';
+		echo '<input type="date" id="journeyline-from" name="journeyline_from" value="' . esc_attr( $from ) . '" title="' . esc_attr__( 'Show dates starting on or after this day, soonest first', 'journeyline' ) . '"> ';
+		$trip = absint( $_GET['journeyline_trip'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a list filter.
+		$trips = get_posts( array( 'post_type' => Content_Types::TRIP, 'post_status' => array( 'publish', 'draft', 'pending', 'private', 'future' ), 'posts_per_page' => 300, 'orderby' => 'title', 'order' => 'ASC', 'fields' => 'ids' ) );
+		if ( $trips ) {
+			echo '<label for="journeyline-trip-filter" class="screen-reader-text">' . esc_html__( 'Trip', 'journeyline' ) . '</label><select id="journeyline-trip-filter" name="journeyline_trip"><option value="0">' . esc_html__( 'All trips', 'journeyline' ) . '</option>';
+			foreach ( $trips as $t ) {
+				$code = (string) get_post_meta( $t, 'jrnl_code', true );
+				echo '<option value="' . esc_attr( (string) $t ) . '"' . selected( $trip, $t, false ) . '>' . esc_html( get_the_title( $t ) . ( '' !== $code ? ' (' . $code . ')' : '' ) ) . '</option>';
+			}
+			echo '</select> ';
+		}
+	}
+
+	/**
+	 * The "From date" asked for, as Y-m-d, or empty.
+	 *
+	 * @return string
+	 */
+	private static function from_date() {
+		$from = sanitize_text_field( wp_unslash( $_GET['journeyline_from'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a list filter.
+		return preg_match( '/^\d{4}-\d{2}-\d{2}$/', $from ) ? $from : '';
+	}
+
+	/**
+	 * Sort the list by start date.
+	 *
+	 * @param array $cols Sortable columns.
+	 * @return array
+	 */
+	public static function sortable( $cols ) {
+		$cols['jrnl_dates'] = 'jrnl_start';
+		return $cols;
 	}
 
 	/**
@@ -219,6 +266,28 @@ final class Departures {
 		if ( is_admin() && $q->is_main_query() && Content_Types::DEPARTURE === $q->get( 'post_type' ) && isset( $_GET['journeyline_risk'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a list filter.
 			$ids = self::at_risk_ids();
 			$q->set( 'post__in', $ids ? $ids : array( 0 ) );
+		}
+		if ( ! is_admin() || ! $q->is_main_query() || Content_Types::DEPARTURE !== $q->get( 'post_type' ) ) {
+			return;
+		}
+		$meta = array();
+		$from = self::from_date();
+		if ( '' !== $from ) {
+			$meta[] = array( 'key' => 'jrnl_start', 'value' => $from, 'compare' => '>=', 'type' => 'DATE' );
+		}
+		$trip = absint( $_GET['journeyline_trip'] ?? 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a list filter.
+		if ( $trip ) {
+			$meta[] = array( 'key' => 'jrnl_trip_id', 'value' => $trip );
+		}
+		if ( $meta ) {
+			$q->set( 'meta_query', array_merge( (array) $q->get( 'meta_query' ), $meta ) ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- an admin list filter.
+		}
+		if ( 'jrnl_start' === $q->get( 'orderby' ) || ( '' !== $from && ! $q->get( 'orderby' ) ) ) {
+			$q->set( 'meta_key', 'jrnl_start' ); // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- sorting the admin list.
+			$q->set( 'orderby', 'meta_value' );
+			if ( ! $q->get( 'order' ) || ! isset( $_GET['order'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- a list sort.
+				$q->set( 'order', '' !== $from ? 'ASC' : $q->get( 'order' ) );
+			}
 		}
 	}
 

@@ -40,6 +40,8 @@ final class Settings {
 			'max_group'       => 12,
 			'guarantee_at'    => 8,
 			'enquiry_email'   => '',
+			'booking_email'   => '',
+			'phone_country'   => '',
 			'from_email'      => '',
 			'trip_label'      => __( 'Trip', 'journeyline' ),
 			'trips_label'     => __( 'Trips', 'journeyline' ),
@@ -208,6 +210,9 @@ final class Settings {
 		$out['max_group']      = max( $out['min_group'], absint( $input['max_group'] ?? $d['max_group'] ) );
 		$out['guarantee_at']   = min( $out['max_group'], max( 1, absint( $input['guarantee_at'] ?? $d['guarantee_at'] ) ) );
 		$out['enquiry_email']  = sanitize_email( (string) ( $input['enquiry_email'] ?? '' ) );
+		$out['booking_email']  = sanitize_email( (string) ( $input['booking_email'] ?? '' ) );
+		$cc                    = strtoupper( sanitize_key( (string) ( $input['phone_country'] ?? '' ) ) );
+		$out['phone_country']  = isset( Phone::countries()[ $cc ] ) ? $cc : '';
 		$out['from_email']     = sanitize_email( (string) ( $input['from_email'] ?? '' ) );
 		$out['trip_label']     = sanitize_text_field( (string) ( $input['trip_label'] ?? $d['trip_label'] ) ) ?: $d['trip_label'];
 		$out['trips_label']    = sanitize_text_field( (string) ( $input['trips_label'] ?? $d['trips_label'] ) ) ?: $d['trips_label'];
@@ -272,6 +277,7 @@ final class Settings {
 			'newsletter_confirm'    => array( __( 'Newsletter: confirm by email', 'journeyline' ), 'checkbox', __( 'New subscribers get an email with a link to confirm before they join the list (double opt-in). Recommended: it keeps out mistyped and fake addresses, and is expected in the UK and EU.', 'journeyline' ) ),
 			'newsletter_on_enquiry' => array( __( 'Newsletter on the enquiry form', 'journeyline' ), 'checkbox', __( 'Add an optional tick box, "Send me the newsletter", to the enquiry form. It is never ticked for the guest.', 'journeyline' ) ),
 			'enquiry_email'  => array( __( 'Send enquiries to', 'journeyline' ), 'email', __( 'Leave empty to use the site\'s admin email.', 'journeyline' ) ),
+			'booking_email'  => array( __( 'Send bookings to', 'journeyline' ), 'email', __( 'New bookings, payments and refunds, and guests\' replies to booking emails. Leave empty to use the enquiries address above. A trip can also tell one more address: "Also tell" on the trip.', 'journeyline' ) ),
 			'from_email'     => array( __( 'Send emails from', 'journeyline' ), 'email', __( 'The address guests see Journeyline\'s emails coming from, for example hello@yourdomain.com. Use an address on this website\'s domain that your host or email service is set up to send from, or emails may land in spam. Leave empty to keep WordPress\'s own (wordpress@ and your domain). Emails carry your business name as the sender either way, and replies always go to the address above. A mail plugin that sets its own sender (for example WP Mail SMTP) takes priority.', 'journeyline' ) ),
 			'terms_url'      => array( __( 'Booking terms page', 'journeyline' ), 'url', __( 'The web address of your booking terms. Linked from the Key information block.', 'journeyline' ) ),
 			'package_url'    => array( __( 'Package travel information', 'journeyline' ), 'url', __( 'If you sell package holidays to travellers in the EU or UK: the web address of the standard information form about their rights. Linked from the Key information block. Check your own country\'s rules.', 'journeyline' ) ),
@@ -279,6 +285,12 @@ final class Settings {
 			'guest_copy'     => array( __( 'Email guests a copy', 'journeyline' ), 'checkbox', __( 'Send each guest a copy of their enquiry with the message below. When they reply, it comes to the address above. Each email address gets at most two copies a day, so the form can\'t be used to flood someone\'s inbox.', 'journeyline' ) ),
 			'guest_message'  => array( __( 'Message to guests', 'journeyline' ), 'textarea', __( 'The start of the copy, after "Hello" and their name.', 'journeyline' ) ),
 			'remember_source' => array( __( 'Where visitors came from', 'journeyline' ), 'checkbox', __( 'Remember the first page and campaign of each visit, so enquiries show where the visitor first arrived from even after browsing other pages. This uses the visitor\'s browser session storage, which the browser clears when it is closed. If your site asks visitors for consent to analytics, check that this is covered. When unticked, each enquiry still records the page and any campaign or referring website for the page it was sent from, and nothing is stored.', 'journeyline' ) ),
+			'phone_country'  => array(
+				__( 'Phone numbers: country first shown', 'journeyline' ),
+				'select',
+				__( 'Guests choose their country code beside the phone number on your forms, so every number reaches you with + and its code, and WhatsApp links to it work. Choose the country most of your guests call from, or leave it for them to choose.', 'journeyline' ),
+				array( '' => __( 'None: guests choose', 'journeyline' ) ) + array_map( static fn( $c ) => $c[0] . ' ' . $c[1], Phone::countries() ),
+			),
 			'company_name'   => array( __( 'Business name', 'journeyline' ), 'text', __( 'As search engines should show it. Leave empty to use the site title.', 'journeyline' ) ),
 			'company_phone'  => array( __( 'Business phone', 'journeyline' ), 'tel', __( 'With the country code, for example +44 20 7946 0000. Leave empty to leave it out.', 'journeyline' ) ),
 			'company_email'  => array( __( 'Public email address', 'journeyline' ), 'email', __( 'An address you are happy for anyone to see. Leave empty to leave it out.', 'journeyline' ) ),

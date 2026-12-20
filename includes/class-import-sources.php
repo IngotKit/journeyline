@@ -268,6 +268,7 @@ final class Import_Sources {
 	private static function columns() {
 		return array(
 			'title'        => array( 'tripname', 'trip', 'name', 'title' ),
+			'code'         => array( 'tripcode', 'code', 'reference', 'ref', 'sku' ),
 			'hook'         => array( 'shortline', 'hook', 'tagline', 'summary', 'excerpt' ),
 			'content'      => array( 'description', 'about', 'overview', 'story' ),
 			'days'         => array( 'days', 'duration', 'lengthindays' ),
@@ -378,6 +379,9 @@ final class Import_Sources {
 					case 'hook':
 						$t[ $m[0] ] = self::line( $v );
 						break;
+					case 'code':
+						$t['code'] = mb_substr( self::line( $v ), 0, 30 );
+						break;
 					case 'content':
 						$t['content'] = $v;
 						break;
@@ -464,7 +468,7 @@ final class Import_Sources {
 					$t['faqs'][] = array( 'q' => self::line( (string) $f['q'] ), 'a' => (string) $f['a'] );
 				}
 			}
-			$key = sanitize_title( $t['title'] );
+			$key = '' !== $t['code'] ? 'code:' . strtolower( $t['code'] ) : sanitize_title( $t['title'] ); // A trip code, when there is one, is what tells trips apart.
 			if ( isset( $seen[ $key ] ) ) {
 				/* translators: 1: row number, 2: trip name, 3: earlier row number */
 				$problems[] = sprintf( __( 'Row %1$d: "%2$s" is already on row %3$d, so it was left out.', 'journeyline' ), $row, $t['title'], $seen[ $key ] );
@@ -488,9 +492,10 @@ final class Import_Sources {
 	 */
 	public static function template() {
 		return array(
-			array( 'Trip name', 'Short line', 'Description', 'Days', 'Nights', 'From price', 'Destination', 'Trip style', 'Minimum age', 'Group min', 'Group max', 'Highlights', 'Included', 'Not included', 'Departures', 'Photo', 'Day 1 title', 'Day 1', 'Day 1 meals', 'Day 1 overnight', 'Day 2 title', 'Day 2', 'Day 3 title', 'Day 3', 'Question 1', 'Answer 1', 'Question 2', 'Answer 2' ),
+			array( 'Trip name', 'Trip code', 'Short line', 'Description', 'Days', 'Nights', 'From price', 'Destination', 'Trip style', 'Minimum age', 'Group min', 'Group max', 'Highlights', 'Included', 'Not included', 'Departures', 'Photo', 'Day 1 title', 'Day 1', 'Day 1 meals', 'Day 1 overnight', 'Day 2 title', 'Day 2', 'Day 3 title', 'Day 3', 'Question 1', 'Answer 1', 'Question 2', 'Answer 2' ),
 			array(
 				__( 'Example trip (delete this row)', 'journeyline' ),
+				'HZ-08',
 				__( 'One line that sells the trip', 'journeyline' ),
 				__( 'A few paragraphs about the trip. Press Alt+Enter (Option+Enter on a Mac) for a new line inside a cell.', 'journeyline' ),
 				'8',
@@ -537,6 +542,7 @@ final class Import_Sources {
 		return array(
 			'key'          => $key,
 			'title'        => $p ? self::line( $p->post_title ) : '',
+			'code'         => '',
 			'content'      => $p ? (string) $p->post_content : '',
 			'hook'         => $p ? self::line( $p->post_excerpt ) : '',
 			'status'       => $p ? $p->post_status : '',

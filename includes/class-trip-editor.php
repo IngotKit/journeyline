@@ -23,6 +23,46 @@ final class Trip_Editor {
 		add_action( 'add_meta_boxes_' . Content_Types::TRIP, array( __CLASS__, 'box' ) );
 		add_action( 'save_post_' . Content_Types::TRIP, array( __CLASS__, 'save' ), 10, 2 );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'assets' ) );
+		add_filter( 'posts_search', array( __CLASS__, 'search_code' ), 10, 2 );
+		add_filter( 'display_post_states', array( __CLASS__, 'code_state' ), 10, 2 );
+	}
+
+	/**
+	 * Find trips by their trip code too, in the trips list's search.
+	 *
+	 * @param string    $search The search part of the query.
+	 * @param \WP_Query $q      Query.
+	 * @return string
+	 */
+	public static function search_code( $search, $q ) {
+		if ( ! is_admin() || ! $q->is_main_query() || ! $q->is_search() || Content_Types::TRIP !== $q->get( 'post_type' ) || '' === $search ) {
+			return $search;
+		}
+		global $wpdb;
+		$term = trim( (string) $q->get( 's' ) );
+		$ids  = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = 'jrnl_code' AND meta_value LIKE %s", '%' . $wpdb->esc_like( $term ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- the admin search.
+		if ( ! $ids ) {
+			return $search;
+		}
+		$in = implode( ',', array_map( 'absint', $ids ) );
+		return preg_replace( '/^\s*AND\s*\(/', " AND ( {$wpdb->posts}.ID IN ({$in}) OR (", $search, 1 ) . ')';
+	}
+
+	/**
+	 * Show the trip code beside the trip's name in the list.
+	 *
+	 * @param string[] $states Labels after the name.
+	 * @param \WP_Post $post   Post.
+	 * @return string[]
+	 */
+	public static function code_state( $states, $post ) {
+		if ( Content_Types::TRIP === $post->post_type ) {
+			$code = (string) get_post_meta( $post->ID, 'jrnl_code', true );
+			if ( '' !== $code ) {
+				$states['jrnl_code'] = $code;
+			}
+		}
+		return $states;
 	}
 
 	/**
@@ -118,6 +158,8 @@ final class Trip_Editor {
 		return array(
 			'jrnl_hook'       => array( __( 'One-line hook', 'journeyline' ), 'text', __( 'Shown under the trip name.', 'journeyline' ) ),
 			'jrnl_summary'    => array( __( 'Summary', 'journeyline' ), 'textarea', __( 'Two or three plain sentences saying what this trip is: where, how long, who it suits, what makes it special. It opens the trip page and is the passage search engines and AI tools are most likely to quote.', 'journeyline' ) ),
+			'jrnl_code'       => array( __( 'Trip code (optional)', 'journeyline' ), 'text', __( 'Your own short code for this trip, such as HZ-08. Search for it in the trips list; spreadsheet imports match trips by it.', 'journeyline' ) ),
+			'jrnl_notify_email' => array( __( 'Also tell (optional)', 'journeyline' ), 'email', __( 'An email address that also gets this trip\'s new enquiries and bookings, such as its guide or local partner. The main addresses in Settings still get them.', 'journeyline' ) ),
 			'jrnl_days'       => array( __( 'Days', 'journeyline' ), 'number', '' ),
 			'jrnl_nights'     => array( __( 'Nights', 'journeyline' ), 'number', '' ),
 			/* translators: %s: currency label */
@@ -335,6 +377,16 @@ final class Trip_Editor {
 				}
 			} else {
 				$val = 'textarea' === $f[1] ? sanitize_textarea_field( (string) $raw ) : sanitize_text_field( (string) $raw );
+				if ( 'email' === $f[1] ) {
+					$val = sanitize_email( $val );
+				}
+				if ( 'jrnl_code' === $key ) {
+					$val = mb_substr( $val, 0, 30 );
+				}
+				if ( '' === $val ) {
+					delete_post_meta( $post_id, $key );
+					continue;
+				}
 			}
 			update_post_meta( $post_id, $key, $val );
 		}

@@ -362,3 +362,8 @@
 
 /* Only signed-in team members see this. */
 .jl-team-note { flex-basis: 100%; margin: .5rem 0 0; padding: .5rem .75rem; font-size: .85rem; background: #fcf9e8; color: #3c2f00; border-left: 3px solid #dba617; }
+
+/* Phone with its country code (0.26). */
+.jl-phone { display: flex; gap: 8px; width: 100%; }
+.jl-field .jl-phone select, .jlb-field .jl-phone select { flex: 0 0 7.5em; width: 7.5em; min-width: 0; text-overflow: ellipsis; }
+.jl-field .jl-phone input, .jlb-field .jl-phone input { flex: 1 1 auto; min-width: 0; }

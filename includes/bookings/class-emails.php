@@ -29,13 +29,28 @@ final class Emails {
 	}
 
 	/**
-	 * Your enquiry address.
+	 * Your bookings address: the one in settings, else the enquiries address, else the site's admin email.
 	 *
 	 * @return string
 	 */
 	public static function company() {
-		$to = (string) Core::get( 'enquiry_email' );
-		return is_email( $to ) ? $to : (string) get_option( 'admin_email' );
+		foreach ( array( 'booking_email', 'enquiry_email' ) as $key ) {
+			$to = (string) Core::get( $key );
+			if ( is_email( $to ) ) {
+				return $to;
+			}
+		}
+		return (string) get_option( 'admin_email' );
+	}
+
+	/**
+	 * Where the team's emails about a booking go: the bookings address, and its trip's "Also tell" address.
+	 *
+	 * @param array $b Booking.
+	 * @return string
+	 */
+	public static function team( $b ) {
+		return \Journeyline\Enquiries::also_tell( self::company(), (int) ( $b['trip'] ?? 0 ) );
 	}
 
 	/**
@@ -193,7 +208,7 @@ final class Emails {
 		$mine[] = '';
 		$mine[] = admin_url( 'post.php?post=' . (int) $b['id'] . '&action=edit' );
 		/* translators: 1: reference, 2: name */
-		self::send( self::company(), sprintf( __( 'New booking %1$s: %2$s', 'journeyline' ), $b['ref'], $b['name'] ), $mine, false, $b );
+		self::send( self::team( $b ), sprintf( __( 'New booking %1$s: %2$s', 'journeyline' ), $b['ref'], $b['name'] ), $mine, false, $b );
 	}
 
 	/**
@@ -239,7 +254,7 @@ final class Emails {
 	 */
 	public static function payment( $b, $amount, $kind ) {
 		if ( 'voucher' === ( $b['kind'] ?? '' ) && 'payment' === $kind ) { // The voucher email follows.
-			self::send( self::company(), sprintf( /* translators: 1: amount, 2: reference */ __( 'Gift voucher paid: %1$s, %2$s', 'journeyline' ), Connectors::money( $amount ), $b['ref'] ), self::summary( $b ), false, $b );
+			self::send( self::team( $b ), sprintf( /* translators: 1: amount, 2: reference */ __( 'Gift voucher paid: %1$s, %2$s', 'journeyline' ), Connectors::money( $amount ), $b['ref'] ), self::summary( $b ), false, $b );
 			return;
 		}
 		if ( 'voucher' === ( $b['payments'][ count( $b['payments'] ) - 1 ]['method'] ?? '' ) && 'payment' === $kind ) { // A voucher used on the booking: the booking email says so.
@@ -267,7 +282,7 @@ final class Emails {
 		/* translators: %s: reference */
 		self::send( (string) $b['email'], 'refund' === $kind ? sprintf( __( 'Refund for booking %s', 'journeyline' ), $b['ref'] ) : sprintf( __( 'Payment received for booking %s', 'journeyline' ), $b['ref'] ), $lines, true, $b );
 		/* translators: 1: payment or refund, 2: amount, 3: reference */
-		self::send( self::company(), sprintf( __( '%1$s of %2$s on booking %3$s', 'journeyline' ), 'refund' === $kind ? __( 'Refund', 'journeyline' ) : __( 'Payment', 'journeyline' ), Connectors::money( $amount ), $b['ref'] ), self::summary( $b ), false, $b );
+		self::send( self::team( $b ), sprintf( __( '%1$s of %2$s on booking %3$s', 'journeyline' ), 'refund' === $kind ? __( 'Refund', 'journeyline' ) : __( 'Payment', 'journeyline' ), Connectors::money( $amount ), $b['ref'] ), self::summary( $b ), false, $b );
 	}
 
 	/**
