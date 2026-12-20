@@ -213,6 +213,7 @@ final class Menu {
 			'journeyline-bookings'    => 'Journeyline Bookings',
 			'journeyline-proposals'   => 'Journeyline Proposals',
 			'journeyline-automations' => 'Journeyline Automations',
+			'journeyline-hub'         => 'Journeyline Traveller Hub',
 			'journeyline-designer'    => 'Journeyline Trip Designer',
 			'journeyline-reviews'     => 'Journeyline Reviews',
 		);
