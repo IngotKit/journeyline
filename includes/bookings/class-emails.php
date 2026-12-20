@@ -137,9 +137,10 @@ final class Emails {
 	/**
 	 * A new booking: how to pay for the guest, the details for you.
 	 *
-	 * @param array $b Booking.
+	 * @param array $b         Booking.
+	 * @param bool  $team_too  Also tell your team (false when the team sends it again by hand).
 	 */
-	public static function created( $b ) {
+	public static function created( $b, $team_too = true ) {
 		$pay   = (array) get_post_meta( (int) $b['id'], 'jrnl_pay_now', true );
 		$lines = array(
 			/* translators: %s: guest name */
@@ -166,6 +167,9 @@ final class Emails {
 		}
 		/* translators: %s: booking reference */
 		self::send( (string) $b['email'], sprintf( __( 'Your booking %s', 'journeyline' ), $b['ref'] ), $lines, true, $b );
+		if ( ! $team_too ) {
+			return;
+		}
 
 		$mine   = self::summary( $b );
 		if ( ! empty( $b['source'] ) ) {

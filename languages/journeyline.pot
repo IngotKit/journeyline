@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-16T16:28:35+00:00\n"
-"Project-Id-Version: Journeyline 0.24.0\n"
+"POT-Creation-Date: 2026-12-20T03:11:09+00:00\n"
+"Project-Id-Version: Journeyline 0.25.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/journeyline\n"
 "X-Domain: journeyline\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -366,34 +366,75 @@ msgid "Make the refund in your payment service first, then record it here. Refun
 msgstr ""
 
 #: includes/bookings/class-admin.php:403
+msgid "Booking confirmation"
+msgstr ""
+
+#. translators: %s: guest's email address
+#: includes/bookings/class-admin.php:405
+#, php-format
+msgid "Sends the guest the confirmation email again, to %s, with today's figures. Your team isn't emailed. Noted in the booking's history."
+msgstr ""
+
+#: includes/bookings/class-admin.php:406
+msgid "Send the confirmation again"
+msgstr ""
+
+#: includes/bookings/class-admin.php:409
 msgid "Cancel the booking"
 msgstr ""
 
-#: includes/bookings/class-admin.php:403
+#: includes/bookings/class-admin.php:409
 msgid "Cancel booking"
 msgstr ""
 
-#: includes/bookings/class-admin.php:403
+#: includes/bookings/class-admin.php:409
 msgid "Cancel this booking? The guest is emailed straight away and the seats go back on sale. This can't be undone."
 msgstr ""
 
-#: includes/bookings/class-admin.php:404
+#: includes/bookings/class-admin.php:410
 msgid "Its seats go back on sale and the guest is emailed. Money already paid isn't refunded automatically."
 msgstr ""
 
-#: includes/bookings/class-admin.php:457
+#: includes/bookings/class-admin.php:460
+msgid "This booking has no email address to send to, or it is cancelled."
+msgstr ""
+
+#. translators: 1: email address, 2: team member's name
+#: includes/bookings/class-admin.php:472
+#, php-format
+msgid "Tried to send the confirmation again to %1$s (%2$s), but the site couldn't send it."
+msgstr ""
+
+#: includes/bookings/class-admin.php:472
+#, php-format
+msgid "Confirmation sent again to %1$s by %2$s."
+msgstr ""
+
+#: includes/bookings/class-admin.php:472
+msgid "your team"
+msgstr ""
+
+#: includes/bookings/class-admin.php:474
+msgid "The site couldn't send the email. Check that your site can send email (WordPress, or your mail plugin's test)."
+msgstr ""
+
+#: includes/bookings/class-admin.php:495
 msgid "Payment recorded. The guest has been emailed."
 msgstr ""
 
-#: includes/bookings/class-admin.php:458
+#: includes/bookings/class-admin.php:496
 msgid "Refund recorded. The guest has been emailed."
 msgstr ""
 
-#: includes/bookings/class-admin.php:459
+#: includes/bookings/class-admin.php:497
+msgid "The confirmation has been sent to the guest again."
+msgstr ""
+
+#: includes/bookings/class-admin.php:498
 msgid "Booking cancelled. Its seats are back on sale and the guest has been emailed."
 msgstr ""
 
-#: includes/bookings/class-admin.php:460
+#: includes/bookings/class-admin.php:499
 msgid "The booking page is made. Its form shows once a payment service is ready."
 msgstr ""
 
@@ -618,10 +659,10 @@ msgstr ""
 #. translators: %s: guest's name
 #. translators: %s: guest's first name
 #. translators: %s: name
-#: includes/bookings/class-emails.php:146
-#: includes/bookings/class-emails.php:212
-#: includes/bookings/class-emails.php:251
-#: includes/bookings/class-emails.php:277
+#: includes/bookings/class-emails.php:147
+#: includes/bookings/class-emails.php:216
+#: includes/bookings/class-emails.php:255
+#: includes/bookings/class-emails.php:281
 #: includes/class-enquiries.php:529
 #: includes/class-holds.php:198
 #: includes/class-newsletter.php:250
@@ -629,157 +670,157 @@ msgstr ""
 msgid "Hello %s,"
 msgstr ""
 
-#: includes/bookings/class-emails.php:148
+#: includes/bookings/class-emails.php:149
 msgid "Thank you for your order. We email the voucher code as soon as your payment is through."
 msgstr ""
 
-#: includes/bookings/class-emails.php:148
+#: includes/bookings/class-emails.php:149
 msgid "Thank you for booking. Your gift voucher has paid the deposit, so your seats are confirmed."
 msgstr ""
 
-#: includes/bookings/class-emails.php:148
+#: includes/bookings/class-emails.php:149
 msgid "Thank you for booking. Your seats are held while you pay; they are confirmed when your first payment arrives."
 msgstr ""
 
 #. translators: %s: link
-#: includes/bookings/class-emails.php:158
+#: includes/bookings/class-emails.php:159
 #, php-format
 msgid "Your booking, and a way to pay: %s"
 msgstr ""
 
 #. translators: %s: link to the booking terms
-#: includes/bookings/class-emails.php:164
+#: includes/bookings/class-emails.php:165
 #, php-format
 msgid "The booking terms: %s"
 msgstr ""
 
 #. translators: %s: booking reference
-#: includes/bookings/class-emails.php:168
+#: includes/bookings/class-emails.php:169
 #, php-format
 msgid "Your booking %s"
 msgstr ""
 
 #. translators: %s: where the guest came from
-#: includes/bookings/class-emails.php:173
+#: includes/bookings/class-emails.php:177
 #, php-format
 msgid "Came from: %s"
 msgstr ""
 
 #. translators: 1: name, 2: email, 3: phone
-#: includes/bookings/class-emails.php:177
+#: includes/bookings/class-emails.php:181
 #, php-format
 msgid "Guest: %1$s, %2$s %3$s"
 msgstr ""
 
 #. translators: %s: names
-#: includes/bookings/class-emails.php:180
+#: includes/bookings/class-emails.php:184
 #, php-format
 msgid "Travellers: %s"
 msgstr ""
 
 #. translators: %s: text
-#: includes/bookings/class-emails.php:184
+#: includes/bookings/class-emails.php:188
 #, php-format
 msgid "Needs: %s"
 msgstr ""
 
 #. translators: %s: payment method
-#: includes/bookings/class-emails.php:188
+#: includes/bookings/class-emails.php:192
 #, php-format
 msgid "Paying by: %s"
 msgstr ""
 
 #. translators: 1: reference, 2: name
-#: includes/bookings/class-emails.php:192
+#: includes/bookings/class-emails.php:196
 #, php-format
 msgid "New booking %1$s: %2$s"
 msgstr ""
 
 #. translators: %s: amount
-#: includes/bookings/class-emails.php:215
+#: includes/bookings/class-emails.php:219
 #, php-format
 msgid "Here are the details for your payment of %s."
 msgstr ""
 
 #. translators: %s: booking reference
-#: includes/bookings/class-emails.php:224
+#: includes/bookings/class-emails.php:228
 #, php-format
 msgid "How to pay for booking %s"
 msgstr ""
 
 #. translators: %s: amount
-#: includes/bookings/class-emails.php:226
+#: includes/bookings/class-emails.php:230
 #, php-format
 msgid "Payment details for %s emailed to the guest."
 msgstr ""
 
 #. translators: 1: amount, 2: reference
-#: includes/bookings/class-emails.php:238
+#: includes/bookings/class-emails.php:242
 #, php-format
 msgid "Gift voucher paid: %1$s, %2$s"
 msgstr ""
 
-#: includes/bookings/class-emails.php:245
+#: includes/bookings/class-emails.php:249
 msgid "Your trip is paid in full."
 msgstr ""
 
 #. translators: 1: date, 2: amount
-#: includes/bookings/class-emails.php:247
+#: includes/bookings/class-emails.php:251
 #: includes/bookings/class-form.php:699
 #, php-format
 msgid "Your seats are held until %1$s. Please pay the rest of the deposit, %2$s, by then."
 msgstr ""
 
-#: includes/bookings/class-emails.php:248
+#: includes/bookings/class-emails.php:252
 msgid "Your seats are confirmed."
 msgstr ""
 
-#: includes/bookings/class-emails.php:255
+#: includes/bookings/class-emails.php:259
 #, php-format
 msgid "We have refunded %s to you. It can take a few days to reach your account."
 msgstr ""
 
-#: includes/bookings/class-emails.php:257
+#: includes/bookings/class-emails.php:261
 #, php-format
 msgid "Thank you: we have received %s."
 msgstr ""
 
 #. translators: %s: reference
-#: includes/bookings/class-emails.php:264
+#: includes/bookings/class-emails.php:268
 #, php-format
 msgid "Refund for booking %s"
 msgstr ""
 
-#: includes/bookings/class-emails.php:264
+#: includes/bookings/class-emails.php:268
 #, php-format
 msgid "Payment received for booking %s"
 msgstr ""
 
 #. translators: 1: payment or refund, 2: amount, 3: reference
-#: includes/bookings/class-emails.php:266
+#: includes/bookings/class-emails.php:270
 #, php-format
 msgid "%1$s of %2$s on booking %3$s"
 msgstr ""
 
-#: includes/bookings/class-emails.php:266
+#: includes/bookings/class-emails.php:270
 #: includes/bookings/class-form.php:725
 #: includes/class-privacy.php:237
 msgid "Refund"
 msgstr ""
 
-#: includes/bookings/class-emails.php:266
+#: includes/bookings/class-emails.php:270
 #: includes/class-privacy.php:237
 msgid "Payment"
 msgstr ""
 
 #. translators: %s: reference
-#: includes/bookings/class-emails.php:280
+#: includes/bookings/class-emails.php:284
 #, php-format
 msgid "Your booking %s has been cancelled. If you have paid anything, we will be in touch about it."
 msgstr ""
 
 #. translators: %s: reference
-#: includes/bookings/class-emails.php:283
+#: includes/bookings/class-emails.php:287
 #, php-format
 msgid "Booking %s cancelled"
 msgstr ""
@@ -1088,6 +1129,365 @@ msgstr ""
 #, php-format
 msgid "%1$d traveller × %2$s"
 msgid_plural "%1$d travellers × %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/bookings/class-setup.php:48
+#: includes/bookings/class-setup.php:82
+#: includes/bookings/class-setup.php:85
+#: includes/bookings/class-setup.php:264
+#: includes/bookings/class-setup.php:429
+msgid "Setup check"
+msgstr ""
+
+#: includes/bookings/class-setup.php:137
+msgid "Open the booking settings"
+msgstr ""
+
+#: includes/bookings/class-setup.php:141
+msgid "Online booking is switched off"
+msgstr ""
+
+#: includes/bookings/class-setup.php:141
+msgid "No date shows a booking button. Guests can still send enquiries."
+msgstr ""
+
+#: includes/bookings/class-setup.php:143
+msgid "Online booking is switched on"
+msgstr ""
+
+#: includes/bookings/class-setup.php:149
+msgid "There is no booking page"
+msgstr ""
+
+#: includes/bookings/class-setup.php:149
+msgid "Guests book on a page with the Booking form block. Without one, no date shows a booking button."
+msgstr ""
+
+#: includes/bookings/class-setup.php:150
+msgid "The booking page isn't published"
+msgstr ""
+
+#: includes/bookings/class-setup.php:150
+msgid "Guests who press the booking button would find nothing there. Publish it, or choose another page."
+msgstr ""
+
+#: includes/bookings/class-setup.php:151
+msgid "The booking page has no Booking form block"
+msgstr ""
+
+#: includes/bookings/class-setup.php:151
+msgid "Guests would arrive at a page with no form. Add the Booking form block to it."
+msgstr ""
+
+#: includes/bookings/class-setup.php:155
+#: includes/bookings/class-setup.php:207
+msgid "Edit the page"
+msgstr ""
+
+#. translators: %s: page title
+#: includes/bookings/class-setup.php:158
+#, php-format
+msgid "The booking page is ready: %s"
+msgstr ""
+
+#: includes/bookings/class-setup.php:165
+msgid "Guests have no way to pay"
+msgstr ""
+
+#: includes/bookings/class-setup.php:165
+msgid "Tick at least one payment service and fill in its details, such as your bank details for bank transfer."
+msgstr ""
+
+#. translators: %s: payment services, such as Stripe, Bank transfer
+#: includes/bookings/class-setup.php:168
+#, php-format
+msgid "Guests can pay by: %s"
+msgstr ""
+
+#. translators: %s: currency code
+#: includes/bookings/class-setup.php:176
+#, php-format
+msgid "PayPal doesn't take payments in %s, your site's currency."
+msgstr ""
+
+#. translators: %s: payment service
+#: includes/bookings/class-setup.php:179
+#, php-format
+msgid "%s is ticked but not offered to guests"
+msgstr ""
+
+#: includes/bookings/class-setup.php:179
+msgid "Its details aren't filled in yet."
+msgstr ""
+
+#: includes/bookings/class-setup.php:185
+msgid "Stripe is in test mode"
+msgstr ""
+
+#: includes/bookings/class-setup.php:185
+msgid "Its secret key starts with sk_test_, so no real money is taken. Paste your live key when you are ready."
+msgstr ""
+
+#: includes/bookings/class-setup.php:189
+msgid "Stripe can't tell your site about payments"
+msgstr ""
+
+#: includes/bookings/class-setup.php:189
+msgid "Without the webhook signing secret, a guest who pays and closes the window before coming back stays \"pending\". Add the webhook in Stripe and paste its signing secret."
+msgstr ""
+
+#: includes/bookings/class-setup.php:191
+msgid "Your site hasn't heard from Stripe yet"
+msgstr ""
+
+#: includes/bookings/class-setup.php:191
+msgid "Normal until the first card payment. If a guest has paid by card and their booking still says pending, check the webhook address and the two events in Stripe, and that the signing secret is the one for that webhook."
+msgstr ""
+
+#. translators: %s: date and time
+#: includes/bookings/class-setup.php:194
+#, php-format
+msgid "Stripe last told your site about a payment on %s"
+msgstr ""
+
+#: includes/bookings/class-setup.php:198
+msgid "PayPal is in sandbox (test) mode"
+msgstr ""
+
+#: includes/bookings/class-setup.php:198
+msgid "No real money is taken. Untick Sandbox and use your live Client ID and Secret when you are ready."
+msgstr ""
+
+#: includes/bookings/class-setup.php:205
+msgid "There is no booking terms page"
+msgstr ""
+
+#: includes/bookings/class-setup.php:205
+msgid "Guests book without accepting your terms, and bookings keep no record of them. Choose your terms page in the booking settings."
+msgstr ""
+
+#: includes/bookings/class-setup.php:207
+msgid "The booking terms page isn't published"
+msgstr ""
+
+#: includes/bookings/class-setup.php:207
+msgid "Guests are asked to accept terms they can't open."
+msgstr ""
+
+#: includes/bookings/class-setup.php:209
+msgid "Guests accept your booking terms when they book"
+msgstr ""
+
+#. translators: %d: number of dates
+#: includes/bookings/class-setup.php:223
+#, php-format
+msgid "%d date on sale has no price"
+msgid_plural "%d dates on sale have no price"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: trip names
+#: includes/bookings/class-setup.php:223
+#, php-format
+msgid "They can't be booked online until they have one: %s. Give each date its price, or mark the trip \"Price on request\"."
+msgstr ""
+
+#. translators: %s: trip names
+#: includes/bookings/class-setup.php:223
+msgid "Open the first one"
+msgstr ""
+
+#: includes/bookings/class-setup.php:225
+msgid "Every date on sale has a price"
+msgstr ""
+
+#: includes/bookings/class-setup.php:232
+msgid "Daily tasks may not be running"
+msgstr ""
+
+#: includes/bookings/class-setup.php:232
+msgid "WordPress's scheduled tasks are switched off on this site and the daily booking tasks are late, so unpaid bookings may keep their seats and reminders may not go. Ask your host to run WordPress's scheduled tasks (cron)."
+msgstr ""
+
+#: includes/bookings/class-setup.php:265
+msgid "What would stop a guest booking or paying, checked each time you open this page. Each line links to where you fix it."
+msgstr ""
+
+#. translators: %d: number of problems
+#: includes/bookings/class-setup.php:268
+#, php-format
+msgid "%d thing stops guests booking or paying."
+msgid_plural "%d things stop guests booking or paying."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/bookings/class-setup.php:270
+msgid "Guests can book and pay. A few things are worth a look."
+msgstr ""
+
+#: includes/bookings/class-setup.php:272
+msgid "All set: guests can book and pay."
+msgstr ""
+
+#: includes/bookings/class-setup.php:275
+msgid "Needs fixing"
+msgstr ""
+
+#: includes/bookings/class-setup.php:276
+msgid "Worth a look"
+msgstr ""
+
+#: includes/bookings/class-setup.php:277
+msgid "Fine"
+msgstr ""
+
+#: includes/bookings/class-setup.php:288
+msgid "Fix this"
+msgstr ""
+
+#: includes/bookings/class-setup.php:293
+msgid "The same check is in Tools, then Site Health. Things it can't see from here: whether emails arrive (send yourself a test booking), and whether your payment service has approved your account."
+msgstr ""
+
+#: includes/bookings/class-setup.php:304
+msgid "Journeyline bookings and payments"
+msgstr ""
+
+#: includes/bookings/class-setup.php:325
+msgid "Something stops guests booking or paying"
+msgstr ""
+
+#: includes/bookings/class-setup.php:325
+msgid "Journeyline bookings work, with a few things worth a look"
+msgstr ""
+
+#: includes/bookings/class-setup.php:325
+msgid "Guests can book and pay"
+msgstr ""
+
+#: includes/bookings/class-setup.php:328
+msgid "Journeyline checks what would stop a guest booking a date or paying for it."
+msgstr ""
+
+#: includes/bookings/class-setup.php:329
+msgid "Open the Setup check"
+msgstr ""
+
+#: includes/bookings/class-setup.php:346
+msgid "Setup problem stopping bookings"
+msgid_plural "Setup problems stopping bookings"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/bookings/class-setup.php:363
+msgid "This date isn't published."
+msgstr ""
+
+#: includes/bookings/class-setup.php:367
+msgid "This date has no first day."
+msgstr ""
+
+#: includes/bookings/class-setup.php:370
+msgid "This date has already started."
+msgstr ""
+
+#: includes/bookings/class-setup.php:374
+msgid "This date is marked Cancelled."
+msgstr ""
+
+#: includes/bookings/class-setup.php:382
+#, php-format
+msgid "It is full: %1$d seats in total, %2$d booked, and %3$d held for guests who are paying now. Held seats come back if they don't pay in time."
+msgstr ""
+
+#: includes/bookings/class-setup.php:384
+#, php-format
+msgid "It is full: %1$d seats in total, %2$d booked. To sell more, raise \"Seats in total\"."
+msgstr ""
+
+#: includes/bookings/class-setup.php:388
+msgid "\"Close booking now\" is ticked on this date."
+msgstr ""
+
+#: includes/bookings/class-setup.php:390
+#, php-format
+msgid "Its book-by date, %s, has passed."
+msgstr ""
+
+#: includes/bookings/class-setup.php:393
+msgid "Online booking is switched off in the booking settings."
+msgstr ""
+
+#: includes/bookings/class-setup.php:397
+msgid "Its trip is marked \"Price on request\", so guests ask instead of booking."
+msgstr ""
+
+#: includes/bookings/class-setup.php:398
+msgid "This date has no price."
+msgstr ""
+
+#: includes/bookings/class-setup.php:401
+msgid "No way to pay is ready in the booking settings."
+msgstr ""
+
+#: includes/bookings/class-setup.php:405
+msgid "No booking page is chosen in the booking settings."
+msgstr ""
+
+#: includes/bookings/class-setup.php:405
+msgid "The booking page isn't published."
+msgstr ""
+
+#: includes/bookings/class-setup.php:405
+msgid "The booking page has no Booking form block."
+msgstr ""
+
+#: includes/bookings/class-setup.php:429
+msgid "Only your team sees this:"
+msgstr ""
+
+#: includes/bookings/class-setup.php:429
+msgid "no booking button, because"
+msgstr ""
+
+#: includes/bookings/class-setup.php:442
+msgid "Save it to check again."
+msgstr ""
+
+#: includes/bookings/class-setup.php:445
+msgid "Guests can book this date online."
+msgstr ""
+
+#: includes/bookings/class-setup.php:446
+msgid "Why guests can't book this online:"
+msgstr ""
+
+#: includes/bookings/class-setup.php:453
+msgid "Booking online"
+msgstr ""
+
+#: includes/bookings/class-setup.php:463
+msgid "Save the trip, then add its dates under Departures."
+msgstr ""
+
+#: includes/bookings/class-setup.php:468
+msgid "No upcoming dates, so there is nothing to book."
+msgstr ""
+
+#: includes/bookings/class-setup.php:468
+msgid "Add a date"
+msgstr ""
+
+#: includes/bookings/class-setup.php:472
+msgid "This trip isn't published, so guests can't see it or its dates."
+msgstr ""
+
+#. translators: 1: dates that can be booked, 2: upcoming dates
+#: includes/bookings/class-setup.php:476
+#, php-format
+msgid "%1$d of %2$d upcoming date can be booked online."
+msgid_plural "%1$d of %2$d upcoming dates can be booked online."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -4583,7 +4983,7 @@ msgstr ""
 msgid "Journeyline now takes bookings itself. Please update Journeyline Bookings to 0.6.0 or newer: until then, the add-on keeps doing the bookings as before."
 msgstr ""
 
-#: includes/class-plugin.php:153
+#: includes/class-plugin.php:154
 msgid "Trip manager"
 msgstr ""
 

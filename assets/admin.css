@@ -130,3 +130,19 @@
 .jl-ov-steps li{margin:0 0 8px}
 .jl-ov-steps .done{color:#50575e;text-decoration:line-through}
 .jl-ov-more{margin:10px 0 0}
+
+/* Setup check */
+.jl-checks { max-width: 860px; margin: 16px 0; padding: 0; list-style: none; }
+.jl-check { display: grid; grid-template-columns: 9rem 1fr; gap: 12px; margin: 0 0 8px; padding: 12px 16px; background: #fff; border: 1px solid #dcdcde; border-left: 4px solid #8c8f94; }
+.jl-check p { margin: 4px 0 0; }
+.jl-check-level { font-weight: 600; }
+.jl-check.is-bad { border-left-color: #d63638; }
+.jl-check.is-bad .jl-check-level { color: #b32d2e; }
+.jl-check.is-warn { border-left-color: #dba617; }
+.jl-check.is-warn .jl-check-level { color: #8a5a00; }
+.jl-check.is-good { border-left-color: #00a32a; }
+.jl-check.is-good .jl-check-level { color: #007017; }
+@media (max-width: 600px) { .jl-check { grid-template-columns: 1fr; gap: 4px; } }
+.jl-why { padding: 8px 12px; background: #fcf9e8; border-left: 4px solid #dba617; }
+.jl-why.is-ok { background: #edfaef; border-left-color: #00a32a; }
+.jl-why-list { margin: 0; padding-left: 1.2em; list-style: disc; }

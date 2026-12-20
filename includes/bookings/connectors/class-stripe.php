@@ -227,6 +227,7 @@ final class Connector_Stripe extends Connector {
 		if ( ! $this->signed( $payload, $header, (string) $this->get( 'whsec' ) ) ) {
 			return new \WP_Error( 'jlb_signature', 'Bad signature.', array( 'status' => 400 ) );
 		}
+		update_option( Setup::STRIPE_SEEN, time(), false ); // For the Setup check: Stripe can reach the site.
 		$event = json_decode( $payload, true );
 		if ( is_array( $event ) && in_array( $event['type'] ?? '', array( 'checkout.session.completed', 'checkout.session.async_payment_succeeded' ), true ) ) {
 			$res = $this->settle( (array) ( $event['data']['object'] ?? array() ) );

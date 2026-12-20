@@ -128,7 +128,7 @@ final class Plugin {
 			);
 			return;
 		}
-		foreach ( array( 'bookings', 'pricing', 'terms', 'connectors', 'emails', 'form', 'admin' ) as $part ) {
+		foreach ( array( 'bookings', 'pricing', 'terms', 'connectors', 'emails', 'form', 'admin', 'setup' ) as $part ) {
 			require_once DIR . 'includes/bookings/class-' . $part . '.php';
 		}
 		foreach ( array( 'bank', 'stripe', 'paypal' ) as $connector ) {
@@ -140,6 +140,7 @@ final class Plugin {
 		Bookings\Form::init();
 		Bookings\Terms::init();
 		Bookings\Admin::init();
+		Bookings\Setup::init();
 	}
 
 	/**

@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.24.0
+Stable tag: 0.25.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -177,6 +177,9 @@ Analytics tools: off by default. Journeyline has no analytics of its own and sen
 
 == Upgrade Notice ==
 
+= 0.25.0 =
+A Setup check for what would stop guests booking or paying, the reason a date can't be booked (for your team only), and sending a booking's confirmation again.
+
 = 0.24.0 =
 Repeat a departure, add enquiries by hand, a Trip manager role, and a record of the booking terms each guest accepted. If you use Journeyline Bookings, update it to 0.9.0 too.
 
@@ -262,6 +265,12 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.25.0 =
+* New: Setup check (Journeyline, then Settings, then Setup check, and in Tools, then Site Health). It lists what would stop a guest booking or paying, each with a link to where you fix it: online booking switched off, no booking page or an unpublished one, no way to pay, a payment service ticked but not ready, Stripe or PayPal in test mode, Stripe's payment messages never received, no booking terms page, and dates on sale with no price. The Overview shows a card while something stops bookings.
+* New: why a date can't be booked online, for your team only. On the date's screen, in a Booking online box on the trip's screen, and beside the date on the site when you are signed in (guests never see it).
+* New: Send the confirmation again, on a booking's screen. It goes to the guest only, with today's figures, and is noted in the booking's history.
+* For add-ons: the journeyline_setup_checks and journeyline_booking_why_not filters.
 
 = 0.24.0 =
 * New: repeat a departure. On a saved departure, choose every so many weeks or months, or a day such as the first Saturday of each month, see the dates, then add them with the same price, seats and length.

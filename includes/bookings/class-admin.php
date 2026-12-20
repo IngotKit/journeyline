@@ -399,6 +399,12 @@ final class Admin {
 			$part( 'refund', __( 'Refund made', 'journeyline' ), __( 'Record refund', 'journeyline' ) );
 			echo '<p class="description">' . esc_html__( 'Make the refund in your payment service first, then record it here. Refunds made in Stripe are recorded by themselves.', 'journeyline' ) . '</p>';
 		}
+		if ( 'cancelled' !== $b['status'] && is_email( (string) $b['email'] ) ) {
+			echo '<div style="margin:0 0 16px"><p><strong>' . esc_html__( 'Booking confirmation', 'journeyline' ) . '</strong></p>';
+			/* translators: %s: guest's email address */
+			echo '<p class="description">' . esc_html( sprintf( __( 'Sends the guest the confirmation email again, to %s, with today\'s figures. Your team isn\'t emailed. Noted in the booking\'s history.', 'journeyline' ), (string) $b['email'] ) ) . '</p>';
+			echo '<p><button type="submit" name="jlb_what" value="resend" class="button">' . esc_html__( 'Send the confirmation again', 'journeyline' ) . '</button></p></div>';
+		}
 		if ( 'cancelled' !== $b['status'] ) {
 			$part( 'cancel', __( 'Cancel the booking', 'journeyline' ), __( 'Cancel booking', 'journeyline' ), false, 'button button-link-delete', __( 'Cancel this booking? The guest is emailed straight away and the seats go back on sale. This can\'t be undone.', 'journeyline' ) );
 			echo '<p class="description">' . esc_html__( 'Its seats go back on sale and the guest is emailed. Money already paid isn\'t refunded automatically.', 'journeyline' ) . '</p>';
@@ -422,10 +428,14 @@ final class Admin {
 			return;
 		}
 		$what = sanitize_key( wp_unslash( $_POST['jlb_what'] ) );
-		if ( ! in_array( $what, array( 'payment', 'refund', 'cancel' ), true ) ) {
+		if ( ! in_array( $what, array( 'payment', 'refund', 'cancel', 'resend' ), true ) ) {
 			return;
 		}
 		remove_action( 'save_post_' . Bookings::TYPE, array( __CLASS__, 'save' ) ); // Recording updates the booking; don't run again.
+		if ( 'resend' === $what ) {
+			self::$done = self::resend( $id ) ? 'resend' : 'error';
+			return;
+		}
 		$note = sanitize_text_field( wp_unslash( $_POST[ 'jlb_note_' . $what ] ?? '' ) );
 		if ( 'cancel' === $what ) {
 			$res = Bookings::cancel( $id, $note );
@@ -436,6 +446,34 @@ final class Admin {
 			set_transient( 'journeyline_bookings_error_' . get_current_user_id(), $res->get_error_message(), 60 );
 		}
 		self::$done = is_wp_error( $res ) ? 'error' : $what;
+	}
+
+	/**
+	 * Send the guest their confirmation email again, and note it in the booking's history.
+	 *
+	 * @param int $id Booking ID.
+	 * @return bool
+	 */
+	public static function resend( $id ) {
+		$b = Bookings::get( (int) $id );
+		if ( ! $b || 'cancelled' === $b['status'] || ! is_email( (string) $b['email'] ) ) {
+			set_transient( 'journeyline_bookings_error_' . get_current_user_id(), __( 'This booking has no email address to send to, or it is cancelled.', 'journeyline' ), 60 );
+			return false;
+		}
+		$failed = false;
+		$catch  = static function () use ( &$failed ) {
+			$failed = true;
+		};
+		add_action( 'wp_mail_failed', $catch );
+		Emails::created( $b, false );
+		remove_action( 'wp_mail_failed', $catch );
+		$user = wp_get_current_user();
+		/* translators: 1: email address, 2: team member's name */
+		Bookings::log( (int) $id, sprintf( $failed ? __( 'Tried to send the confirmation again to %1$s (%2$s), but the site couldn\'t send it.', 'journeyline' ) : __( 'Confirmation sent again to %1$s by %2$s.', 'journeyline' ), (string) $b['email'], $user && $user->exists() ? $user->display_name : __( 'your team', 'journeyline' ) ) );
+		if ( $failed ) {
+			set_transient( 'journeyline_bookings_error_' . get_current_user_id(), __( 'The site couldn\'t send the email. Check that your site can send email (WordPress, or your mail plugin\'s test).', 'journeyline' ), 60 );
+		}
+		return ! $failed;
 	}
 
 	/**
@@ -456,6 +494,7 @@ final class Admin {
 		$text = array(
 			'payment' => __( 'Payment recorded. The guest has been emailed.', 'journeyline' ),
 			'refund'  => __( 'Refund recorded. The guest has been emailed.', 'journeyline' ),
+			'resend'  => __( 'The confirmation has been sent to the guest again.', 'journeyline' ),
 			'cancel'  => __( 'Booking cancelled. Its seats are back on sale and the guest has been emailed.', 'journeyline' ),
 			'page'    => __( 'The booking page is made. Its form shows once a payment service is ready.', 'journeyline' ),
 		);

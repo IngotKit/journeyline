@@ -233,6 +233,9 @@ final class Fields {
 		$status = Departures::status( $post->ID );
 		/* translators: %s: status label, e.g. Guaranteed */
 		echo '<p><strong>' . esc_html( sprintf( __( 'Shows on the site as: %s', 'journeyline' ), $status['label'] . ( $status['note'] ? ' · ' . $status['note'] : '' ) ) ) . '</strong></p>';
+		if ( class_exists( '\\Journeyline\\Bookings\\Setup' ) && 'auto-draft' !== $post->post_status ) {
+			echo wp_kses_post( Bookings\Setup::departure_line( $post->ID ) );
+		}
 	}
 
 	/**

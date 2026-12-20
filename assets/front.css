@@ -359,3 +359,6 @@
 /* Newsletter sign-up */
 .jl-news-title { font-weight: 700; font-size: 1.15rem; margin: 0 0 .25rem; }
 .jl-news-intro { margin: 0 0 1rem; color: var(--jl-soft); }
+
+/* Only signed-in team members see this. */
+.jl-team-note { flex-basis: 100%; margin: .5rem 0 0; padding: .5rem .75rem; font-size: .85rem; background: #fcf9e8; color: #3c2f00; border-left: 3px solid #dba617; }
