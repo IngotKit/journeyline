@@ -217,6 +217,7 @@ final class Menu {
 			'journeyline-hub'         => 'Journeyline Traveller Hub',
 			'journeyline-designer'    => 'Journeyline Trip Designer',
 			'journeyline-reviews'     => 'Journeyline Reviews',
+			'journeyline-connect'     => 'Journeyline Connect',
 		);
 		foreach ( $submenu[ $parent ] as $k => $item ) {
 			$slug = (string) $item[2];

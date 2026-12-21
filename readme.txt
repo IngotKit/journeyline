@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.27.0
+Stable tag: 0.28.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -186,6 +186,9 @@ Analytics tools: off by default. Journeyline has no analytics of its own and sen
 
 == Upgrade Notice ==
 
+= 0.28.0 =
+Booking started and booking paid for your analytics tool, when Visitor events is ticked.
+
 = 0.27.0 =
 Hotels and restaurants on each day, more photos and details, earlier versions of a trip, prices in a spreadsheet, a printable booking and phone country codes. If you use Journeyline Bookings, update it to 0.10.0 too.
 
@@ -278,8 +281,9 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 
 == Changelog ==
 
-= Not yet released =
+= 0.28.0 =
 * New: booking started and booking paid for your analytics. With Visitor events ticked and Journeyline Bookings in use, a guest's booking page tells your analytics tool begin_checkout when the booking is made and purchase once its first payment is in, each once, with the value, currency, trip and number of guests in the form Google Analytics and Tag Manager expect for sales (Plausible and Fathom get the amount as revenue; Matomo as an order). Nothing is sent when someone from your team opens the page.
+* The Licences tab names the new Journeyline Connect add-on.
 
 = 0.27.0 =
 * New: Hotels and restaurants (Journeyline, then Trips). Each day of a trip can choose where guests stay and any number of places to eat; the trip page shows them on that day with a photo, and the printable itinerary and printable booking name them. The plain Overnight and Meals lines stay.

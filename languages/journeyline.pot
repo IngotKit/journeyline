@@ -8,8 +8,8 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-20T17:17:14+00:00\n"
-"Project-Id-Version: Journeyline 0.27.0\n"
+"POT-Creation-Date: 2026-12-21T01:30:33+00:00\n"
+"Project-Id-Version: Journeyline 0.28.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/journeyline\n"
 "X-Domain: journeyline\n"
 "X-Generator: WP-CLI 3.0.1\n"
@@ -4666,7 +4666,7 @@ msgstr ""
 
 #: includes/class-menu.php:97
 #: includes/class-menu.php:195
-#: includes/class-menu.php:245
+#: includes/class-menu.php:246
 msgid "Licences"
 msgstr ""
 
@@ -4674,19 +4674,19 @@ msgstr ""
 msgid "More"
 msgstr ""
 
-#: includes/class-menu.php:247
+#: includes/class-menu.php:248
 msgid "No add-ons with a licence are switched on."
 msgstr ""
 
-#: includes/class-menu.php:250
+#: includes/class-menu.php:251
 msgid "Each paid add-on has its own licence screen, where you can see your plan, change the key or download invoices. A Journeyline Pro key entered in one add-on switches on the others."
 msgstr ""
 
-#: includes/class-menu.php:253
+#: includes/class-menu.php:254
 msgid "Manage licence"
 msgstr ""
 
-#: includes/class-menu.php:345
+#: includes/class-menu.php:346
 #: includes/class-settings.php:148
 #: includes/class-settings.php:315
 msgid "Journeyline settings"
@@ -6436,7 +6436,7 @@ msgid "Visitor events"
 msgstr ""
 
 #: includes/class-settings.php:312
-msgid "Off until you tick it. Tell your analytics tool (Google Analytics, Tag Manager, Plausible, Fathom, Matomo or Umami) when a visitor sends an enquiry, taps WhatsApp, searches trips or downloads an itinerary, so you can see which trips and pages bring enquiries. Journeyline adds no tracking of its own: with no analytics tool on the site, nothing is sent. The events are named generate_lead, whatsapp_click, search, itinerary_download and review_sent."
+msgid "Off until you tick it. Tell your analytics tool (Google Analytics, Tag Manager, Plausible, Fathom, Matomo or Umami) when a visitor sends an enquiry, taps WhatsApp, searches trips, downloads an itinerary, starts a booking or pays for one, so you can see which trips, pages and adverts bring enquiries and sales. Journeyline adds no tracking of its own: with no analytics tool on the site, nothing is sent. The events are named generate_lead, whatsapp_click, search, itinerary_download, review_sent, begin_checkout and purchase (with the booking's value)."
 msgstr ""
 
 #: includes/class-settings.php:313
