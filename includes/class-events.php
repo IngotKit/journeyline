@@ -88,6 +88,14 @@ final class Events {
 		if ( empty( $done['purchase'] ) && (float) $b['paid'] > 0 && in_array( $b['status'], array( 'pending', 'deposit', 'paid' ), true ) ) {
 			$due[] = 'purchase';
 		}
+		/**
+		 * Which booking events the guest's browser sends now (begin_checkout, purchase). An add-on that
+		 * sends one from the server removes it here, so it isn't counted twice.
+		 *
+		 * @param string[] $due Events.
+		 * @param array    $b   Booking.
+		 */
+		$due = array_values( (array) apply_filters( 'journeyline_analytics_booking_events', $due, $b ) );
 		if ( ! $due ) {
 			return $o;
 		}
