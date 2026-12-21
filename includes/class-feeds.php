@@ -270,9 +270,10 @@ final class Feeds {
 	 * @return array
 	 */
 	public static function data() {
+		// Password-protected trips are left out: the feed is public.
 		$cur   = (string) Settings::get( 'currency' );
 		$trips = array();
-		foreach ( get_posts( array( 'post_type' => Content_Types::TRIP, 'post_status' => 'publish', 'posts_per_page' => 500, 'orderby' => 'title', 'order' => 'ASC' ) ) as $t ) {
+		foreach ( get_posts( array( 'post_type' => Content_Types::TRIP, 'post_status' => 'publish', 'has_password' => false, 'posts_per_page' => 500, 'orderby' => 'title', 'order' => 'ASC' ) ) as $t ) {
 			$on_request = Departures::on_request( $t->ID );
 			$dates      = array();
 			foreach ( Departures::upcoming( array( 'trip' => $t->ID ) ) as $d ) {

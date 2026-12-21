@@ -274,8 +274,8 @@ final class Fields {
 		update_post_meta( $post_id, 'jrnl_start', $date( 'jrnl_start' ) );
 		update_post_meta( $post_id, 'jrnl_end', $date( 'jrnl_end' ) );
 		update_post_meta( $post_id, 'jrnl_book_by', $date( 'jrnl_book_by' ) );
-		update_post_meta( $post_id, 'jrnl_price', isset( $_POST['jrnl_price'] ) ? max( 0, (float) $_POST['jrnl_price'] ) : 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- verified above; cast to float.
-		$was = isset( $_POST['jrnl_price_was'] ) ? max( 0, (float) $_POST['jrnl_price_was'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- verified above; cast to float.
+		update_post_meta( $post_id, 'jrnl_price', isset( $_POST['jrnl_price'] ) ? max( 0, (float) sanitize_text_field( wp_unslash( $_POST['jrnl_price'] ) ) ) : 0 ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
+		$was = isset( $_POST['jrnl_price_was'] ) ? max( 0, (float) sanitize_text_field( wp_unslash( $_POST['jrnl_price_was'] ) ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- verified above.
 		if ( $was > 0 ) {
 			update_post_meta( $post_id, 'jrnl_price_was', $was );
 		} else {

@@ -73,7 +73,7 @@ if ( ! empty( $attrs['showFilters'] ) ) {
 		$groups .= '</span>';
 	}
 	if ( $groups ) {
-		echo '<div class="jl-filters" role="group" aria-label="' . esc_attr__( 'Filter trips', 'journeyline' ) . '" hidden><button type="button" class="jl-filter" aria-pressed="true" data-jl-key="">' . esc_html__( 'All', 'journeyline' ) . '</button>' . $groups . '</div><p class="jl-count" aria-live="polite"></p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Built from escaped parts above.
+		echo wp_kses( '<div class="jl-filters" role="group" aria-label="' . esc_attr__( 'Filter trips', 'journeyline' ) . '" hidden><button type="button" class="jl-filter" aria-pressed="true" data-jl-key="">' . esc_html__( 'All', 'journeyline' ) . '</button>' . $groups . '</div><p class="jl-count" aria-live="polite"></p>', \Journeyline\Blocks::allowed_html() );
 	}
 }
 echo wp_kses( Blocks::trip_cards( $ids, $attrs, $uid, $more ? $limit : 0 ), \Journeyline\Blocks::allowed_html() );

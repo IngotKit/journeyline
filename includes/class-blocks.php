@@ -253,14 +253,17 @@ final class Blocks {
 						}
 					}
 					wp_enqueue_style( 'journeyline' );
-					return render_block(
-						array(
-							'blockName'    => $name,
-							'attrs'        => $attrs,
-							'innerBlocks'  => array(),
-							'innerHTML'    => '',
-							'innerContent' => array(),
-						)
+					return wp_kses( // The block's HTML, kept to what Journeyline's blocks may print.
+						render_block(
+							array(
+								'blockName'    => $name,
+								'attrs'        => $attrs,
+								'innerBlocks'  => array(),
+								'innerHTML'    => '',
+								'innerContent' => array(),
+							)
+						),
+						self::allowed_html()
 					);
 				}
 			);

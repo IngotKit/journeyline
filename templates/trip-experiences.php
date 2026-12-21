@@ -43,7 +43,7 @@ foreach ( $list as $e ) {
 	if ( $meta ) {
 		echo '<p class="jl-exp-meta">' . esc_html( implode( ' · ', $meta ) ) . '</p>';
 	}
-	echo \Journeyline\More_Details::html( $e['label'], $e['more'] ?? '', $e['photos'] ?? array() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+	echo wp_kses( \Journeyline\More_Details::html( $e['label'], $e['more'] ?? '', $e['photos'] ?? array() ), \Journeyline\Blocks::allowed_html() );
 	echo '</div></li>';
 }
 echo '</ul></div>';

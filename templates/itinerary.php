@@ -41,7 +41,7 @@ foreach ( array_values( $days ) as $i => $d ) {
 		}
 		echo '</p>';
 	}
-	echo \Journeyline\Places::day_html( $d ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside, part by part.
+	echo wp_kses( \Journeyline\Places::day_html( $d ), \Journeyline\Blocks::allowed_html() );
 	echo '</div></details></li>';
 }
 echo '</ol></div>';

@@ -197,7 +197,8 @@ final class Trip_History {
 				echo '<p>' . esc_html( sprintf( _n( '%d question', '%d questions', count( $faqs ), 'journeyline' ), count( $faqs ) ) ) . '</p>';
 			}
 			$url = wp_nonce_url( admin_url( 'admin-post.php?action=journeyline_trip_restore&trip=' . (int) $post->ID . '&v=' . (int) $i ), 'journeyline_trip_restore_' . (int) $post->ID );
-			echo '<p><a class="button" href="' . esc_url( $url ) . '" onclick="return confirm(' . esc_attr( wp_json_encode( __( 'Put this version of the days, questions and lists back? Unsaved changes on this screen will be lost. The version you have now is kept here.', 'journeyline' ) ) ) . ');">' . esc_html__( 'Put this version back', 'journeyline' ) . '</a></p>';
+			wp_enqueue_script( 'journeyline-actions', URL . 'assets/actions.js', array(), VERSION, true );
+			echo '<p><a class="button" href="' . esc_url( $url ) . '" data-jl-confirm="' . esc_attr__( 'Put this version of the days, questions and lists back? Unsaved changes on this screen will be lost. The version you have now is kept here.', 'journeyline' ) . '">' . esc_html__( 'Put this version back', 'journeyline' ) . '</a></p>';
 			echo '</div></details></li>';
 		}
 		echo '</ul>';

@@ -135,7 +135,7 @@ final class More_Details {
 	public static function save_post( $id ) {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- the caller checked its nonce.
 		if ( isset( $_POST['jrnl_photos_sent'] ) ) {
-			$photos = self::clean( isset( $_POST['jrnl_photos'] ) ? wp_unslash( (array) $_POST['jrnl_photos'] ) : array() ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- cast to IDs.
+			$photos = self::clean( isset( $_POST['jrnl_photos'] ) ? array_map( 'absint', wp_unslash( (array) $_POST['jrnl_photos'] ) ) : array() );
 			if ( $photos ) {
 				update_post_meta( $id, 'jrnl_photos', $photos );
 			} else {
@@ -143,7 +143,7 @@ final class More_Details {
 			}
 		}
 		if ( isset( $_POST['jrnl_more'] ) ) {
-			$more = self::clean_text( wp_unslash( $_POST['jrnl_more'] ) ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- cleaned in clean_text().
+			$more = self::clean_text( sanitize_textarea_field( wp_unslash( $_POST['jrnl_more'] ) ) );
 			if ( '' !== $more ) {
 				update_post_meta( $id, 'jrnl_more', $more );
 			} else {

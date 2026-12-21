@@ -88,12 +88,13 @@ $back      = get_permalink( $trip );
 wp_enqueue_style( 'journeyline-print', \Journeyline\URL . 'assets/print.css', array(), \Journeyline\VERSION );
 \Journeyline\Brand::add_css( 'journeyline-print', \Journeyline\Brand::css() );
 wp_print_styles( array( 'journeyline-print' ) );
+wp_register_script( 'journeyline-actions', \Journeyline\URL . 'assets/actions.js', array(), \Journeyline\VERSION, true );
 ?>
 </head>
 <body>
 <div class="jl-p-bar">
 	<p><?php esc_html_e( 'To keep a copy, press "Download or print" and choose "Save as PDF" as the printer.', 'journeyline' ); ?></p>
-	<button type="button" class="jl-p-btn" onclick="window.print()"><?php esc_html_e( 'Download or print', 'journeyline' ); ?></button>
+	<button type="button" class="jl-p-btn" data-jl-print><?php esc_html_e( 'Download or print', 'journeyline' ); ?></button>
 	<?php /* translators: %s: trip name */ ?>
 	<a href="<?php echo esc_url( $back ); ?>"><?php echo esc_html( sprintf( __( 'Back to %s', 'journeyline' ), $title ) ); ?></a>
 </div>
@@ -214,6 +215,7 @@ wp_print_styles( array( 'journeyline-print' ) );
 		?>
 	</footer>
 </main>
+<?php wp_print_scripts( array( 'journeyline-actions' ) ); ?>
 </body>
 </html>
 <?php

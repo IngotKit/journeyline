@@ -156,7 +156,7 @@ final class Experiences {
 			}
 			echo '</fieldset><p class="description">' . esc_html__( 'Trips to these places suggest this experience when you edit them. You still choose which trips offer it.', 'journeyline' ) . '</p></td></tr>';
 		}
-		echo '<tr><th scope="row">' . esc_html__( 'More photos and details', 'journeyline' ) . '</th><td>' . More_Details::fields( 'jrnl', (array) get_post_meta( $post->ID, 'jrnl_photos', true ), (string) get_post_meta( $post->ID, 'jrnl_more', true ), false ) . '</td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+		echo wp_kses( '<tr><th scope="row">' . esc_html__( 'More photos and details', 'journeyline' ) . '</th><td>' . More_Details::fields( 'jrnl', (array) get_post_meta( $post->ID, 'jrnl_photos', true ), (string) get_post_meta( $post->ID, 'jrnl_more', true ), false ) . '</td></tr>', Blocks::allowed_html() );
 		echo '</tbody></table><p class="description">' . esc_html__( 'Add the main photo on the right. Then open a trip and tick this experience in its Experiences box.', 'journeyline' ) . '</p>';
 	}
 
@@ -251,7 +251,8 @@ final class Experiences {
 		}
 		wp_nonce_field( 'journeyline_trip_experiences', 'journeyline_trip_experiences_nonce' );
 		$add = '<a href="' . esc_url( admin_url( 'post-new.php?post_type=' . self::TYPE ) ) . '">' . esc_html__( 'Add an experience', 'journeyline' ) . '</a>';
-		$all = get_posts( array( 'post_type' => self::TYPE, 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'posts_per_page' => 300, 'orderby' => 'title', 'order' => 'ASC', 'fields' => 'ids' ) );
+		// Whole posts, so WordPress reads them and their details in a few queries rather than one each.
+		$all = wp_list_pluck( get_posts( array( 'post_type' => self::TYPE, 'post_status' => array( 'publish', 'draft', 'pending', 'private' ), 'posts_per_page' => 300, 'orderby' => 'title', 'order' => 'ASC' ) ), 'ID' );
 		$all = array_values( array_filter( $all, static fn( $id ) => I18n::original( $id, self::TYPE ) === (int) $id && current_user_can( 'read_post', $id ) ) );
 		if ( ! $all ) {
 			echo '<p>' . esc_html__( 'Things guests can add to this trip, such as a museum visit or a theatre show. Create each one once, then offer it on any trip.', 'journeyline' ) . ' ' . wp_kses( $add, array( 'a' => array( 'href' => array() ) ) ) . '</p>';
@@ -269,9 +270,13 @@ final class Experiences {
 			$kids = get_term_children( (int) $t, Content_Types::DESTINATION );
 			$near = array_merge( $near, array( (int) $t ), get_ancestors( (int) $t, Content_Types::DESTINATION, 'taxonomy' ), is_array( $kids ) ? $kids : array() );
 		}
-		$rank = static fn( $id ) => isset( $chosen[ $id ] ) ? 0 : ( array_intersect( self::destinations( $id ), $near ) ? 1 : 2 );
+		$ranks = array();
+		foreach ( $all as $id ) {
+			$ranks[ $id ] = isset( $chosen[ $id ] ) ? 0 : ( array_intersect( self::destinations( $id ), $near ) ? 1 : 2 );
+		}
+		$rank = static fn( $id ) => $ranks[ $id ];
 		$keys = array_flip( $all );
-		usort( $all, static fn( $a, $b ) => array( $rank( $a ), $keys[ $a ] ) <=> array( $rank( $b ), $keys[ $b ] ) );
+		usort( $all, static fn( $a, $b ) => array( $ranks[ $a ], $keys[ $a ] ) <=> array( $ranks[ $b ], $keys[ $b ] ) );
 		$cur = (string) Settings::get( 'currency_label' );
 		echo '<div class="jl-admin"><p class="description">' . esc_html__( 'Tick what guests can add to this trip. The trip page shows each with its photo, description and price.', 'journeyline' ) . ( has_filter( 'journeyline_booking_price' ) ? ' ' . esc_html__( 'Guests choose them, and for how many people, on the booking form.', 'journeyline' ) : '' ) . '</p><ul class="jl-exps">';
 		foreach ( $all as $id ) {
@@ -298,7 +303,7 @@ final class Experiences {
 				$out[] = $x;
 			}
 		}
-		$raw = isset( $_POST['jl_exp'] ) && is_array( $_POST['jl_exp'] ) ? wp_unslash( $_POST['jl_exp'] ) : array(); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each part cleaned below.
+		$raw = isset( $_POST['jl_exp'] ) && is_array( $_POST['jl_exp'] ) ? map_deep( wp_unslash( $_POST['jl_exp'] ), 'sanitize_text_field' ) : array();
 		foreach ( $raw as $exp => $x ) {
 			if ( ! is_array( $x ) || empty( $x['on'] ) || self::TYPE !== get_post_type( absint( $exp ) ) || ! current_user_can( 'read_post', absint( $exp ) ) ) {
 				continue;

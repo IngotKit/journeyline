@@ -247,7 +247,7 @@ final class Places {
 		foreach ( $rows as $key => $r ) {
 			printf( '<tr><th scope="row"><label for="%1$s">%2$s</label></th><td><input type="%3$s" id="%1$s" name="%1$s" class="large-text" value="%4$s" maxlength="200">%5$s</td></tr>', esc_attr( $key ), esc_html( $r[0] ), esc_attr( $r[1] ), esc_attr( (string) get_post_meta( $post->ID, $key, true ) ), $r[2] ? '<p class="description">' . esc_html( $r[2] ) . '</p>' : '' );
 		}
-		echo '<tr><th scope="row">' . esc_html__( 'More photos and details', 'journeyline' ) . '</th><td>' . More_Details::fields( 'jrnl', (array) get_post_meta( $post->ID, 'jrnl_photos', true ), (string) get_post_meta( $post->ID, 'jrnl_more', true ), false ) . '<p class="description">' . esc_html__( 'Rooms, the view, the dining room: photos guests would like to see before they arrive.', 'journeyline' ) . '</p></td></tr>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside.
+		echo wp_kses( '<tr><th scope="row">' . esc_html__( 'More photos and details', 'journeyline' ) . '</th><td>' . More_Details::fields( 'jrnl', (array) get_post_meta( $post->ID, 'jrnl_photos', true ), (string) get_post_meta( $post->ID, 'jrnl_more', true ), false ) . '<p class="description">' . esc_html__( 'Rooms, the view, the dining room: photos guests would like to see before they arrive.', 'journeyline' ) . '</p></td></tr>', Blocks::allowed_html() );
 		echo '</table><p class="description">' . esc_html__( 'Choose it on any trip\'s days, under Itinerary. The main photo is set on the right.', 'journeyline' ) . '</p>';
 	}
 

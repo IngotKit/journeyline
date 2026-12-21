@@ -139,6 +139,9 @@ final class Form {
 	 * @return bool
 	 */
 	public static function bookable( $dep ) {
+		if ( \Journeyline\Content_Types::DEPARTURE !== get_post_type( (int) $dep ) || 'publish' !== get_post_status( (int) $dep ) ) { // Only published dates can be booked or priced.
+			return false;
+		}
 		$st = Departures::status( (int) $dep );
 		return Pricing::get( 'enabled' ) && ! empty( $st['bookable'] ) && ( method_exists( '\\Journeyline\\Departures', 'price_of' ) ? Departures::price_of( (int) $dep ) : (float) get_post_meta( (int) $dep, 'jrnl_price', true ) ) > 0 && Connectors::enabled( (int) get_post_meta( (int) $dep, 'jrnl_trip_id', true ) ) && '' !== self::url( $dep );
 	}
@@ -183,8 +186,9 @@ final class Form {
 					if ( ! self::bookable( $dep ) ) { // Sold out, closed or not for sale online: no price to show.
 						return new \WP_Error( 'jlb_closed', __( 'This date can\'t be booked online. Please ask us about it.', 'journeyline' ), array( 'status' => 409 ) );
 					}
-					$args  = self::args( $req->get_params() );
-					$extra = array_map( 'sanitize_key', array_filter( (array) $req['extras'], 'is_scalar' ) );
+					$sent  = self::clean( (array) $req->get_params() );
+					$args  = self::args( $sent );
+					$extra = array_map( 'sanitize_key', array_filter( (array) ( $sent['extras'] ?? array() ), 'is_scalar' ) );
 					$promo = '';
 					if ( '' !== (string) ( $args['code'] ?? '' ) && ! self::promo_try() ) { // Too many codes tried: price it without one.
 						$promo        = __( 'Too many codes tried. Please wait a few minutes, then try again.', 'journeyline' );
@@ -215,7 +219,7 @@ final class Form {
 	 */
 	private static function promo_try() {
 		$ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-		$key = 'jlb_promo_tries_' . md5( $ip . wp_salt( 'nonce' ) ); // Not the address itself.
+		$key = 'journeyline_promo_tries_' . md5( $ip . wp_salt( 'nonce' ) ); // Not the address itself.
 		$n   = (int) get_transient( $key );
 		if ( $n >= 15 ) {
 			return false;
@@ -300,6 +304,78 @@ final class Form {
 	}
 
 	/**
+	 * What the booking form sent, cleaned as a whole before anything (this form or an add-on's
+	 * filter) reads it: every value as plain text, keeping line breaks for notes. Fields with a
+	 * stricter kind (email, numbers, keys) are cleaned again where they're used.
+	 *
+	 * @return array
+	 */
+	public static function posted() {
+		// Read only after handle() has checked the nonce, or to refill the form it showed. Cleaned just below.
+		$raw = isset( $_POST ) && is_array( $_POST ) ? wp_unslash( $_POST ) : array(); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		return self::clean( $raw );
+	}
+
+	/**
+	 * Clean a set of sent values (the form's, or the live price check's).
+	 *
+	 * @param array $raw Values, unslashed.
+	 * @return array
+	 */
+	public static function clean( $raw ) {
+		$out = array();
+		foreach ( $raw as $k => $v ) {
+			$k = preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) $k );
+			if ( '' === $k || 'jlb_nonce' === $k ) {
+				continue;
+			}
+			$out[ $k ] = self::clean_value( $v, 3 );
+		}
+		return $out;
+	}
+
+	/**
+	 * Clean one sent value, and any values inside it (a few levels deep at most).
+	 *
+	 * @param mixed $v     Value.
+	 * @param int   $depth Levels left.
+	 * @return mixed
+	 */
+	private static function clean_value( $v, $depth ) {
+		if ( is_array( $v ) ) {
+			if ( $depth < 1 ) {
+				return array();
+			}
+			$out = array();
+			foreach ( array_slice( $v, 0, 100, true ) as $k => $x ) {
+				$out[ is_int( $k ) ? $k : preg_replace( '/[^A-Za-z0-9_\-]/', '', (string) $k ) ] = self::clean_value( $x, $depth - 1 );
+			}
+			return $out;
+		}
+		return is_scalar( $v ) ? sanitize_textarea_field( mb_substr( (string) $v, 0, 5000 ) ) : '';
+	}
+
+	/**
+	 * Where the guest came from (sent by the page's script as JSON), as cleaned values.
+	 *
+	 * @param mixed $json JSON text.
+	 * @return array
+	 */
+	private static function source( $json ) {
+		$data = is_string( $json ) && '' !== $json ? json_decode( $json, true ) : null;
+		if ( ! is_array( $data ) ) {
+			return array();
+		}
+		$out = array();
+		foreach ( array_slice( $data, 0, 20, true ) as $k => $v ) {
+			if ( is_scalar( $v ) ) {
+				$out[ sanitize_key( (string) $k ) ] = sanitize_text_field( (string) $v );
+			}
+		}
+		return $out;
+	}
+
+	/**
 	 * Forms sent to the booking page: a new booking, or a payment on an existing one.
 	 */
 	public static function handle() {
@@ -342,7 +418,7 @@ final class Form {
 	 */
 	private static function book() {
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- checked in handle().
-		$p = wp_unslash( $_POST );
+		$p = self::posted();
 		// Spam: bots fill the hidden field or send within three seconds; they get a quiet stop.
 		$started = (int) ( $p['_t'] ?? 0 );
 		if ( ! empty( $p['_hp'] ) || ( $started && time() - $started < 3 ) ) {
@@ -364,7 +440,7 @@ final class Form {
 			'names'     => array_map( fn( $n ) => mb_substr( sanitize_text_field( (string) $n ), 0, 100 ), array_slice( array_filter( (array) ( $p['names'] ?? array() ), 'is_scalar' ), 0, 20 ) ),
 			'needs'     => mb_substr( sanitize_textarea_field( (string) ( $p['needs'] ?? '' ) ), 0, 2000 ),
 			'connector' => sanitize_key( (string) ( $p['connector'] ?? '' ) ),
-			'source'    => \Journeyline\Inbox::clean_source( json_decode( is_scalar( $p['source'] ?? '' ) ? (string) ( $p['source'] ?? '' ) : '', true ) ),
+			'source'    => \Journeyline\Inbox::clean_source( self::source( $p['source'] ?? '' ) ),
 		);
 		// phpcs:enable
 		if ( is_wp_error( $quote ) ) {
@@ -496,8 +572,13 @@ final class Form {
 			Emails::how_to_pay( Bookings::get( (int) $b['id'] ), (string) $res['instructions'], $amount );
 		}
 		if ( ! is_wp_error( $res ) && ! empty( $res['redirect'] ) && empty( $res['note'] ) ) {
-			wp_redirect( $res['redirect'] ); // phpcs:ignore WordPress.Security.SafeRedirect.wp_redirect_wp_redirect -- the payment service's own page.
-			exit;
+			$to   = esc_url_raw( (string) $res['redirect'], array( 'https' ) ); // The payment service's own page, over https only.
+			$host = (string) wp_parse_url( $to, PHP_URL_HOST );
+			if ( '' !== $host ) {
+				add_filter( 'allowed_redirect_hosts', static fn( $hosts ) => array_merge( (array) $hosts, array( $host ) ) );
+				wp_safe_redirect( $to );
+				exit;
+			}
 		}
 		wp_safe_redirect( Bookings::view_url( $b ) );
 		exit;
@@ -582,7 +663,7 @@ final class Form {
 		}
 		$st     = Departures::status( $dep );
 		$max    = max( 1, min( 12, (int) $st['seats_left'] ) );
-		$post   = wp_unslash( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- refilling the form after a problem.
+		$post   = self::posted(); // Refilling the form after a problem.
 		$val    = fn( $k, $d = '' ) => isset( $post[ $k ] ) && is_scalar( $post[ $k ] ) ? (string) $post[ $k ] : $d;
 		$guests = max( 1, min( $max, (int) $val( 'guests', '2' ) ) );
 		$args   = self::args( $post );
@@ -795,6 +876,6 @@ final class Form {
 		 * @param array  $b Booking.
 		 */
 		$o = (string) apply_filters( 'journeyline_booking_view', $o, $b );
-		return $o . '</div>';
+		return wp_kses( $o . '</div>', \Journeyline\Blocks::allowed_html() ); // Add-ons add to the page: keep only allowed HTML.
 	}
 }

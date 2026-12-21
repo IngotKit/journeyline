@@ -95,7 +95,7 @@ final class Admin {
 	public static function sanitize( $in ) {
 		$in = is_array( $in ) ? $in : array();
 		if ( ! isset( $in['_form'] ) ) {
-			return $in;
+			return self::clean_saved( $in ); // Saved by code (an update, an add-on), not by the form.
 		}
 		$d   = Pricing::defaults();
 		$out = array_merge( $d, (array) get_option( Pricing::OPTION, array() ) );
@@ -127,6 +127,39 @@ final class Admin {
 		 */
 		$out = (array) apply_filters( 'journeyline_bookings_sanitize', $out, $in );
 		unset( $out['_form'] );
+		return $out;
+	}
+
+	/**
+	 * Clean booking settings saved by code rather than the form: each known setting keeps the type
+	 * of its default; anything else (an add-on's own setting) is cleaned as text.
+	 *
+	 * @param array $in Settings.
+	 * @return array
+	 */
+	public static function clean_saved( $in ) {
+		$d   = Pricing::defaults();
+		$out = array();
+		foreach ( $in as $k => $v ) {
+			$k = sanitize_key( (string) $k );
+			if ( '' === $k ) {
+				continue;
+			}
+			$type = isset( $d[ $k ] ) ? gettype( $d[ $k ] ) : '';
+			if ( 'integer' === $type && ! ( is_scalar( $v ) && is_numeric( $v ) && str_contains( (string) $v, '.' ) ) ) {
+				$out[ $k ] = (int) ( is_scalar( $v ) ? $v : 0 );
+			} elseif ( 'integer' === $type || 'double' === $type ) { // A percentage can have decimals.
+				$out[ $k ] = (float) ( is_scalar( $v ) ? $v : 0 );
+			} elseif ( 'array' === $type || is_array( $v ) ) {
+				$out[ $k ] = map_deep( (array) $v, static fn( $x ) => is_scalar( $x ) ? ( is_string( $x ) ? sanitize_text_field( $x ) : $x ) : '' );
+			} elseif ( str_ends_with( $k, '_url' ) ) {
+				$out[ $k ] = esc_url_raw( (string) $v );
+			} elseif ( is_string( $v ) ) {
+				$out[ $k ] = sanitize_textarea_field( $v );
+			} else {
+				$out[ $k ] = is_scalar( $v ) ? $v : '';
+			}
+		}
 		return $out;
 	}
 
@@ -389,8 +422,10 @@ final class Admin {
 			} else {
 				echo '<p><label>' . esc_html__( 'Why (optional)', 'journeyline' ) . '<br><input type="text" name="jlb_note_' . esc_attr( $what ) . '" class="widefat"></label></p>';
 			}
-			$confirm = $ask ? ' onclick="return window.confirm(\'' . esc_js( $ask ) . '\')"' : '';
-			echo '<p><button type="submit" name="jlb_what" value="' . esc_attr( $what ) . '" class="' . esc_attr( $class ) . '"' . $confirm . '>' . esc_html( $button ) . '</button></p></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $confirm is built from esc_js().
+			if ( $ask ) {
+				wp_enqueue_script( 'journeyline-actions', \Journeyline\URL . 'assets/actions.js', array(), \Journeyline\VERSION, true );
+			}
+			echo '<p><button type="submit" name="jlb_what" value="' . esc_attr( $what ) . '" class="' . esc_attr( $class ) . '"' . ( $ask ? ' data-jl-confirm="' . esc_attr( $ask ) . '"' : '' ) . '>' . esc_html( $button ) . '</button></p></div>';
 		};
 		if ( 'cancelled' !== $b['status'] ) {
 			$part( 'payment', __( 'Payment received', 'journeyline' ), __( 'Record payment', 'journeyline' ), true, 'button button-primary' );

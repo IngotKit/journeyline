@@ -362,7 +362,7 @@ final class Trip_Editor {
 		}
 		// phpcs:disable WordPress.Security.NonceVerification.Missing -- verified above.
 		foreach ( self::simple() as $key => $f ) {
-			$raw = isset( $_POST[ $key ] ) ? wp_unslash( $_POST[ $key ] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitised below by type.
+			$raw = isset( $_POST[ $key ] ) && is_scalar( $_POST[ $key ] ) ? sanitize_textarea_field( wp_unslash( $_POST[ $key ] ) ) : ''; // Then by its type, below.
 			if ( 'checkbox' === $f[1] ) {
 				update_post_meta( $post_id, $key, '' !== $raw ? 1 : 0 );
 				continue;
@@ -397,7 +397,7 @@ final class Trip_Editor {
 		}
 		$days = array();
 		if ( isset( $_POST['jrnl_itinerary'] ) && is_array( $_POST['jrnl_itinerary'] ) ) {
-			foreach ( wp_unslash( $_POST['jrnl_itinerary'] ) as $d ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each part sanitised below.
+			foreach ( map_deep( wp_unslash( $_POST['jrnl_itinerary'] ), 'sanitize_textarea_field' ) as $d ) { // Then each part by its kind.
 				$d   = (array) $d;
 				$day = array(
 					'title'     => sanitize_text_field( (string) ( $d['title'] ?? '' ) ),
@@ -422,7 +422,7 @@ final class Trip_Editor {
 
 		$faqs = array();
 		if ( isset( $_POST['jrnl_faqs'] ) && is_array( $_POST['jrnl_faqs'] ) ) {
-			foreach ( wp_unslash( $_POST['jrnl_faqs'] ) as $q ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each part sanitised below.
+			foreach ( map_deep( wp_unslash( $_POST['jrnl_faqs'] ), 'sanitize_textarea_field' ) as $q ) {
 				$q   = (array) $q;
 				$row = array(
 					'q' => sanitize_text_field( (string) ( $q['q'] ?? '' ) ),
@@ -446,7 +446,7 @@ final class Trip_Editor {
 		} else {
 			delete_post_meta( $post_id, 'jrnl_map_image' );
 		}
-		$map_url = isset( $_POST['jrnl_map_url'] ) ? trim( (string) wp_unslash( $_POST['jrnl_map_url'] ) ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- reduced to a checked URL below.
+		$map_url = isset( $_POST['jrnl_map_url'] ) && is_scalar( $_POST['jrnl_map_url'] ) ? trim( wp_kses( wp_unslash( $_POST['jrnl_map_url'] ), array( 'iframe' => array( 'src' => true ) ) ) ) : ''; // A link, or embed code: only its address is kept, below.
 		$src     = Blocks::map_src( $map_url );
 		if ( '' === $map_url ) {
 			delete_post_meta( $post_id, 'jrnl_map_url' );

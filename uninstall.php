@@ -48,7 +48,11 @@ if ( ! function_exists( 'journeyline_uninstall_site' ) ) {
 			delete_option( $option );
 		}
 		// Short-lived data: spam limits, email copy limits, test email results, release checks.
-		$wpdb->query( "DELETE FROM {$wpdb->options} WHERE option_name LIKE '\\_transient\\_jl\\_%' OR option_name LIKE '\\_transient\\_timeout\\_jl\\_%' OR option_name LIKE '\\_transient\\_journeyline\\_%' OR option_name LIKE '\\_transient\\_timeout\\_journeyline\\_%' OR option_name LIKE '\\_site\\_transient\\_jl\\_%' OR option_name LIKE '\\_site\\_transient\\_timeout\\_jl\\_%' OR option_name LIKE '\\_transient\\_jlb\\_%' OR option_name LIKE '\\_transient\\_timeout\\_jlb\\_%'" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- uninstall.
+		foreach ( array( 'jl_', 'jlb_', 'journeyline_' ) as $prefix ) {
+			foreach ( array( '_transient_', '_transient_timeout_', '_site_transient_', '_site_transient_timeout_' ) as $kind ) {
+				$wpdb->query( $wpdb->prepare( "DELETE FROM {$wpdb->options} WHERE option_name LIKE %s", $wpdb->esc_like( $kind . $prefix ) . '%' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- uninstall.
+			}
+		}
 		flush_rewrite_rules();
 	}
 }

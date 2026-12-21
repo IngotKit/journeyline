@@ -187,7 +187,7 @@ Analytics tools: off by default. Journeyline has no analytics of its own and sen
 == Upgrade Notice ==
 
 = 0.28.0 =
-Booking started and booking paid for your analytics tool, when Visitor events is ticked.
+Booking started and booking paid for your analytics tool, when Visitor events is ticked. Password-protected trips stay out of the public trips feed, and several security improvements.
 
 = 0.27.0 =
 Hotels and restaurants on each day, more photos and details, earlier versions of a trip, prices in a spreadsheet, a printable booking and phone country codes. If you use Journeyline Bookings, update it to 0.10.0 too.
@@ -284,6 +284,9 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 = 0.28.0 =
 * New: booking started and booking paid for your analytics. With Visitor events ticked and Journeyline Bookings in use, a guest's booking page tells your analytics tool begin_checkout when the booking is made and purchase once its first payment is in, each once, with the value, currency, trip and number of guests in the form Google Analytics and Tag Manager expect for sales (Plausible and Fathom get the amount as revenue; Matomo as an order). Nothing is sent when someone from your team opens the page.
 * The Licences tab names the new Journeyline Connect add-on.
+* Password-protected trips are left out of the public trips feed and the trip search.
+* The departure calendar: sold-out and closed days are easier to read on phones, with a line through the number.
+* Security and speed: everything the booking form and its live price sends is cleaned before anything else reads it; shortcodes, the booking page and the parts of other screens built from smaller pieces print only allowed HTML; booking settings saved by code are cleaned too; only published dates can be priced or booked; payment pages open through WordPress's safe redirect; the confirm and print buttons use a small script file instead of script in the page; the trip editor reads its list of experiences in fewer database queries.
 
 = 0.27.0 =
 * New: Hotels and restaurants (Journeyline, then Trips). Each day of a trip can choose where guests stay and any number of places to eat; the trip page shows them on that day with a photo, and the printable itinerary and printable booking name them. The plain Overnight and Meals lines stay.

@@ -36,6 +36,7 @@ final class Search {
 				array(
 					'post_type'      => Content_Types::TRIP,
 					'post_status'    => 'publish',
+					'has_password'   => false, // The search list is public: leave out password-protected trips.
 					'posts_per_page' => -1,
 					'fields'         => 'ids',
 					'orderby'        => 'menu_order title',

@@ -52,12 +52,13 @@ $contact  = Emails::company( $b );
 wp_enqueue_style( 'journeyline-print', \Journeyline\URL . 'assets/print.css', array(), \Journeyline\VERSION );
 \Journeyline\Brand::add_css( 'journeyline-print', \Journeyline\Brand::css() );
 wp_print_styles( array( 'journeyline-print' ) );
+wp_register_script( 'journeyline-actions', \Journeyline\URL . 'assets/actions.js', array(), \Journeyline\VERSION, true );
 ?>
 </head>
 <body>
 <div class="jl-p-bar">
 	<p><?php esc_html_e( 'To keep a copy, press "Download or print" and choose "Save as PDF" as the printer.', 'journeyline' ); ?></p>
-	<button type="button" class="jl-p-btn" onclick="window.print()"><?php esc_html_e( 'Download or print', 'journeyline' ); ?></button>
+	<button type="button" class="jl-p-btn" data-jl-print><?php esc_html_e( 'Download or print', 'journeyline' ); ?></button>
 	<a href="<?php echo esc_url( $back ); ?>"><?php esc_html_e( 'Back to your booking', 'journeyline' ); ?></a>
 </div>
 <main class="jl-p">
@@ -129,6 +130,7 @@ wp_print_styles( array( 'journeyline-print' ) );
 	<?php /* translators: 1: date and time, 2: email address */ ?>
 	<p class="jl-p-meta jl-p-foot"><?php echo esc_html( sprintf( __( 'Printed %1$s. Questions about your booking: %2$s', 'journeyline' ), wp_date( 'j F Y, H:i' ), $contact ) ); ?></p>
 </main>
+<?php wp_print_scripts( array( 'journeyline-actions' ) ); ?>
 </body>
 </html>
 <?php

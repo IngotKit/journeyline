@@ -186,7 +186,7 @@ final class Term_Pages {
 		sort( $months );
 		$faqs = array();
 		if ( isset( $_POST['jrnl_faqs'] ) && is_array( $_POST['jrnl_faqs'] ) ) {
-			foreach ( wp_unslash( $_POST['jrnl_faqs'] ) as $k => $q ) { // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- each part sanitised below.
+			foreach ( map_deep( wp_unslash( $_POST['jrnl_faqs'] ), 'sanitize_textarea_field' ) as $k => $q ) {
 				if ( '__i__' === $k || ! is_array( $q ) ) {
 					continue;
 				}
