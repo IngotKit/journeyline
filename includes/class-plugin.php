@@ -159,6 +159,29 @@ final class Plugin {
 	}
 
 	/**
+	 * Load the small script for confirm, print and copy buttons (assets/actions.js).
+	 */
+	public static function actions_script() {
+		wp_enqueue_script( 'journeyline-actions', URL . 'assets/actions.js', array(), VERSION, true );
+	}
+
+	/**
+	 * A Copy button for a field or element on the page, or for a piece of text. It says "Copied"
+	 * for a moment, and tells screen readers too.
+	 *
+	 * @param string $target The field's or element's id, or the text itself when $is_text is true.
+	 * @param string $what   What is copied, for screen readers (for example "calendar link").
+	 * @param bool   $is_text Whether $target is the text to copy.
+	 * @return string HTML.
+	 */
+	public static function copy_button( $target, $what = '', $is_text = false ) {
+		self::actions_script();
+		$attr = $is_text ? 'data-jl-copy-text="' . esc_attr( $target ) . '"' : 'data-jl-copy="' . esc_attr( $target ) . '"';
+		$sr   = '' !== $what ? '<span class="screen-reader-text"> ' . esc_html( $what ) . '</span>' : '';
+		return '<button type="button" class="button jl-copy" ' . $attr . ' data-jl-done="' . esc_attr__( 'Copied', 'journeyline' ) . '" data-jl-fail="' . esc_attr__( 'Press Ctrl+C or Cmd+C to copy', 'journeyline' ) . '">' . esc_html__( 'Copy', 'journeyline' ) . $sr . '</button><span class="screen-reader-text" aria-live="polite" data-jl-copy-status></span>';
+	}
+
+	/**
 	 * Once per new version: keep existing sites working as they did.
 	 */
 	public static function upgrade() {

@@ -285,6 +285,7 @@ Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer 
 * New: booking started and booking paid for your analytics. With Visitor events ticked and Journeyline Bookings in use, a guest's booking page tells your analytics tool begin_checkout when the booking is made and purchase once its first payment is in, each once, with the value, currency, trip and number of guests in the form Google Analytics and Tag Manager expect for sales (Plausible and Fathom get the amount as revenue; Matomo as an order). Nothing is sent when someone from your team opens the page.
 * The Licences tab names the new Journeyline Connect add-on.
 * Password-protected trips are left out of the public trips feed and the trip search.
+* Copy buttons beside the calendar link, the trips feed addresses and the payment webhook address.
 * The departure calendar: sold-out and closed days are easier to read on phones, with a line through the number.
 * Security and speed: everything the booking form and its live price sends is cleaned before anything else reads it; shortcodes, the booking page and the parts of other screens built from smaller pieces print only allowed HTML; booking settings saved by code are cleaned too; only published dates can be priced or booked; payment pages open through WordPress's safe redirect; the confirm and print buttons use a small script file instead of script in the page; the trip editor reads its list of experiences in fewer database queries.
 

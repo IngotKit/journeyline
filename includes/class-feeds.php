@@ -234,16 +234,17 @@ final class Feeds {
 		if ( ! empty( $_GET['journeyline_new_key'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only shows a message.
 			echo '<div class="notice notice-success inline"><p>' . esc_html__( 'New address made. The old one no longer works: give your team the new one.', 'journeyline' ) . '</p></div>';
 		}
-		echo '<p><label for="jl-cal-url"><b>' . esc_html__( 'Departures calendar for your team', 'journeyline' ) . '</b></label><br><input type="text" readonly id="jl-cal-url" class="large-text code" value="' . esc_attr( self::calendar_url() ) . '" onfocus="this.select()"></p>';
+		echo wp_kses( '<p><label for="jl-cal-url"><b>' . esc_html__( 'Departures calendar for your team', 'journeyline' ) . '</b></label><br><span class="jl-copy-row" style="display:flex;gap:6px;align-items:center;max-width:56rem"><input type="text" readonly id="jl-cal-url" class="large-text code" style="flex:1;min-width:0" value="' . esc_attr( self::calendar_url() ) . '" data-jl-select> ' . Plugin::copy_button( 'jl-cal-url', __( 'calendar link', 'journeyline' ) ) . '</span></p>', Blocks::allowed_html() );
 		echo '<p class="description">' . esc_html__( 'Add this address to Google Calendar (Other calendars, then From URL), Outlook (Add calendar, then Subscribe from web) or Apple Calendar (File, then New Calendar Subscription). Every departure shows as an all-day event with its status and seats booked. Keep the address private: anyone who has it can see your departures.', 'journeyline' ) . '</p>';
 		echo '<p class="description">' . esc_html( Settings::get( 'calendar_bookings' ) ? __( 'Bookings are in it too, with guests\' names, so share the address only with your team. You can switch them off above ("Bookings in the calendar").', 'journeyline' ) : __( 'Want each booking in it as well? Tick "Bookings in the calendar" above and save.', 'journeyline' ) ) . '</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="journeyline_calendar_key">';
 		wp_nonce_field( 'journeyline_calendar_key' );
-		submit_button( __( 'Make a new address', 'journeyline' ), 'secondary', 'jl_new_key', false, array( 'onclick' => 'return confirm(' . wp_json_encode( __( 'The current address will stop working. Continue?', 'journeyline' ) ) . ');' ) );
+		submit_button( __( 'Make a new address', 'journeyline' ), 'secondary', 'jl_new_key', false, array( 'data-jl-confirm' => __( 'The current address will stop working. Continue?', 'journeyline' ) ) );
 		echo '</form>';
 		if ( Settings::get( 'trips_feed' ) ) {
 			$json = rest_url( Enquiries::ROUTE . '/trips' );
-			echo '<p><b>' . esc_html__( 'Trips feed for partners and AI tools', 'journeyline' ) . '</b><br><a href="' . esc_url( $json ) . '">' . esc_html( $json ) . '</a><br><a href="' . esc_url( add_query_arg( 'format', 'csv', $json ) ) . '">' . esc_html( add_query_arg( 'format', 'csv', $json ) ) . '</a></p>';
+			$csv = add_query_arg( 'format', 'csv', $json );
+			echo wp_kses( '<p><b>' . esc_html__( 'Trips feed for partners and AI tools', 'journeyline' ) . '</b><span style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0"><a href="' . esc_url( $json ) . '">' . esc_html( $json ) . '</a> ' . Plugin::copy_button( $json, __( 'trips feed address (JSON)', 'journeyline' ), true ) . '</span><span style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0"><a href="' . esc_url( $csv ) . '">' . esc_html( $csv ) . '</a> ' . Plugin::copy_button( $csv, __( 'trips feed address (CSV)', 'journeyline' ), true ) . '</span></p>', Blocks::allowed_html() );
 			echo '<p class="description">' . esc_html__( 'Your published trips and upcoming dates, with prices and status, as data (JSON) or a spreadsheet (CSV). Only what your trip pages already show. Switch it off with "Trips feed" above.', 'journeyline' ) . '</p>';
 		}
 	}

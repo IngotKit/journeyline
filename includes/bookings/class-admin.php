@@ -262,7 +262,7 @@ final class Admin {
 				echo '</td></tr>';
 			}
 			if ( in_array( $id, array( 'stripe' ), true ) ) {
-				echo '<tr><th scope="row">' . esc_html__( 'Webhook address', 'journeyline' ) . '</th><td><code>' . esc_html( $c->webhook_url() ) . '</code></td></tr>';
+				echo wp_kses( '<tr><th scope="row">' . esc_html__( 'Webhook address', 'journeyline' ) . '</th><td><code>' . esc_html( $c->webhook_url() ) . '</code> ' . \Journeyline\Plugin::copy_button( $c->webhook_url(), __( 'webhook address', 'journeyline' ), true ) . '</td></tr>', \Journeyline\Blocks::allowed_html() );
 			}
 			echo '</tbody></table></div>';
 		}
