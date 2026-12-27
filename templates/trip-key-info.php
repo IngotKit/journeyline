@@ -28,7 +28,7 @@ if ( $days ) {
 	/* translators: %d: nights */
 	$rows[ __( 'Length', 'journeyline' ) ] = $nights ? $len . ', ' . sprintf( _n( '%d night', '%d nights', $nights, 'journeyline' ), $nights ) : $len;
 }
-$deps = Departures::upcoming( array( 'trip' => $trip, 'limit' => 3 ) );
+$deps = Departures::upcoming( array( 'visible' => true, 'trip' => $trip, 'limit' => 3 ) );
 if ( $deps ) {
 	$rows[ __( 'Next dates', 'journeyline' ) ] = implode( ', ', array_map( static fn( $d ) => wp_date( 'j M Y', strtotime( (string) get_post_meta( $d, 'jrnl_start', true ) ) ), $deps ) );
 }

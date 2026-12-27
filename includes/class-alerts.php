@@ -137,7 +137,7 @@ final class Alerts {
 			return new \WP_Error( 'journeyline_invalid', __( 'Some details need another look.', 'journeyline' ), array( 'status' => 400, 'fields' => $errors ) );
 		}
 		$trip = absint( $p['trip'] ?? 0 );
-		$trip = $trip && Content_Types::TRIP === get_post_type( $trip ) && 'publish' === get_post_status( $trip ) ? I18n::original( $trip ) : 0;
+		$trip = $trip && Content_Types::TRIP === get_post_type( $trip ) && 'publish' === get_post_status( $trip ) && ! Access::locked( $trip ) ? I18n::original( $trip ) : 0;
 		$dest = $trip ? 0 : absint( $p['destination'] ?? 0 );
 		$dest = $dest && term_exists( $dest, Content_Types::DESTINATION ) ? $dest : 0;
 		set_transient( $key, $n + 1, HOUR_IN_SECONDS );
@@ -278,7 +278,7 @@ final class Alerts {
 			}
 			$start = (string) get_post_meta( $dep, 'jrnl_start', true );
 			$trip  = (int) get_post_meta( $dep, 'jrnl_trip_id', true );
-			if ( ! $trip || $start < $today || 'publish' !== get_post_status( $trip ) ) {
+			if ( ! $trip || $start < $today || 'publish' !== get_post_status( $trip ) || '' !== (string) get_post_field( 'post_password', $trip ) || '' !== (string) get_post_field( 'post_password', $dep ) ) { // Password-protected trips and dates aren't announced.
 				continue;
 			}
 			update_post_meta( $dep, 'jrnl_announced', time() );

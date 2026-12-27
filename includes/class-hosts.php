@@ -137,7 +137,7 @@ final class Hosts {
 		$out = array();
 		foreach ( $ids as $id ) {
 			$id = (int) I18n::here( $id, self::TYPE );
-			if ( $id && 'publish' === get_post_status( $id ) ) {
+			if ( $id && 'publish' === get_post_status( $id ) && ! Access::locked( $id ) ) {
 				$out[] = $id;
 			}
 		}

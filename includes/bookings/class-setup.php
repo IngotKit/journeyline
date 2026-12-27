@@ -362,6 +362,9 @@ final class Setup {
 		if ( 'publish' !== get_post_status( $dep ) ) {
 			return __( 'This date isn\'t published.', 'journeyline' );
 		}
+		if ( ! is_post_publicly_viewable( (int) get_post_meta( $dep, 'jrnl_trip_id', true ) ) ) {
+			return __( 'Its trip isn\'t published.', 'journeyline' );
+		}
 		$start = (string) get_post_meta( $dep, 'jrnl_start', true );
 		if ( '' === $start ) {
 			return __( 'This date has no first day.', 'journeyline' );

@@ -45,7 +45,7 @@ $min = $min ? $min : (int) Settings::get( 'min_group' );
 $max = $max ? $max : (int) Settings::get( 'max_group' );
 /* translators: 1: smallest group, 2: largest group */
 $facts[] = array( __( 'Group size', 'journeyline' ), sprintf( __( '%1$d to %2$d', 'journeyline' ), $min, $max ), __( 'guests', 'journeyline' ) );
-$next = Departures::upcoming( array( 'trip' => $trip, 'limit' => 1 ) );
+$next = Departures::upcoming( array( 'visible' => true, 'trip' => $trip, 'limit' => 1 ) );
 if ( $next ) {
 	$st      = Departures::status( $next[0] );
 	$facts[] = array( __( 'Next departure', 'journeyline' ), wp_date( 'j M Y', strtotime( (string) get_post_meta( $next[0], 'jrnl_start', true ) ) ), trim( $st['note'] . ( 'guaranteed' === $st['key'] ? ' · ' . $st['label'] : '' ), ' ·' ) );

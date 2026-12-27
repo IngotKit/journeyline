@@ -346,11 +346,12 @@ final class Enquiries {
 				$data[ $k ] = is_callable( $f[1] ) ? call_user_func( $f[1], $raw ) : '';
 			}
 		}
-		// A trip or date must be one that's on the site.
-		foreach ( array( 'trip' => Content_Types::TRIP, 'departure' => Content_Types::DEPARTURE ) as $k => $type ) {
-			if ( ! empty( $data[ $k ] ) && ( $type !== get_post_type( (int) $data[ $k ] ) || 'publish' !== get_post_status( (int) $data[ $k ] ) ) ) {
-				unset( $data[ $k ] );
-			}
+		// A trip or date must be one that's on the site, and that this visitor may see.
+		if ( ! empty( $data['trip'] ) && ( Content_Types::TRIP !== get_post_type( (int) $data['trip'] ) || 'publish' !== get_post_status( (int) $data['trip'] ) || Access::locked( (int) $data['trip'] ) ) ) {
+			unset( $data['trip'] );
+		}
+		if ( ! empty( $data['departure'] ) && ! Access::on_sale( (int) $data['departure'] ) ) {
+			unset( $data['departure'] );
 		}
 		$extra = isset( $p['details'] ) && is_array( $p['details'] ) ? self::clean_details( $p['details'] ) : array();
 

@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included inside Blocks::render(), so these variables are local to that function.
 
 $only = ( 'all' !== $attrs['scope'] && $trip ) ? $trip : 0;
-$ids  = Departures::upcoming( array( 'trip' => $only, 'destination' => (string) ( $attrs['destination'] ?? '' ) ) );
+$ids  = Departures::upcoming( array( 'visible' => true, 'trip' => $only, 'destination' => (string) ( $attrs['destination'] ?? '' ) ) );
 if ( ! $ids ) {
 	echo wp_kses( '<div ' . $wrapper . '><p class="jl-empty">' . esc_html__( 'No upcoming dates at the moment.', 'journeyline' ) . '</p></div>', Blocks::allowed_html() );
 	return;

@@ -78,7 +78,7 @@ final class Places {
 	 */
 	public static function get( $id ) {
 		$id = (int) $id;
-		if ( ! $id || self::TYPE !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) ) {
+		if ( ! $id || self::TYPE !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) || Access::locked( $id ) ) {
 			return array();
 		}
 		$show = (int) I18n::here( $id, self::TYPE );

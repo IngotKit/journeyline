@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 // phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound -- Included inside Blocks::render(), so these variables are local to that function.
 
 $uid      = wp_unique_id( 'jl-enq-' );
-$deps     = $trip ? Departures::upcoming( array( 'trip' => $trip ) ) : array();
+$deps     = $trip ? Departures::upcoming( array( 'visible' => true, 'trip' => $trip ) ) : array();
 $pre      = isset( $_GET['departure'] ) ? absint( $_GET['departure'] ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- only preselects an option.
 $button   = '' !== (string) $attrs['button'] ? (string) $attrs['button'] : __( 'Send', 'journeyline' );
 $privacy  = get_privacy_policy_url();

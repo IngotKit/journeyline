@@ -18,6 +18,9 @@ defined( 'ABSPATH' ) || exit;
 ( static function () {
 
 $trip  = get_queried_object_id();
+if ( post_password_required( $trip ) || ! \Journeyline\Access::can_see( $trip ) ) { // Journeyline shows the trip's page instead; this is for a theme that loads the file itself.
+	wp_die( esc_html__( 'This itinerary is private.', 'journeyline' ), '', array( 'response' => 403 ) );
+}
 $title = get_the_title( $trip );
 $site  = get_bloginfo( 'name' );
 $m     = function ( $key ) use ( $trip ) {
@@ -72,7 +75,7 @@ $lists = array(
 );
 $days_list = array_values( array_filter( (array) $m( 'jrnl_itinerary' ) ) );
 $faqs      = array_values( array_filter( (array) $m( 'jrnl_faqs' ) ) );
-$deps      = Departures::upcoming( array( 'trip' => $trip ) );
+$deps      = Departures::upcoming( array( 'trip' => $trip, 'visible' => true ) );
 $map_img   = absint( $m( 'jrnl_map_image' ) );
 $back      = get_permalink( $trip );
 ?><!doctype html>

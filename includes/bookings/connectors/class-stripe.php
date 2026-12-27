@@ -110,7 +110,7 @@ final class Connector_Stripe extends Connector {
 		$data = json_decode( (string) wp_remote_retrieve_body( $res ), true );
 		$code = (int) wp_remote_retrieve_response_code( $res );
 		if ( $code >= 300 || ! is_array( $data ) ) {
-			$msg = is_array( $data ) ? (string) ( $data['error']['message'] ?? '' ) : '';
+			$msg = is_array( $data ) ? sanitize_text_field( (string) ( $data['error']['message'] ?? '' ) ) : '';
 			return new \WP_Error( 'jlb_stripe', $msg ? $msg : __( 'Stripe didn\'t accept the payment request.', 'journeyline' ) );
 		}
 		return $data;
@@ -145,7 +145,7 @@ final class Connector_Stripe extends Connector {
 		if ( is_wp_error( $session ) ) {
 			return $session;
 		}
-		return empty( $session['url'] ) ? new \WP_Error( 'jlb_stripe', __( 'Stripe didn\'t return a payment page.', 'journeyline' ) ) : array( 'redirect' => (string) $session['url'] );
+		return empty( $session['url'] ) ? new \WP_Error( 'jlb_stripe', __( 'Stripe didn\'t return a payment page.', 'journeyline' ) ) : array( 'redirect' => esc_url_raw( (string) $session['url'], array( 'https' ) ) );
 	}
 
 	/**
@@ -157,7 +157,7 @@ final class Connector_Stripe extends Connector {
 	private function settle( $session ) {
 		$id = (int) ( $session['metadata']['booking'] ?? $session['client_reference_id'] ?? 0 );
 		if ( $id && 'paid' === ( $session['payment_status'] ?? '' ) && strtoupper( (string) ( $session['currency'] ?? '' ) ) === strtoupper( $this->currency() ) ) {
-			return Bookings::record( $id, $this->major( (int) $session['amount_total'] ), $this->id(), (string) ( $session['payment_intent'] ?? $session['id'] ), 'payment', 'Stripe' );
+			return Bookings::record( $id, $this->major( (int) ( $session['amount_total'] ?? 0 ) ), $this->id(), (string) preg_replace( '/[^A-Za-z0-9_]/', '', (string) ( $session['payment_intent'] ?? $session['id'] ?? '' ) ), 'payment', 'Stripe' );
 		}
 		return null;
 	}

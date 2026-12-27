@@ -397,13 +397,13 @@ final class Blocks {
 	}
 
 	/**
-	 * The trip a block refers to: the one being viewed.
+	 * The trip a block refers to: the one being viewed, or 0 while it still needs its password.
 	 *
 	 * @return int
 	 */
 	public static function current_trip() {
 		$id = get_the_ID();
-		return ( $id && Content_Types::TRIP === get_post_type( $id ) ) ? (int) $id : 0;
+		return ( $id && Content_Types::TRIP === get_post_type( $id ) && ! Access::locked( $id ) ) ? (int) $id : 0;
 	}
 
 	/**
@@ -431,6 +431,9 @@ final class Blocks {
 			return '';
 		}
 		$trip    = self::current_trip();
+		if ( ! $trip && in_array( $slug, array( 'departures', 'departure-calendar' ), true ) && 'all' !== ( $attrs['scope'] ?? '' ) && Content_Types::TRIP === get_post_type() ) {
+			return ''; // A password-protected trip's own dates: nothing until the password is given (not every trip's dates instead).
+		}
 		$wrapper = ( ! $plain && function_exists( 'get_block_wrapper_attributes' ) ) ? get_block_wrapper_attributes( array( 'class' => 'jl jl-' . $slug ) ) : 'class="jl jl-' . esc_attr( $slug ) . '"';
 		ob_start();
 		include $file;
@@ -598,6 +601,9 @@ final class Blocks {
 		if ( ! self::is_print() ) {
 			return $template;
 		}
+		if ( ! Access::can_see( get_queried_object_id() ) ) {
+			return $template; // The trip's page, which asks for the password.
+		}
 		$file = locate_template( 'journeyline/print-itinerary.php' );
 		return $file ? $file : DIR . 'templates/print-itinerary.php';
 	}
@@ -677,7 +683,7 @@ final class Blocks {
 	 */
 	public static function card( $t, $opts = array() ) {
 		$t = get_post( $t );
-		if ( ! $t ) {
+		if ( ! $t || ! Access::can_see( $t->ID ) ) {
 			return '';
 		}
 		$opts   = array_merge( array( 'group' => false, 'dests' => false, 'next' => 1, 'months' => false ), (array) $opts );

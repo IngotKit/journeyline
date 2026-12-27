@@ -59,7 +59,7 @@ final class Search {
 			);
 			$by_original[ I18n::original( $id ) ] = $id;
 		}
-		foreach ( Departures::upcoming() as $dep ) {
+		foreach ( Departures::upcoming( array( 'visible' => true ) ) as $dep ) {
 			$trip = $by_original[ (int) get_post_meta( $dep, 'jrnl_trip_id', true ) ] ?? 0;
 			if ( ! isset( $out[ $trip ] ) ) {
 				continue;

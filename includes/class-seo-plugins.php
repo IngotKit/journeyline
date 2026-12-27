@@ -72,12 +72,12 @@ final class Seo_Plugins {
 	}
 
 	/**
-	 * The trip being shown, or 0.
+	 * The trip being shown, or 0 (also while it still needs its password).
 	 *
 	 * @return int
 	 */
 	private static function trip() {
-		return is_singular( Content_Types::TRIP ) ? (int) get_queried_object_id() : 0;
+		return is_singular( Content_Types::TRIP ) && Access::can_see( get_queried_object_id() ) ? (int) get_queried_object_id() : 0;
 	}
 
 	/**

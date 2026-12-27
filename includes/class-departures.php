@@ -347,7 +347,9 @@ final class Departures {
 	 * @return int[] Departure IDs.
 	 */
 	public static function upcoming( $args = array() ) {
-		$args  = wp_parse_args( $args, array( 'trip' => 0, 'limit' => -1, 'seats_only' => false, 'destination' => '' ) );
+		$args  = wp_parse_args( $args, array( 'trip' => 0, 'limit' => -1, 'seats_only' => false, 'destination' => '', 'visible' => null ) );
+		// On the site's pages, only dates of trips the visitor may see. Team screens, emails and add-ons get them all, unless they ask.
+		$only_visible = null === $args['visible'] ? ! is_admin() && ! wp_doing_cron() && ! wp_is_serving_rest_request() && ! ( defined( 'WP_CLI' ) && WP_CLI ) : (bool) $args['visible'];
 		$args['trip'] = I18n::original( (int) $args['trip'] ); // Departures belong to the trip in the site's main language.
 		$meta  = array(
 			'relation' => 'AND',
@@ -386,7 +388,7 @@ final class Departures {
 		$out = array();
 		foreach ( $ids as $id ) {
 			$st = self::status( $id );
-			if ( 'cancelled' === $st['key'] || ( $args['seats_only'] && ! $st['bookable'] ) ) {
+			if ( 'cancelled' === $st['key'] || ( $args['seats_only'] && ! $st['bookable'] ) || ( $only_visible && ! Access::can_see_date( $id ) ) ) {
 				continue;
 			}
 			$out[] = (int) $id;

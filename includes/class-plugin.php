@@ -61,7 +61,7 @@ final class Plugin {
 	 */
 	public static function boot() {
 		add_filter( 'user_has_cap', array( __CLASS__, 'grant' ) );
-		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'phone', 'brand', 'menu', 'overview', 'email', 'content-types', 'fields', 'departures', 'repeat', 'trip-editor', 'trip-history', 'enquiries', 'add-enquiry', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images', 'term-pages', 'messaging', 'inbox', 'replies', 'holds', 'alerts', 'newsletter', 'feeds', 'hosts', 'experiences', 'places', 'more-details', 'seo', 'seo-plugins', 'events', 'reports', 'import-sources', 'import', 'price-sheet' ) as $part ) {
+		foreach ( array( 'currencies', 'rates', 'i18n', 'settings', 'phone', 'brand', 'menu', 'overview', 'email', 'content-types', 'fields', 'departures', 'access', 'repeat', 'trip-editor', 'trip-history', 'enquiries', 'add-enquiry', 'privacy', 'blocks', 'search', 'sample', 'builders', 'schema', 'term-images', 'term-pages', 'messaging', 'inbox', 'replies', 'holds', 'alerts', 'newsletter', 'feeds', 'hosts', 'experiences', 'places', 'more-details', 'seo', 'seo-plugins', 'events', 'reports', 'import-sources', 'import', 'price-sheet' ) as $part ) {
 			require_once DIR . 'includes/class-' . $part . '.php';
 		}
 		add_action( 'plugins_loaded', array( __CLASS__, 'bookings' ), 1 );
@@ -73,6 +73,7 @@ final class Plugin {
 		Content_Types::init();
 		Fields::init();
 		Departures::init();
+		Access::init();
 		Repeat::init();
 		Trip_Editor::init();
 		Enquiries::init();

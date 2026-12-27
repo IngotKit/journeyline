@@ -95,7 +95,7 @@ final class Experiences {
 		$out = array();
 		foreach ( (array) get_post_meta( I18n::original( (int) $trip ), self::META, true ) as $x ) {
 			$id = is_array( $x ) ? absint( $x['id'] ?? 0 ) : 0;
-			if ( ! $id || self::TYPE !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) ) {
+			if ( ! $id || self::TYPE !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) || Access::locked( $id ) ) {
 				continue;
 			}
 			$e = self::get( $id );

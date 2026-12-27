@@ -31,6 +31,14 @@ final class Bookings {
 		add_action( 'init', array( __CLASS__, 'register' ) );
 		add_filter( 'journeyline_seats_held', array( __CLASS__, 'held' ), 10, 2 );
 		add_action( 'journeyline_bookings_daily', array( __CLASS__, 'daily' ) );
+		add_action( 'init', array( __CLASS__, 'schedule' ) );
+	}
+
+	/**
+	 * The daily job. On init and no sooner: scheduling asks every plugin for its cron schedules,
+	 * and some of them (WooCommerce, for example) translate the names, which is too early before init.
+	 */
+	public static function schedule() {
 		if ( ! wp_next_scheduled( 'journeyline_bookings_daily' ) ) {
 			wp_schedule_event( time() + HOUR_IN_SECONDS, 'daily', 'journeyline_bookings_daily' );
 		}

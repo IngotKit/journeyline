@@ -24,6 +24,7 @@ $more  = ! empty( $attrs['showMore'] );
 $query = array(
 	'post_type'      => Content_Types::TRIP,
 	'post_status'    => 'publish',
+	'has_password'   => false, // The list is public: leave out password-protected trips.
 	'posts_per_page' => $more ? -1 : 200, // Sorting needs every trip; the block then keeps the first few.
 	'fields'         => 'ids',
 	'orderby'        => 'menu_order title',

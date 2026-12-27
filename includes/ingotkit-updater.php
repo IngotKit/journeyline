@@ -92,16 +92,16 @@ final class Updater {
 				$zip = '';
 				foreach ( (array) ( $rel['assets'] ?? array() ) as $asset ) {
 					if ( substr( (string) $asset['name'], -4 ) === '.zip' ) {
-						$zip = (string) $asset['url'];
+						$zip = esc_url_raw( (string) $asset['url'], array( 'https' ) );
 						break;
 					}
 				}
 				$out = array(
-					'version' => ltrim( (string) $rel['tag_name'], 'vV' ),
+					'version' => (string) preg_replace( '/[^0-9A-Za-z.+-]/', '', ltrim( (string) $rel['tag_name'], 'vV' ) ),
 					'zip'     => $zip,
-					'notes'   => (string) ( $rel['body'] ?? '' ),
-					'url'     => (string) ( $rel['html_url'] ?? '' ),
-					'date'    => (string) ( $rel['published_at'] ?? '' ),
+					'notes'   => sanitize_textarea_field( (string) ( $rel['body'] ?? '' ) ),
+					'url'     => esc_url_raw( (string) ( $rel['html_url'] ?? '' ), array( 'https' ) ),
+					'date'    => sanitize_text_field( (string) ( $rel['published_at'] ?? '' ) ),
 				);
 			}
 		}

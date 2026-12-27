@@ -82,8 +82,8 @@ final class Connector_PayPal extends Connector {
 	private function token() {
 		$key   = 'journeyline_bookings_pp_' . md5( $this->base() . $this->get( 'client' ) );
 		$token = get_transient( $key );
-		if ( $token ) {
-			return (string) $token;
+		if ( is_string( $token ) && '' !== $token ) {
+			return $token;
 		}
 		$res  = wp_remote_post(
 			$this->base() . '/v1/oauth2/token',
@@ -93,12 +93,26 @@ final class Connector_PayPal extends Connector {
 				'body'    => array( 'grant_type' => 'client_credentials' ),
 			)
 		);
-		$data = is_wp_error( $res ) ? null : json_decode( (string) wp_remote_retrieve_body( $res ), true );
-		if ( empty( $data['access_token'] ) ) {
+		$data  = is_wp_error( $res ) || 200 !== (int) wp_remote_retrieve_response_code( $res ) ? null : json_decode( (string) wp_remote_retrieve_body( $res ), true );
+		$token = self::clean_token( is_array( $data ) ? ( $data['access_token'] ?? '' ) : '' );
+		if ( '' === $token ) {
 			return new \WP_Error( 'jlb_paypal', __( 'PayPal didn\'t accept the Client ID and Secret.', 'journeyline' ) );
 		}
-		set_transient( $key, (string) $data['access_token'], max( 60, (int) ( $data['expires_in'] ?? 3600 ) - 120 ) );
-		return (string) $data['access_token'];
+		$seconds = is_numeric( $data['expires_in'] ?? null ) ? absint( $data['expires_in'] ) : HOUR_IN_SECONDS;
+		set_transient( $key, $token, min( DAY_IN_SECONDS, max( MINUTE_IN_SECONDS, $seconds - 2 * MINUTE_IN_SECONDS ) ) );
+		return $token;
+	}
+
+	/**
+	 * An access token as PayPal sends it, or '' for anything else. Only the characters a bearer
+	 * token can have (RFC 6750) are accepted.
+	 *
+	 * @param mixed $raw From PayPal's answer.
+	 * @return string
+	 */
+	private static function clean_token( $raw ) {
+		$token = is_string( $raw ) ? sanitize_text_field( $raw ) : '';
+		return preg_match( '#^[A-Za-z0-9._~+/-]{1,4096}=*$#D', $token ) ? $token : '';
 	}
 
 	/**
@@ -176,7 +190,7 @@ final class Connector_PayPal extends Connector {
 		}
 		foreach ( (array) ( $order['links'] ?? array() ) as $link ) {
 			if ( in_array( $link['rel'] ?? '', array( 'approve', 'payer-action' ), true ) ) {
-				return array( 'redirect' => (string) $link['href'] );
+				return array( 'redirect' => esc_url_raw( (string) ( $link['href'] ?? '' ), array( 'https' ) ) );
 			}
 		}
 		return new \WP_Error( 'jlb_paypal', __( 'PayPal didn\'t return a payment page.', 'journeyline' ) );
@@ -209,7 +223,7 @@ final class Connector_PayPal extends Connector {
 			}
 			foreach ( (array) ( $unit['payments']['captures'] ?? array() ) as $cap ) {
 				if ( 'COMPLETED' === ( $cap['status'] ?? '' ) && strtoupper( (string) ( $cap['amount']['currency_code'] ?? '' ) ) === strtoupper( $this->currency() ) ) {
-					Bookings::record( (int) $b['id'], (float) $cap['amount']['value'], $this->id(), (string) $cap['id'], 'payment', 'PayPal' );
+					Bookings::record( (int) $b['id'], (float) ( $cap['amount']['value'] ?? 0 ), $this->id(), (string) preg_replace( '/[^A-Za-z0-9_-]/', '', (string) ( $cap['id'] ?? '' ) ), 'payment', 'PayPal' );
 				}
 			}
 		}

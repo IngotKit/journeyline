@@ -277,7 +277,7 @@ final class Feeds {
 		foreach ( get_posts( array( 'post_type' => Content_Types::TRIP, 'post_status' => 'publish', 'has_password' => false, 'posts_per_page' => 500, 'orderby' => 'title', 'order' => 'ASC' ) ) as $t ) {
 			$on_request = Departures::on_request( $t->ID );
 			$dates      = array();
-			foreach ( Departures::upcoming( array( 'trip' => $t->ID ) ) as $d ) {
+			foreach ( Departures::upcoming( array( 'visible' => true, 'trip' => $t->ID ) ) as $d ) {
 				$st      = Departures::status( $d );
 				$price   = $on_request ? 0 : Departures::price_of( $d );
 				$dates[] = array(

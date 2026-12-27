@@ -173,7 +173,7 @@ final class Seo {
 			if ( $archive ) {
 				$trail[] = array( (string) Settings::get( 'trips_label' ), $archive );
 			}
-			$places = get_the_terms( $id, Content_Types::DESTINATION );
+			$places = Access::locked( $id ) ? array() : get_the_terms( $id, Content_Types::DESTINATION );
 			if ( $places && ! is_wp_error( $places ) ) {
 				// The deepest place, so "Pakistan, then Hunza" rather than just "Pakistan".
 				usort( $places, static fn( $a, $b ) => count( get_ancestors( $b->term_id, $b->taxonomy, 'taxonomy' ) ) <=> count( get_ancestors( $a->term_id, $a->taxonomy, 'taxonomy' ) ) );
@@ -208,6 +208,9 @@ final class Seo {
 	 */
 	public static function description() {
 		$text = '';
+		if ( is_singular() && Access::locked( get_queried_object_id() ) ) {
+			return ''; // Nothing about a page that still needs its password.
+		}
 		if ( is_singular( Content_Types::TRIP ) ) {
 			$id   = get_queried_object_id();
 			$text = (string) ( get_post_meta( $id, 'jrnl_summary', true ) ?: get_post_meta( $id, 'jrnl_hook', true ) ?: get_the_excerpt( $id ) );
@@ -229,6 +232,9 @@ final class Seo {
 	 */
 	private static function image() {
 		$img = 0;
+		if ( is_singular() && Access::locked( get_queried_object_id() ) ) {
+			return array();
+		}
 		if ( is_singular() ) {
 			$img = (int) get_post_thumbnail_id( get_queried_object_id() );
 		} elseif ( is_tax() ) {

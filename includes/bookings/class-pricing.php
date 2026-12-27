@@ -122,7 +122,8 @@ final class Pricing {
 	public static function quote( $departure, $guests, $singles = 0, $extras = array(), $today = 0, $args = array() ) {
 		$departure = (int) $departure;
 		$guests    = (int) $guests;
-		if ( \Journeyline\Content_Types::DEPARTURE !== get_post_type( $departure ) || 'publish' !== get_post_status( $departure ) ) { // Only dates on the site.
+		$open = \Journeyline\Content_Types::DEPARTURE === get_post_type( $departure ) && 'publish' === get_post_status( $departure ); // Only dates on the site,
+		if ( ! $open || ( ! \Journeyline\Access::on_sale( $departure ) && ! current_user_can( \Journeyline\Plugin::CAP ) ) ) { // and for guests, only trips they may see. The team can price any.
 			return new \WP_Error( 'jlb_no_price', __( 'This date can\'t be booked online yet. Please ask us about it.', 'journeyline' ) );
 		}
 		// The price the site shows: the departure's own, or the trip's "from" price when it has none.

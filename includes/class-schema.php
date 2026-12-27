@@ -25,7 +25,7 @@ final class Schema {
 	 * TouristTrip with its days and upcoming departures as offers.
 	 */
 	public static function trip() {
-		if ( ! is_singular( Content_Types::TRIP ) || Seo_Plugins::merged() ) {
+		if ( ! is_singular( Content_Types::TRIP ) || ! Access::can_see( get_queried_object_id() ) || Seo_Plugins::merged() ) {
 			return; // With Yoast SEO or Rank Math, the trip joins their data instead.
 		}
 		// JSON_HEX_TAG and JSON_HEX_AMP keep "<", ">" and "&" from trip text out of the markup, so nothing can close the script tag.
@@ -71,7 +71,7 @@ final class Schema {
 			$data['itinerary'] = array( '@type' => 'ItemList', 'numberOfItems' => count( $items ), 'itemListElement' => $items );
 		}
 		$offers = array();
-		foreach ( Departures::upcoming( array( 'trip' => $id ) ) as $d ) {
+		foreach ( Departures::upcoming( array( 'visible' => true, 'trip' => $id ) ) as $d ) {
 			$price = Departures::price_of( $d );
 			if ( ! $price ) {
 				continue;

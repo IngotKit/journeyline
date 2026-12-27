@@ -70,6 +70,7 @@ final class Content_Types {
 			)
 		);
 
+		require_once DIR . 'includes/class-departures-rest.php';
 		register_post_type(
 			self::DEPARTURE,
 			array(
@@ -86,6 +87,7 @@ final class Content_Types {
 				'show_ui'            => true,
 				'show_in_menu'       => 'edit.php?post_type=' . self::TRIP,
 				'show_in_rest'       => true,
+				'rest_controller_class' => Departures_REST::class, // Leaves out dates of trips visitors can't see.
 				'supports'           => array( 'custom-fields' ),
 				'rewrite'            => false,
 			)

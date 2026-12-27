@@ -133,13 +133,14 @@ final class Form {
 	}
 
 	/**
-	 * Whether a departure can be booked online.
+	 * Whether a departure can be booked online. Never for a date or trip that is unpublished,
+	 * private, or still needs its password from this visitor.
 	 *
 	 * @param int $dep Departure ID.
 	 * @return bool
 	 */
 	public static function bookable( $dep ) {
-		if ( \Journeyline\Content_Types::DEPARTURE !== get_post_type( (int) $dep ) || 'publish' !== get_post_status( (int) $dep ) ) { // Only published dates can be booked or priced.
+		if ( ! \Journeyline\Access::on_sale( (int) $dep ) ) {
 			return false;
 		}
 		$st = Departures::status( (int) $dep );
@@ -180,7 +181,7 @@ final class Form {
 			'/quote',
 			array(
 				'methods'             => 'GET',
-				'permission_callback' => '__return_true', // Prices are public.
+				'permission_callback' => array( __CLASS__, 'can_price' ),
 				'callback'            => function ( $req ) {
 					$dep = absint( $req['departure'] );
 					if ( ! self::bookable( $dep ) ) { // Sold out, closed or not for sale online: no price to show.
@@ -209,6 +210,18 @@ final class Form {
 				},
 			)
 		);
+	}
+
+	/**
+	 * Who may ask for a price: anyone, for a date on sale to them. Dates and trips that are
+	 * unpublished, private or still need their password get the same answer as ones that don't exist.
+	 *
+	 * @param \WP_REST_Request $req Request.
+	 * @return true|\WP_Error
+	 */
+	public static function can_price( $req ) {
+		return \Journeyline\Access::on_sale( absint( $req['departure'] ) ) ? true
+			: new \WP_Error( 'jlb_closed', __( 'This date can\'t be booked online. Please ask us about it.', 'journeyline' ), array( 'status' => 404 ) );
 	}
 
 	/**

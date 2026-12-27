@@ -4,7 +4,7 @@ Tags: travel, tours, trips, itinerary, travel agency
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 0.28.0
+Stable tag: 0.28.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -186,6 +186,9 @@ Analytics tools: off by default. Journeyline has no analytics of its own and sen
 
 == Upgrade Notice ==
 
+= 0.28.1 =
+Security: password-protected, private and unpublished trips no longer show their details or prices anywhere on the site. Recommended for every site that uses them.
+
 = 0.28.0 =
 Booking started and booking paid for your analytics tool, when Visitor events is ticked. Password-protected trips stay out of the public trips feed, and several security improvements.
 
@@ -280,6 +283,13 @@ The WhatsApp button is now part of Journeyline, free. If you have the Journeylin
 Reviews (with the Reviews add-on) appear on the ready-made trip page, and safer public forms.
 
 == Changelog ==
+
+= 0.28.1 =
+* Security: a password-protected trip shows nothing but its title until the password is given. That now covers the printable itinerary, live prices and booking, trip blocks, dates, search engine and sharing data, enquiries and date alerts, and the REST API.
+* Security: dates of private and unpublished trips no longer appear in the lists, the calendar or the REST API, and can't be priced or booked by guests. Your team can still price them by hand.
+* Fixed: the daily bookings job is scheduled at the right moment, so WooCommerce no longer shows a notice about loading translations early.
+* Security: PayPal's sign-in answer is checked and cleaned before it is kept, and so are the payment references and links from PayPal and Stripe.
+* The reason a date can't be booked now says when its trip isn't published.
 
 = 0.28.0 =
 * New: booking started and booking paid for your analytics. With Visitor events ticked and Journeyline Bookings in use, a guest's booking page tells your analytics tool begin_checkout when the booking is made and purchase once its first payment is in, each once, with the value, currency, trip and number of guests in the form Google Analytics and Tag Manager expect for sales (Plausible and Fathom get the amount as revenue; Matomo as an order). Nothing is sent when someone from your team opens the page.
