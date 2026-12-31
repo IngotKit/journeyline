@@ -1,0 +1,48 @@
+# Sends a released version to WordPress.org. Only ever runs when someone presses "Run workflow".
+name: Send to WordPress.org
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to send (it must be a published release here, such as 0.28.1)"
+        required: true
+        type: string
+      mode:
+        description: "Check only changes nothing. Publish sends it."
+        required: true
+        type: choice
+        default: check
+        options:
+          - check
+          - publish
+
+permissions:
+  contents: read
+
+concurrency: wordpress-org
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: refs/tags/v${{ inputs.version }}
+          persist-credentials: false
+      - name: Install Subversion
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq subversion
+      - name: Check
+        if: inputs.mode == 'check'
+        env:
+          VERSION: ${{ inputs.version }}
+          MODE: check
+        run: bash .github/wporg-release.sh
+      - name: Publish
+        if: inputs.mode == 'publish'
+        env:
+          VERSION: ${{ inputs.version }}
+          MODE: publish
+          SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
+        run: bash .github/wporg-release.sh
